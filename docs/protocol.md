@@ -234,7 +234,15 @@ Tried on 30 December 2026 with a pretended phone: Claude Code 2.1.354, and Claud
 document on `claude.ai` as their client, send `resource`, and take a token that does not run out. With the phone away Claude
 keeps the connector and reports the error; after the phone took the access away, Claude shows "Reconnect". The page that
 waits for a tap was tried with Claude on claude.ai in a real browser. The iPhone app's core was tried on a Mac, without a phone
-behind it, with the MCP SDK's client against a relay on the same Mac. Not tried: ChatGPT, Gemini, the app on a real iPhone.
+behind it, with the MCP SDK's client against a relay on the same Mac.
+
+Tried on 31 December 2026 with a pretended phone, in a real browser: ChatGPT on chatgpt.com (a Plus account), at **Plugins ›
+Add › Add custom MCP server** with **Authentication** left on **OAuth**. ChatGPT finds the sign-in by itself, uses the document
+`https://chatgpt.com/oauth/client.json` as its client, sends `resource`, and takes the code at
+`https://chatgpt.com/connector_platform_oauth_redirect`, so the phone is asked by "ChatGPT" with `sure`. After **Create as a
+plugin** it shows one more button, **Continue to <name>**, which opens the page with the number in the same tab. After the tap
+the plugin is listed as connected, and a chat called `phone_read` under the name ChatGPT. Not tried with ChatGPT: the phone
+away, and access taken away on the phone. Not tried at all: Gemini, the app on a real iPhone.
 
 ## Tools
 
