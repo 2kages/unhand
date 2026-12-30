@@ -16,6 +16,7 @@
     <application
         android:name=".PhoneConnectorApp"
         android:allowBackup="false"
+        android:dataExtractionRules="@xml/nothing_leaves"
         android:enableOnBackInvokedCallback="true"
         android:icon="@mipmap/icon"
         android:label="@string/common_app"

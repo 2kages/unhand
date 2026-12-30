@@ -17,7 +17,7 @@ android {
         buildConfigField("String", "RELAY", "\"${property("relay")}\"")
     }
 
-    // The key is given from outside, as in: ./gradlew assembleRelease -Pkeystore=… -PkeystorePassword=…
+    // The key is given from outside: -Pkeystore=… and the environment variable ORG_GRADLE_PROJECT_keystorePassword
     val keystore = findProperty("keystore") as String?
     if (keystore != null) signingConfigs.create("release") {
         storeFile = file(keystore)
@@ -42,7 +42,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
-    lint { warningsAsErrors = false }
 }
 
 dependencies {
