@@ -137,3 +137,60 @@ private func opened(_ stream: ByteStream) async throws -> RemoteXpcClient {
         }
     }
 }
+
+// MARK: - Whole exchanges with a phone in this process
+
+private struct Echo: RsdService {
+    static let rsdServiceName = "echo"
+    let xpc: RemoteXpcClient
+    init(stream: ByteStream) async throws { xpc = try await opened(stream) }
+}
+
+@Test func filesLargerThanTheRoomForThemArrive() async throws {
+    let phone = Phone([1: { try await Peer { asked, files in ["got": .array([1, 2].map { .data(files[$0]!) }), "asked": asked["name"]!] }.serve($0) }])
+    let client = try await opened(phone.connect(port: 1))
+    let (large, small) = (Data.pattern(1_500_000), Data.pattern(3))
+    let got = try await within("files", 20) {
+        try await client.sendObject(["name": "x", "a": .fileTransfer(msgId: 1, data: [:]), "b": .fileTransfer(msgId: 2, data: [:])], expectReply: true)
+        try await client.sendFileTransfer(1, large)
+        try await client.sendFileTransfer(2, small)
+        return try await client.recv()
+    }
+    #expect(got == ["got": [.data(large), .data(small)], "asked": "x"])
+}
+
+@Test func anAnswerIsNotLostToOneWhoGaveUp() async throws {
+    let (ours, its) = Pipe.pair()
+    let client = try await opened(ours)
+    let answer = Peer.message(["late": true], on: 3)
+    try await its.write(answer.prefix(40))
+    await #expect(throws: Failure.self) { try await within("answer", 0.05) { try await client.recv() } }
+    try await its.write(answer.dropFirst(40))
+    #expect(try await within("answer", 5) { try await client.recv() } == ["late": true])
+}
+
+@Test func servicesAreReachedThroughTheList() async throws {
+    let phone = Phone([1: Phone.list(["echo": 2, "gone": 3]), 2: { try await Peer { asked, _ in ["echo": asked] }.serve($0) }])
+    let services = RsdServices(try await RsdHandshake(stream: phone.connect(port: 1)), through: phone)
+    #expect(services.rsd.services.mapValues(\.port) == ["echo": 2, "gone": 3])
+    let echo: Echo = try await services.connect()
+    for word: XPCObject in ["a", "b"] {
+        try await echo.xpc.sendObject(["word": word], expectReply: true)
+        #expect(try await echo.xpc.recv() == ["echo": ["word": word]])
+    }
+    await #expect(throws: Failure.self) { try await services.open("none") }
+    await #expect(throws: Failure.self) { try await services.open("gone") }
+}
+
+/// Neither the room on the stream nor that on the connection is overrun when only the other one was made larger.
+@Test(arguments: [0, 5] as [UInt32]) func noMoreIsSentThanEachWindowAllows(larger: UInt32) async throws {
+    let stream = Script(Frame.windowUpdate(1_000_000, streamId: larger).serialize())
+    let client = try await RemoteXpcClient(stream)
+    await #expect(throws: Failure.self) { try await client.sendFileTransfer(1, .pattern(100_000)) }
+    var (rest, sent) = (stream.written.dropFirst(24), 0)
+    while let (frame, count) = try Frame.parse(rest) {
+        if case .data(let part, _, _) = frame { sent += part.count }
+        rest = rest.dropFirst(count)
+    }
+    #expect(sent == 24 + 3 * 16384) // a fourth part would be more than 65535
+}
