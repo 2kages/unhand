@@ -15,7 +15,11 @@ let layers: [(name: String, on: [String])] = [
     ("PhoneImage", ["PhoneXPC"]), // Apple's developer image, which the phone takes over XPC
     ("PhoneCore", ["PhonePairing", "PhoneTcp", "PhoneXPC", "PhoneServices", "PhoneAX", "PhoneImage"]), // tools, relay, history
 ]
-let made = layers.filter { name, _ in FileManager.default.fileExists(atPath: "\(Context.packageDirectory)/Sources/\(name)") }.map(\.name)
+/// PHONE_ONLY=PhoneXPC,PhoneServices leaves the other layers out, for as long as one of them does not compile.
+let only = Context.environment["PHONE_ONLY"]?.split(separator: ",").map(String.init)
+let made = layers.map(\.name).filter { name in
+    FileManager.default.fileExists(atPath: "\(Context.packageDirectory)/Sources/\(name)") && (name == "PhoneBytes" || only?.contains(name) != false)
+}
 
 let package = Package(
     name: "PhoneCore",
