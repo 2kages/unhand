@@ -1,18 +1,20 @@
-// Tests the relay with a phone that is only pretended: node test.mjs [https://host]
+// Tests the relay with phones that are only pretended: node test.mjs [https://host]
+// Without a host: the one that `npx wrangler dev` runs here. Takes a minute, as one test waits for a phone that never answers.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
 const BASE = process.argv[2] ?? "http://localhost:8787";
-// Always the same made-up phone, so that tests leave only one behind.
-const id = "testphone00000000000", secret = "s".repeat(40);
+// Always the same made-up phones, so that tests leave only these behind. The first is an iPhone with an app that doesn't say so.
+const id = "testphone00000000000", droid = "testphone00000000001", secret = "s".repeat(40);
 const key = (c) => c.repeat(32);
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function phone({ addressKey, as = secret, answer }) {
-  const socket = new WebSocket(`${BASE.replace("http", "ws")}/phone/${id}`, { headers: { Authorization: `Bearer ${as}`, "X-Address-Key": sha(addressKey) } });
+async function phone({ of = id, platform, addressKey, as = secret, answer }) {
+  const headers = { Authorization: `Bearer ${as}`, "X-Address-Key": sha(addressKey), ...(platform && { "X-Platform": platform }) };
+  const socket = new WebSocket(`${BASE.replace("http", "ws")}/phone/${of}`, { headers });
   const seen = [];
   socket.addEventListener("message", ({ data }) => {
     seen.push(data);
@@ -21,9 +23,9 @@ async function phone({ addressKey, as = secret, answer }) {
   await new Promise((ok, bad) => { socket.addEventListener("open", ok); socket.addEventListener("error", () => bad(new Error("refused"))); });
   return { socket, seen };
 }
-async function ai(addressKey) {
+async function ai(addressKey, of = id) {
   const client = new Client({ name: "test", version: "1" });
-  await client.connect(new StreamableHTTPClientTransport(new URL(`${BASE}/mcp/${id}${addressKey}`)));
+  await client.connect(new StreamableHTTPClientTransport(new URL(`${BASE}/mcp/${of}${addressKey}`)));
   return client;
 }
 const status = async (path, init) => (await fetch(BASE + path, init)).status;
@@ -31,6 +33,8 @@ const post = { method: "POST", headers: { "Content-Type": "application/json", Ac
 const step = (name) => console.log(`ok  ${name}`);
 
 const echo = ({ id, tool, args, left }, send) => send({ id, text: `${tool} ${JSON.stringify(args)} ${left > 40_000}`, image: tool === "phone_screenshot" ? "/9j/" : null, error: false });
+// What an AI is told about a phone, in one text.
+const told = async (client) => JSON.stringify([client.getServerVersion().title, client.getInstructions(), (await client.listTools()).tools]);
 const callers = [];
 const first = await phone({ addressKey: key("a"), answer: (c, send) => { callers.push(c.from); echo(c, send); } });
 
@@ -44,6 +48,17 @@ const { tools } = await client.listTools();
 assert.deepEqual(tools.map((t) => t.name).sort(), ["phone_apps", "phone_button", "phone_clipboard", "phone_close", "phone_open", "phone_read", "phone_screenshot", "phone_touch", "phone_type", "phone_wait"]);
 assert.ok(tools.every((t) => t.title && t.description && t.annotations && t.inputSchema.properties.why) && client.getInstructions());
 step("ten tools, with instructions");
+
+const mute = await phone({ of: droid, platform: "android", addressKey: key("a") });
+const android = await ai(key("a"), droid);
+const [forIphone, forAndroid] = [await told(client), await told(android)];
+assert.ok(/iPhone \(PhoneConnector\).*Safari.*Control Centre/.test(forIphone) && !/Android|Quick Settings/.test(forIphone));
+assert.ok(/Android phone \(PhoneConnector\).*Quick Settings/.test(forAndroid) && !/iPhone|iOS|Safari|Control Centre/.test(forAndroid));
+const shape = async (c) => (await c.listTools()).tools.map(({ name, inputSchema }) => ({ name, inputSchema }));
+assert.deepEqual(await shape(android), await shape(client));
+await assert.rejects(phone({ of: droid, platform: "windows", addressKey: key("a") }));
+step("the same tools for an iPhone (also one that doesn't say so) and an Android phone, each in its own words");
+const unanswered = android.callTool({ name: "phone_read", arguments: {} }); // the answer comes at the end
 
 assert.deepEqual((await client.callTool({ name: "phone_touch", arguments: { action: "tap", el: 3 } })).content, [{ type: "text", text: 'phone_touch {"action":"tap","el":3} true' }]);
 const shot = await client.callTool({ name: "phone_screenshot", arguments: {} });
@@ -94,7 +109,7 @@ step("a call waits for a phone that is just coming back");
 
 third.socket.close();
 const away = await client.callTool({ name: "phone_read", arguments: {} });
-assert.ok(away.isError && away.content[0].text.includes("chưa kết nối"));
+assert.ok(away.isError && /^ERROR: The iPhone is not connected/.test(away.content[0].text));
 assert.equal((await client.listTools()).tools.length, 10);
 step("without a phone: says so, and still lists the tools");
 
@@ -103,7 +118,7 @@ const cut = client.callTool({ name: "phone_read", arguments: {} });
 await wait(1000);
 silent.socket.close(4001, "off");
 const start = Date.now();
-for (const refused of [await cut, await client.callTool({ name: "phone_read", arguments: {} })]) assert.ok(refused.isError && refused.content[0].text.includes("đang tắt"));
+for (const refused of [await cut, await client.callTool({ name: "phone_read", arguments: {} })]) assert.ok(refused.isError && /^ERROR: .* on the iPhone, or has switched it off/.test(refused.content[0].text));
 assert.ok(Date.now() - start < 4000);
 assert.equal((await client.listTools()).tools.length, 10);
 const back = await phone({ addressKey: key("a"), answer: echo });
@@ -116,4 +131,16 @@ assert.equal(await status(`/mcp/${id}${key("a")}`, post), 404);
 assert.equal((await (await ai(key("b"))).callTool({ name: "phone_read", arguments: {} })).isError, false);
 fourth.socket.close();
 step("a new address ends the old one");
+
+const silence = await unanswered;
+assert.ok(silence.isError && /^ERROR: The Android phone did not answer in time/.test(silence.content[0].text));
+step("a phone that doesn't answer: says after 50 seconds that nobody knows whether it ran");
+
+mute.socket.close(4001, "off");
+await wait(500);
+assert.match((await android.callTool({ name: "phone_read", arguments: {} })).content[0].text, /on the Android phone, or has switched it off/);
+const moved = await phone({ of: droid, addressKey: key("a") });
+assert.match(await told(await ai(key("a"), droid)), /iPhone \(PhoneConnector\)/);
+moved.socket.close();
+step("errors name the right phone, and the relay goes by what the phone said last");
 process.exit(0);

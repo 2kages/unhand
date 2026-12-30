@@ -1,9 +1,10 @@
+# `npx wrangler deploy` puts this on your own Cloudflare account, at https://phone-connector-relay.<you>.workers.dev.
 name = "phone-connector-relay"
 main = "src/index.js"
 compatibility_date = "2026-05-27"
 compatibility_flags = ["nodejs_compat"]
-workers_dev = false
-routes = [{ pattern = "phoneconnector.kiennt.com", custom_domain = true }]
+# For a domain of your own, which must be on the same account:
+# routes = [{ pattern = "phone.example.com", custom_domain = true }]
 
 # Addresses hold the key to a phone, so they must not end up in logs.
 [observability]

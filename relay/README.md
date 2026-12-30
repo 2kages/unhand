@@ -1,0 +1,53 @@
+# The relay
+
+A small Cloudflare Worker between an AI and a phone. The AI calls it over MCP, the phone holds a WebSocket open to it, and
+it passes commands and answers on. One Durable Object per phone. The protocol: [`docs/protocol.md`](../docs/protocol.md).
+
+| File | |
+|---|---|
+| `src/index.js` | the addresses, and who is calling |
+| `src/phone.js` | one phone: its connection, and the commands it has not answered yet |
+| `src/tools.js` | the MCP tools and what the AI is told, in words for an iPhone or an Android phone |
+| `test.mjs` | tests with pretended phones |
+
+It stores four things per phone: the SHA-256 of the phone's secret, the SHA-256 of the key in its address, its platform, and
+whether its owner switched it off. Commands, screen contents and pictures pass through its memory and are not stored.
+Logs are switched off in `wrangler.toml`, because the addresses in them would be keys. Please keep it that way.
+
+## Run your own
+
+You need a Cloudflare account and Node 22 or later.
+
+```sh
+npm ci
+npx wrangler@4 login
+npx wrangler@4 deploy
+```
+
+It prints your address, such as `https://phone-connector-relay.<you>.workers.dev`. Test it there with pretended phones
+(right after a deploy, wait a minute first, as the old version may still answer):
+
+```sh
+node test.mjs https://phone-connector-relay.<you>.workers.dev
+```
+
+**A domain of your own:** it has to be on the same Cloudflare account. Put it in `wrangler.toml` and deploy again:
+
+```toml
+routes = [{ pattern = "phone.example.com", custom_domain = true }]
+```
+
+**Point the app to it:** the relay is built into the app, there is no setting for it. On iOS change `host` in
+[`ios/Shared/Secrets.swift`](../ios/Shared/Secrets.swift) and build the app yourself ([`ios/README.md`](../ios/README.md)).
+For Android see [`android/README.md`](../android/README.md).
+
+Don't rename the Worker or the class `Phone` once phones use it: what is stored about them hangs on both names, and every
+phone's address would stop working until its app calls in again.
+
+## Work on it
+
+```sh
+npm ci
+npm run dev        # in one terminal: the relay on http://localhost:8787
+npm test           # in another; about a minute, as one test waits out the real time limit
+```

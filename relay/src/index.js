@@ -1,4 +1,4 @@
-// Between an AI and an iPhone that runs Phone Connector. The phone keeps a WebSocket open to here, so it needs no
+// Between an AI and a phone that runs PhoneConnector. The phone keeps a WebSocket open to here, so it needs no
 // address of its own and works on any network. One Durable Object per phone.
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { phoneServer } from "./tools.js";
@@ -16,11 +16,12 @@ export default {
     const own = PHONE.exec(pathname);
     if (own) return phone(own[1]).fetch(request);
     const address = ADDRESS.exec(pathname);
+    const platform = address && (await phone(address[1]).platform(address[2]));
     // Also the answer for /.well-known/oauth-…: no sign-in here, the address is the key.
-    if (!address || !(await phone(address[1]).knows(address[2]))) return new Response("Not found", { status: 404 });
+    if (!platform) return new Response("Not found", { status: 404 });
     if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
     const hello = [await request.clone().json().catch(() => null)].flat().find((m) => m?.method === "initialize");
-    const server = phoneServer((tool, args, { _meta }) => phone(address[1]).call(tool, args, caller(request.headers, _meta)));
+    const server = phoneServer(platform, (tool, args, { _meta }) => phone(address[1]).call(tool, args, caller(request.headers, _meta)));
     const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     await server.connect(transport);
     const answer = await transport.handleRequest(request);
