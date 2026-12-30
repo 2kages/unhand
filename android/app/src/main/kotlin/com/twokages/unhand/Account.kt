@@ -7,20 +7,20 @@ import java.security.SecureRandom
 data class Account(
     /** Such as `https://relay.example.com`. */
     val relay: String,
-    val id: String = random(20),
+    val id: String = random(10),
     /** Proves that this is the phone with that id. */
     val secret: String = random(40),
     /** The part of the address that only the owner and their AI know. */
-    val key: String = random(32),
+    val key: String = random(16),
 ) {
     /** What the owner gives to an AI. Whoever has it can use the phone. */
     val address get() = "$relay/mcp/$id$key"
 
     /** The address without most of the key, for where it is only shown. */
-    val shown get() = "$relay/mcp/…${key.takeLast(8)}"
+    val shown get() = "$relay/mcp/…${key.takeLast(4)}"
 
     /** The address before it ends to work. */
-    fun withNewAddress() = copy(key = random(32))
+    fun withNewAddress() = copy(key = random(16))
 
     /** Nothing of this may end up in a log. */
     override fun toString() = "Account"

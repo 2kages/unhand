@@ -6,10 +6,10 @@ import { phoneServer } from "./tools.js";
 export { Phone } from "./phone.js";
 
 // An address is the phone's id and a key only its owner's app knows: whoever has it can use the phone.
-const ADDRESS = /^\/mcp\/([a-z0-9]{20})([a-z0-9]{32})$/;
+const ADDRESS = /^\/mcp\/([a-z0-9]{10})([a-z0-9]{16})$/;
 // For an AI that signs in: the id alone, which is no secret. The phone decides who gets in.
-const SIGNED = /^\/mcp\/([a-z0-9]{20})$/;
-const PHONE = /^\/phone\/([a-z0-9]{20})$/;
+const SIGNED = /^\/mcp\/([a-z0-9]{10})$/;
+const PHONE = /^\/phone\/([a-z0-9]{10})$/;
 const NAMES = [[/codex/i, "Codex"], [/antigravity/i, "Antigravity"], [/openai|chatgpt/i, "ChatGPT"], [/claude|anthropic/i, "Claude"], [/gemini|google/i, "Gemini"]];
 const known = (client) => NAMES.find(([test]) => test.test(client))?.[1] ?? client.slice(0, 40);
 

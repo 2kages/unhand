@@ -17,14 +17,14 @@ The app makes three random values when it is first used, from a secure random so
 
 | Value | Length | Who knows it | What for |
 |---|---|---|---|
-| `id` | exactly 20 | app, relay, AI | which phone |
+| `id` | exactly 10 | app, relay, AI | which phone |
 | `secret` | at least 32 (the iPhone app: 40) | app only; the relay keeps its SHA-256 | proves that this is the phone with that `id` |
-| `key` | exactly 32 | app and AI; the relay keeps its SHA-256 | the right to use the phone |
+| `key` | exactly 16 | app and AI; the relay keeps its SHA-256 | the right to use the phone |
 
 Keep them where no other app and no backup can read them. The **MCP address** is what the owner gives to an AI:
 
 ```
-https://<relay>/mcp/<id><key>        52 characters after /mcp/, nothing between id and key
+https://<relay>/mcp/<id><key>        26 characters after /mcp/, nothing between id and key
 ```
 
 Whoever has it can use the phone.
@@ -40,7 +40,7 @@ X-Platform: android
 X-Hello: 1
 ```
 
-`X-Address-Key` is the hash of the 32 characters of `key` as ASCII text, not of any decoded bytes.
+`X-Address-Key` is the hash of the 16 characters of `key` as ASCII text, not of any decoded bytes.
 `X-Platform` is `ios` or `android`. Without the header the phone counts as `ios`, because the first iPhone builds do not
 send it. The relay remembers it and words its tools, instructions and errors for that device.
 Newer iPhone builds also send `X-App-Version`. It is optional, and the relay ignores it.

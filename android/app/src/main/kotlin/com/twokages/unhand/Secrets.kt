@@ -32,7 +32,8 @@ class Secrets(private val place: SharedPreferences, private val relay: String) {
         val data = Base64.decode(place.getString(NAME, null) ?: return null, Base64.NO_WRAP)
         return try {
             val cipher = Cipher.getInstance(CIPHER).apply { init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, data, 0, 12)) }
-            JSONObject(String(cipher.doFinal(data, 12, data.size - 12))).run { Account(relay, getString("id"), getString("secret"), getString("key")) }
+            // Addresses were longer once: an app from then keeps the start of its own.
+            JSONObject(String(cipher.doFinal(data, 12, data.size - 12))).run { Account(relay, getString("id").take(10), getString("secret"), getString("key").take(16)) }
         } catch (_: GeneralSecurityException) {
             null // the Keystore has lost its key
         }

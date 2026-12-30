@@ -67,7 +67,7 @@ struct AddPage: View {
 
     /// To look at only, with the middle of the address cut out.
     private var shown: String {
-        let short = "\(address.prefix(through: address.lastIndex(of: "/") ?? address.startIndex))…\(address.suffix(8))"
+        let short = "\(address.prefix(through: address.lastIndex(of: "/") ?? address.startIndex))…\(address.suffix(4))"
         return assistant.command?(short.replacing("/", with: "/\u{2060}")) ?? "" // no new line after a slash, or the address falls apart
     }
 }

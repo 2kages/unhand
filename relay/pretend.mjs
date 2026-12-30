@@ -83,7 +83,7 @@ export async function pretend({ base, id, secret, key, platform, signIns = new S
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const base = process.argv[2] ?? "http://localhost:8787";
-  const id = process.argv[3] ?? random(20);
+  const id = process.argv[3] ?? random(10);
   const signIns = new SignIns();
   const number = randomInt(1000, 9999);
   const keys = createInterface({ input: process.stdin });
@@ -91,7 +91,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     console.log(`\n${client.name} (${client.host}${client.sure ? "" : ", not checked"}) wants to use this phone. Its page shows ${number}.\nEnter: tap ${number}. Any other number: tap that one. n: say no.`);
   };
   keys.on("line", (line) => signIns.tap(line.trim() || signIns.asking?.number));
-  const { socket } = await pretend({ base, id, secret: sha(`pretended ${id}`).slice(0, 40), key: random(32), signIns, run: ({ tool, args }, who) => {
+  const { socket } = await pretend({ base, id, secret: sha(`pretended ${id}`).slice(0, 40), key: random(16), signIns, run: ({ tool, args }, who) => {
     console.log(`${new Date().toISOString().slice(11, 19)}  ${who.name} (${who.host}${who.sure ? "" : ", not checked"})  ${tool} ${JSON.stringify(args)}`);
     return { error: false, image: null, text: `App: Settings · screen 585x1266\n[0] Text "Pretended phone"\n[1] Text "Lucky number ${number}"\n[2] Button "General"\n(${tool} was called by ${who.name})` };
   } });

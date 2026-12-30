@@ -7,8 +7,8 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 
 const BASE = process.argv[2] ?? "http://localhost:8787";
 // Always the same made-up phones, so that tests leave only these behind. The first is an iPhone with an app that doesn't say so.
-const id = "testphone00000000000", droid = "testphone00000000001", fresh = "testphone00000000002", secret = "s".repeat(40);
-const key = (c) => c.repeat(32);
+const id = "testphone0", droid = "testphone1", fresh = "testphone2", secret = "s".repeat(40);
+const key = (c) => c.repeat(16);
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -38,7 +38,7 @@ const told = async (client) => JSON.stringify([client.getServerVersion().title, 
 const callers = [];
 const first = await phone({ addressKey: key("a"), answer: (c, send) => { callers.push(c.from); echo(c, send); } });
 
-assert.deepEqual(await Promise.all([status("/"), status(`/mcp/${id}${key("z")}`, post), status(`/mcp/${"n".repeat(20)}${key("a")}`, post), status("/.well-known/oauth-protected-resource"),
+assert.deepEqual(await Promise.all([status("/"), status(`/mcp/${id}${key("z")}`, post), status(`/mcp/${"n".repeat(10)}${key("a")}`, post), status("/.well-known/oauth-protected-resource"),
   status(`/.well-known/oauth-protected-resource/mcp/${id}${key("a")}`), status(`/mcp/${id}${key("a")}`), status(`/mcp/${id}${key("a")}`, { method: "DELETE" }), status(`/phone/${id}`), status(`/mcp/${id}${key("a")}`, post)]),
   [404, 404, 404, 404, 404, 405, 405, 400, 200]);
 step("only the right address answers, and nothing asks for a sign-in");

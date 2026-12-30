@@ -9,7 +9,7 @@ import { pretend } from "./pretend.mjs";
 
 const BASE = process.argv[2] ?? "http://localhost:8787";
 // Always the same made-up phones, so that tests leave only these behind.
-const id = "testsignin0000000000", other = "testsignin0000000001", secret = "s".repeat(40), key = "k".repeat(32);
+const id = "testsign00", other = "testsign01", secret = "s".repeat(40), key = "k".repeat(16);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const step = (name) => console.log(`ok  ${name}`);
 const b64 = (text) => Buffer.from(text).toString("base64url");
@@ -82,7 +82,7 @@ assert.equal(unsigned.headers.get("WWW-Authenticate"), `Bearer resource_metadata
 assert.deepEqual(await (await fetch(`${BASE}/.well-known/oauth-protected-resource/mcp/${id}`)).json(), { resource: `${BASE}/mcp/${id}`, authorization_servers: [BASE], bearer_methods_supported: ["header"], resource_name: "Unhand" });
 const about = await (await fetch(`${BASE}/.well-known/oauth-authorization-server`)).json();
 assert.ok(about.issuer === BASE && about.client_id_metadata_document_supported && about.registration_endpoint && about.code_challenge_methods_supported.includes("S256"));
-assert.equal(await status(`/mcp/${"n".repeat(20)}`, post(list)), 404);
+assert.equal(await status(`/mcp/${"n".repeat(10)}`, post(list)), 404);
 step("without a token the AI is told where to sign in; a phone that never called in is nothing");
 
 const kept = new Kept();
@@ -133,7 +133,7 @@ const ask = (more) => `/authorize?${new URLSearchParams({ response_type: "code",
 const forged = `r.${b64(JSON.stringify({ n: "ChatGPT", r: ["javascript:alert(1)"] }))}`;
 const elsewhere = `r.${b64(JSON.stringify({ n: "ChatGPT", r: ["https://example.com/cb"] }))}`;
 assert.deepEqual(await Promise.all([status(ask({})), status(ask({ redirect_uri: "https://example.com/cb" })), status(ask({ client_id: forged, redirect_uri: "javascript:alert(1)" })), status(ask({ code_challenge_method: "plain" })),
-  status(ask({ resource: `${BASE}/mcp/${"n".repeat(20)}` })), status(ask({ resource: "" })), status(ask({ redirect_uri: "http://localhost:1/callback" })), status(ask({ redirect_uri: "http://localhost:1/other" })),
+  status(ask({ resource: `${BASE}/mcp/${"n".repeat(10)}` })), status(ask({ resource: "" })), status(ask({ redirect_uri: "http://localhost:1/callback" })), status(ask({ redirect_uri: "http://localhost:1/other" })),
   status("/register", post({ redirect_uris: ["http://example.com/cb"] })), status("/register", post({ redirect_uris: [] })), status("/register", post({ redirect_uris: ["cursor://anysphere.cursor-mcp/oauth/callback"] }))]),
   [200, 400, 400, 400, 400, 400, 200, 400, 400, 400, 201]);
 const named = await (await fetch(BASE + ask({ client_id: elsewhere, redirect_uri: "https://example.com/cb" }))).text();
