@@ -4,6 +4,8 @@ import Foundation
 public final class Pipe: ByteStream, @unchecked Sendable {
     private let lock = NSLock()
     private var held = Data()
+    /// How much of `held` was read already.
+    private var done = 0
     private var isClosed = false
     private var waiting: CheckedContinuation<Void, Never>?
     private weak var other: Pipe?
@@ -21,10 +23,12 @@ public final class Pipe: ByteStream, @unchecked Sendable {
         while true {
             try Task.checkCancellation()
             let got: Data? = lock.withLock {
-                if !held.isEmpty {
-                    let part = held.prefix(max)
-                    held = Data(held.dropFirst(part.count))
-                    return Data(part)
+                if done < held.count {
+                    let part = held.subdata(in: done..<min(done + max, held.count))
+                    done += part.count
+                    // What was read is dropped now and then, not at every read: a full pipe read in small parts stays quick.
+                    if done == held.count { (held, done) = (Data(), 0) } else if done > 1 << 20 { (held, done) = (held.subdata(in: done..<held.count), 0) }
+                    return part
                 }
                 return isClosed ? Data() : nil
             }
@@ -32,7 +36,7 @@ public final class Pipe: ByteStream, @unchecked Sendable {
             await withTaskCancellationHandler {
                 await withCheckedContinuation { (told: CheckedContinuation<Void, Never>) in
                     let now = lock.withLock { () -> Bool in
-                        if !held.isEmpty || isClosed || Task.isCancelled { return true }
+                        if done < held.count || isClosed || Task.isCancelled { return true }
                         waiting = told
                         return false
                     }

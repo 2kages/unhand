@@ -1,5 +1,5 @@
 // Ported from idevice-srp 0.6.0, src/server.rs, src/utils.rs and `compute_verifier` of src/client.rs, a variant of the
-// crate srp, Copyright (c) 2017 Artyom Pavlov, MIT or Apache-2.0.
+// crate srp, Copyright (c) 2017 Artyom Pavlov, MIT (ios/licenses/idevice-srp-MIT.txt).
 import CryptoKit
 import Foundation
 
