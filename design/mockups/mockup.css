@@ -225,20 +225,20 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 /* ---------- onboarding: a drawing, a title, a button ---------- */
 .scroll.ob { flex: 1; gap: 16px; padding-top: 0; }
 .scroll.ob .intro { padding: 4px 4px 0; }
-.stage { flex: 1; margin: 0; border-radius: 26px; padding: 14px 14px; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 0; }
+.ob-art { flex: 1; margin: 0; border-radius: 26px; padding: 14px 14px; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 0; }
 /* few pieces are drawn larger, many smaller: the drawing fills the room it has */
-.stage.n1 > *, .stage.n2 .piece { zoom: 1.3; }
-.stage.n3 .piece { zoom: 1.2; }
-.stage.n4 .piece { zoom: 1.08; }
-.stage.n5 .piece { zoom: .88; }
-.stage.n5 { gap: 8px; }
-.android .stage { border-radius: var(--radius-card); }
+.ob-art.n1 > *, .ob-art.n2 .piece { zoom: 1.3; }
+.ob-art.n3 .piece { zoom: 1.2; }
+.ob-art.n4 .piece { zoom: 1.08; }
+.ob-art.n5 .piece { zoom: .88; }
+.ob-art.n5 { gap: 8px; }
+.android .ob-art { border-radius: var(--radius-card); }
 .piece { display: flex; gap: 10px; align-items: center; }
 .piece > i { flex: none; width: 22px; height: 22px; border-radius: 11px; display: grid; place-items: center; background: var(--surface); color: var(--ink2); font: 500 12px/1 var(--sans); }
 .piece > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-.stage .entry + .entry, .stage .field + .entry { margin-top: 0; }
-.stage .field { border-radius: 12px; height: 40px; }
-.stage .field span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob-art .entry + .entry, .ob-art .field + .entry { margin-top: 0; }
+.ob-art .field { border-radius: 12px; height: 40px; }
+.ob-art .field span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .keys { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; color: var(--ink3); }
 .key { display: inline-flex; align-items: center; gap: 4px; background: var(--surface); color: var(--ink); border-radius: 16px; line-height: 32px; padding: 0 12px; box-shadow: inset 0 0 0 1px var(--hairline); }
 .heading { font: 500 12px/16px var(--n-font); color: var(--n-tint); padding: 0 14px; }
@@ -250,10 +250,10 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 .android .n-alert .tap::after { right: -4px; bottom: -14px; }
 
 /* the system's own things, the way the system draws them. Never our tokens, never our font */
-.stage { --n-font: -apple-system, "SF Pro Text", system-ui, sans-serif; --n-bg: #fff; --n-ink: #000; --n-ink2: #3c3c4399; --n-fill: #78788029; --n-tint: #007aff; --n-red: #ff3b30; --n-on: #34c759; --n-off: #78788029; }
-[data-theme="dark"] .stage { --n-bg: #2c2c2e; --n-ink: #fff; --n-ink2: #ebebf599; --n-fill: #7878805c; --n-tint: #0a84ff; --n-red: #ff453a; --n-on: #30d158; --n-off: #7878805c; }
-.android .stage { --n-font: "Google Sans Text", Roboto, system-ui, sans-serif; --n-bg: #fff; --n-ink: #1a1b20; --n-ink2: #44474e; --n-tint: #415f91; --n-on: #415f91; --n-off: #e0e2ec; --n-dialog: #ecedf4; }
-.android[data-theme="dark"] .stage { --n-bg: #1e2025; --n-ink: #e2e2e9; --n-ink2: #c4c6d0; --n-tint: #aac7ff; --n-on: #aac7ff; --n-off: #44474e; --n-dialog: #282a2f; }
+.ob-art { --n-font: -apple-system, "SF Pro Text", system-ui, sans-serif; --n-bg: #fff; --n-ink: #000; --n-ink2: #3c3c4399; --n-fill: #78788029; --n-tint: #007aff; --n-red: #ff3b30; --n-on: #34c759; --n-off: #78788029; }
+[data-theme="dark"] .ob-art { --n-bg: #2c2c2e; --n-ink: #fff; --n-ink2: #ebebf599; --n-fill: #7878805c; --n-tint: #0a84ff; --n-red: #ff453a; --n-on: #30d158; --n-off: #7878805c; }
+.android .ob-art { --n-font: "Google Sans Text", Roboto, system-ui, sans-serif; --n-bg: #fff; --n-ink: #1a1b20; --n-ink2: #44474e; --n-tint: #415f91; --n-on: #415f91; --n-off: #e0e2ec; --n-dialog: #ecedf4; }
+.android[data-theme="dark"] .ob-art { --n-bg: #1e2025; --n-ink: #e2e2e9; --n-ink2: #c4c6d0; --n-tint: #aac7ff; --n-on: #aac7ff; --n-off: #44474e; --n-dialog: #282a2f; }
 .n-alert, .n-row, .n-search, .n-popup { font-family: var(--n-font); color: var(--n-ink); letter-spacing: 0; }
 .n-alert { background: var(--n-bg); border-radius: 24px; padding: 12px 12px 10px; box-shadow: 0 4px 18px #00000014; font-size: 12px; line-height: 16px; }
 .n-alert b { display: block; font-weight: 600; font-size: 14px; line-height: 18px; text-wrap: pretty; }
@@ -293,13 +293,13 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 .n-code i { width: 11px; height: 11px; border-radius: 6px; border: 1.5px solid var(--ink); }
 .n-code i:nth-child(-n+3) { background: var(--ink); }
 
-.stage .demo { flex: none; padding: 0; }
-.stage .ask { background: var(--surface); font: 500 20px/28px var(--sans); align-self: stretch; margin: 0; padding: 16px 18px; }
-.stage .waiting { padding: 0 4px; }
-.stage .target { background: none; border: 0; padding: 0; }
-.stage .target .big { width: 96px; height: 96px; border-radius: 48px; border-width: 4px; }
-.stage .target.hit .big::after { width: 44px; height: 44px; border-radius: 22px; }
-.stage > .steps { flex: none; }
+.ob-art .demo { flex: none; padding: 0; }
+.ob-art .ask { background: var(--surface); font: 500 20px/28px var(--sans); align-self: stretch; margin: 0; padding: 16px 18px; }
+.ob-art .waiting { padding: 0 4px; }
+.ob-art .target { background: none; border: 0; padding: 0; }
+.ob-art .target .big { width: 96px; height: 96px; border-radius: 48px; border-width: 4px; }
+.ob-art .target.hit .big::after { width: 44px; height: 44px; border-radius: 22px; }
+.ob-art > .steps { flex: none; }
 .cmd { font: var(--type-code); letter-spacing: 0; overflow-wrap: anywhere; background: var(--surface); border-radius: 14px; padding: 14px 16px; }
 .won { display: flex; align-items: center; gap: 10px; font: var(--type-headline); padding: 0 4px; }
 .calls { background: var(--surface); border-radius: 16px; padding: 2px 14px 6px; }
@@ -327,7 +327,7 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 .n-top > div { display: flex; align-items: center; gap: 14px; padding: 0 6px; color: var(--n-ink); }
 .n-top > div > span:first-of-type { flex: 1; }
 .n-top b { display: block; font: 400 22px/28px var(--n-font); color: var(--n-ink); padding: 10px 6px 0; }
-.stage svg.line { fill: none; stroke: currentColor; stroke-width: 2; }
+.ob-art svg.line { fill: none; stroke: currentColor; stroke-width: 2; }
 .android .n-alert .glyph { display: block; margin: 0 auto 10px; }
 .android .n-alert .n-app { margin: 0 auto 10px; }
 .dots.tap::after, .entry .tap::after { right: -14px; bottom: -17px; }
@@ -337,3 +337,23 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 .android .more summary svg { rotate: 90deg; }
 .android .more[open] summary svg { rotate: -90deg; }
 .android .row .more { display: none; }
+
+/* Real screenshots in the setup: one at a time, cut to the part that matters. Ours: the ring and the line under it. */
+.ob-art.shots { padding: 14px 0; gap: 12px; overflow: hidden; }
+.reel { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 14px; scrollbar-width: none; }
+.reel::-webkit-scrollbar { display: none; }
+.reel figure { flex: none; width: 84%; margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; gap: 10px; }
+.reel.one { justify-content: center; }
+.cut { position: relative; overflow: hidden; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); }
+.cut img { display: block; width: 100%; }
+.cut .mark { position: absolute; box-sizing: content-box; margin: -5px; padding: 2px; border-radius: 12px; border: 3px solid var(--live-fill); box-shadow: 0 0 0 2px #fff; }
+.cut .missing { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: var(--ink3); font: var(--type-detail); background: var(--surface); }
+.reel figcaption { display: flex; gap: 8px; align-items: flex-start; font: var(--type-body); font-weight: 500; color: var(--ink); padding: 0 2px; }
+.reel figcaption i { flex: none; width: 22px; height: 22px; border-radius: 11px; display: grid; place-items: center; background: var(--ink); color: var(--on-ink); font: 600 12px/1 var(--sans); margin-top: 1px; }
+.dots { display: flex; justify-content: center; gap: 6px; }
+.dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--outline); opacity: .5; }
+.dots i.on { background: var(--ink); opacity: 1; }
+.ob-art.lines { justify-content: center; padding: 8px 4px; }
+.lines ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.lines li { display: flex; gap: 14px; align-items: flex-start; font: var(--type-headline); letter-spacing: var(--track-headline); color: var(--ink); }
+.lines li i { flex: none; width: 28px; height: 28px; border-radius: 14px; display: grid; place-items: center; background: var(--ink); color: var(--on-ink); font: 600 14px/1 var(--sans); margin-top: -2px; }

@@ -30,3 +30,11 @@ function controls(place, changed) {
   };
 }
 apply();
+
+// The real screenshots of a setup page: a tap on one brings it to the middle, and the dots follow.
+document.addEventListener("click", (event) => event.target.closest(".reel figure")?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }));
+document.addEventListener("scroll", ({ target }) => {
+  if (!target.classList?.contains("reel")) return;
+  const middle = target.scrollLeft + target.clientWidth / 2, at = [...target.children].findIndex((figure) => figure.offsetLeft + figure.offsetWidth > middle);
+  [...target.nextElementSibling?.children ?? []].forEach((dot, i) => dot.classList.toggle("on", i === at));
+}, true);

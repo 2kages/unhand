@@ -16,6 +16,12 @@
   {"key": "common.ready", "en": "Ready", "vi": "Sẵn sàng"},
   {"key": "common.step", "en": "Step {n} of {total}", "vi": "Bước {n}/{total}", "note": "Above the title of each numbered page. VoiceOver / TalkBack read it for the line of steps"}
 ]},
+{"id":"tabs","title":"Tabs (iOS; Android later)","rows":[
+  {"key": "tab.control", "en": "Control", "vi": "Điều khiển", "note": "The four tabs of the app after setup. iOS first; Android follows later"},
+  {"key": "tab.history", "en": "History", "vi": "Lịch sử"},
+  {"key": "tab.ai", "en": "AI", "vi": "AI"},
+  {"key": "tab.settings", "en": "Settings", "vi": "Cài đặt"}
+]},
 {"id":"ob.welcome","title":"Onboarding · Welcome (both)","rows":[
   {"key": "ob.welcome.title", "en": "Your AI can use your phone.", "vi": "AI của bạn dùng được điện thoại của bạn."},
   {"key": "ob.welcome.body.ios", "en": "It taps, types and opens apps for you. Setup has 5 steps and one restart.", "vi": "AI bấm, gõ và mở app thay bạn. Cài đặt gồm 5 bước, máy khởi động lại một lần."},
@@ -28,12 +34,13 @@
   {"key": "ob.welcome.start", "en": "Set it up", "vi": "Bắt đầu cài đặt"},
   {"key": "ob.welcome.which", "en": "Which AIs work?", "vi": "Dùng được với AI nào?", "note": "Quiet button below. Opens the list of AIs to read, before the owner puts any work in"},
   {"key": "ob.old.title", "en": "Needs iOS 27", "vi": "Cần iOS 27", "note": "iOS, in place of the welcome text, only on an older iOS"},
-  {"key": "ob.old.body", "en": "This iPhone has iOS {version}. Update it in Settings › General › Software Update.", "vi": "Máy này đang dùng iOS {version}. Cập nhật trong Cài đặt › Cài đặt chung › Cập nhật phần mềm."}
+  {"key": "ob.old.body", "en": "This iPhone has iOS {version}. Update it in Settings › General › Software Update.", "vi": "Máy này đang dùng iOS {version}. Cập nhật trong Cài đặt › Cài đặt chung › Cập nhật phần mềm."},
+  {"key": "which.title", "en": "Works with", "vi": "Dùng được với", "note": "Welcome: the AIs it works with"}
 ]},
 {"id":"ob.dev","title":"Onboarding · 1 Developer Mode (iOS)","rows":[
   {"key": "ob.dev.title", "en": "Turn on {page}", "vi": "Bật {page}", "note": "{page} is in the language of the phone: Developer Mode / Chế độ nhà phát triển"},
   {"key": "ob.local.title", "en": "Allow the local network", "vi": "Cho phép mạng cục bộ", "note": "iOS, the first page of step 1. Shown until one offer to pair of ours has been up"},
-  {"key": "ob.local.body", "en": "The app uses it to reach this iPhone itself.", "vi": "App dùng nó để nối với chính iPhone này."},
+  {"key": "ob.local.body", "en": "iPhone asks once: tap Allow. The app uses it to reach this iPhone itself.", "vi": "iPhone sẽ hỏi một lần: bấm Cho phép. App dùng mạng này để nối với chính iPhone này.", "note": "The page has no picture: the sentence says what to tap"},
   {"key": "ob.dev.body", "en": "Apple requires it to control the screen.", "vi": "Apple yêu cầu vậy để điều khiển màn hình."},
   {"key": "ob.dev.go", "en": "Open Settings", "vi": "Mở Cài đặt", "note": "Copies {page}, then opens Settings. The offer to pair is up since the page before"},
   {"key": "ob.dev.already", "en": "It’s already on", "vi": "Đang bật sẵn rồi"},
@@ -68,7 +75,7 @@
 ]},
 {"id":"ob.vpn","title":"Onboarding · 3 Allow the VPN (iOS)","rows":[
   {"key": "ob.vpn.title", "en": "Allow the VPN", "vi": "Cho phép VPN"},
-  {"key": "ob.vpn.body", "en": "iPhone says this about every VPN. Your internet doesn’t go through this one.", "vi": "iPhone báo vậy với mọi VPN. Mạng của bạn không đi qua VPN này."},
+  {"key": "ob.vpn.body", "en": "iPhone asks once: tap Allow. Its warning is the same for every VPN; your internet doesn’t go through this one.", "vi": "iPhone sẽ hỏi một lần: bấm Cho phép. Lời cảnh báo đó VPN nào cũng có; mạng của bạn không đi qua VPN này.", "note": "The page has no picture: the sentence says what to tap"},
   {"key": "ob.vpn.ask", "en": "“Unhand” Would Like to Add VPN Configurations", "vi": "“Unhand” muốn thêm cấu hình VPN"},
   {"key": "ob.vpn.ask.body", "en": "All network activity on this iPhone may be filtered or monitored when using VPN.", "vi": "Tất cả hoạt động mạng trên iPhone này có thể được lọc hoặc giám sát khi sử dụng VPN.", "note": "iOS’s second line. Drawn too: it is the sentence that worries people"},
   {"key": "ob.vpn.go", "en": "Add the VPN", "vi": "Thêm VPN"},
@@ -100,6 +107,30 @@
   {"key": "guide.secret", "en": "This address is the key to your phone. You can change it in Settings.", "vi": "Địa chỉ này là chìa khoá vào máy bạn. Đổi được trong Cài đặt.", "note": "The one line under the title"},
   {"key": "guide.go", "en": "Copy address, open {ai}", "vi": "Chép địa chỉ, mở {ai}", "note": "ChatGPT, Claude, Gemini. Opens the page where that AI takes the address. Afterwards ob.connect.added becomes the main button"},
   {"key": "guide.computer", "en": "Use my computer", "vi": "Làm trên máy tính", "note": "Share sheet with the address and the page to open"},
+  {"key": "shot.search", "en": "Paste into Search", "vi": "Dán vào ô Tìm kiếm", "note": "shot.*: ours, one line under a real screenshot. The app has copied the name of the page"},
+  {"key": "shot.dev.restart", "en": "Turn it on, tap Restart", "vi": "Bật lên, bấm Khởi động lại"},
+  {"key": "shot.dev.turnOn", "en": "After the restart, tap Turn On", "vi": "Khởi động lại xong, bấm Bật"},
+  {"key": "shot.pair.row", "en": "Tap the row with Unhand, then enter your passcode", "vi": "Bấm dòng có chữ Unhand, rồi nhập mật mã", "note": "It names the passcode because iOS may not let anyone take a picture of that page"},
+  {"key": "shot.allow", "en": "Tap Allow", "vi": "Bấm Cho phép", "note": "iOS"},
+  {"key": "shot.a.app", "en": "Tap Unhand", "vi": "Bấm Unhand", "note": "Android"},
+  {"key": "shot.a.ok", "en": "Tap OK, then go back", "vi": "Bấm OK, rồi quay lại"},
+  {"key": "shot.a.menu", "en": "Tap the three dots, top right", "vi": "Bấm dấu ba chấm ở góc trên bên phải"},
+  {"key": "shot.a.unblock", "en": "Tap Allow restricted settings", "vi": "Bấm Cho phép các chế độ cài đặt bị hạn chế", "note": "Android’s own words for the menu item"},
+  {"key": "shot.a.switch", "en": "Turn on the switch", "vi": "Bật công tắc"},
+  {"key": "shot.a.allow", "en": "Tap Allow", "vi": "Bấm Cho phép"},
+  {"key": "shot.gpt.add", "en": "Tap Add, then Add custom MCP server", "vi": "Bấm Add, rồi Add custom MCP server", "note": "ChatGPT’s page is in English"},
+  {"key": "shot.gpt.url", "en": "Paste the address into Server URL", "vi": "Dán địa chỉ vào ô Server URL"},
+  {"key": "shot.gpt.auth", "en": "Change OAuth to No authentication", "vi": "Đổi OAuth thành No authentication"},
+  {"key": "shot.gpt.create", "en": "Tick the box, tap Create as a plugin", "vi": "Đánh dấu ô, bấm Create as a plugin"},
+  {"key": "guide.claude.1", "en": "Tap + Add, then Add custom connector", "vi": "Bấm + Add, rồi Add custom connector", "note": "guide.<ai>.1–3: the lines for an AI whose page nobody has shot. Its own words stay in English"},
+  {"key": "guide.claude.2", "en": "Paste the address, tap Continue", "vi": "Dán địa chỉ, bấm Continue"},
+  {"key": "guide.claude.3", "en": "Choose No sign-in, tap Add", "vi": "Chọn No sign-in, bấm Add"},
+  {"key": "guide.gemini.1", "en": "Open Settings, then Connected Apps", "vi": "Mở Settings, rồi Connected Apps"},
+  {"key": "guide.gemini.2", "en": "Under Custom apps, paste the address", "vi": "Ở mục Custom apps, dán địa chỉ"},
+  {"key": "guide.gemini.3", "en": "Tap Next", "vi": "Bấm Next"},
+  {"key": "guide.other.1", "en": "Find where it adds a custom MCP server", "vi": "Tìm chỗ thêm MCP server riêng", "note": "Its page may use other words"},
+  {"key": "guide.other.2", "en": "Paste the address", "vi": "Dán địa chỉ"},
+  {"key": "guide.other.3", "en": "When it shows a number, tap it here", "vi": "Khi nó hiện số, bấm số đó ở đây", "note": "With the address that signs in"},
   {"key": "guide.at", "en": "On the page that opens", "vi": "Ở trang vừa mở ra", "note": "Ours, in the drawing of an AI’s page"},
   {"key": "guide.chatgpt.install", "en": "Then install the plugin", "vi": "Rồi cài plugin đó", "note": "Ours, under the drawing of ChatGPT’s page: one more tap after Create as a plugin (docs/clients.md, step 4). Nobody wrote down what its button says, so no button is drawn"},
   {"key": "ob.connect.added", "en": "I’ve added it", "vi": "Tôi thêm xong rồi", "note": "Main button once the address or the command was copied or shared. It stays with a relay that says hello: a hello can be missed"},
@@ -116,7 +147,17 @@
   {"key": "guide.other.note", "en": "It has to take a remote MCP server (Streamable HTTP) without a sign-in. Many AI apps don’t.", "vi": "AI đó phải nhận MCP server từ xa (Streamable HTTP) không cần đăng nhập. Nhiều app chưa nhận."},
   {"key": "guide.other.field", "en": "Custom MCP server", "vi": "MCP server riêng", "note": "guide.other.*: the drawing for another AI. Its page may use other words"},
   {"key": "guide.other.auth", "en": "Sign-in", "vi": "Đăng nhập"},
-  {"key": "guide.other.none", "en": "None", "vi": "Không"}
+  {"key": "guide.other.none", "en": "None", "vi": "Không"},
+  {"key": "add.done", "en": "{ai} has connected", "vi": "{ai} đã nối được"},
+  {"key": "add.done.body", "en": "Ask it something in a new chat.", "vi": "Giờ nhờ nó một việc trong cuộc chat mới."},
+  {"key": "guide.other.title", "en": "Add it to another AI", "vi": "Thêm vào AI khác"},
+  {"key": "guide.other.note.ios", "en": "It has to take a remote MCP server that signs in (OAuth).", "vi": "AI đó phải nhận MCP server từ xa có đăng nhập (OAuth).", "note": "*.note.ios: the notes for the address that signs in. Android has no sign-in yet and keeps the notes without .ios"},
+  {"key": "guide.asks", "en": "Your iPhone asks you before {ai} gets in.", "vi": "iPhone sẽ hỏi bạn trước khi {ai} vào được.", "note": "The one sentence of Add to your AI with the sign-in address"},
+  {"key": "guide.asks.other", "en": "Your iPhone asks you before the AI gets in.", "vi": "iPhone sẽ hỏi bạn trước khi AI đó vào được."},
+  {"key": "guide.noNumber", "en": "No page with a number opens?", "vi": "Không thấy trang hiện số?"},
+  {"key": "guide.useKey", "en": "Use the address with the key", "vi": "Dùng địa chỉ có khoá"},
+  {"key": "guide.claudecode.note.ios", "en": "It opens a page with a number: tap the same number on this iPhone. Claude Code asks before each new tool.", "vi": "Claude Code mở một trang có số: bấm đúng số đó trên iPhone này. Nó hỏi trước mỗi công cụ mới."},
+  {"key": "guide.codex.note.ios", "en": "It opens a page with a number: tap the same number on this iPhone. Codex asks before each change.", "vi": "Codex mở một trang có số: bấm đúng số đó trên iPhone này. Nó hỏi trước mỗi thay đổi."}
 ]},
 {"id":"test","title":"Test (both). The step Getting ready and its own page","rows":[
   {"key": "test.title", "en": "Test", "vi": "Kiểm tra"},
@@ -128,14 +169,15 @@
   {"key": "test.leg.relay", "en": "Relay", "vi": "Máy chủ trung gian"},
   {"key": "test.leg.phone", "en": "iPhone’s control service", "vi": "Phần điều khiển của iPhone", "note": "iOS only"},
   {"key": "test.leg.press", "en": "Read the screen and tap", "vi": "Đọc màn hình và bấm"},
-  {"key": "test.running", "en": "Testing", "vi": "Đang kiểm tra"},
+  {"key": "test.running", "en": "Checking", "vi": "Đang kiểm tra"},
   {"key": "test.passed", "en": "Everything works", "vi": "Mọi thứ đều chạy"},
   {"key": "test.failed", "en": "One part isn’t working", "vi": "Có một chỗ chưa chạy"},
   {"key": "test.vpnSilent", "en": "The VPN didn’t answer.", "vi": "VPN chưa trả lời."},
   {"key": "test.missed", "en": "It tapped, but missed the button.", "vi": "Đã bấm nhưng không trúng nút."},
   {"key": "test.blocked", "en": "Waiting for the part above.", "vi": "Chờ phần ở trên chạy trước."},
   {"key": "test.oddAnswer", "en": "The relay sent an answer the app doesn’t understand.", "vi": "Máy chủ trung gian trả lời lạ."},
-  {"key": "test.why", "en": "Test", "vi": "Kiểm tra", "note": "Sent as `why`; shows up in History"}
+  {"key": "test.why", "en": "Test", "vi": "Kiểm tra", "note": "Sent as `why`; shows up in History"},
+  {"key": "test.noAnswer", "en": "No answer.", "vi": "Không trả lời."}
 ]},
 {"id":"ob.try","title":"Onboarding · 5 The first request (both), and the end","rows":[
   {"key": "ob.try.title", "en": "Ask {ai} this", "vi": "Nhờ {ai} việc này", "note": "For another AI: ob.try.title.other"},
@@ -217,7 +259,7 @@
   {"key": "home.live.ios", "en": "Your AI can use this iPhone", "vi": "AI dùng được iPhone này", "note": "Both switches on, all ready"},
   {"key": "home.live.android", "en": "Your AI can use this phone", "vi": "AI dùng được máy này", "note": "Both switches on, all ready"},
   {"key": "home.live.ai", "en": "{ai} is using this phone", "vi": "{ai} đang dùng máy này", "note": "Android, while a command runs"},
-  {"key": "home.paused", "en": "Control is off", "vi": "Đang tắt điều khiển"},
+  {"key": "home.paused", "en": "Control is off", "vi": "Điều khiển đang tắt"},
   {"key": "home.closed", "en": "AIs can’t call in", "vi": "AI chưa gọi vào được", "note": "MCP off, control ready"},
   {"key": "home.starting", "en": "Starting", "vi": "Đang bật"},
   {"key": "home.offline", "en": "Waiting for a connection", "vi": "Đang chờ có mạng"},
@@ -233,7 +275,7 @@
   {"key": "home.address.share", "en": "Send to another of your devices", "vi": "Gửi sang máy khác của bạn"},
   {"key": "home.address.warn", "en": "Anyone with this address can use your phone.", "vi": "Ai có địa chỉ này cũng dùng được máy của bạn."},
   {"key": "home.guide", "en": "Add to your AI", "vi": "Thêm vào AI của bạn"},
-  {"key": "home.test", "en": "Test the connection", "vi": "Kiểm tra kết nối"},
+  {"key": "home.test", "en": "Check the connection", "vi": "Kiểm tra kết nối"},
   {"key": "home.talk", "en": "Talk to AI", "vi": "Nói chuyện với AI"},
   {"key": "home.talk.body", "en": "Opens ChatGPT Voice", "vi": "Mở ChatGPT Voice"},
   {"key": "home.talk.setup", "en": "Set up Siri, Back Tap and more", "vi": "Cài Siri, Back Tap và cách khác", "note": "iOS"},
@@ -245,7 +287,12 @@
   {"key": "home.recent", "en": "History", "vi": "Lịch sử"},
   {"key": "home.recent.empty", "en": "What your AI does here shows up in this list.", "vi": "AI làm gì trên máy này sẽ hiện ở đây."},
   {"key": "home.recent.all", "en": "See all ({n})", "vi": "Xem tất cả ({n})"},
-  {"key": "home.settings", "en": "Settings", "vi": "Cài đặt", "note": "Label of the gear"}
+  {"key": "home.settings", "en": "Settings", "vi": "Cài đặt", "note": "Label of the gear"},
+  {"key": "home.live.ai.ios", "en": "{ai} is using this iPhone", "vi": "{ai} đang dùng iPhone này", "note": "While a command runs. Needs the core to tell the app"},
+  {"key": "home.finish.go", "en": "Connect your AI", "vi": "Nối với AI"},
+  {"key": "home.last", "en": "{ai} used it {when}", "vi": "{ai} dùng {when}", "note": "Under the card of Control, read from History. {when}: “5 minutes ago”, or home.last.now"},
+  {"key": "home.last.now", "en": "just now", "vi": "vừa xong"},
+  {"key": "home.last.title", "en": "Last request", "vi": "Yêu cầu gần nhất"}
 ]},
 {"id":"state.control","title":"States of “Allow control”","rows":[
   {"key": "control.off", "en": "Off", "vi": "Đang tắt"},
@@ -263,7 +310,9 @@
   {"key": "control.unreachable", "en": "Can’t control the phone yet", "vi": "Chưa điều khiển được", "note": "+ the reason, + Try again"},
   {"key": "control.access", "en": "Accessibility is off", "vi": "Chưa bật trợ năng", "note": "Android. Button: Open Accessibility"},
   {"key": "control.access.body", "en": "Your AI can’t see or tap anything.", "vi": "AI chưa xem hay bấm được gì."},
-  {"key": "control.battery", "en": "Android may stop it in the background", "vi": "Android có thể tự tắt app khi chạy nền", "note": "Android, note under Ready. Button: Allow background use"}
+  {"key": "control.battery", "en": "Android may stop it in the background", "vi": "Android có thể tự tắt app khi chạy nền", "note": "Android, note under Ready. Button: Allow background use"},
+  {"key": "control.keep", "en": "Works in other apps too. Swiping this app closed turns it off.", "vi": "Vẫn chạy khi bạn dùng app khác. Vuốt đóng app này là tắt."},
+  {"key": "control.live.body", "en": "Turn off Allow control to stop it at once.", "vi": "Tắt Cho phép điều khiển là AI dừng ngay."}
 ]},
 {"id":"state.mcp","title":"States of “MCP on”","rows":[
   {"key": "mcp.off", "en": "Closed", "vi": "Đang tắt"},
@@ -271,7 +320,12 @@
   {"key": "mcp.waitControl", "en": "Waiting for Allow control above", "vi": "Đang chờ phần điều khiển ở trên"},
   {"key": "mcp.waitNetwork", "en": "Waiting for a network", "vi": "Đang chờ có mạng"},
   {"key": "mcp.connecting", "en": "Connecting to the relay", "vi": "Đang nối máy chủ trung gian", "note": "A reason from the core goes in the detail line"},
-  {"key": "mcp.on", "en": "Open", "vi": "Đang bật", "note": "Not “On”: next to “MCP on” that reads wrong when it is off"}
+  {"key": "mcp.on", "en": "Open", "vi": "Đang bật", "note": "Not “On”: next to “MCP on” that reads wrong when it is off"},
+  {"key": "mcp.waitNetwork.body", "en": "It connects by itself when the network is back.", "vi": "Có mạng lại là tự nối."},
+  {"key": "mcp.connecting.body", "en": "It keeps trying by itself.", "vi": "App đang tự thử lại."},
+  {"key": "mcp.again", "en": "Connect again", "vi": "Kết nối lại", "note": "Off, then on, in one tap"},
+  {"key": "mcp.isOff", "en": "MCP is off", "vi": "MCP đang tắt", "note": "On Control, when MCP was switched off in the AI tab"},
+  {"key": "mcp.turnOn", "en": "Turn on MCP", "vi": "Bật MCP"}
 ]},
 {"id":"why","title":"Why it doesn’t work (Words.explain)","rows":[
   {"key": "why.unpaired", "en": "Open Unhand and pair first.", "vi": "Mở Unhand rồi ghép đôi trước.", "note": "unpaired; Siri says it too"},
@@ -304,7 +358,18 @@
   {"key": "call.picture.gone", "en": "This older screenshot was deleted to make room for new ones.", "vi": "Ảnh cũ đã xoá để có chỗ cho ảnh mới."},
   {"key": "call.sent", "en": "The AI called {tool}", "vi": "AI gọi {tool}"},
   {"key": "call.returned", "en": "Returned", "vi": "Trả về"},
-  {"key": "call.returnedError", "en": "Returned (error)", "vi": "Trả về (lỗi)"}
+  {"key": "call.returnedError", "en": "Returned (error)", "vi": "Trả về (lỗi)"},
+  {"key": "history.steps", "en": "{n} steps", "enOne": "{n} step", "vi": "{n} bước", "note": "Was “calls”"},
+  {"key": "history.onPhone.ios", "en": "Kept only on this iPhone.", "vi": "Chỉ lưu trên iPhone này.", "note": "Followed by pics.rule and pics.change"},
+  {"key": "pics.rule", "en": "Screenshots are deleted after {keep}.", "vi": "Ảnh màn hình tự xoá sau {keep}.", "note": "Above the steps of a conversation, and under the list. {keep}: pics.24h, pics.7d or pics.30d"},
+  {"key": "pics.change", "en": "Change", "vi": "Đổi"},
+  {"key": "pics.title", "en": "Keep screenshots for", "vi": "Giữ ảnh màn hình", "note": "The sheet, from History and from Settings"},
+  {"key": "pics.body", "en": "The steps stay. Only the screenshots go.", "vi": "Các bước vẫn còn, chỉ ảnh bị xoá."},
+  {"key": "pics.24h", "en": "24 hours", "vi": "24 giờ"},
+  {"key": "pics.7d", "en": "7 days", "vi": "7 ngày"},
+  {"key": "pics.30d", "en": "30 days", "vi": "30 ngày"},
+  {"key": "pic.gone", "en": "Screenshot deleted after 24 hours", "vi": "Ảnh đã tự xoá sau 24 giờ", "note": "Where the screenshot was"},
+  {"key": "step.details", "en": "Technical details", "vi": "Chi tiết kỹ thuật"}
 ]},
 {"id":"did","title":"What a call did (titles in History; the core writes them)","rows":[
   {"key": "did.read", "en": "Read the screen", "vi": "Đọc màn hình"},
@@ -366,7 +431,10 @@
   {"key": "settings.privacy.screen", "en": "What’s on the screen goes to the AI that asked for it, through the relay {host}. The relay passes it on and stores none of it.", "vi": "Nội dung màn hình đi tới AI đã gọi, qua máy chủ {host}. Máy chủ này chỉ chuyển tiếp, không lưu lại."},
   {"key": "settings.privacy.history", "en": "History and screenshots stay on this phone.", "vi": "Lịch sử và ảnh màn hình chỉ nằm trên máy này."},
   {"key": "settings.privacy.relay", "en": "The relay keeps hashed keys, to check that an address is yours, and whether the phone is switched off.", "vi": "Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn, và máy đang bật hay tắt."},
-  {"key": "settings.version", "en": "Version", "vi": "Phiên bản"}
+  {"key": "settings.version", "en": "Version", "vi": "Phiên bản"},
+  {"key": "set.phone", "en": "This iPhone", "vi": "iPhone này"},
+  {"key": "privacy.history", "en": "History stays on this iPhone. A screenshot is deleted once it is 24 hours old and the app is open.", "vi": "Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá 24 giờ sẽ bị xoá khi app đang mở.", "note": "Where your data goes. Deleting by age runs only while the app is open"},
+  {"key": "lang.note", "en": "iPhone’s own questions and Siri stay in the iPhone’s language.", "vi": "Câu hỏi của iPhone và Siri vẫn theo ngôn ngữ của iPhone.", "note": "Under the list of languages, which is chosen in the app"}
 ]},
 {"id":"signin","title":"Signing in (iOS, a trial)","rows":[
   {"key": "signin.ask.title", "en": "{ai} wants to use this iPhone", "vi": "{ai} muốn dùng iPhone này", "note": "signin.*: iOS, a trial (docs/protocol.md, Signing in). Not drawn yet. Over everything, when an AI asks to sign in"},
@@ -386,6 +454,26 @@
   {"key": "signin.remove.ask", "en": "Remove {ai}’s access?", "vi": "Gỡ quyền truy cập của {ai}?"},
   {"key": "signin.remove.body", "en": "It has to sign in again before it can use this iPhone.", "vi": "Nó phải đăng nhập lại mới dùng được iPhone này."}
 ]},
+{"id":"ais","title":"The AI tab (iOS): the AIs that can get in, and the question when one signs in","rows":[
+  {"key": "ai.used", "en": "Used this iPhone", "vi": "Đã dùng iPhone này"},
+  {"key": "ai.none", "en": "No AI has used this iPhone yet.", "vi": "Chưa có AI nào dùng iPhone này."},
+  {"key": "ai.addMore", "en": "Add another AI", "vi": "Thêm AI khác"},
+  {"key": "ai.can", "en": "Can use this iPhone", "vi": "Dùng được iPhone này", "note": "ai.*, key.*: the sheet of one AI in the AI tab"},
+  {"key": "ai.goes", "en": "Access goes to", "vi": "Quyền truy cập thuộc về"},
+  {"key": "ai.since", "en": "Signed in", "vi": "Đăng nhập từ"},
+  {"key": "ai.lastUsed", "en": "Last used", "vi": "Dùng lần cuối"},
+  {"key": "ai.how", "en": "Got in with", "vi": "Vào bằng"},
+  {"key": "ai.keyAddress", "en": "Address with the key", "vi": "Địa chỉ có khoá"},
+  {"key": "ai.history", "en": "What it did", "vi": "Xem nó đã làm gì"},
+  {"key": "ai.key.cut", "en": "To cut it off, change the address. Every AI that has the address then needs the new one.", "vi": "Muốn chặn thì đổi địa chỉ. Khi đó mọi AI đang giữ địa chỉ cũ đều phải thêm địa chỉ mới."},
+  {"key": "key.noAsk", "en": "With it, the iPhone doesn’t ask.", "vi": "Dùng địa chỉ này thì iPhone không hỏi."},
+  {"key": "key.how", "en": "Paste it as the server address and choose No authentication.", "vi": "Dán vào ô địa chỉ server và chọn No authentication."},
+  {"key": "ask.wrong", "en": "That wasn’t the number", "vi": "Không phải số đó", "note": "ask.*: the endings of the question when an AI signs in"},
+  {"key": "ask.wrong.body", "en": "{ai} was not let in. To try again, start from its page.", "vi": "{ai} chưa vào được. Muốn thử lại, hãy bắt đầu lại từ trang của nó."},
+  {"key": "ask.late", "en": "The question ran out", "vi": "Hết thời gian trả lời"},
+  {"key": "ask.late.body", "en": "It waits two minutes. {ai} was not let in. To try again, start from its page.", "vi": "Câu hỏi chỉ chờ hai phút. {ai} chưa vào được. Muốn thử lại, hãy bắt đầu lại từ trang của nó."},
+  {"key": "ask.ok", "en": "OK", "vi": "OK"}
+]},
 {"id":"talk","title":"Talk to AI","rows":[
   {"key": "talk.title", "en": "Talk to AI", "vi": "Nói chuyện với AI", "note": "App Intent title. Never write “iPhone” in the description: Apple refuses it"},
   {"key": "talk.about", "en": "Lets the AI control this device, opens ChatGPT Voice, says hello so it answers right away, then leaves it in the background.", "vi": "Cho AI điều khiển máy này, mở ChatGPT Voice, chào để nó trả lời ngay, rồi để nó chạy nền."},
@@ -397,7 +485,32 @@
   {"key": "talk.assistant", "en": "Make it your phone’s assistant", "vi": "Dùng làm trợ lý của máy", "note": "Android, ONLY if the assistant role works"},
   {"key": "talk.assistant.body", "en": "Then the assistant gesture (hold the power button, or swipe from a corner) starts Talk to AI.", "vi": "Khi đó giữ nút nguồn hoặc vuốt từ góc màn hình là gọi AI."},
   {"key": "talk.stopBar", "en": "{ai} is using this phone", "vi": "{ai} đang dùng máy này", "note": "Android Stop bar, on top of other apps"},
-  {"key": "talk.stop", "en": "Stop", "vi": "Dừng"}
+  {"key": "talk.stop", "en": "Stop", "vi": "Dừng"},
+  {"key": "talk.ways", "en": "Without opening this app", "vi": "Không cần mở app này"},
+  {"key": "setup.go", "en": "Set it up for me", "vi": "Cài giúp tôi", "note": "setup.*: the app does the taps for Back Tap itself. Not built; run only in parts, on an iPhone in English"},
+  {"key": "setup.hint", "en": "The app taps in Settings by itself, for about a minute. Don’t touch the screen.", "vi": "App sẽ tự bấm trong Cài đặt, khoảng một phút. Đừng chạm vào màn hình."},
+  {"key": "setup.title", "en": "Setting up Back Tap", "vi": "Đang cài Back Tap"},
+  {"key": "setup.1", "en": "Make a shortcut with “Talk to AI”", "vi": "Tạo phím tắt “Nói chuyện với AI”"},
+  {"key": "setup.2", "en": "Open Back Tap in Settings", "vi": "Mở Back Tap trong Cài đặt"},
+  {"key": "setup.3", "en": "Choose Double Tap, then the shortcut", "vi": "Chọn Double Tap, rồi chọn phím tắt"},
+  {"key": "setup.4", "en": "Come back here", "vi": "Quay lại đây"},
+  {"key": "setup.hands", "en": "Don’t touch the screen. Touching it stops the setup.", "vi": "Đừng chạm vào màn hình. Chạm là dừng."},
+  {"key": "setup.away", "en": "Settings is in front now. The app is tapping by itself.", "vi": "Lúc này Cài đặt đang mở. App đang tự bấm."},
+  {"key": "setup.done", "en": "Back Tap is set", "vi": "Đã cài xong Back Tap"},
+  {"key": "setup.done.body", "en": "Tap the back of the iPhone twice to try it.", "vi": "Gõ 2 lần vào lưng máy để thử."},
+  {"key": "setup.stopped", "en": "It stopped before the end", "vi": "Đã dừng giữa chừng"},
+  {"key": "setup.stopped.body", "en": "It couldn’t find the next row. If you touched the screen, try again.", "vi": "App không tìm thấy dòng tiếp theo. Nếu bạn vừa chạm màn hình, hãy thử lại."},
+  {"key": "setup.self", "en": "I’ll do it myself", "vi": "Tôi tự làm"},
+  {"key": "setup.on", "en": "On", "vi": "Đang bật"},
+  {"key": "manual.title", "en": "Set up Back Tap yourself", "vi": "Tự cài Back Tap", "note": "manual.*: the same by hand, when the app’s own taps stop"},
+  {"key": "manual.1", "en": "In Shortcuts, tap +, then add “Talk to AI”", "vi": "Trong Phím tắt, bấm +, rồi thêm “Nói chuyện với AI”"},
+  {"key": "manual.2", "en": "In Settings, open Accessibility › Touch › Back Tap", "vi": "Trong Cài đặt, mở Trợ năng › Cảm ứng › Back Tap"},
+  {"key": "manual.3", "en": "Tap Double Tap and choose the shortcut", "vi": "Bấm Double Tap rồi chọn phím tắt đó"},
+  {"key": "vocal.title", "en": "Want your own phrase?", "vi": "Muốn dùng câu gọi riêng?", "note": "Closed until asked: Vocal Shortcuts keeps the microphone on"},
+  {"key": "vocal.body", "en": "iPhone can listen for a phrase without “Siri”. It keeps the microphone on, which uses battery. The app opens the page; then you say your phrase.", "vi": "iPhone nghe được một câu gọi riêng, không cần “Siri”. Cách này giữ micro luôn mở nên tốn pin. App mở sẵn trang, rồi bạn đọc câu gọi."},
+  {"key": "vocal.go", "en": "Open Vocal Shortcuts for me", "vi": "Mở giúp trang Vocal Shortcuts"},
+  {"key": "talk.help", "en": "It doesn’t answer?", "vi": "AI không trả lời?"},
+  {"key": "talk.help.body", "en": "ChatGPT needs Unhand added, with its Permission set to Allow all tools. Keep the iPhone unlocked.", "vi": "ChatGPT phải thêm Unhand rồi, và Permission đặt là Allow all tools. Để iPhone mở khoá."}
 ]},
 {"id":"system","title":"Strings the system shows","rows":[
   {"key": "sys.localNetwork", "en": "Unhand uses it to reach this iPhone itself, so your AI can control it.", "vi": "Unhand dùng nó để nối với chính iPhone này, nhờ vậy AI mới điều khiển được máy.", "note": "NSLocalNetworkUsageDescription"},
