@@ -1,0 +1,31 @@
+# Test vectors and a peer for ios/PhoneCore/Tests/PhonePairingTests, both from the Rust code that was ported. A package of
+# its own, because it needs crates that the core does not name itself. Run in this folder:
+#   cargo run -- vectors > ../../../PhoneCore/Tests/PhonePairingTests/Vectors/pairing.json
+#   cargo build, then set RUST_PEER to the program when running the Swift tests
+# Put CARGO_TARGET_DIR somewhere else, and delete Cargo.lock afterwards: neither is kept.
+[package]
+name = "vectors_pairing"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+idevice = { version = "=0.1.69", default-features = false, features = ["ring", "tcp", "rsd", "remote_pairing"] }
+idevice-srp = "=0.6.0"
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+ed25519-dalek = "3"
+hkdf = "0.12"
+chacha20poly1305 = "0.10"
+hmac = "0.12"
+sha1 = "0.10"
+sha2 = "0.10"
+rand = "0.10"
+plist = "1"
+plist-macro = "0.1.6"
+thiserror = "2"
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "net", "macros", "io-util"] }
+tracing = "0.1"
