@@ -133,6 +133,12 @@ const needs = ({ version = "27.2", old, noWifi } = {}) => frame(obBar(1, "ob-doe
   ].map(([kind, title, body, glyph]) => `<div class="row" style="align-items:flex-start;--cut:54px">${kind ? node(kind) : `<span class="node">${icon(glyph)}</span>`}<div><b>${t(title)}</b><p>${body}</p></div></div>`).join(""))}`,
   { dock: main(t("common.continue"), old || noWifi ? undefined : "ob-pair", old || noWifi ? "off" : "") });
 
+/** A question of the system, drawn before it comes, with the answer marked. */
+const drawnAsk = (question, no, yes) => `<div class="drawn"><div class="asks"><b>${question}</b><div><span>${no}</span><span class="yes">${yes}</span></div></div></div>`;
+const iosAsk = (key) => drawnAsk(t(key), t("ob.ask.deny"), t("ob.ask.allow"));
+const androidAsk = (key) => drawnAsk(t(key), t("a.deny"), t("a.allow"));
+const entry = (name, end = "") => `<div class="entry"><span>${name}</span>${end}</div>`;
+const drawn = (...entries) => `<div class="drawn">${entries.join("")}</div>`;
 const settingsSearch = () => `<div class="drawn"><div class="field">${icon("search")}${page()}</div></div>`;
 const settingsRow = () => `<div class="drawn"><div class="entry"><span>${page()}</span><span class="switch on"></span></div><div class="entry"><span>Pair with PhoneConnector</span>${icon("chevron_right", 18)}</div></div>`;
 function pair(mode = "start", problem) {
@@ -142,21 +148,20 @@ function pair(mode = "start", problem) {
     ["current", t("ob.pair.go1"), t("ob.pair.go1.body"), settingsSearch()],
     ["next", t("ob.pair.go2"), t("ob.pair.go2.body")],
     ["next", t("ob.pair.go3"), t("ob.pair.go3.body"), settingsRow()],
-  ] : [["current", t("ob.pair.s1"), t("ob.pair.s1.body")], ["next", t("ob.pair.s2"), t("ob.pair.s2.body")], ["next", t("ob.pair.s3")]]);
+  ] : [["current", t("ob.pair.s1"), t("ob.pair.s1.body"), iosAsk("ob.pair.ask")], ["next", t("ob.pair.s2"), t("ob.pair.s2.body")], ["next", t("ob.pair.s3")]]);
   const top = problem === "back" ? note("live", "history", t("ob.pair.back.title"), t("ob.pair.back.body"))
     : problem ? note("fail", "error", "", t(`why.${problem}`), problem === "local-network" ? fix(t("common.openSettings")) : "") : "";
   const bottom = waiting ? note("", "help", t("ob.pair.missing.title"), t("ob.pair.missing.body"))
     : problem === "back" ? "" : note("", "info", t("ob.pair.restart.title"), t("ob.pair.restart.body"));
   const dock = mode === "prompt" ? busyMain()
-    : waiting ? `<div class="part" style="padding:0 4px 10px;align-items:center;gap:10px">${node("busy")}<p style="padding:0;font:var(--type-detail);color:var(--ink2);letter-spacing:0">${t("ob.pair.waiting")}</p></div>${main(t("ob.pair.go"), "ob-pair-done")}${btn(t("common.cancel"), { kind: "plain", go: "ob-pair-stopped" })}`
+    : waiting ? `<div class="part" style="padding:0 4px 10px;align-items:center;gap:10px">${node("busy")}<p style="padding:0;font:var(--type-detail);color:var(--ink2);letter-spacing:0">${t("ob.pair.waiting")}</p></div>${main(t("ob.pair.go"), "ob-vpn-paired")}${btn(t("common.cancel"), { kind: "plain", go: "ob-pair-stopped" })}`
     : main(t("ob.pair.start"), "ob-pair-prompt");
   return frame(obBar(2, waiting ? undefined : "ob-needs"), `${waiting ? intro(t("ob.pair.go.title"), t("ob.pair.go.body"), 2) : intro(t("ob.pair.title"), t("ob.pair.body"), 2)}${top}${steps}${bottom}`, { dock, over: mode === "prompt" ? alertBox(say("Allow “PhoneConnector” to find devices on local networks?", "Cho phép “PhoneConnector” tìm các thiết bị trên mạng cục bộ?"), t("sys.localNetwork"), [[say("Don’t Allow", "Không cho phép"), "", "ob-pair-local"], [say("Allow", "Cho phép"), "main", "ob-pair-waiting"]], { system: true }) : "" });
 }
-const bigNode = (kind) => `<div style="padding:120px 0 24px"><div style="zoom:3;width:24px">${node(kind)}</div></div>`;
-const paired = () => frame(obBar(2), `${bigNode("passed")}${intro(t("ob.pair.done.title"), t("ob.pair.done.body"), 2)}`, { dock: main(t("common.continue"), "ob-vpn") });
-
-const vpn = (problem, prompt) => frame(obBar(3, "ob-pair"), `${intro(t("ob.vpn.title"), t("ob.vpn.body"), 3)}
-  ${problem ? note("fail", "error", "", t(problem)) : ""}
+/** `paired`: just come from Settings. */
+const vpn = (problem, prompt, paired) => frame(obBar(3, "ob-pair"), `${intro(t("ob.vpn.title"), t("ob.vpn.body"), 3)}
+  ${problem ? note("fail", "error", "", t(problem)) : paired ? note("live", "check", t("ob.pair.done.title"), t("ob.pair.done.body")) : ""}
+  ${iosAsk("ob.vpn.ask").replace('"drawn"', '"drawn alone"')}
   ${card(["ob.vpn.why1", "ob.vpn.why2", "ob.vpn.why3"].map((k, i) => row(["sync", "apps", "toggle_on"][i], t(k), { more: "" })).join(""))}`,
   { dock: prompt ? busyMain() : main(t(problem ? "common.retry" : "ob.vpn.go"), "ob-vpn-prompt"), over: prompt ? alertBox(say("“PhoneConnector” would like to add VPN configurations", "“PhoneConnector” muốn thêm cấu hình VPN"), say("All network activity on this iPhone may be filtered or monitored when using VPN.", "Mọi hoạt động mạng trên iPhone này có thể bị lọc hoặc theo dõi khi dùng VPN."), [[say("Don’t Allow", "Không cho phép"), "", "ob-vpn-refused"], [say("Allow", "Cho phép"), "main", "ob-start"]], { system: true }) : "" });
 
@@ -165,17 +170,22 @@ function start(at, kind = "busy", why, button = "common.retry", go = "ob-start")
   const names = ["ob.start.vpn", "ob.start.image", "ob.start.phone"];
   const legs = names.map((k, i) => [i < at ? "passed" : i === at ? kind : "next", t(k), i === at && why ? t(why) : k === "ob.start.image" ? t("ob.start.image.body") : "", i === at && why && button ? fix(t(button), go) : ""]);
   const ready = at === 3;
-  return frame(obBar(3), `${intro(t(ready ? "ob.start.ready" : "ob.start.title"), ready || why ? "" : t("ob.start.wait"), 3)}${stepsCard(legs)}`, { dock: main(t("common.continue"), ready ? "ob-test" : undefined, ready ? "" : "off") });
+  return frame(obBar(3), `${intro(t(ready ? "ob.start.ready" : "ob.start.title"), ready || why ? "" : t("ob.start.wait"), 3)}${stepsCard(legs)}`, { dock: ready ? main(t("common.continue"), "ob-test") : "" });
 }
 
 // Known by name only: their logos are not ours to show. [name, steps, page, where to talk to it, what to try if nothing happens]
 const AIS = {
-  chatgpt: ["ChatGPT", 4, "chatgpt.com/plugins", "at"], claude: ["Claude", 3, "claude.ai", "plus"],
+  chatgpt: ["ChatGPT", 3, "chatgpt.com/plugins", "at"], claude: ["Claude", 2, "claude.ai", "plus"],
   claudecode: ["Claude Code", 0, `claude mcp add --transport http --scope user phone ${ADDRESS}…4f7k2m9q`, "command"], codex: ["Codex", 0, `codex mcp add phone --url ${ADDRESS}…4f7k2m9q`, "command"],
   gemini: ["Gemini", 3, "gemini.google.com", "at"], other: ["", 2, "", "other"],
 };
 /** The list of AIs. Whatever is true of one stands right below its name. */
 const aiList = (prefix) => card(Object.entries(AIS).map(([k, [name]]) => row("", `<b>${name || t("ai.other")}</b>`, { sub: t(k === "other" ? "ai.other.body" : `ai.${k}`), go: `${prefix}-${k}` })).join(""));
+/** What to look for on the page of the AI: names only as those pages show them. Gemini's we haven't seen. */
+const PAGES = {
+  chatgpt: [drawn(entry("Add custom MCP server", icon("chevron_right", 18))), drawn(entry("Server URL", `<span class="dimmed">${HOST}…</span>`), entry("Authentication", `<span class="dimmed">No authentication</span>`)), drawn(entry("I understand", icon("check", 18)), entry("Create as a plugin"))],
+  claude: [drawn(entry("Add custom connector", icon("chevron_right", 18))), drawn(entry("Sign-in method", `<span class="dimmed">No sign-in</span>`))],
+};
 /** The steps for one AI, each with its own button where there is something to press. */
 function aiSteps(ai) {
   const [name, count, site] = AIS[ai];
@@ -183,9 +193,11 @@ function aiSteps(ai) {
       ["next", t("guide.command"), "", `<div class="address" style="white-space:normal;overflow-wrap:anywhere;margin-top:8px">${site}</div><div class="copyrow">${btn(t("guide.command.copy"), { small: true, glyph: "content_copy" })}<button class="circle">${icon("share", 19)}</button></div><p class="warn">${t("guide.command.warn")}</p>`],
       ["next", t("guide.command.run"), t("guide.command.run.body")],
     ])}${note("", "info", "", t(`guide.${ai}.note`))}`;
+  const address = `<div class="address" style="margin-top:8px">${ADDRESS.slice(8, 27)}…4f7k2m9q</div>
+    <div class="copyrow">${btn(site ? t("guide.go", { ai: name }) : t("home.address.copy"), { small: true, glyph: site ? "arrow_outward" : "content_copy" })}<button class="circle">${icon("share", 19)}</button></div><p class="warn">${t("home.address.warn")}</p>`;
   return `${stepsCard([
-      ["next", t("guide.address"), t("ob.connect.computer"), `<div style="margin-top:8px">${addressCard()}</div>`],
-      ...Array.from({ length: count }, (_, i) => ["next", `<span class="sentence">${t(`guide.${ai}.${i + 1}`)}</span>`, "", i === 0 && site ? `<div class="fix">${btn(t("guide.open", { site }), { small: true, glyph: "arrow_outward" })}</div>` : ""]),
+      ["next", t("guide.address"), site ? t("ob.connect.computer", { site }) : "", address],
+      ...Array.from({ length: count }, (_, i) => ["next", `<span class="sentence">${t(`guide.${ai}.${i + 1}`)}</span>`, "", PAGES[ai]?.[i] ?? ""]),
     ])}${note("wait", "info", "", t(`guide.${ai}.note`))}`;
 }
 const addTitle = (ai) => (ai === "other" ? t("guide.title") : t("guide.add", { ai: AIS[ai][0] }));
@@ -197,9 +209,10 @@ const guide = (ai) => frame(bar(addTitle(ai), { to: "guide" }), aiSteps(ai));
 /** The first request: the page waits until an AI has really called. */
 function firstRequest(ai, passed) {
   const [name, count, , help] = AIS[ai], values = { ai: name || t("ai.other") }, chat = count && ai !== "other";
-  if (passed) return frame(obBar(5), `${bigNode("live")}${intro(t("ob.try.done"), t("ob.try.done.body", values), 5)}
-    ${card(`<div style="padding:4px 16px 8px">${[["did.open", { app: say("Maps", "Bản đồ") }, "2.0"], ["did.tapOn", { name: say("Search", "Tìm kiếm") }, "1.8"], ["did.type", { text: say("café", "cà phê") }, "5.8"]].map(([k, v, s], i) => part(i ? "live" : "none", node("dot"), i < 2 ? "live" : "none", `<div class="kv" style="line-height:24px"><span>${t(k, v)}</span><span class="stamp" style="line-height:24px">${lang ? s.replace(".", ",") : s} s</span></div>`)).join("")}</div>`)}`,
-    { dock: main(t("common.continue"), ios() && ai === "chatgpt" ? "ob-voice" : "ob-done") });
+  if (passed) return frame(obBar(5), `<div style="padding:28px 0 4px"><div style="zoom:2.4;width:24px">${node("live")}</div></div>${intro(t("ob.try.done"), t("ob.try.done.body", values), 5)}
+    ${card(`<div style="padding:4px 16px 8px">${[["did.open", { app: say("Maps", "Bản đồ") }, "2.0"], ["did.tapOn", { name: say("Search", "Tìm kiếm") }, "1.8"], ["did.type", { text: say("café", "cà phê") }, "5.8"]].map(([k, v, s], i) => part(i ? "live" : "none", node("dot"), i < 2 ? "live" : "none", `<div class="kv" style="line-height:24px"><span>${t(k, v)}</span><span class="stamp" style="line-height:24px">${lang ? s.replace(".", ",") : s} s</span></div>`)).join("")}</div>`)}
+    ${card((ios() ? [["apps", "ob.done.keep.ios"], ["toggle_on", "ob.done.stop"], ["sync", "ob.done.restart.ios"]] : [["apps", "ob.done.keep.android"], ["toggle_on", "ob.done.stop"]]).map(([glyph, k]) => row(glyph, `<span class="small">${t(k)}</span>`, { more: "" })).join("") + (ios() && ai === "chatgpt" ? row("record_voice_over", t("home.talk.setup"), { go: "voice" }) : ""))}`,
+    { dock: main(t("ob.done.home"), "home-ready") });
   return frame(obBar(5, `ob-connect-${ai}`, "home-finish"), `${intro(t(ai === "other" ? "ob.try.title.other" : "ob.try.title", values), t(help === "command" ? "ob.try.body.computer" : "ob.try.body", values), 5)}
     ${card(`<div class="pad"><p class="quote">${t("ob.try.prompt")}</p></div>`)}
     <div class="waiting">${node("busy")}<p>${t("ob.try.waiting")}</p></div>
@@ -230,18 +243,14 @@ const voiceBody = () => `${card([["siri", "record_voice_over", "battery_full", `
   ${card([1, 2, 3].map((n) => row(["smartphone", "touch_app", "lock"][n - 1], t(`voice.needs.${n}`), { more: "" })).join(""))}
   <p class="after">${t("voice.idle")}</p>`;
 const voice = () => frame(bar(t("settings.voice")), `${intro(t("voice.title"), t("voice.body")).replace(' class="display"', "")}${voiceBody()}`);
-const obVoice = () => frame(obBar(0, "ob-try-chatgpt-done", "ob-done"), `${intro(t("voice.title"), t("voice.body"))}${voiceBody()}`, { dock: main(t("common.continue"), "ob-done") });
 const assistant = () => frame(bar(t("settings.voice")), `${intro(t("voice.title"), t("home.talk.body")).replace(' class="display"', "")}
   ${card(row("record_voice_over", `<b>${t("talk.assistant")}</b>`, { sub: t("talk.assistant.body") }))}${section("voice.needs")}${card([1, 2, 3].map((n) => row(["smartphone", "touch_app", "lock"][n - 1], t(`voice.needs.${n}`), { more: "" })).join(""))}`);
-const done = () => frame(obBar(0), `${bigNode("live")}${intro(t("ob.done.title"), t("ob.done.body"))}
-  ${card((ios() ? [["apps", "ob.done.keep.ios"], ["toggle_on", "ob.done.stop"], ["sync", "ob.done.restart.ios"]] : [["apps", "ob.done.keep.android"], ["toggle_on", "ob.done.stop"]]).map(([glyph, k]) => row(glyph, t(k), { more: "" })).join(""))}`, { dock: main(t("ob.done.home"), "home-ready") });
-
 // ---------- Android's own steps ----------
 /** `blocked`: the owner came back, and it is still off. */
-const access = (on, blocked) => frame(obBar(1, "ob-does"), `${intro(t(on ? "a.access.on" : "a.access.title"), t("a.access.body"), 1)}
-  ${blocked ? note("wait", "info", t("a.restricted.title"), t("a.restricted.body"), fix(t("a.restricted.go"))) : ""}
-  ${stepsCard([[on ? "passed" : "current", t("a.access.s1")], [on ? "passed" : "next", t("a.access.s2"), t("a.access.s2.body")], [on ? "passed" : "next", t("a.access.s3"), "", `<div class="drawn"><div class="entry"><span>${t("a.access.drawn")}</span><span class="switch on"></span></div></div>`]])}`, { dock: on ? main(t("common.continue"), "ob-battery") : main(t("a.access.go"), "ob-access-on") });
-const battery = (on, prompt) => frame(obBar(2, "ob-access"), `${intro(t(on ? "a.battery.on" : "a.battery.title"), t("a.battery.body"), 2)}${on ? note("live", "check", "", t("settings.allowed")) : ""}${note("", "info", "", t("a.battery.maker"))}`,
+const access = (on, blocked, first) => frame(obBar(1, "ob-does"), `${intro(t(on ? "a.access.on" : "a.access.title"), t("a.access.body"), 1)}
+  ${blocked ? note("wait", "info", t("a.restricted.title"), t("a.restricted.body"), drawn(entry("⋮", `<span>${t("a.restricted.drawn")}</span>`)) + fix(t("a.restricted.go"))) : first ? note("wait", "info", "", t("a.restricted.first")) : ""}
+  ${stepsCard([[on ? "passed" : "current", t("a.access.s1")], [on ? "passed" : "next", t("a.access.s2"), t("a.access.s2.body")], [on ? "passed" : "next", t("a.access.s3"), "", `<div class="drawn"><div class="entry"><span>${t("a.access.drawn")}</span><span class="switch on"></span></div></div>${androidAsk("a.access.dialog")}`]])}${on ? "" : `<p class="after">${t("a.access.back")}</p>`}`, { dock: on ? main(t("common.continue"), "ob-battery") : main(t("a.access.go"), "ob-access-on") });
+const battery = (on, prompt) => frame(obBar(2, "ob-access"), `${intro(t(on ? "a.battery.on" : "a.battery.title"), t("a.battery.body"), 2)}${on ? note("live", "check", "", t("settings.allowed")) : `<p class="lead">${t("a.battery.next")}</p>${androidAsk("a.battery.dialog").replace('"drawn"', '"drawn alone"')}`}${note("", "info", "", t("a.battery.maker"))}`,
   { dock: on ? main(t("common.continue"), "ob-test") : main(t("a.battery.go"), "ob-battery-prompt") + btn(t("a.battery.skip"), { kind: "plain", go: "ob-test" }),
     over: prompt ? alertBox(say("Let app always run in background?", "Cho phép ứng dụng luôn chạy trong nền?"), say("Allowing PhoneConnector to always run in the background may reduce battery life.", "Việc cho phép PhoneConnector luôn chạy trong nền có thể làm giảm thời lượng pin."), [[say("Deny", "Từ chối"), "", "ob-battery"], [say("Allow", "Cho phép"), "", "ob-battery-on"]]) : "" });
 
@@ -300,14 +309,13 @@ const SCREENS = [
     ["ob-welcome", "Welcome", BOTH, welcome], ["ob-does", "What it does", BOTH, does],
     ["ob-needs", "1 Check", I, () => needs()], ["ob-needs-wifi", "1 Check: no Wi-Fi", I, () => needs({ noWifi: true })], ["ob-needs-old", "1 Check: iOS too old", I, () => needs({ old: true, version: "26.4" })],
     ["ob-pair", "2 Pair", I, () => pair()], ["ob-pair-prompt", "2 Pair: Local Network", I, () => pair("prompt")], ["ob-pair-waiting", "2 Pair: waiting", I, () => pair("waiting")],
-    ["ob-pair-back", "2 Pair: after the restart", I, () => pair("start", "back")], ["ob-pair-wifi", "2 Pair: no Wi-Fi", I, () => pair("start", "no-wifi")], ["ob-pair-local", "2 Pair: Local Network refused", I, () => pair("start", "local-network")], ["ob-pair-stopped", "2 Pair: stopped or timed out", I, () => pair("start", "stopped")], ["ob-pair-done", "2 Paired", I, paired],
+    ["ob-pair-back", "2 Pair: after the restart", I, () => pair("start", "back")], ["ob-pair-wifi", "2 Pair: no Wi-Fi", I, () => pair("start", "no-wifi")], ["ob-pair-local", "2 Pair: Local Network refused", I, () => pair("start", "local-network")], ["ob-pair-stopped", "2 Pair: stopped or timed out", I, () => pair("start", "stopped")], ["ob-vpn-paired", "2 Paired, on to 3", I, () => vpn(null, false, true)],
     ["ob-vpn", "3 Allow the VPN", I, () => vpn()], ["ob-vpn-prompt", "3 VPN: iOS asks", I, () => vpn(null, true)], ["ob-vpn-refused", "3 VPN: refused", I, () => vpn("why.vpn-refused")], ["ob-vpn-other", "3 VPN: another one is on", I, () => vpn("why.vpn")],
-    ["ob-start", "3 First download", I, () => start(1)], ["ob-start-download", "3 Download failed", I, () => start(1, "fail", "why.download")], ["ob-start-restart", "3 Restart needed", I, () => start(1, "fail", "why.restart-needed")], ["ob-start-service", "3 Service not found", I, () => start(2, "fail", "why.pairing-service-not-found")], ["ob-start-wifi", "3 On mobile data", I, () => start(2, "wait", "why.mobile-data", null)], ["ob-start-pair", "3 Pairing rejected", I, () => start(2, "wait", "why.pairing-rejected", "settings.pairAgain", "ob-pair")], ["ob-start-ready", "3 Ready", I, () => start(3)],
-    ["ob-access", "1 Accessibility", A, () => access()], ["ob-access-blocked", "1 Accessibility: came back, still off", A, () => access(false, true)], ["ob-access-on", "1 Accessibility: on", A, () => access(true)], ["ob-battery", "2 Background", A, () => battery()], ["ob-battery-prompt", "2 Background: Android asks", A, () => battery(false, true)], ["ob-battery-on", "2 Background: allowed", A, () => battery(true)],
+    ["ob-start", "3 First download", I, () => start(1)], ["ob-start-download", "3 Download failed", I, () => start(1, "fail", "why.download")], ["ob-start-restart", "3 Restart needed", I, () => start(1, "fail", "why.restart-needed")], ["ob-start-service", "3 Service not found", I, () => start(2, "fail", "why.pairing-service-not-found")], ["ob-start-wifi", "3 On mobile data", I, () => start(2, "wait", "why.mobile-data", null)], ["ob-start-pair", "3 Pairing rejected", I, () => start(2, "wait", "why.pairing-rejected", "settings.pairAgain", "ob-pair")], ["ob-start-ready", "3 Ready (only when you go back)", I, () => start(3)],
+    ["ob-access", "1 Accessibility", A, () => access()], ["ob-access-blocked", "1 Accessibility: came back, still off", A, () => access(false, true)], ["ob-access-first", "1 Accessibility: known to be restricted", A, () => access(false, false, true)], ["ob-access-on", "1 Accessibility: on", A, () => access(true)], ["ob-battery", "2 Background", A, () => battery()], ["ob-battery-prompt", "2 Background: Android asks", A, () => battery(false, true)], ["ob-battery-on", "2 Background: allowed", A, () => battery(true)],
     ["ob-test", "3 Test: running", BOTH, () => obTest("running")], ["ob-test-passed", "3 Test: passed", BOTH, () => obTest("passed")], ["ob-test-failed", "3 Test: failed", BOTH, () => obTest("failed")],
     ["ob-connect", "4 Which AI", BOTH, choose], ...Object.keys(AIS).map((ai) => [`ob-connect-${ai}`, `4 Add it: ${AIS[ai][0] || "another AI"}`, BOTH, () => connect(ai)]),
     ...Object.keys(AIS).map((ai) => [`ob-try-${ai}`, `5 First request: ${AIS[ai][0] || "another AI"}`, BOTH, () => firstRequest(ai)]), ["ob-try-chatgpt-done", "5 It works", BOTH, () => firstRequest("chatgpt", true)],
-    ["ob-voice", "Voice (optional)", I, obVoice], ["ob-done", "Done", BOTH, done],
   ]],
   ["Home", [
     ["home-ready", "Ready", BOTH, () => home()], ["home-copied", "Address copied", BOTH, () => home({ copied: true })], ["home-paused", "Control off", BOTH, () => home({ sentence: "home.paused", control: "off", mcp: "waitControl" })], ["home-mcp-off", "MCP off", BOTH, () => home({ sentence: "home.closed", mcp: "off" })],

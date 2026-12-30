@@ -265,14 +265,29 @@ const COPY = {
   "iPhone hỏi về Mạng cục bộ thì chọn Cho phép.",
   null
  ],
+ "ob.pair.ask": [
+  "Allow “PhoneConnector” to find devices on local networks?",
+  "Cho phép “PhoneConnector” tìm các thiết bị trên mạng cục bộ?",
+  null
+ ],
+ "ob.ask.allow": [
+  "Allow",
+  "Cho phép",
+  null
+ ],
+ "ob.ask.deny": [
+  "Don’t Allow",
+  "Không cho phép",
+  null
+ ],
  "ob.pair.s2": [
   "Open {page} in Settings",
   "Mở {page} trong Cài đặt",
   null
  ],
  "ob.pair.s2.body": [
-  "We copy the name for you, and show what to tap.",
-  "App sao chép sẵn tên mục này và chỉ chỗ cần bấm.",
+  "The name is copied for you.",
+  "Tên mục này được sao chép sẵn.",
   null
  ],
  "ob.pair.s3": [
@@ -406,8 +421,13 @@ const COPY = {
   null
  ],
  "ob.vpn.body": [
-  "iPhone will ask to add a VPN configuration. Choose Allow and enter your passcode.",
-  "iPhone sẽ hỏi thêm cấu hình VPN. Chọn Cho phép và nhập mật mã.",
+  "iPhone asks this next. Choose Allow, then enter your passcode.",
+  "iPhone sẽ hỏi như dưới đây. Chọn Cho phép rồi nhập mật mã.",
+  null
+ ],
+ "ob.vpn.ask": [
+  "“PhoneConnector” would like to add VPN configurations",
+  "“PhoneConnector” muốn thêm cấu hình VPN",
   null
  ],
  "ob.vpn.why1": [
@@ -456,8 +476,8 @@ const COPY = {
   null
  ],
  "ob.start.wait": [
-  "Keep this screen open.",
-  "Cứ để màn hình này mở.",
+  "Keep this screen open. It goes on by itself.",
+  "Cứ để màn hình này mở. Xong thì app tự sang bước tiếp.",
   null
  ],
  "ob.start.ready": [
@@ -516,8 +536,8 @@ const COPY = {
   null
  ],
  "ob.connect.computer": [
-  "Easier on a computer: share the address to it.",
-  "Làm trên máy tính dễ hơn: gửi địa chỉ sang đó.",
+  "Easier on a computer: share the address to it, and open {site} there.",
+  "Làm trên máy tính dễ hơn: gửi địa chỉ sang đó rồi mở {site}.",
   null
  ],
  "guide.title": [
@@ -585,27 +605,22 @@ const COPY = {
   "AI đó phải nhận MCP server từ xa (Streamable HTTP) không cần đăng nhập. Nhiều app AI chưa nhận.",
   null
  ],
- "guide.open": [
-  "Open {site}",
-  "Mở {site}",
+ "guide.go": [
+  "Copy it, open {ai}",
+  "Sao chép và mở {ai}",
   null
  ],
  "guide.chatgpt.1": [
-  "Open chatgpt.com/plugins in a browser.",
-  "Mở chatgpt.com/plugins bằng trình duyệt.",
-  null
- ],
- "guide.chatgpt.2": [
   "Choose Add, then Add custom MCP server.",
   "Chọn Add, rồi Add custom MCP server.",
   null
  ],
- "guide.chatgpt.3": [
+ "guide.chatgpt.2": [
   "Give it a name and paste the address into Server URL. For Authentication, choose No authentication.",
   "Đặt tên, dán địa chỉ vào ô Server URL. Authentication chọn No authentication.",
   null
  ],
- "guide.chatgpt.4": [
+ "guide.chatgpt.3": [
   "Tick I understand, then choose Create as a plugin, then Connect.",
   "Đánh dấu ô I understand, bấm Create as a plugin, rồi Connect.",
   null
@@ -616,16 +631,11 @@ const COPY = {
   null
  ],
  "guide.claude.1": [
-  "Open claude.ai/customize/connectors in a browser.",
-  "Mở claude.ai/customize/connectors bằng trình duyệt.",
-  null
- ],
- "guide.claude.2": [
   "Choose + Add, then Add custom connector.",
   "Chọn + Add, rồi Add custom connector.",
   null
  ],
- "guide.claude.3": [
+ "guide.claude.2": [
   "Paste the address and choose Continue. For Sign-in method, choose No sign-in, then Add.",
   "Dán địa chỉ, bấm Continue. Sign-in method chọn No sign-in, rồi Add.",
   null
@@ -636,8 +646,8 @@ const COPY = {
   null
  ],
  "guide.gemini.1": [
-  "Open gemini.google.com in a browser and go to Settings › Connected Apps. If it isn’t there, look under Personal Intelligence.",
-  "Mở gemini.google.com bằng trình duyệt, vào Settings, Connected Apps. Nếu không thấy, tìm trong Personal Intelligence.",
+  "Go to Settings › Connected Apps. If it isn’t there, look under Personal Intelligence.",
+  "Vào Settings, Connected Apps. Nếu không thấy, tìm trong Personal Intelligence.",
   null
  ],
  "guide.gemini.2": [
@@ -940,16 +950,6 @@ const COPY = {
   "Gọi bằng các cách này mà không mở app thì sau 15 phút không có lệnh nào, mọi thứ tự tắt.",
   null
  ],
- "ob.done.title": [
-  "Ready when you are",
-  "Dùng được rồi",
-  null
- ],
- "ob.done.body": [
-  "Good to know:",
-  "Vài điều nên nhớ:",
-  null
- ],
  "ob.done.keep.ios": [
   "Leave PhoneConnector in the background. If you swipe it closed, everything stops, including the VPN.",
   "Cứ để PhoneConnector chạy nền. Vuốt đóng app là tắt hết, kể cả VPN.",
@@ -1010,6 +1010,26 @@ const COPY = {
   "Dùng PhoneConnector",
   null
  ],
+ "a.access.dialog": [
+  "Allow PhoneConnector to have full control of your device?",
+  "Cho phép PhoneConnector toàn quyền kiểm soát thiết bị của bạn?",
+  null
+ ],
+ "a.allow": [
+  "Allow",
+  "Cho phép",
+  null
+ ],
+ "a.deny": [
+  "Deny",
+  "Từ chối",
+  null
+ ],
+ "a.access.back": [
+  "PhoneConnector opens again by itself.",
+  "PhoneConnector sẽ tự mở lại.",
+  null
+ ],
  "a.access.go": [
   "Open Accessibility",
   "Mở Trợ năng",
@@ -1018,6 +1038,11 @@ const COPY = {
  "a.access.on": [
   "Accessibility is on",
   "Trợ năng đã bật",
+  null
+ ],
+ "a.restricted.first": [
+  "Android will first say “Restricted setting”. Close it and come back here: this page shows the way.",
+  "Lần đầu Android sẽ báo “Cài đặt bị hạn chế”. Đóng lại rồi quay về đây, trang này chỉ cách mở.",
   null
  ],
  "a.restricted.title": [
@@ -1035,6 +1060,11 @@ const COPY = {
   "Mở Thông tin ứng dụng",
   null
  ],
+ "a.restricted.drawn": [
+  "Allow restricted settings",
+  "Cho phép cài đặt bị hạn chế",
+  null
+ ],
  "a.battery.title": [
   "Let it run in the background",
   "Cho chạy nền khi tắt màn hình",
@@ -1043,6 +1073,16 @@ const COPY = {
  "a.battery.body": [
   "Otherwise Android may cut the connection to save battery, and your AI can’t reach the phone.",
   "Không thì Android có thể ngắt kết nối để tiết kiệm pin, và AI không gọi vào máy được.",
+  null
+ ],
+ "a.battery.next": [
+  "Android asks once. Choose Allow.",
+  "Android hỏi một lần. Chọn Cho phép.",
+  null
+ ],
+ "a.battery.dialog": [
+  "Let app always run in background?",
+  "Cho phép ứng dụng luôn chạy trong nền?",
   null
  ],
  "a.battery.go": [

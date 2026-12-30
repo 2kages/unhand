@@ -155,6 +155,14 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 .drawn .entry { display: flex; justify-content: space-between; align-items: center; background: var(--surface); border-radius: 12px; min-height: 40px; padding: 8px 12px; gap: 8px; }
 .drawn .entry + .entry, .drawn .field + .entry { margin-top: 8px; }
 .drawn .switch { zoom: .8; }
+.drawn.alone { margin-top: 0; }
+.drawn .asks { background: var(--surface); border-radius: 12px; padding: 12px; }
+.drawn .asks b { font-weight: 500; display: block; text-wrap: pretty; }
+.drawn .asks div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.drawn .asks div span { text-align: center; border-radius: 16px; line-height: 32px; background: var(--raised); color: var(--ink2); }
+.drawn .asks div .yes { background: var(--ink); color: var(--on-ink); font-weight: 500; }
+.drawn .entry > span:first-child { flex: none; max-width: 100%; }
+.drawn .dimmed { color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .quote { font: 500 16px/23px var(--sans); }
 .demo { display: flex; flex-direction: column; justify-content: flex-end; padding: 30px 6px 14px; flex: 1; }
 .ask { align-self: flex-start; background: var(--raised); border-radius: 20px 20px 20px 6px; padding: 11px 16px; margin-bottom: 4px; }
