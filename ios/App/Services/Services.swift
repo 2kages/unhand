@@ -23,7 +23,7 @@ struct Services {
     var canPair: Bool
 
     static var live: Services {
-        let pairing = Pairing()
+        var pairing: Pairing? // a new one each time: it remembers what went wrong
         var canPair = false
         if #available(iOS 27, *) { canPair = true }
         return Services(
@@ -33,8 +33,12 @@ struct Services {
             isOpen: Shared.isOpen,
             setOpen: { Shared.isOpen = $0 },
             tunnel: Vpn(),
-            pair: { try await pairing.run(onOffer: $0) },
-            cancelPairing: { pairing.cancel() },
+            pair: { onOffer in
+                let new = Pairing()
+                pairing = new
+                return try await new.run(onOffer: onOffer)
+            },
+            cancelPairing: { pairing?.cancel() },
             mountDeveloperImage: DeveloperImage.mount,
             press: AddressCall.press,
             history: History(folder: Shared.history),
