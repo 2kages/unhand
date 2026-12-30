@@ -142,11 +142,13 @@ impl Line {
         }
     }
 
-    /// The owner's answer to the AI that asks to sign in: the number they tapped, or none for a no.
-    pub fn tap(&self, number: Option<&str>) {
-        if let Some(answer) = self.sign_ins.lock().unwrap().tap(number) {
-            let _ = self.answers.send((String::new(), answer));
-        }
+    /// The owner's answer to the AI that asks to sign in: the number they tapped, or none for a no. Whether that let the AI
+    /// in: not after a no or another number, and not when nobody asks any more.
+    pub fn tap(&self, number: Option<&str>) -> bool {
+        let Some(answer) = self.sign_ins.lock().unwrap().tap(number) else { return false };
+        let right = serde_json::from_str::<Value>(&answer).is_ok_and(|a| a["code"].is_string());
+        let _ = self.answers.send((String::new(), answer));
+        right
     }
 
     /// The owner takes away the access of an AI that signed in. Its next command is refused.
@@ -489,9 +491,15 @@ mod tests {
             "client": { "id": "https://claude.ai/client", "name": "Claude", "host": "claude.ai", "sure": true } });
         assert_eq!(line.take(&mut taken, &approve.to_string()), None);
         assert_eq!(line.status()["asking"]["name"], "Claude");
-        line.tap(Some("76"));
+        assert!(line.tap(Some("76")), "the number of the page lets the AI in");
         let answer: Value = serde_json::from_str(&done.try_recv().unwrap().1).unwrap();
         assert!(line.status()["asking"].is_null());
+        assert!(!line.tap(Some("76")), "nobody asks any more");
+        for wrong in [Some("41"), None] {
+            assert_eq!(line.take(&mut taken, &approve.to_string()), None);
+            assert!(!line.tap(wrong), "another number, or a no");
+            assert!(done.try_recv().unwrap().1.contains(r#""error":true"#), "the relay still hears the no");
+        }
         let trade = json!({ "id": "t", "auth": "token", "code": answer["code"], "verifier": verifier, "client": "https://claude.ai/client", "redirect": "https://claude.ai/back" });
         let answer: Value = serde_json::from_str(&line.take(&mut taken, &trade.to_string()).unwrap()).unwrap();
         let grant: String = ring::digest::digest(&ring::digest::SHA256, answer["token"].as_str().unwrap().as_bytes()).as_ref().iter().map(|b| format!("{b:02x}")).collect();

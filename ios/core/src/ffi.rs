@@ -61,8 +61,8 @@ fn run(a: &Value) -> Result<Value> {
         "idle" => return Ok(json!({ "seconds": line()?.idle().as_secs() })),
         "woke" => line()?.moved(None),
         "talk" => line()?.siri(),
-        // The owner's answer to an AI that asks to sign in: the `number` they tapped, or none for a no.
-        "tap" => line()?.tap(a["number"].as_str()),
+        // The owner's answer to an AI that asks to sign in: the `number` they tapped, or none for a no. `right`: it let the AI in.
+        "tap" => return Ok(json!({ "right": line()?.tap(a["number"].as_str()) })),
         "remove" => line()?.remove(&text("grant")?),
         "network" => line()?.moved(Some(network()?)),
         // In the app: pair the phone with itself.
