@@ -20,8 +20,8 @@ From the notice that comes with Mobile Dive ([all of it](https://github.com/Pall
 > Original Mobile Dive code is licensed under the Apache License, Version 2.0, in LICENSE.
 
 The idea of a VPN that leads the phone back to itself is also that of [cell-use](https://github.com/Raynan00/cell-use) and
-[Pinky](https://github.com/DIYgod/pinky). We came to cell-use through [PhoneDive](https://github.com/tamtom/phonedive). A comparison of
-the files found no code of PhoneDive in here.
+[Pinky](https://github.com/DIYgod/pinky). We came to cell-use through [PhoneDive](https://github.com/tamtom/phonedive). We compared
+our files with PhoneDive's and found no substantive match.
 
 Apple's developer image is not part of this repository. The iPhone app downloads it, and Apple's terms apply to it.
 
