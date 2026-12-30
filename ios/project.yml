@@ -1,0 +1,71 @@
+# xcodegen generate
+name: PhoneConnector
+options:
+  deploymentTarget: { iOS: "26.0" } # pairing itself needs iOS 27; the app says so
+  developmentLanguage: vi
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    APP_ID: com.twokages.phoneconnector # belongs to the team in ship.mjs; another team needs another one
+    ENABLE_DEBUG_DYLIB: NO
+    # core/, built by build.sh
+    SWIFT_OBJC_BRIDGING_HEADER: Shared/Bridge.h
+    LIBRARY_SEARCH_PATHS: core/target/aarch64-apple-ios/release
+    OTHER_LDFLAGS: -lphonecore
+targets:
+  PhoneConnector:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    dependencies: [{ target: PhoneConnectorTunnel }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID)
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    entitlements: &entitlements
+      path: Shared/PhoneConnector.entitlements
+      properties:
+        com.apple.developer.networking.networkextension: [packet-tunnel-provider]
+        com.apple.security.application-groups: [group.$(APP_ID)]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: PhoneConnector
+        CFBundleDevelopmentRegion: vi
+        CFBundleLocalizations: [vi, en] # English is for Siri only
+        INAlternativeAppNames: # what Siri calls the app as well; no accents, it doesn't hear those
+          - { INAlternativeAppName: AI, INAlternativeAppNamePronunciationHint: A I }
+          - { INAlternativeAppName: Phone Connector, INAlternativeAppNamePronunciationHint: phone connector }
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSLocalNetworkUsageDescription: Để iPhone này ghép đôi với chính nó, nhờ vậy AI bạn chọn mới điều khiển được.
+        NSBonjourServices: [_remotepairing-pairable-host._tcp, _remotepairing._tcp]
+        BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).pairing]
+  PhoneConnectorTunnel:
+    type: app-extension
+    platform: iOS
+    sources: [Tunnel, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).tunnel
+        TARGETED_DEVICE_FAMILY: "1"
+        APPLICATION_EXTENSION_API_ONLY: YES
+    entitlements: *entitlements
+    info:
+      path: Tunnel/Info.plist
+      properties:
+        CFBundleDisplayName: PhoneConnector
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.networkextension.packet-tunnel
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PacketTunnelProvider

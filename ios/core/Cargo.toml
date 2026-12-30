@@ -1,0 +1,50 @@
+[package]
+name = "phonecore"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Phone Connector for iOS: reads and operates the iPhone it runs on, for an AI that calls over MCP"
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[[bin]]
+name = "phonectl"
+required-features = ["usb"]
+
+[features]
+# Mac test tool only: reaches the phone over the cable instead of over the phone's own loopback.
+usb = ["idevice/usbmuxd", "idevice/core_device_proxy"]
+
+[dependencies]
+# Pinned: small releases of idevice change its interfaces.
+idevice = { version = "=0.1.69", default-features = false, features = [
+    "ring", "tcp", "rsd", "remote_pairing", "tunnel_tcp_stack", "core_device", "display_stream", "dvt", "installation_proxy", "springboardservices", "cryptexd", "tss",
+] }
+ictl-ax = { path = "vendor/ictl-ax" }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "sync", "macros", "io-util"] }
+tokio-tungstenite = { version = "0.30", features = ["rustls-tls-webpki-roots"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink"] }
+ring = "0.17"
+socket2 = "0.6"
+if-addrs = "0.15"
+libc = "0.2"
+plist = "1"
+serde_json = "1"
+png = "0.18"
+jpeg-encoder = "0.7"
+base64 = "0.22"
+unicode-normalization = "0.1"
+uuid = "1"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+# Quick test builds: libraries are optimised once and kept.
+[profile.dev.package."*"]
+opt-level = 2
+debug = false

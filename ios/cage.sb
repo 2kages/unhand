@@ -1,0 +1,7 @@
+(version 1)
+(allow default)
+; What runs in here can't reach the parts of macOS that find and talk to phones. Xcode does so by itself, even when it only builds.
+(deny mach-lookup
+  (global-name-regex #"[Cc]ore[Dd]evice") (global-name-regex #"[Rr]emote[Pp]airing") (global-name-regex #"usbmux|AMPDevice|[Mm]obile[Dd]evice")
+  (xpc-service-name-regex #"CoreDevice") (xpc-service-name-regex #"[Rr]emote[Pp]airing") (xpc-service-name-regex #"MobileDevice|MDPrivileged|MDRemote"))
+(deny network-outbound (literal "/private/var/run/usbmuxd"))

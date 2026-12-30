@@ -1,0 +1,44 @@
+// Between an AI and an iPhone that runs Phone Connector. The phone keeps a WebSocket open to here, so it needs no
+// address of its own and works on any network. One Durable Object per phone.
+import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+import { phoneServer } from "./tools.js";
+export { Phone } from "./phone.js";
+
+// An address is the phone's id and a key only its owner's app knows: whoever has it can use the phone.
+const ADDRESS = /^\/mcp\/([a-z0-9]{20})([a-z0-9]{32})$/;
+const PHONE = /^\/phone\/([a-z0-9]{20})$/;
+const NAMES = [[/openai|chatgpt/i, "ChatGPT"], [/claude|anthropic/i, "Claude"], [/gemini|google/i, "Gemini"]];
+
+export default {
+  async fetch(request, env) {
+    const { pathname } = new URL(request.url);
+    const phone = (id) => env.PHONE.get(env.PHONE.idFromName(id));
+    const own = PHONE.exec(pathname);
+    if (own) return phone(own[1]).fetch(request);
+    const address = ADDRESS.exec(pathname);
+    // Also the answer for /.well-known/oauth-…: no sign-in here, the address is the key.
+    if (!address || !(await phone(address[1]).knows(address[2]))) return new Response("Not found", { status: 404 });
+    if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
+    const hello = [await request.clone().json().catch(() => null)].flat().find((m) => m?.method === "initialize");
+    const server = phoneServer((tool, args, { _meta }) => phone(address[1]).call(tool, args, caller(request.headers, _meta)));
+    const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
+    await server.connect(transport);
+    const answer = await transport.handleRequest(request);
+    // The client sends this back with every call. Nothing is kept here, so the client's name goes into it.
+    if (hello) answer.headers.set("Mcp-Session-Id", `${String(hello.params?.clientInfo?.name ?? "AI").replace(/[^\w. -]/g, "").replaceAll(" ", "_").slice(0, 40)}~${crypto.randomUUID()}`);
+    return answer;
+  },
+};
+
+/** Which conversation a call belongs to: the phone keeps its history by conversation. `lasting`: ChatGPT names the
+ *  conversation itself. Others only name their connection, which may serve several, or nothing. */
+function caller(headers, meta) {
+  const connection = headers.get("Mcp-Session-Id")?.slice(0, 100);
+  const [client] = (connection ?? headers.get("User-Agent") ?? "AI").split(/[~/]/);
+  const conversation = meta?.["openai/session"];
+  return {
+    client: conversation ? "ChatGPT" : (NAMES.find(([test]) => test.test(client))?.[1] ?? client.slice(0, 40)),
+    session: String(conversation ?? connection ?? client),
+    lasting: !!conversation,
+  };
+}

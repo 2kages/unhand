@@ -1,0 +1,18 @@
+name = "phone-connector-relay"
+main = "src/index.js"
+compatibility_date = "2026-05-27"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+routes = [{ pattern = "phoneconnector.kiennt.com", custom_domain = true }]
+
+# Addresses hold the key to a phone, so they must not end up in logs.
+[observability]
+enabled = false
+
+[[durable_objects.bindings]]
+name = "PHONE"
+class_name = "Phone"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Phone"]

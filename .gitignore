@@ -1,0 +1,10 @@
+.private/
+.DS_Store
+node_modules/
+.wrangler/
+*.log
+.env*
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
