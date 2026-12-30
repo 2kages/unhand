@@ -63,6 +63,8 @@ client sends `initialize`:
 An app must not depend on it: a relay that somebody runs may be older and never send it, and it can get lost. So keep a button such as
 "I've added it" next to it.
 
+Not known yet: whether ChatGPT says hello when the connector is added, or only when it is first used.
+
 ## Work on it
 
 ```sh

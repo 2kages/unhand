@@ -37,12 +37,14 @@ Upgrade: websocket
 Authorization: Bearer <secret>
 X-Address-Key: <SHA-256 of key, as 64 lower-case hex digits>
 X-Platform: android
+X-Hello: 1
 ```
 
 `X-Address-Key` is the hash of the 32 characters of `key` as ASCII text, not of any decoded bytes.
 `X-Platform` is `ios` or `android`. Without the header the phone counts as `ios`, because the first iPhone builds do not
 send it. The relay remembers it and words its tools, instructions and errors for that device.
 Newer iPhone builds also send `X-App-Version`. It is optional, and the relay ignores it.
+`X-Hello: 1` is optional too: with it the phone gets the message [`hello`](#hello-relay--phone).
 
 | Answer | Meaning |
 |---|---|
@@ -96,6 +98,23 @@ the order they came.
 | `text` | what the AI reads |
 | `image` | a JPEG as Base64 (no `data:` prefix), or `null` |
 | `error` | `true`: the tool failed, and `text` says why |
+
+### Hello, relay → phone
+
+```json
+{ "hello": { "client": "Claude" } }
+```
+
+An AI has connected to the phone's address: an MCP client sent `initialize`. The app can use it to move on from "add this address to your
+AI". Only a phone that called in with `X-Hello: 1` gets it.
+
+- `client` is `ChatGPT`, `Claude`, `Gemini`, `Codex`, `Antigravity`, or the name the client gives itself, up to 40 characters. It is only
+  what the client says.
+- There is no `id` and no `tool`, and nothing to answer.
+- It can come many times, as clients say hello again whenever they reconnect.
+- It is not stored and not repeated: a phone that is not connected at that moment never hears of it.
+
+An app must not depend on it, because an older relay never sends it. Keep a button such as "I've added it" next to it.
 
 ### Ping
 
