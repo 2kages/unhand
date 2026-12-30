@@ -112,7 +112,7 @@ const stepsCard = (steps) => card(`<div style="padding:4px 16px 12px">${steps.ma
 }).join("")}</div>`);
 
 const demo = () => {
-  const calls = [["did.open", { app: say("Maps", "Bản đồ") }, "0.9"], ["did.tapOn", { name: say("Search", "Tìm kiếm") }, "0.6"], ["did.type", { text: say("café", "cà phê") }, "1.2"], ["did.scroll", {}, "0.5"], ["did.tapOn", { name: say("Open now", "Đang mở cửa") }, "0.7"]];
+  const calls = [["did.open", { app: t("ob.demo.app") }, "0.9"], ["did.tapOn", { name: t("ob.demo.search") }, "0.6"], ["did.type", { text: t("ob.demo.typed") }, "1.2"], ["did.scroll", {}, "0.5"], ["did.tapOn", { name: t("ob.demo.filter") }, "0.7"]];
   return `<div class="demo"><p class="ask">${t("ob.does.ask1").replace(/[“”]/g, "")}</p>${calls.map(([key, values, s], i) => part("live", i === 4 ? node("live") : node("dot"), i === 4 ? "none" : "live", `<p>${t(key, values)}</p><span class="stamp">${lang ? s.replace(".", ",") : s} s</span>`)).join("")}</div>`;
 };
 const welcome = () => `${statusBar()}<div class="bar">${brand()}</div><div class="scroll" style="flex:1">${demo()}${intro(t("ob.welcome.title"), t("ob.welcome.body"))}</div><div class="dock" style="padding-top:4px">${main(t("ob.welcome.start"), "ob-does")}<p class="after" style="text-align:center;padding-top:8px">${t("ob.welcome.facts")}</p></div><div class="foot"></div>`;
@@ -205,7 +205,7 @@ const done = () => frame(obBar(0), `${bigNode("live")}${intro(t("ob.done.title")
 
 // ---------- Android's own steps ----------
 const access = (on) => frame(obBar(1, "ob-does"), `${intro(t(on ? "a.access.on" : "a.access.title"), t("a.access.body"))}
-  ${stepsCard([[on ? "passed" : "current", t("a.access.s1")], [on ? "passed" : "next", t("a.access.s2"), t("a.access.s2.body")], [on ? "passed" : "next", t("a.access.s3"), "", `<div class="drawn"><div class="entry"><span>${say("Use PhoneConnector", "Dùng PhoneConnector")}</span><span class="switch on"></span></div></div>`]])}
+  ${stepsCard([[on ? "passed" : "current", t("a.access.s1")], [on ? "passed" : "next", t("a.access.s2"), t("a.access.s2.body")], [on ? "passed" : "next", t("a.access.s3"), "", `<div class="drawn"><div class="entry"><span>${t("a.access.drawn")}</span><span class="switch on"></span></div></div>`]])}
   ${on ? "" : note("wait", "info", t("a.restricted.title"), t("a.restricted.body"), fix(t("a.restricted.go")))}`, { dock: on ? main(t("common.continue"), "ob-battery") : main(t("a.access.go"), "ob-access-on") });
 const battery = (on, prompt) => frame(obBar(2, "ob-access"), `${intro(t(on ? "a.battery.on" : "a.battery.title"), t("a.battery.body"))}${on ? note("live", "check", "", t("settings.allowed")) : ""}${note("", "info", "", t("a.battery.maker"))}`,
   { dock: on ? main(t("common.continue"), "ob-connect-chatgpt") : main(t("a.battery.go"), "ob-battery-prompt") + btn(t("a.battery.skip"), { kind: "plain", go: "ob-connect-chatgpt" }),

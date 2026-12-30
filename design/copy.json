@@ -3,6 +3,7 @@
   {"key": "common.app", "en": "PhoneConnector", "vi": "PhoneConnector", "note": "Never translated, always one word"},
   {"key": "common.continue", "en": "Continue", "vi": "Tiếp tục"},
   {"key": "common.cancel", "en": "Cancel", "vi": "Huỷ"},
+  {"key": "common.back", "en": "Back", "vi": "Quay lại", "note": "Spoken label of the back arrow (Android)"},
   {"key": "common.close", "en": "Close", "vi": "Đóng"},
   {"key": "common.done", "en": "Done", "vi": "Xong"},
   {"key": "common.later", "en": "Later", "vi": "Để sau"},
@@ -19,6 +20,10 @@
   {"key": "ob.welcome.title", "en": "Your AI can use your phone.", "vi": "AI của bạn dùng được điện thoại của bạn."},
   {"key": "ob.welcome.body", "en": "ChatGPT, Claude or Gemini reads the screen, then taps, types and opens apps for you. Ask by typing, or just say it.", "vi": "ChatGPT, Claude hoặc Gemini đọc màn hình rồi bấm, gõ, mở app thay bạn. Bạn gõ chữ hoặc nói đều được."},
   {"key": "ob.welcome.facts", "en": "Open source. No computer, no account with us.", "vi": "Mã nguồn mở. Không cần máy tính, không cần tài khoản riêng."},
+  {"key": "ob.demo.app", "en": "Maps", "vi": "Bản đồ", "note": "ob.demo.*: the drawn calls, put into did.open, did.tapOn, did.type"},
+  {"key": "ob.demo.search", "en": "Search", "vi": "Tìm kiếm"},
+  {"key": "ob.demo.typed", "en": "café", "vi": "cà phê"},
+  {"key": "ob.demo.filter", "en": "Open now", "vi": "Đang mở cửa"},
   {"key": "ob.welcome.start", "en": "Set it up", "vi": "Bắt đầu cài đặt"}
 ]},
 {"id":"ob.does","title":"Onboarding · What it does (both)","rows":[
@@ -170,6 +175,7 @@
   {"key": "a.access.s2", "en": "Choose PhoneConnector", "vi": "Chọn PhoneConnector", "note": "On some phones under “Installed apps” or “Downloaded apps”"},
   {"key": "a.access.s2.body", "en": "On some phones it’s under Installed apps.", "vi": "Một số máy để trong mục Ứng dụng đã cài."},
   {"key": "a.access.s3", "en": "Turn it on, then choose Allow", "vi": "Bật lên, rồi chọn Cho phép"},
+  {"key": "a.access.drawn", "en": "Use PhoneConnector", "vi": "Dùng PhoneConnector", "note": "The drawn switch in step 3"},
   {"key": "a.access.go", "en": "Open Accessibility", "vi": "Mở Trợ năng"},
   {"key": "a.access.on", "en": "Accessibility is on", "vi": "Trợ năng đã bật"},
   {"key": "a.restricted.title", "en": "Android says “Restricted setting”?", "vi": "Android báo “Cài đặt bị hạn chế”?"},
@@ -302,11 +308,13 @@
   {"key": "did.home", "en": "Went to the Home Screen", "vi": "Về màn hình chính"},
   {"key": "did.recents", "en": "Opened the app switcher", "vi": "Xem các app đang mở"},
   {"key": "did.notifications", "en": "Opened notifications", "vi": "Mở thông báo"},
-  {"key": "did.controlCenter", "en": "Opened Control Center", "vi": "Mở Trung tâm điều khiển", "note": "Android: Opened Quick Settings / Mở Cài đặt nhanh"},
+  {"key": "did.controlCenter", "en": "Opened Control Center", "vi": "Mở Trung tâm điều khiển"},
+  {"key": "did.controlCenter.android", "en": "Opened Quick Settings", "vi": "Mở Cài đặt nhanh"},
   {"key": "did.volumeUp", "en": "Volume up", "vi": "Tăng âm lượng"},
   {"key": "did.volumeDown", "en": "Volume down", "vi": "Giảm âm lượng"},
   {"key": "did.lock", "en": "Locked the phone", "vi": "Khoá màn hình"},
-  {"key": "did.talk", "en": "Greeted ChatGPT Voice and left it in the background", "vi": "Chào ChatGPT Voice rồi để nó chạy nền"}
+  {"key": "did.talk", "en": "Greeted ChatGPT Voice and left it in the background", "vi": "Chào ChatGPT Voice rồi để nó chạy nền"},
+  {"key": "did.talk.android", "en": "Opened ChatGPT Voice and left it in the background", "vi": "Mở ChatGPT Voice rồi để nó chạy nền", "note": "Android opens Voice, waits until it listens and goes Home. It sends no greeting"}
 ]},
 {"id":"settings","title":"Settings","rows":[
   {"key": "settings.title", "en": "Settings", "vi": "Cài đặt"},

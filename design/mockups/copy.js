@@ -15,6 +15,11 @@ const COPY = {
   "Huỷ",
   null
  ],
+ "common.back": [
+  "Back",
+  "Quay lại",
+  null
+ ],
  "common.close": [
   "Close",
   "Đóng",
@@ -83,6 +88,26 @@ const COPY = {
  "ob.welcome.facts": [
   "Open source. No computer, no account with us.",
   "Mã nguồn mở. Không cần máy tính, không cần tài khoản riêng.",
+  null
+ ],
+ "ob.demo.app": [
+  "Maps",
+  "Bản đồ",
+  null
+ ],
+ "ob.demo.search": [
+  "Search",
+  "Tìm kiếm",
+  null
+ ],
+ "ob.demo.typed": [
+  "café",
+  "cà phê",
+  null
+ ],
+ "ob.demo.filter": [
+  "Open now",
+  "Đang mở cửa",
   null
  ],
  "ob.welcome.start": [
@@ -740,6 +765,11 @@ const COPY = {
   "Bật lên, rồi chọn Cho phép",
   null
  ],
+ "a.access.drawn": [
+  "Use PhoneConnector",
+  "Dùng PhoneConnector",
+  null
+ ],
  "a.access.go": [
   "Open Accessibility",
   "Mở Trợ năng",
@@ -1345,6 +1375,11 @@ const COPY = {
   "Mở Trung tâm điều khiển",
   null
  ],
+ "did.controlCenter.android": [
+  "Opened Quick Settings",
+  "Mở Cài đặt nhanh",
+  null
+ ],
  "did.volumeUp": [
   "Volume up",
   "Tăng âm lượng",
@@ -1363,6 +1398,11 @@ const COPY = {
  "did.talk": [
   "Greeted ChatGPT Voice and left it in the background",
   "Chào ChatGPT Voice rồi để nó chạy nền",
+  null
+ ],
+ "did.talk.android": [
+  "Opened ChatGPT Voice and left it in the background",
+  "Mở ChatGPT Voice rồi để nó chạy nền",
   null
  ],
  "settings.title": [

@@ -500,6 +500,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `common.app` | PhoneConnector | PhoneConnector | Never translated, always one word |
 | `common.continue` | Continue | Tiếp tục |  |
 | `common.cancel` | Cancel | Huỷ |  |
+| `common.back` | Back | Quay lại | Spoken label of the back arrow (Android) |
 | `common.close` | Close | Đóng |  |
 | `common.done` | Done | Xong |  |
 | `common.later` | Later | Để sau |  |
@@ -519,6 +520,10 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `ob.welcome.title` | Your AI can use your phone. | AI của bạn dùng được điện thoại của bạn. |  |
 | `ob.welcome.body` | ChatGPT, Claude or Gemini reads the screen, then taps, types and opens apps for you. Ask by typing, or just say it. | ChatGPT, Claude hoặc Gemini đọc màn hình rồi bấm, gõ, mở app thay bạn. Bạn gõ chữ hoặc nói đều được. |  |
 | `ob.welcome.facts` | Open source. No computer, no account with us. | Mã nguồn mở. Không cần máy tính, không cần tài khoản riêng. |  |
+| `ob.demo.app` | Maps | Bản đồ | ob.demo.*: the drawn calls, put into did.open, did.tapOn, did.type |
+| `ob.demo.search` | Search | Tìm kiếm |  |
+| `ob.demo.typed` | café | cà phê |  |
+| `ob.demo.filter` | Open now | Đang mở cửa |  |
 | `ob.welcome.start` | Set it up | Bắt đầu cài đặt |  |
 
 ### Onboarding · What it does (both)
@@ -700,6 +705,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `a.access.s2` | Choose PhoneConnector | Chọn PhoneConnector | On some phones under “Installed apps” or “Downloaded apps” |
 | `a.access.s2.body` | On some phones it’s under Installed apps. | Một số máy để trong mục Ứng dụng đã cài. |  |
 | `a.access.s3` | Turn it on, then choose Allow | Bật lên, rồi chọn Cho phép |  |
+| `a.access.drawn` | Use PhoneConnector | Dùng PhoneConnector | The drawn switch in step 3 |
 | `a.access.go` | Open Accessibility | Mở Trợ năng |  |
 | `a.access.on` | Accessibility is on | Trợ năng đã bật |  |
 | `a.restricted.title` | Android says “Restricted setting”? | Android báo “Cài đặt bị hạn chế”? |  |
@@ -850,11 +856,13 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `did.home` | Went to the Home Screen | Về màn hình chính |  |
 | `did.recents` | Opened the app switcher | Xem các app đang mở |  |
 | `did.notifications` | Opened notifications | Mở thông báo |  |
-| `did.controlCenter` | Opened Control Center | Mở Trung tâm điều khiển | Android: Opened Quick Settings / Mở Cài đặt nhanh |
+| `did.controlCenter` | Opened Control Center | Mở Trung tâm điều khiển |  |
+| `did.controlCenter.android` | Opened Quick Settings | Mở Cài đặt nhanh |  |
 | `did.volumeUp` | Volume up | Tăng âm lượng |  |
 | `did.volumeDown` | Volume down | Giảm âm lượng |  |
 | `did.lock` | Locked the phone | Khoá màn hình |  |
 | `did.talk` | Greeted ChatGPT Voice and left it in the background | Chào ChatGPT Voice rồi để nó chạy nền |  |
+| `did.talk.android` | Opened ChatGPT Voice and left it in the background | Mở ChatGPT Voice rồi để nó chạy nền | Android opens Voice, waits until it listens and goes Home. It sends no greeting |
 
 ### Settings
 
