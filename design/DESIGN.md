@@ -980,6 +980,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `settings.changeAddress` | Change address | Đổi địa chỉ |  |
 | `settings.changeAddress.ask` | Change the address? | Đổi địa chỉ? |  |
 | `settings.changeAddress.body` | The old address stops working at once. You’ll need to add the new one to each AI you use. | Địa chỉ cũ ngừng dùng được ngay. Bạn cần thêm địa chỉ mới vào từng AI đang dùng. |  |
+| `settings.signIns` | AIs that signed in | AI đã đăng nhập | iOS. Row in Settings, to the page with the address without a key and the list |
 | `settings.pairAgain` | Pair again | Ghép đôi lại | iOS |
 | `settings.setup` | Setup guide | Xem lại hướng dẫn cài đặt |  |
 | `settings.general` | General | Chung |  |
@@ -1000,6 +1001,27 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `settings.privacy.history` | History and screenshots stay on this phone. | Lịch sử và ảnh màn hình chỉ nằm trên máy này. |  |
 | `settings.privacy.relay` | The relay keeps hashed keys, to check that an address is yours, and whether the phone is switched off. | Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn, và máy đang bật hay tắt. |  |
 | `settings.version` | Version | Phiên bản |  |
+
+### Signing in (iOS, a trial)
+
+| Key | English | Vietnamese | Note |
+| --- | --- | --- | --- |
+| `signin.ask.title` | {ai} wants to use this iPhone | {ai} muốn dùng iPhone này | signin.*: iOS, a trial (docs/protocol.md, Signing in). Not drawn yet. Over everything, when an AI asks to sign in |
+| `signin.ask.body` | Tap the number that its sign-in page shows. | Bấm số đang hiện trên trang đăng nhập của nó. | Three numbers follow, one of them the page’s |
+| `signin.ask.sure` | The access goes to {host}. | Quyền truy cập thuộc về {host}. | The relay knows the name for that host: Claude, ChatGPT, Gemini |
+| `signin.ask.unsure` | The access goes to {host}. It calls itself {ai}; nobody has checked that. | Quyền truy cập thuộc về {host}. Tên {ai} là tự xưng, chưa ai kiểm tra. |  |
+| `signin.ask.local` | The access goes to a program on a computer. It calls itself {ai}; nobody has checked that. | Quyền truy cập thuộc về một chương trình trên máy tính. Tên {ai} là tự xưng, chưa ai kiểm tra. | Claude Code, Codex and the like |
+| `signin.ask.notYou` | Not adding an AI right now? Tap Don’t Allow. | Bạn không đang thêm AI nào? Bấm Không cho phép. |  |
+| `signin.ask.deny` | Don’t Allow | Không cho phép |  |
+| `signin.address.title` | Address with sign-in | Địa chỉ có đăng nhập |  |
+| `signin.address.body` | A trial. This address is no secret: an AI that gets it has to ask you here first. | Bản thử. Địa chỉ này không cần giữ kín: AI nhận được nó phải hỏi bạn ở đây trước. | Under the address, in place of home.address.warn |
+| `signin.list.title` | Signed in | Đã đăng nhập |  |
+| `signin.list.none` | No AI has signed in yet. | Chưa có AI nào đăng nhập. |  |
+| `signin.list.since` | {host} · since {date} | {host} · từ {date} | Second line of a row: claude.ai · since 30 Dec 2026 |
+| `signin.list.local` | A program on a computer | Một chương trình trên máy tính | In place of the host |
+| `signin.remove` | Remove access | Gỡ quyền truy cập | A tap on a row asks first |
+| `signin.remove.ask` | Remove {ai}’s access? | Gỡ quyền truy cập của {ai}? |  |
+| `signin.remove.body` | It has to sign in again before it can use this iPhone. | Nó phải đăng nhập lại mới dùng được iPhone này. |  |
 
 ### Talk to AI
 

@@ -346,6 +346,7 @@
   {"key": "settings.changeAddress", "en": "Change address", "vi": "Đổi địa chỉ"},
   {"key": "settings.changeAddress.ask", "en": "Change the address?", "vi": "Đổi địa chỉ?"},
   {"key": "settings.changeAddress.body", "en": "The old address stops working at once. You’ll need to add the new one to each AI you use.", "vi": "Địa chỉ cũ ngừng dùng được ngay. Bạn cần thêm địa chỉ mới vào từng AI đang dùng."},
+  {"key": "settings.signIns", "en": "AIs that signed in", "vi": "AI đã đăng nhập", "note": "iOS. Row in Settings, to the page with the address without a key and the list"},
   {"key": "settings.pairAgain", "en": "Pair again", "vi": "Ghép đôi lại", "note": "iOS"},
   {"key": "settings.setup", "en": "Setup guide", "vi": "Xem lại hướng dẫn cài đặt"},
   {"key": "settings.general", "en": "General", "vi": "Chung"},
@@ -366,6 +367,24 @@
   {"key": "settings.privacy.history", "en": "History and screenshots stay on this phone.", "vi": "Lịch sử và ảnh màn hình chỉ nằm trên máy này."},
   {"key": "settings.privacy.relay", "en": "The relay keeps hashed keys, to check that an address is yours, and whether the phone is switched off.", "vi": "Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn, và máy đang bật hay tắt."},
   {"key": "settings.version", "en": "Version", "vi": "Phiên bản"}
+]},
+{"id":"signin","title":"Signing in (iOS, a trial)","rows":[
+  {"key": "signin.ask.title", "en": "{ai} wants to use this iPhone", "vi": "{ai} muốn dùng iPhone này", "note": "signin.*: iOS, a trial (docs/protocol.md, Signing in). Not drawn yet. Over everything, when an AI asks to sign in"},
+  {"key": "signin.ask.body", "en": "Tap the number that its sign-in page shows.", "vi": "Bấm số đang hiện trên trang đăng nhập của nó.", "note": "Three numbers follow, one of them the page’s"},
+  {"key": "signin.ask.sure", "en": "The access goes to {host}.", "vi": "Quyền truy cập thuộc về {host}.", "note": "The relay knows the name for that host: Claude, ChatGPT, Gemini"},
+  {"key": "signin.ask.unsure", "en": "The access goes to {host}. It calls itself {ai}; nobody has checked that.", "vi": "Quyền truy cập thuộc về {host}. Tên {ai} là tự xưng, chưa ai kiểm tra."},
+  {"key": "signin.ask.local", "en": "The access goes to a program on a computer. It calls itself {ai}; nobody has checked that.", "vi": "Quyền truy cập thuộc về một chương trình trên máy tính. Tên {ai} là tự xưng, chưa ai kiểm tra.", "note": "Claude Code, Codex and the like"},
+  {"key": "signin.ask.notYou", "en": "Not adding an AI right now? Tap Don’t Allow.", "vi": "Bạn không đang thêm AI nào? Bấm Không cho phép."},
+  {"key": "signin.ask.deny", "en": "Don’t Allow", "vi": "Không cho phép"},
+  {"key": "signin.address.title", "en": "Address with sign-in", "vi": "Địa chỉ có đăng nhập"},
+  {"key": "signin.address.body", "en": "A trial. This address is no secret: an AI that gets it has to ask you here first.", "vi": "Bản thử. Địa chỉ này không cần giữ kín: AI nhận được nó phải hỏi bạn ở đây trước.", "note": "Under the address, in place of home.address.warn"},
+  {"key": "signin.list.title", "en": "Signed in", "vi": "Đã đăng nhập"},
+  {"key": "signin.list.none", "en": "No AI has signed in yet.", "vi": "Chưa có AI nào đăng nhập."},
+  {"key": "signin.list.since", "en": "{host} · since {date}", "vi": "{host} · từ {date}", "note": "Second line of a row: claude.ai · since 30 Dec 2026"},
+  {"key": "signin.list.local", "en": "A program on a computer", "vi": "Một chương trình trên máy tính", "note": "In place of the host"},
+  {"key": "signin.remove", "en": "Remove access", "vi": "Gỡ quyền truy cập", "note": "A tap on a row asks first"},
+  {"key": "signin.remove.ask", "en": "Remove {ai}’s access?", "vi": "Gỡ quyền truy cập của {ai}?"},
+  {"key": "signin.remove.body", "en": "It has to sign in again before it can use this iPhone.", "vi": "Nó phải đăng nhập lại mới dùng được iPhone này."}
 ]},
 {"id":"talk","title":"Talk to AI","rows":[
   {"key": "talk.title", "en": "Talk to AI", "vi": "Nói chuyện với AI", "note": "App Intent title. Never write “iPhone” in the description: Apple refuses it"},

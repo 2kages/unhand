@@ -1560,6 +1560,11 @@ const COPY = {
   "Địa chỉ cũ ngừng dùng được ngay. Bạn cần thêm địa chỉ mới vào từng AI đang dùng.",
   null
  ],
+ "settings.signIns": [
+  "AIs that signed in",
+  "AI đã đăng nhập",
+  null
+ ],
  "settings.pairAgain": [
   "Pair again",
   "Ghép đôi lại",
@@ -1658,6 +1663,86 @@ const COPY = {
  "settings.version": [
   "Version",
   "Phiên bản",
+  null
+ ],
+ "signin.ask.title": [
+  "{ai} wants to use this iPhone",
+  "{ai} muốn dùng iPhone này",
+  null
+ ],
+ "signin.ask.body": [
+  "Tap the number that its sign-in page shows.",
+  "Bấm số đang hiện trên trang đăng nhập của nó.",
+  null
+ ],
+ "signin.ask.sure": [
+  "The access goes to {host}.",
+  "Quyền truy cập thuộc về {host}.",
+  null
+ ],
+ "signin.ask.unsure": [
+  "The access goes to {host}. It calls itself {ai}; nobody has checked that.",
+  "Quyền truy cập thuộc về {host}. Tên {ai} là tự xưng, chưa ai kiểm tra.",
+  null
+ ],
+ "signin.ask.local": [
+  "The access goes to a program on a computer. It calls itself {ai}; nobody has checked that.",
+  "Quyền truy cập thuộc về một chương trình trên máy tính. Tên {ai} là tự xưng, chưa ai kiểm tra.",
+  null
+ ],
+ "signin.ask.notYou": [
+  "Not adding an AI right now? Tap Don’t Allow.",
+  "Bạn không đang thêm AI nào? Bấm Không cho phép.",
+  null
+ ],
+ "signin.ask.deny": [
+  "Don’t Allow",
+  "Không cho phép",
+  null
+ ],
+ "signin.address.title": [
+  "Address with sign-in",
+  "Địa chỉ có đăng nhập",
+  null
+ ],
+ "signin.address.body": [
+  "A trial. This address is no secret: an AI that gets it has to ask you here first.",
+  "Bản thử. Địa chỉ này không cần giữ kín: AI nhận được nó phải hỏi bạn ở đây trước.",
+  null
+ ],
+ "signin.list.title": [
+  "Signed in",
+  "Đã đăng nhập",
+  null
+ ],
+ "signin.list.none": [
+  "No AI has signed in yet.",
+  "Chưa có AI nào đăng nhập.",
+  null
+ ],
+ "signin.list.since": [
+  "{host} · since {date}",
+  "{host} · từ {date}",
+  null
+ ],
+ "signin.list.local": [
+  "A program on a computer",
+  "Một chương trình trên máy tính",
+  null
+ ],
+ "signin.remove": [
+  "Remove access",
+  "Gỡ quyền truy cập",
+  null
+ ],
+ "signin.remove.ask": [
+  "Remove {ai}’s access?",
+  "Gỡ quyền truy cập của {ai}?",
+  null
+ ],
+ "signin.remove.body": [
+  "It has to sign in again before it can use this iPhone.",
+  "Nó phải đăng nhập lại mới dùng được iPhone này.",
   null
  ],
  "talk.title": [
