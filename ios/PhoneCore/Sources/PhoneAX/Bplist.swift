@@ -224,11 +224,24 @@ struct Bplist {
         self.table = table
     }
 
-    func value(_ object: Int) throws -> Value {
+    /// Where an object begins.
+    private func place(_ object: Int) throws -> Int {
         guard object >= 0, object < count else { throw AxError.archive("a reference to nothing") }
         let offset = try number(table + object * offsetSize, offsetSize)
         guard offset < UInt64(end - bytes.startIndex) else { throw AxError.archive("an object outside the file") }
-        var at = bytes.startIndex + Int(offset)
+        return bytes.startIndex + Int(offset)
+    }
+
+    /// A key. What it is comes first: a dictionary that is its own key would be read without end.
+    private func key(_ object: Int) throws -> String {
+        guard [0x5, 0x6].contains(bytes[try place(object)] >> 4), case .string(let key) = try value(object) else {
+            throw AxError.archive("a key that is no string")
+        }
+        return key
+    }
+
+    func value(_ object: Int) throws -> Value {
+        var at = try place(object)
         let type = bytes[at]
         let low = Int(type & 0x0f)
         at += 1
@@ -254,10 +267,7 @@ struct Bplist {
         case (0xd, _):
             let both = try references(try span(&at, low, 2 * refSize))
             let half = both.count / 2
-            return .dict(try (0..<half).map { place in
-                guard case .string(let key) = try value(both[place]) else { throw AxError.archive("a key that is no string") }
-                return (key, both[half + place])
-            })
+            return .dict(try (0..<half).map { (try key(both[$0]), both[half + $0]) })
         default: throw AxError.archive("an object of unknown type \(type)")
         }
     }
