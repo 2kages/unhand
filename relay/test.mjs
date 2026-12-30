@@ -7,13 +7,13 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 
 const BASE = process.argv[2] ?? "http://localhost:8787";
 // Always the same made-up phones, so that tests leave only these behind. The first is an iPhone with an app that doesn't say so.
-const id = "testphone00000000000", droid = "testphone00000000001", secret = "s".repeat(40);
+const id = "testphone00000000000", droid = "testphone00000000001", fresh = "testphone00000000002", secret = "s".repeat(40);
 const key = (c) => c.repeat(32);
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function phone({ of = id, platform, addressKey, as = secret, answer }) {
-  const headers = { Authorization: `Bearer ${as}`, "X-Address-Key": sha(addressKey), ...(platform && { "X-Platform": platform }) };
+async function phone({ of = id, platform, hello, addressKey, as = secret, answer }) {
+  const headers = { Authorization: `Bearer ${as}`, "X-Address-Key": sha(addressKey), ...(platform && { "X-Platform": platform }), ...(hello && { "X-Hello": hello }) };
   const socket = new WebSocket(`${BASE.replace("http", "ws")}/phone/${of}`, { headers });
   const seen = [];
   socket.addEventListener("message", ({ data }) => {
@@ -59,6 +59,34 @@ assert.deepEqual(await shape(android), await shape(client));
 await assert.rejects(phone({ of: droid, platform: "windows", addressKey: key("a") }));
 step("the same tools for an iPhone (also one that doesn't say so) and an Android phone, each in its own words");
 const unanswered = android.callTool({ name: "phone_read", arguments: {} }); // the answer comes at the end
+
+const setup = await phone({ of: fresh, hello: "1", addressKey: key("a"), answer: (c, send) => c.id && echo(c, send) });
+const newcomer = await ai(key("a"), fresh, "claude-code");
+await wait(300);
+assert.deepEqual(setup.seen, ['{"hello":{"client":"Claude"}}']);
+assert.equal((await newcomer.callTool({ name: "phone_read", arguments: {} })).isError, false);
+assert.equal(setup.seen.length, 2);
+step("a phone that asked for it hears once that an AI connected, and which");
+
+const greet = (addressKey) => status(`/mcp/${fresh}${addressKey}`, { ...post, body: '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"x","version":"1"}}}' });
+assert.equal(await greet(key("z")), 404);
+await status(`/mcp/${fresh}${key("a")}`, post);
+await wait(300);
+assert.equal(setup.seen.length, 2);
+step("a wrong key stays 404 and tells nobody; neither does listing the tools");
+
+const older = await phone({ of: fresh, addressKey: key("a") });
+assert.equal(await greet(key("a")), 200);
+older.socket.close();
+await wait(300);
+const alone = Date.now();
+assert.equal(await greet(key("a")), 200);
+assert.ok(Date.now() - alone < 2000);
+const again = await phone({ of: fresh, hello: "1", addressKey: key("a") });
+await wait(300);
+assert.deepEqual([older.seen, again.seen, setup.seen.length], [[], [], 2]);
+again.socket.close();
+step("no hello for a phone that didn't ask; without a phone it is dropped, and the AI is answered at once");
 
 assert.deepEqual((await client.callTool({ name: "phone_touch", arguments: { action: "tap", el: 3 } })).content, [{ type: "text", text: 'phone_touch {"action":"tap","el":3} true' }]);
 const shot = await client.callTool({ name: "phone_screenshot", arguments: {} });

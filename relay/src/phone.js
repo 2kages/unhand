@@ -30,7 +30,8 @@ export class Phone extends DurableObject {
   }
 
   /** The phone calls in. `Authorization`: its own secret, fixed by its first call. `X-Address-Key`: the SHA-256 of the
-   *  key in its address; a new one ends the old address at once. `X-Platform`: a key of DEVICES; the first iPhone builds don't send it. */
+   *  key in its address; a new one ends the old address at once. `X-Platform`: a key of DEVICES; the first iPhone builds don't send it.
+   *  `X-Hello: 1`: this app understands `hello`; the connection is marked, so nothing has to be stored. */
   async fetch(request) {
     const secret = /^Bearer ([a-z0-9]{32,})$/.exec(request.headers.get("Authorization") ?? "")?.[1];
     const key = /^[0-9a-f]{64}$/.exec(request.headers.get("X-Address-Key") ?? "")?.[0];
@@ -43,14 +44,20 @@ export class Phone extends DurableObject {
     await this.ctx.storage.delete("off");
     for (const old of this.ctx.getWebSockets()) old.close(4000, "replaced");
     const [client, server] = Object.values(new WebSocketPair());
-    this.ctx.acceptWebSocket(server);
+    this.ctx.acceptWebSocket(server, request.headers.get("X-Hello") === "1" ? ["hello"] : []);
     // Lost on the way with the connection before this one. The phone never runs the same id twice.
     for (const command of this.waiting.values()) command.send(server);
     return new Response(null, { status: 101, webSocket: client });
   }
 
-  socket() {
-    return this.ctx.getWebSockets().find((s) => s.readyState === WebSocket.OPEN);
+  /** `tag`: only if it is marked so. */
+  socket(tag) {
+    return this.ctx.getWebSockets(tag).find((s) => s.readyState === WebSocket.OPEN);
+  }
+
+  /** An AI connects to the address. The phone is told if it is there and asked for it; if not, nobody is. */
+  hello(client) {
+    this.socket("hello")?.send(JSON.stringify({ hello: { client } }));
   }
 
   /** One of ERRORS, in words for this kind of phone. */

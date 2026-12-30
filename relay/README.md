@@ -45,6 +45,24 @@ routes = [{ pattern = "phone.example.com", custom_domain = true }]
 Don't rename the Worker or the class `Phone` once phones use it: what is stored about them hangs on both names, and every
 phone's address would stop working until its app calls in again.
 
+## Protocol note: `hello`
+
+A phone that sends the header `X-Hello: 1` with its WebSocket call is told when an AI connects to its address, that is, when an MCP
+client sends `initialize`:
+
+```json
+{ "hello": { "client": "Claude" } }
+```
+
+- `client` is `ChatGPT`, `Claude`, `Gemini`, `Codex`, `Antigravity`, or the name the client gives itself, up to 40 characters. It is
+  only what the client says.
+- There is no `id` and no `tool`, and nothing to answer. Without the header the phone never gets this message.
+- It can come many times: clients say hello again whenever they reconnect.
+- It is not stored and not repeated. If the phone is not connected at that moment, it never hears of it.
+
+An app must not depend on it: a relay that somebody runs may be older and never send it, and it can get lost. So keep a button such as
+"I've added it" next to it.
+
 ## Work on it
 
 ```sh

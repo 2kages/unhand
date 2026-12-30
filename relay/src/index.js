@@ -8,9 +8,10 @@ export { Phone } from "./phone.js";
 const ADDRESS = /^\/mcp\/([a-z0-9]{20})([a-z0-9]{32})$/;
 const PHONE = /^\/phone\/([a-z0-9]{20})$/;
 const NAMES = [[/codex/i, "Codex"], [/antigravity/i, "Antigravity"], [/openai|chatgpt/i, "ChatGPT"], [/claude|anthropic/i, "Claude"], [/gemini|google/i, "Gemini"]];
+const known = (client) => NAMES.find(([test]) => test.test(client))?.[1] ?? client.slice(0, 40);
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     const phone = (id) => env.PHONE.get(env.PHONE.idFromName(id));
     const own = PHONE.exec(pathname);
@@ -26,7 +27,12 @@ export default {
     await server.connect(transport);
     const answer = await transport.handleRequest(request);
     // The client sends this back with every call. Nothing is kept here, so the client's name goes into it.
-    if (hello) answer.headers.set("Mcp-Session-Id", `${String(hello.params?.clientInfo?.name ?? "AI").replace(/[^\w. -]/g, "").replaceAll(" ", "_").slice(0, 40)}~${crypto.randomUUID()}`);
+    if (hello && answer.ok) {
+      const name = String(hello.params?.clientInfo?.name ?? "AI").replace(/[^\w. -]/g, "").slice(0, 40);
+      answer.headers.set("Mcp-Session-Id", `${name.replaceAll(" ", "_")}~${crypto.randomUUID()}`);
+      // After the answer: the client neither waits for this nor hears if it fails.
+      ctx.waitUntil(phone(address[1]).hello(known(name)).catch(() => {}));
+    }
     return answer;
   },
 };
@@ -38,7 +44,7 @@ function caller(headers, meta) {
   const [client] = (connection ?? headers.get("User-Agent") ?? "AI").split(/[~/]/);
   const conversation = meta?.["openai/session"];
   return {
-    client: conversation ? "ChatGPT" : (NAMES.find(([test]) => test.test(client))?.[1] ?? client.slice(0, 40)),
+    client: conversation ? "ChatGPT" : known(client),
     session: String(conversation ?? connection ?? client),
     lasting: !!conversation,
   };
