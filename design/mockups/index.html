@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>PhoneConnector mockups</title>
+<link rel="icon" href="../brand/icon.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  body { background: var(--raised); color: var(--ink); font: var(--type-body); }
+  header, main { padding: 0 40px; }
+  header { padding-top: 40px; display: grid; gap: 14px; max-width: 900px; }
+  header .wm { height: 34px; width: auto; justify-self: start; }
+  header p { color: var(--ink2); max-width: 66ch; }
+  a { color: inherit; }
+  .tools { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 40px; margin-top: 14px; background: color-mix(in srgb, var(--raised) 92%, transparent); backdrop-filter: blur(12px); }
+  #controls { display: flex; flex-wrap: wrap; gap: 10px; }
+  .choice { display: flex; background: var(--surface); border-radius: 18px; padding: 3px; }
+  .choice button { padding: 0 14px; height: 32px; border-radius: 16px; font: 500 14px/32px var(--sans); cursor: pointer; }
+  .choice [aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 500 14px/20px var(--sans); }
+  nav a { text-decoration: none; color: var(--ink2); }
+  h2 { font: var(--type-title); letter-spacing: var(--track-title); padding: 36px 0 18px; scroll-margin-top: 60px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 28px 24px; align-items: flex-start; }
+  figure { text-decoration: none; }
+  figcaption { font: 500 13px/18px var(--sans); color: var(--ink2); padding: 0 4px 8px; }
+  figure a { display: block; text-decoration: none; zoom: .62; border-radius: 50px; overflow: hidden; border: 1px solid var(--hairline); box-shadow: 0 6px 30px #0000000d; }
+  figure a * { pointer-events: none; }
+  footer { padding: 60px 40px; color: var(--ink3); font: var(--type-detail); }
+</style>
+<header>
+  <img class="wm" alt="PhoneConnector">
+  <p>Every screen and state. Choose the system, the mode and the language, and click a screen to go through the flow from there. Start with <a href="screen.html#ob-welcome">the onboarding</a> or <a href="screen.html#home-ready">Home</a>. The spec is <a href="../DESIGN.md">DESIGN.md</a>.</p>
+  <p>The screens are drawn at full length, where a phone would scroll. Questions of the system are drawn only roughly, and iOS uses SF Symbols in place of these icons.</p>
+</header>
+<div class="tools"><div id="controls"></div><nav></nav></div>
+<main></main>
+<footer>Sample data is made up. Icons: Material Symbols, Apache 2.0. Typeface: Geist, SIL Open Font License.</footer>
+<script src="copy.js"></script><script src="icons.js"></script><script src="screens.js"></script><script src="viewer.js"></script>
+<script>
+  const slug = (name) => name.toLowerCase().replaceAll(" ", "-");
+  function show() {
+    document.querySelector("header .wm").src = WORDMARK[choice.mode];
+    document.querySelector("nav").innerHTML = SCREENS.map(([name]) => `<a href="#${slug(name)}">${name}</a>`).join("");
+    const main = document.querySelector("main");
+    main.replaceChildren(...SCREENS.flatMap(([name, list]) => {
+      const title = Object.assign(document.createElement("h2"), { textContent: name, id: slug(name) });
+      const grid = Object.assign(document.createElement("div"), { className: "grid" });
+      grid.append(...list.filter(([, , on]) => on.includes(os)).map(([id, caption]) => {
+        const figure = document.createElement("figure");
+        figure.innerHTML = `<figcaption>${caption}</figcaption><a href="screen.html#${id}" aria-label="${caption}"></a>`;
+        figure.lastChild.append(phone(id));
+        return figure;
+      }));
+      return [title, grid];
+    }));
+    for (const box of main.querySelectorAll(".phone")) box.classList.toggle("tall", box.offsetHeight > 960);
+  }
+  controls(document.querySelector("#controls"), show);
+  show();
+</script>
+</html>

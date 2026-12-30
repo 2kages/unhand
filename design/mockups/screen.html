@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>PhoneConnector mockup</title>
+<link rel="icon" href="../brand/icon.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  body { background: var(--raised); color: var(--ink); display: grid; justify-items: center; gap: 16px; padding: 20px; }
+  .tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; font: 500 14px/20px var(--sans); }
+  .tools a { color: var(--ink2); padding: 6px; }
+  #controls { display: flex; gap: 10px; flex-wrap: wrap; }
+  .choice { display: flex; background: var(--surface); border-radius: 18px; padding: 3px; }
+  .choice button { padding: 0 14px; height: 32px; border-radius: 16px; font: 500 14px/32px var(--sans); cursor: pointer; }
+  .choice [aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+  #device { border-radius: 54px; overflow: hidden auto; height: 874px; scrollbar-width: none; box-shadow: 0 0 0 8px #000, 0 20px 60px #0003; }
+  #device.android { height: 915px; border-radius: 40px; }
+  @media (max-width: 500px) {
+    body { padding: 0; } .tools { display: none; }
+    #device, #device.android { border-radius: 0; box-shadow: none; height: 100dvh; width: 100vw; }
+    .phone, .phone.android { width: 100%; min-height: 100dvh; }
+  }
+</style>
+<div class="tools"><a href="index.html">All screens</a><a id="before">Previous</a><span id="name"></span><a id="next">Next</a><div id="controls"></div></div>
+<div id="device"></div>
+<script src="copy.js"></script><script src="icons.js"></script><script src="screens.js"></script><script src="viewer.js"></script>
+<script>
+  const device = document.querySelector("#device");
+  function show() {
+    const all = SCREENS.flatMap(([, list]) => list).filter(([, , on]) => on.includes(os)).map(([id]) => id);
+    let id = location.hash.slice(1);
+    if (!all.includes(id)) id = "home-ready";
+    device.className = os;
+    device.replaceChildren(phone(id));
+    device.scrollTop = 0;
+    document.querySelector("#name").textContent = screen(id)[1];
+    const i = all.indexOf(id);
+    before.href = `#${all[Math.max(i - 1, 0)]}`;
+    next.href = `#${all[Math.min(i + 1, all.length - 1)]}`;
+  }
+  device.onclick = (event) => {
+    const go = event.target.closest("[data-go]")?.dataset.go;
+    if (go) location.hash = go;
+  };
+  addEventListener("hashchange", show);
+  controls(document.querySelector("#controls"), show);
+  show();
+</script>
+</html>

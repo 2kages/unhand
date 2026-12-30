@@ -184,7 +184,8 @@
   {"key": "a.service.about", "en": "Lets the AI you connect see your screen and use this phone for you. Turn it off here or in the app to stop at once.", "vi": "Cho phép AI của bạn xem màn hình và thao tác thay bạn. Tắt công tắc trong app để dừng ngay.", "note": "android:description of the service"}
 ]},
 {"id":"home","title":"Home","rows":[
-  {"key": "home.live", "en": "Your AI can use this phone", "vi": "AI dùng được máy này", "note": "Both switches on, all ready"},
+  {"key": "home.live.ios", "en": "Your AI can use this iPhone", "vi": "AI dùng được iPhone này", "note": "Both switches on, all ready"},
+  {"key": "home.live.android", "en": "Your AI can use this phone", "vi": "AI dùng được máy này", "note": "Both switches on, all ready"},
   {"key": "home.live.ai", "en": "{ai} is using this phone", "vi": "{ai} đang dùng máy này", "note": "Android, while a command runs"},
   {"key": "home.paused", "en": "Control is off", "vi": "Đang tắt điều khiển"},
   {"key": "home.closed", "en": "AIs can’t call in", "vi": "AI chưa gọi vào được", "note": "MCP off, control ready"},
@@ -234,12 +235,12 @@
   {"key": "control.battery", "en": "Android may stop it in the background", "vi": "Android có thể tự tắt app khi chạy nền", "note": "Android, note under Ready. Button: Allow background use"}
 ]},
 {"id":"state.mcp","title":"States of “MCP on”","rows":[
-  {"key": "mcp.off", "en": "Off", "vi": "Đang tắt"},
+  {"key": "mcp.off", "en": "Closed", "vi": "Đang tắt"},
   {"key": "mcp.off.body", "en": "AIs can’t call in. ChatGPT keeps its link to this address, so it works again as soon as you turn this on, on mobile data too.", "vi": "AI không gọi vào được. ChatGPT vẫn giữ kết nối với địa chỉ này, bật lại là dùng được ngay, kể cả khi đang dùng 4G."},
   {"key": "mcp.waitControl", "en": "Waiting for Allow control above", "vi": "Đang chờ phần điều khiển ở trên"},
   {"key": "mcp.waitNetwork", "en": "Waiting for a network", "vi": "Đang chờ có mạng"},
   {"key": "mcp.connecting", "en": "Connecting to the relay", "vi": "Đang nối máy chủ trung gian", "note": "A reason from the core goes in the detail line"},
-  {"key": "mcp.on", "en": "On", "vi": "Đang bật"},
+  {"key": "mcp.on", "en": "Open", "vi": "Đang bật", "note": "Not “On”: next to “MCP on” that reads wrong when it is off"},
   {"key": "mcp.on.body", "en": "Any AI with this address can call in, also while you use other apps.", "vi": "AI có địa chỉ này gọi vào được, kể cả khi bạn đang ở app khác."}
 ]},
 {"id":"why","title":"Why it doesn’t work (Words.explain)","rows":[
@@ -315,6 +316,7 @@
   {"key": "settings.changeAddress.body", "en": "The old address stops working at once. You’ll need to add the new one to each AI you use.", "vi": "Địa chỉ cũ ngừng dùng được ngay. Bạn cần thêm địa chỉ mới vào từng AI đang dùng."},
   {"key": "settings.pairAgain", "en": "Pair again", "vi": "Ghép đôi lại", "note": "iOS"},
   {"key": "settings.setup", "en": "Setup guide", "vi": "Xem lại hướng dẫn cài đặt"},
+  {"key": "settings.general", "en": "General", "vi": "Chung"},
   {"key": "settings.voice", "en": "Voice", "vi": "Giọng nói"},
   {"key": "settings.language", "en": "Language", "vi": "Ngôn ngữ"},
   {"key": "settings.language.value", "en": "English", "vi": "Tiếng Việt"},
@@ -330,7 +332,7 @@
   {"key": "settings.privacy", "en": "Where your data goes", "vi": "Dữ liệu của bạn đi đâu"},
   {"key": "settings.privacy.screen", "en": "What’s on the screen goes to the AI that asked for it, through the relay {host}. The relay passes it on and stores none of it.", "vi": "Nội dung màn hình đi tới AI đã gọi, qua máy chủ {host}. Máy chủ này chỉ chuyển tiếp, không lưu lại."},
   {"key": "settings.privacy.history", "en": "History and screenshots stay on this phone.", "vi": "Lịch sử và ảnh màn hình chỉ nằm trên máy này."},
-  {"key": "settings.privacy.relay", "en": "The relay keeps only scrambled keys (hashes), to check that an address is yours.", "vi": "Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn."},
+  {"key": "settings.privacy.relay", "en": "The relay keeps hashed keys, to check that an address is yours, and whether the phone is switched off.", "vi": "Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn, và máy đang bật hay tắt."},
   {"key": "settings.version", "en": "Version", "vi": "Phiên bản"}
 ]},
 {"id":"talk","title":"Talk to AI","rows":[

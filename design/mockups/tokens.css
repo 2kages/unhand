@@ -51,6 +51,7 @@
   --fail-fill: #D8001B;
   --fail-soft: #FFEEEF;
   --on-fail: #FFFFFF;
+  --brand: #00B8A0;
   --scrim: #00000066;
 }
 @media (prefers-color-scheme: dark) {
@@ -74,6 +75,7 @@
     --fail-fill: #D8001B;
     --fail-soft: #330A11;
     --on-fail: #FFFFFF;
+    --brand: #00B8A0;
     --scrim: #000000A6;
   }
 }
@@ -97,5 +99,6 @@
   --fail-fill: #D8001B;
   --fail-soft: #330A11;
   --on-fail: #FFFFFF;
+  --brand: #00B8A0;
   --scrim: #000000A6;
 }

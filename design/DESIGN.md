@@ -64,6 +64,7 @@ Light and dark follow the system. There is no setting for it.
 | `failFill` | #D8001B | #D8001B | Android's Stop button on top of other apps |
 | `failSoft` | #FFEEEF | #330A11 | Background of a failure note |
 | `onFail` | #FFFFFF | #FFFFFF | On failFill |
+| `brand` | #00B8A0 | #00B8A0 | The dot in the mark and the icon. Nowhere else |
 | `scrim` | #00000066 | #000000A6 | Behind sheets and alerts that we draw |
 <!-- /colours -->
 
@@ -130,7 +131,7 @@ Geist for everything, Geist Mono for what a machine reads or writes: the address
 - Weights: 400, 500, 600. No italics, no all-caps, no letter-spaced labels.
 - Sentence case everywhere, also on buttons.
 - Vietnamese stacks accents (Ể, Ộ). Keep the line heights above. Never clip a line to its size.
-- The two languages are about as long as each other, but single strings differ by up to half. Buttons take the full width, rows wrap to two lines, and nothing is cut off except the address (in the middle).
+- The two languages are about equally long overall, but single labels can be much longer in one of them. Buttons take the full width, rows wrap to two lines, and nothing is cut off except the address (in the middle).
 - Digits that change or stand in columns: Geist Mono, or `monospacedDigit()` / `fontFeatureSettings = "tnum"`.
 
 Files: <https://github.com/vercel/geist-font> v1.10.0. Take the five static `.ttf` named in `tokens.json` (about 0.7 MB) and ship `OFL.txt` with them. Checked: both families contain every Vietnamese letter.
@@ -227,6 +228,19 @@ What a call did, in History:
 | anything else | `circle` | `circle` |
 
 The AIs appear by name only. Their logos are not ours to ship.
+
+### Brand files
+
+The mark is one line that bends into a P around the dot of a touch.
+
+| File | For |
+|---|---|
+| `brand/icon.svg`, `icon-1024.png` | App icon, square and without alpha: the system cuts the corners. One icon for light and dark |
+| `brand/android-foreground.svg`, `android-monochrome.svg` | Layers of 108 dp, inside the 66 dp that no launcher cuts. Background: flat `#0A0A0A` |
+| `brand/mark.svg` | The mark alone, in `currentColor` with the dot in `brand` |
+| `brand/wordmark-light.svg`, `wordmark-dark.svg` | For light and dark backgrounds. Letters are outlines, no font needed |
+
+Keep a space of one dot around the mark. Below 24 px use the mark without the word. Don't recolour, tilt or animate it.
 
 ## 8. Components
 
@@ -341,7 +355,7 @@ The sentence, first match wins:
 | `!isOpen` | `home.closed` |
 | `network == "none"` | `home.offline` |
 | `relay != "ready"` | `home.relay` |
-| otherwise | `home.live` |
+| otherwise | `home.live.ios` / `home.live.android` |
 
 **Allow control**, iOS (order as in `ControlSection.state`):
 
@@ -703,7 +717,8 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 
 | Key | English | Vietnamese | Note |
 | --- | --- | --- | --- |
-| `home.live` | Your AI can use this phone | AI dùng được máy này | Both switches on, all ready |
+| `home.live.ios` | Your AI can use this iPhone | AI dùng được iPhone này | Both switches on, all ready |
+| `home.live.android` | Your AI can use this phone | AI dùng được máy này | Both switches on, all ready |
 | `home.live.ai` | {ai} is using this phone | {ai} đang dùng máy này | Android, while a command runs |
 | `home.paused` | Control is off | Đang tắt điều khiển |  |
 | `home.closed` | AIs can’t call in | AI chưa gọi vào được | MCP off, control ready |
@@ -759,12 +774,12 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 
 | Key | English | Vietnamese | Note |
 | --- | --- | --- | --- |
-| `mcp.off` | Off | Đang tắt |  |
+| `mcp.off` | Closed | Đang tắt |  |
 | `mcp.off.body` | AIs can’t call in. ChatGPT keeps its link to this address, so it works again as soon as you turn this on, on mobile data too. | AI không gọi vào được. ChatGPT vẫn giữ kết nối với địa chỉ này, bật lại là dùng được ngay, kể cả khi đang dùng 4G. |  |
 | `mcp.waitControl` | Waiting for Allow control above | Đang chờ phần điều khiển ở trên |  |
 | `mcp.waitNetwork` | Waiting for a network | Đang chờ có mạng |  |
 | `mcp.connecting` | Connecting to the relay | Đang nối máy chủ trung gian | A reason from the core goes in the detail line |
-| `mcp.on` | On | Đang bật |  |
+| `mcp.on` | Open | Đang bật | Not “On”: next to “MCP on” that reads wrong when it is off |
 | `mcp.on.body` | Any AI with this address can call in, also while you use other apps. | AI có địa chỉ này gọi vào được, kể cả khi bạn đang ở app khác. |  |
 
 ### Why it doesn’t work (Words.explain)
@@ -852,6 +867,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `settings.changeAddress.body` | The old address stops working at once. You’ll need to add the new one to each AI you use. | Địa chỉ cũ ngừng dùng được ngay. Bạn cần thêm địa chỉ mới vào từng AI đang dùng. |  |
 | `settings.pairAgain` | Pair again | Ghép đôi lại | iOS |
 | `settings.setup` | Setup guide | Xem lại hướng dẫn cài đặt |  |
+| `settings.general` | General | Chung |  |
 | `settings.voice` | Voice | Giọng nói |  |
 | `settings.language` | Language | Ngôn ngữ |  |
 | `settings.language.value` | English | Tiếng Việt |  |
@@ -867,7 +883,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `settings.privacy` | Where your data goes | Dữ liệu của bạn đi đâu |  |
 | `settings.privacy.screen` | What’s on the screen goes to the AI that asked for it, through the relay {host}. The relay passes it on and stores none of it. | Nội dung màn hình đi tới AI đã gọi, qua máy chủ {host}. Máy chủ này chỉ chuyển tiếp, không lưu lại. |  |
 | `settings.privacy.history` | History and screenshots stay on this phone. | Lịch sử và ảnh màn hình chỉ nằm trên máy này. |  |
-| `settings.privacy.relay` | The relay keeps only scrambled keys (hashes), to check that an address is yours. | Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn. |  |
+| `settings.privacy.relay` | The relay keeps hashed keys, to check that an address is yours, and whether the phone is switched off. | Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn, và máy đang bật hay tắt. |  |
 | `settings.version` | Version | Phiên bản |  |
 
 ### Talk to AI

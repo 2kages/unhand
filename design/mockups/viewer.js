@@ -1,0 +1,32 @@
+// What index.html and screen.html have in common: which system, which language, light or dark.
+const ask = new URLSearchParams(location.search);
+const choice = { os: "ios", mode: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light", lang: "en" };
+for (const key of Object.keys(choice)) choice[key] = ask.get(key) ?? sessionStorage.getItem(key) ?? choice[key];
+
+const CHOICES = { os: [["ios", "iOS"], ["android", "Android"]], mode: [["light", "Light"], ["dark", "Dark"]], lang: [["en", "English"], ["vi", "Tiếng Việt"]] };
+
+function apply() {
+  os = choice.os;
+  lang = choice.lang === "vi" ? 1 : 0;
+  document.documentElement.dataset.mode = document.documentElement.dataset.theme = choice.mode;
+  document.documentElement.lang = choice.lang;
+  for (const key of Object.keys(choice)) sessionStorage.setItem(key, choice[key]);
+}
+function phone(id) {
+  const box = document.createElement("div");
+  box.className = `phone ${os}`;
+  box.dataset.theme = choice.mode;
+  box.innerHTML = draw(id);
+  return box;
+}
+function controls(place, changed) {
+  place.innerHTML = Object.entries(CHOICES).map(([key, all]) => `<span class="choice">${all.map(([value, name]) => `<button data-key="${key}" data-value="${value}" aria-pressed="${choice[key] === value}">${name}</button>`).join("")}</span>`).join("");
+  place.onclick = ({ target: { dataset } }) => {
+    if (!dataset.key) return;
+    choice[dataset.key] = dataset.value;
+    apply();
+    controls(place, changed);
+    changed();
+  };
+}
+apply();

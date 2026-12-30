@@ -640,7 +640,11 @@ const COPY = {
   "Lets the AI you connect see your screen and use this phone for you. Turn it off here or in the app to stop at once.",
   "Cho phép AI của bạn xem màn hình và thao tác thay bạn. Tắt công tắc trong app để dừng ngay."
  ],
- "home.live": [
+ "home.live.ios": [
+  "Your AI can use this iPhone",
+  "AI dùng được iPhone này"
+ ],
+ "home.live.android": [
   "Your AI can use this phone",
   "AI dùng được máy này"
  ],
@@ -825,7 +829,7 @@ const COPY = {
   "Android có thể tự tắt app khi chạy nền"
  ],
  "mcp.off": [
-  "Off",
+  "Closed",
   "Đang tắt"
  ],
  "mcp.off.body": [
@@ -845,7 +849,7 @@ const COPY = {
   "Đang nối máy chủ trung gian"
  ],
  "mcp.on": [
-  "On",
+  "Open",
   "Đang bật"
  ],
  "mcp.on.body": [
@@ -1116,6 +1120,10 @@ const COPY = {
   "Setup guide",
   "Xem lại hướng dẫn cài đặt"
  ],
+ "settings.general": [
+  "General",
+  "Chung"
+ ],
  "settings.voice": [
   "Voice",
   "Giọng nói"
@@ -1177,8 +1185,8 @@ const COPY = {
   "Lịch sử và ảnh màn hình chỉ nằm trên máy này."
  ],
  "settings.privacy.relay": [
-  "The relay keeps only scrambled keys (hashes), to check that an address is yours.",
-  "Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn."
+  "The relay keeps hashed keys, to check that an address is yours, and whether the phone is switched off.",
+  "Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn, và máy đang bật hay tắt."
  ],
  "settings.version": [
   "Version",
