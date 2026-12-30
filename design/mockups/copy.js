@@ -101,8 +101,8 @@ const COPY = {
   null
  ],
  "ob.welcome.body.ios": [
-  "It taps, types and opens apps for you. Setup has 5 steps and one restart.",
-  "AI bấm, gõ và mở app thay bạn. Cài đặt gồm 5 bước, máy khởi động lại một lần.",
+  "It sees the screen, taps, types and opens apps for you. Setup has 5 steps and one restart.",
+  "AI xem màn hình, bấm, gõ và mở app thay bạn. Thiết lập gồm 5 bước, máy khởi động lại một lần.",
   null
  ],
  "ob.welcome.body.android": [
@@ -140,9 +140,19 @@ const COPY = {
   "Bắt đầu cài đặt",
   null
  ],
+ "ob.welcome.start.ios": [
+  "Set it up",
+  "Bắt đầu thiết lập",
+  null
+ ],
  "ob.welcome.which": [
   "Which AIs work?",
   "Dùng được với AI nào?",
+  null
+ ],
+ "ob.welcome.which.ios": [
+  "Will my AI work?",
+  "AI của tôi có dùng được không?",
   null
  ],
  "ob.old.title": [
@@ -158,6 +168,16 @@ const COPY = {
  "which.title": [
   "Works with",
   "Dùng được với",
+  null
+ ],
+ "which.chatgpt": [
+  "Not sure about ChatGPT? Open its Plugins page and tap Add. “Add custom MCP server” has to be there.",
+  "Chưa chắc về ChatGPT? Mở trang Plugins của nó, bấm Add. Phải có dòng “Add custom MCP server”.",
+  null
+ ],
+ "which.check": [
+  "Check my ChatGPT",
+  "Kiểm tra ChatGPT của tôi",
   null
  ],
  "ob.dev.title": [
@@ -188,6 +208,11 @@ const COPY = {
  "ob.dev.already": [
   "It’s already on",
   "Đang bật sẵn rồi",
+  null
+ ],
+ "ob.dev.already.ios": [
+  "It’s already on",
+  "Đã bật sẵn rồi",
   null
  ],
  "ob.at.settings": [
@@ -255,6 +280,36 @@ const COPY = {
   "Bật",
   null
  ],
+ "ob.wifi.title": [
+  "Connect to Wi-Fi first",
+  "Nối Wi-Fi trước đã",
+  null
+ ],
+ "ob.wifi.body": [
+  "Setup goes on by itself once Wi-Fi is there.",
+  "Có Wi-Fi là app tự làm tiếp.",
+  null
+ ],
+ "ob.wifi.wait": [
+  "Waiting for Wi-Fi",
+  "Đang chờ Wi-Fi",
+  null
+ ],
+ "shot.search.ios": [
+  "Tap Search, then paste “{page}”",
+  "Bấm Tìm kiếm, dán “{page}”",
+  null
+ ],
+ "shot.pair.row.ios": [
+  "Tap the Unhand row, enter your passcode",
+  "Bấm dòng có chữ Unhand, nhập mật mã",
+  null
+ ],
+ "shot.back": [
+  "Open Unhand again",
+  "Mở lại Unhand",
+  null
+ ],
  "ob.pair.title": [
   "Pair with Unhand",
   "Ghép đôi với Unhand",
@@ -320,6 +375,11 @@ const COPY = {
   "Mở lại Unhand",
   null
  ],
+ "ob.pair.where": [
+  "The row is at the bottom of {page}.",
+  "Dòng đó nằm ở cuối trang {page}.",
+  null
+ ],
  "ob.vpn.title": [
   "Allow the VPN",
   "Cho phép VPN",
@@ -378,6 +438,11 @@ const COPY = {
  "ob.start.test": [
   "Now it taps by itself",
   "Giờ máy tự bấm thử",
+  null
+ ],
+ "ob.start.test.ios": [
+  "Now it taps by itself. Don’t touch the screen.",
+  "Giờ máy tự bấm thử. Đừng chạm vào màn hình.",
   null
  ],
  "ob.start.ready.ios": [
@@ -460,8 +525,18 @@ const COPY = {
   "Chép địa chỉ, mở {ai}",
   null
  ],
+ "guide.go.ios": [
+  "Copy address, open {ai}",
+  "Sao chép địa chỉ, mở {ai}",
+  null
+ ],
  "guide.computer": [
   "Use my computer",
+  "Làm trên máy tính",
+  null
+ ],
+ "guide.computer.ios": [
+  "Do it on a computer instead",
   "Làm trên máy tính",
   null
  ],
@@ -528,6 +603,11 @@ const COPY = {
  "shot.gpt.url": [
   "Paste the address into Server URL",
   "Dán địa chỉ vào ô Server URL",
+  null
+ ],
+ "shot.gpt.url.ios": [
+  "Name it Unhand, paste into Server URL",
+  "Đặt tên Unhand, dán vào Server URL",
   null
  ],
  "shot.gpt.auth": [
@@ -626,8 +706,8 @@ const COPY = {
   null
  ],
  "guide.chatgpt.note": [
-  "Then your account can’t add it yet. OpenAI promises it for Business, Enterprise and Edu.",
-  "Tài khoản của bạn chưa thêm được. OpenAI chỉ hứa cho gói Business, Enterprise và Edu.",
+  "No “Add custom MCP server”? Then your account can’t add it yet. OpenAI promises it for Business, Enterprise and Edu.",
+  "Không có “Add custom MCP server”? Tài khoản của bạn chưa thêm được. OpenAI chỉ hứa cho gói Business, Enterprise và Edu.",
   null
  ],
  "guide.claude.note": [
@@ -671,8 +751,8 @@ const COPY = {
   null
  ],
  "add.done": [
-  "{ai} has connected",
-  "{ai} đã nối được",
+  "{ai} is connected",
+  "Đã kết nối {ai}",
   null
  ],
  "add.done.body": [
@@ -681,8 +761,8 @@ const COPY = {
   null
  ],
  "guide.other.title": [
-  "Add it to another AI",
-  "Thêm vào AI khác",
+  "Connect another AI",
+  "Kết nối AI khác",
   null
  ],
  "guide.other.note.ios": [
@@ -691,8 +771,8 @@ const COPY = {
   null
  ],
  "guide.asks": [
-  "Your iPhone asks you before {ai} gets in.",
-  "iPhone sẽ hỏi bạn trước khi {ai} vào được.",
+  "When {ai} shows a number, come back here and tap the same one.",
+  "Khi {ai} hiện một con số, quay lại đây và bấm đúng số đó.",
   null
  ],
  "guide.asks.other": [
@@ -707,17 +787,32 @@ const COPY = {
  ],
  "guide.useKey": [
   "Use the address with the key",
-  "Dùng địa chỉ có khoá",
+  "Dùng địa chỉ kèm chìa khoá",
   null
  ],
  "guide.claudecode.note.ios": [
-  "It opens a page with a number: tap the same number on this iPhone. Claude Code asks before each new tool.",
-  "Claude Code mở một trang có số: bấm đúng số đó trên iPhone này. Nó hỏi trước mỗi công cụ mới.",
+  "Claude Code asks before each new tool.",
+  "Claude Code hỏi trước mỗi công cụ mới.",
   null
  ],
  "guide.codex.note.ios": [
-  "It opens a page with a number: tap the same number on this iPhone. Codex asks before each change.",
-  "Codex mở một trang có số: bấm đúng số đó trên iPhone này. Nó hỏi trước mỗi thay đổi.",
+  "Codex asks before each change.",
+  "Codex hỏi trước mỗi thay đổi.",
+  null
+ ],
+ "ai.computer": [
+  "On a computer",
+  "Trên máy tính",
+  null
+ ],
+ "shot.gpt.go": [
+  "Tap Continue to Unhand, then come back",
+  "Bấm Continue to Unhand, rồi quay lại",
+  null
+ ],
+ "guide.connect": [
+  "Connect {ai}",
+  "Kết nối {ai}",
   null
  ],
  "test.title": [
@@ -755,6 +850,11 @@ const COPY = {
   "Máy chủ trung gian",
   null
  ],
+ "test.leg.relay.ios": [
+  "Unhand’s server",
+  "Máy chủ Unhand",
+  null
+ ],
  "test.leg.phone": [
   "iPhone’s control service",
   "Phần điều khiển của iPhone",
@@ -790,6 +890,11 @@ const COPY = {
   "Đã bấm nhưng không trúng nút.",
   null
  ],
+ "test.missed.ios": [
+  "It missed. Keep your hands off the screen.",
+  "Bấm trượt. Đừng chạm vào màn hình.",
+  null
+ ],
  "test.blocked": [
   "Waiting for the part above.",
   "Chờ phần ở trên chạy trước.",
@@ -806,8 +911,13 @@ const COPY = {
   null
  ],
  "test.noAnswer": [
-  "No answer.",
-  "Không trả lời.",
+  "No answer. Check your connection.",
+  "Không trả lời. Kiểm tra mạng.",
+  null
+ ],
+ "test.hands": [
+  "The iPhone taps the button below by itself. Don’t touch the screen.",
+  "iPhone sẽ tự bấm ô bên dưới. Đừng chạm vào màn hình.",
   null
  ],
  "ob.try.title": [
@@ -1161,7 +1271,7 @@ const COPY = {
   null
  ],
  "home.live.ios": [
-  "Your AI can use this iPhone",
+  "AI can use this iPhone",
   "AI dùng được iPhone này",
   null
  ],
@@ -1280,6 +1390,11 @@ const COPY = {
   "Làm nốt phần cài đặt",
   null
  ],
+ "home.finish.ios": [
+  "Finish setting up",
+  "Làm nốt phần thiết lập",
+  null
+ ],
  "home.finish.body": [
   "Next: {step}",
   "Tiếp theo: {step}",
@@ -1321,13 +1436,13 @@ const COPY = {
   null
  ],
  "home.live.ai.ios": [
-  "{ai} is using this iPhone",
-  "{ai} đang dùng iPhone này",
+  "{ai} is using it now",
+  "{ai} đang dùng máy",
   null
  ],
  "home.finish.go": [
   "Connect your AI",
-  "Nối với AI",
+  "Kết nối AI của bạn",
   null
  ],
  "home.last": [
@@ -1343,6 +1458,16 @@ const COPY = {
  "home.last.title": [
   "Last request",
   "Yêu cầu gần nhất",
+  null
+ ],
+ "home.notYet": [
+  "AI can’t use it yet",
+  "AI chưa dùng được máy",
+  null
+ ],
+ "home.cannot": [
+  "AI can’t use this iPhone",
+  "AI không dùng được máy",
   null
  ],
  "control.off": [
@@ -1363,6 +1488,11 @@ const COPY = {
  "control.loading": [
   "Loading Apple’s control package",
   "Đang nạp gói điều khiển của Apple",
+  null
+ ],
+ "control.loading.ios": [
+  "Loading Apple’s tools",
+  "Đang nạp công cụ của Apple",
   null
  ],
  "control.loading.body": [
@@ -1388,6 +1518,11 @@ const COPY = {
  "control.airplane": [
   "Control is open",
   "Đã mở được phần điều khiển",
+  null
+ ],
+ "control.airplane.ios": [
+  "Connected to this iPhone",
+  "Đã nối được với iPhone",
   null
  ],
  "control.airplane.body": [
@@ -1435,6 +1570,41 @@ const COPY = {
   "Tắt Cho phép điều khiển là AI dừng ngay.",
   null
  ],
+ "control.inUse": [
+  "In use",
+  "Đang dùng",
+  null
+ ],
+ "fail.download": [
+  "Apple’s tools didn’t download",
+  "Chưa tải được công cụ của Apple",
+  null
+ ],
+ "fail.restart": [
+  "Restart your iPhone",
+  "Khởi động lại iPhone",
+  null
+ ],
+ "fail.relay": [
+  "Unhand’s server doesn’t answer",
+  "Máy chủ Unhand không trả lời",
+  null
+ ],
+ "fail.missed": [
+  "The test tap missed",
+  "Bấm thử bị trượt",
+  null
+ ],
+ "fail.vpn": [
+  "The VPN didn’t start",
+  "VPN chưa bật được",
+  null
+ ],
+ "fail.vpnRefused": [
+  "The VPN isn’t allowed yet",
+  "VPN chưa được cho phép",
+  null
+ ],
  "mcp.off": [
   "Closed",
   "Đang tắt",
@@ -1443,6 +1613,11 @@ const COPY = {
  "mcp.off.body": [
   "Your AI keeps the address. Turn this on to use it again.",
   "AI vẫn giữ địa chỉ. Bật lại là dùng được.",
+  null
+ ],
+ "mcp.off.body.ios": [
+  "The AIs you connected stay in the list.",
+  "Những AI đã kết nối vẫn còn trong danh sách.",
   null
  ],
  "mcp.waitControl": [
@@ -1458,6 +1633,11 @@ const COPY = {
  "mcp.connecting": [
   "Connecting to the relay",
   "Đang nối máy chủ trung gian",
+  null
+ ],
+ "mcp.connecting.ios": [
+  "Connecting to Unhand’s server",
+  "Đang nối với máy chủ Unhand",
   null
  ],
  "mcp.on": [
@@ -1481,13 +1661,18 @@ const COPY = {
   null
  ],
  "mcp.isOff": [
-  "MCP is off",
-  "MCP đang tắt",
+  "AIs are kept out",
+  "Đang không cho AI kết nối",
   null
  ],
  "mcp.turnOn": [
   "Turn on MCP",
   "Bật MCP",
+  null
+ ],
+ "mcp.allow": [
+  "Let AIs connect",
+  "Cho AI kết nối",
   null
  ],
  "why.unpaired": [
@@ -1530,6 +1715,11 @@ const COPY = {
   "Lúc mới bật cần Wi-Fi. Không có thì bật Chế độ máy bay tới khi mở được điều khiển, rồi tắt đi.",
   null
  ],
+ "why.mobile-data.ios": [
+  "Control starts by itself once there is Wi-Fi. No Wi-Fi? Turn on Airplane Mode until the app says Connected, then turn it off.",
+  "Có Wi-Fi là tự chạy tiếp. Không có? Bật Chế độ máy bay tới khi app báo đã nối được, rồi tắt đi.",
+  null
+ ],
  "why.pairing-service-not-found": [
   "Try again. If that doesn’t help, restart the iPhone.",
   "Thử lại. Vẫn vậy thì khởi động lại iPhone.",
@@ -1543,6 +1733,21 @@ const COPY = {
  "why.download": [
   "Couldn’t download Apple’s control package. Check your connection.",
   "Chưa tải được gói điều khiển của Apple. Kiểm tra mạng.",
+  null
+ ],
+ "why.network": [
+  "Check your connection, then try again.",
+  "Kiểm tra mạng rồi thử lại.",
+  null
+ ],
+ "why.restart": [
+  "iPhone needs it to load Apple’s tools. Then open this app again.",
+  "iPhone cần vậy để nạp công cụ của Apple. Xong thì mở lại app này.",
+  null
+ ],
+ "why.missed": [
+  "Try again, and keep your hands off the screen.",
+  "Thử lại, và đừng chạm vào màn hình.",
   null
  ],
  "history.title": [
@@ -1646,8 +1851,8 @@ const COPY = {
   null
  ],
  "pics.rule": [
-  "Screenshots are deleted after {keep}.",
-  "Ảnh màn hình tự xoá sau {keep}.",
+  "Screenshots older than {keep} are deleted when this app is open.",
+  "Ảnh màn hình quá {keep} tự xoá khi app này đang mở.",
   null
  ],
  "pics.change": [
@@ -1688,6 +1893,11 @@ const COPY = {
  "step.details": [
   "Technical details",
   "Chi tiết kỹ thuật",
+  null
+ ],
+ "history.empty": [
+  "Nothing yet",
+  "Chưa có gì",
   null
  ],
  "did.read": [
@@ -1758,6 +1968,11 @@ const COPY = {
  "did.tapOn": [
   "Tapped “{name}”",
   "Chạm “{name}”",
+  null
+ ],
+ "did.tapOn.ios": [
+  "Tapped “{name}”",
+  "Bấm “{name}”",
   null
  ],
  "did.doubleTap": [
@@ -1890,6 +2105,11 @@ const COPY = {
   "Xem lại hướng dẫn cài đặt",
   null
  ],
+ "settings.setup.ios": [
+  "Setup guide",
+  "Xem lại hướng dẫn thiết lập",
+  null
+ ],
  "settings.general": [
   "General",
   "Chung",
@@ -1965,6 +2185,11 @@ const COPY = {
   "Nội dung màn hình đi tới AI đã gọi, qua máy chủ {host}. Máy chủ này chỉ chuyển tiếp, không lưu lại.",
   null
  ],
+ "settings.privacy.screen.ios": [
+  "What’s on the screen goes to the AI that asked for it, through Unhand’s server, {host}. The server passes it on and stores none of it.",
+  "Nội dung màn hình đi tới AI đã gọi, qua máy chủ Unhand là {host}. Máy chủ này chỉ chuyển tiếp, không lưu lại.",
+  null
+ ],
  "settings.privacy.history": [
   "History and screenshots stay on this phone.",
   "Lịch sử và ảnh màn hình chỉ nằm trên máy này.",
@@ -1972,6 +2197,11 @@ const COPY = {
  ],
  "settings.privacy.relay": [
   "The relay keeps hashed keys, to check that an address is yours, and whether the phone is switched off.",
+  "Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn, và máy đang bật hay tắt.",
+  null
+ ],
+ "settings.privacy.relay.ios": [
+  "The server keeps hashed keys, to check that an address is yours, and whether the phone is switched off.",
   "Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn, và máy đang bật hay tắt.",
   null
  ],
@@ -2007,17 +2237,17 @@ const COPY = {
  ],
  "signin.ask.sure": [
   "The access goes to {host}.",
-  "Quyền truy cập thuộc về {host}.",
+  "Quyền này cấp cho {host}.",
   null
  ],
  "signin.ask.unsure": [
   "The access goes to {host}. It calls itself {ai}; nobody has checked that.",
-  "Quyền truy cập thuộc về {host}. Tên {ai} là tự xưng, chưa ai kiểm tra.",
+  "Quyền này cấp cho {host}. Tên {ai} là do nó tự khai, chưa ai kiểm tra.",
   null
  ],
  "signin.ask.local": [
   "The access goes to a program on a computer. It calls itself {ai}; nobody has checked that.",
-  "Quyền truy cập thuộc về một chương trình trên máy tính. Tên {ai} là tự xưng, chưa ai kiểm tra.",
+  "Quyền này cấp cho một chương trình trên máy tính. Tên {ai} là do nó tự khai, chưa ai kiểm tra.",
   null
  ],
  "signin.ask.notYou": [
@@ -2075,6 +2305,11 @@ const COPY = {
   "Nó phải đăng nhập lại mới dùng được iPhone này.",
   null
  ],
+ "signin.remove.go": [
+  "Remove",
+  "Gỡ",
+  null
+ ],
  "ai.used": [
   "Used this iPhone",
   "Đã dùng iPhone này",
@@ -2086,18 +2321,18 @@ const COPY = {
   null
  ],
  "ai.addMore": [
-  "Add another AI",
-  "Thêm AI khác",
+  "Connect another AI",
+  "Kết nối AI khác",
   null
  ],
  "ai.can": [
-  "Can use this iPhone",
-  "Dùng được iPhone này",
+  "Have access",
+  "Đã được cấp quyền",
   null
  ],
  "ai.goes": [
   "Access goes to",
-  "Quyền truy cập thuộc về",
+  "Cấp quyền cho",
   null
  ],
  "ai.since": [
@@ -2117,7 +2352,7 @@ const COPY = {
  ],
  "ai.keyAddress": [
   "Address with the key",
-  "Địa chỉ có khoá",
+  "Địa chỉ kèm chìa khoá",
   null
  ],
  "ai.history": [
@@ -2163,6 +2398,21 @@ const COPY = {
  "ask.ok": [
   "OK",
   "OK",
+  null
+ ],
+ "ask.body": [
+  "Tap the number its page shows. It will then see this screen and tap for you.",
+  "Bấm số đang hiện trên trang của nó. Sau đó nó xem được màn hình và bấm thay bạn.",
+  null
+ ],
+ "ask.notYou": [
+  "Not connecting an AI right now? Tap Don’t Allow.",
+  "Bạn không đang kết nối AI nào? Bấm Không cho phép.",
+  null
+ ],
+ "ai.key.too": [
+  "Anyone who has it gets in too",
+  "Ai có địa chỉ này cũng vào được",
   null
  ],
  "talk.title": [
@@ -2227,7 +2477,7 @@ const COPY = {
  ],
  "setup.go": [
   "Set it up for me",
-  "Cài giúp tôi",
+  "Thiết lập giúp tôi",
   null
  ],
  "setup.hint": [
@@ -2237,7 +2487,7 @@ const COPY = {
  ],
  "setup.title": [
   "Setting up Back Tap",
-  "Đang cài Back Tap",
+  "Đang thiết lập Back Tap",
   null
  ],
  "setup.1": [
@@ -2272,7 +2522,7 @@ const COPY = {
  ],
  "setup.done": [
   "Back Tap is set",
-  "Đã cài xong Back Tap",
+  "Đã thiết lập xong Back Tap",
   null
  ],
  "setup.done.body": [
@@ -2302,7 +2552,7 @@ const COPY = {
  ],
  "manual.title": [
   "Set up Back Tap yourself",
-  "Tự cài Back Tap",
+  "Tự thiết lập Back Tap",
   null
  ],
  "manual.1": [
@@ -2343,6 +2593,11 @@ const COPY = {
  "talk.help.body": [
   "ChatGPT needs Unhand added, with its Permission set to Allow all tools. Keep the iPhone unlocked.",
   "ChatGPT phải thêm Unhand rồi, và Permission đặt là Allow all tools. Để iPhone mở khoá.",
+  null
+ ],
+ "manual.go": [
+  "Show me how",
+  "Xem cách làm",
   null
  ],
  "sys.localNetwork": [

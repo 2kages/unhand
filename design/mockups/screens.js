@@ -1,4 +1,6 @@
-// Every screen of the app, as templates over copy.js. `os` is "ios" or "android", `lang` 0 English, 1 Vietnamese.
+// The Android app, and the iPhone app as it was before the redesign: the site's pictures (site/build.mjs) still use those iPhone screens.
+// The iPhone app of today is in ios/. The old screens go in a step of their own, once the site has its new style.
+// Every screen is a template over copy.js. `os` is "ios" or "android", `lang` 0 English, 1 Vietnamese.
 let os = "ios", lang = 0;
 
 const HOST = "mcp.unhand.dev";
