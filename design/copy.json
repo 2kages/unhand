@@ -18,7 +18,7 @@
 ]},
 {"id":"ob.welcome","title":"Onboarding · Welcome (both)","rows":[
   {"key": "ob.welcome.title", "en": "Your AI can use your phone.", "vi": "AI của bạn dùng được điện thoại của bạn."},
-  {"key": "ob.welcome.body", "en": "ChatGPT, Claude or Gemini reads the screen, then taps, types and opens apps for you. Ask by typing, or just say it.", "vi": "ChatGPT, Claude hoặc Gemini đọc màn hình rồi bấm, gõ, mở app thay bạn. Bạn gõ chữ hoặc nói đều được."},
+  {"key": "ob.welcome.body", "en": "The AI you already use reads the screen, then taps, types and opens apps for you. Ask by typing, or just say it.", "vi": "AI bạn đang dùng đọc màn hình rồi bấm, gõ, mở app thay bạn. Bạn gõ chữ hoặc nói đều được."},
   {"key": "ob.welcome.facts", "en": "Open source. No computer, no account with us.", "vi": "Mã nguồn mở. Không cần máy tính, không cần tài khoản riêng."},
   {"key": "ob.demo.app", "en": "Maps", "vi": "Bản đồ", "note": "ob.demo.*: the drawn calls, put into did.open, did.tapOn, did.type"},
   {"key": "ob.demo.search", "en": "Search", "vi": "Tìm kiếm"},
@@ -106,15 +106,15 @@
   {"key": "guide.chatgpt.2", "en": "Choose Add, then Add custom MCP server.", "vi": "Chọn Add, rồi Add custom MCP server.", "note": "Button names stay in English: that’s what the page shows"},
   {"key": "guide.chatgpt.3", "en": "Give it a name and paste the address into Server URL. For Authentication, choose No authentication.", "vi": "Đặt tên, dán địa chỉ vào ô Server URL. Authentication chọn No authentication."},
   {"key": "guide.chatgpt.4", "en": "Tick I understand, then choose Create as a plugin, then Connect.", "vi": "Đánh dấu ô I understand, bấm Create as a plugin, rồi Connect."},
-  {"key": "guide.chatgpt.note", "en": "To use it by voice: in ChatGPT, go to Settings › Plugins, choose this plugin and set Permission to Allow all tools. In a voice chat, ChatGPT can’t ask you about each step.", "vi": "Muốn điều khiển bằng giọng nói thì vào Settings, Plugins, chọn plugin này, đổi Permission thành Allow all tools. Khi đang nói chuyện, ChatGPT không hỏi được từng bước."},
+  {"key": "guide.chatgpt.note", "en": "If you don’t see Add custom MCP server, your account can’t use it yet: OpenAI promises it only for Business, Enterprise and Edu. For voice, go to Settings › Plugins in ChatGPT, choose this plugin and set Permission to Allow all tools. In a voice chat, ChatGPT can’t ask you about each step.", "vi": "Không thấy Add custom MCP server thì tài khoản của bạn chưa dùng được: OpenAI chỉ hứa cho gói Business, Enterprise và Edu. Muốn điều khiển bằng giọng nói thì vào Settings, Plugins trong ChatGPT, chọn plugin này, đổi Permission thành Allow all tools. Khi đang nói chuyện, ChatGPT không hỏi được từng bước."},
   {"key": "guide.claude.1", "en": "Open claude.ai/customize/connectors in a browser.", "vi": "Mở claude.ai/customize/connectors bằng trình duyệt."},
   {"key": "guide.claude.2", "en": "Choose + Add, then Add custom connector.", "vi": "Chọn + Add, rồi Add custom connector."},
   {"key": "guide.claude.3", "en": "Paste the address and choose Continue. For Sign-in method, choose No sign-in, then Add.", "vi": "Dán địa chỉ, bấm Continue. Sign-in method chọn No sign-in, rồi Add."},
-  {"key": "guide.claude.note", "en": "Claude’s own page describes this for Pro and Max plans only. Once added on the web, it also works in the Claude app on your phone.", "vi": "Trang của Claude chỉ hướng dẫn cho gói Pro và Max. Thêm trên web xong thì app Claude trên điện thoại cũng dùng được."},
+  {"key": "guide.claude.note", "en": "We haven’t tried this one yet. Claude’s help page says it works on every plan. Free takes one custom connector; on Team and Enterprise an owner has to add it.", "vi": "Chúng tôi chưa thử cách này. Trang trợ giúp của Claude nói gói nào cũng dùng được. Gói Free chỉ thêm được một connector; gói Team và Enterprise phải do chủ nhóm thêm."},
   {"key": "guide.gemini.1", "en": "Open gemini.google.com in a browser and go to Settings › Connected Apps.", "vi": "Mở gemini.google.com bằng trình duyệt, vào Settings, Connected Apps."},
-  {"key": "guide.gemini.2", "en": "Under Custom apps, add an app and paste the address into MCP server URL.", "vi": "Ở mục Custom apps, thêm app và dán địa chỉ vào ô MCP server URL."},
+  {"key": "guide.gemini.2", "en": "Under Custom apps, choose Add a custom app. Paste the address, choose Next and follow the steps.", "vi": "Ở mục Custom apps, chọn Add a custom app. Dán địa chỉ, bấm Next rồi làm theo các bước."},
   {"key": "guide.gemini.3", "en": "In a chat, type @ and choose PhoneConnector.", "vi": "Khi chat, gõ @ rồi chọn PhoneConnector."},
-  {"key": "guide.gemini.note", "en": "So far Google offers this only to accounts in the US, for people 18 and over. Once added on the web, it also works in the Gemini app on your phone.", "vi": "Google mới mở phần này cho tài khoản ở Mỹ, từ 18 tuổi. Thêm trên web xong thì app Gemini trên điện thoại cũng dùng được."}
+  {"key": "guide.gemini.note", "en": "We haven’t tried this one yet, and it may refuse an address without a sign-in. Google offers it only in the USA, in English, from age 18, with a personal account. Gemini asks you before every action that changes something.", "vi": "Chúng tôi chưa thử cách này, và Gemini có thể không nhận địa chỉ không cần đăng nhập. Google chỉ mở ở Mỹ, bằng tiếng Anh, từ 18 tuổi, với tài khoản cá nhân. Gemini hỏi bạn trước mỗi thao tác làm thay đổi gì đó."}
 ]},
 {"id":"test","title":"Test (both). Onboarding step and its own page","rows":[
   {"key": "test.title", "en": "Test", "vi": "Kiểm tra"},
@@ -208,7 +208,7 @@
   {"key": "home.address.copy", "en": "Copy address", "vi": "Sao chép địa chỉ"},
   {"key": "home.address.share", "en": "Send to another of your devices", "vi": "Gửi sang máy khác của bạn"},
   {"key": "home.address.warn", "en": "Anyone who has this address can use your phone. Don’t post it or send it to anyone.", "vi": "Ai có địa chỉ này cũng dùng được điện thoại của bạn. Đừng đăng lên đâu hoặc gửi cho người khác."},
-  {"key": "home.guide", "en": "Add to ChatGPT, Claude or Gemini", "vi": "Cách thêm vào ChatGPT, Claude, Gemini"},
+  {"key": "home.guide", "en": "Add to your AI", "vi": "Thêm vào AI của bạn"},
   {"key": "home.test", "en": "Test the connection", "vi": "Kiểm tra kết nối"},
   {"key": "home.talk", "en": "Talk to AI", "vi": "Nói chuyện với AI"},
   {"key": "home.talk.body", "en": "Opens ChatGPT Voice, then goes back to the home screen.", "vi": "Mở ChatGPT Voice rồi về màn hình chính."},

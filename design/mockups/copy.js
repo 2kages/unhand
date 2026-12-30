@@ -81,8 +81,8 @@ const COPY = {
   null
  ],
  "ob.welcome.body": [
-  "ChatGPT, Claude or Gemini reads the screen, then taps, types and opens apps for you. Ask by typing, or just say it.",
-  "ChatGPT, Claude hoặc Gemini đọc màn hình rồi bấm, gõ, mở app thay bạn. Bạn gõ chữ hoặc nói đều được.",
+  "The AI you already use reads the screen, then taps, types and opens apps for you. Ask by typing, or just say it.",
+  "AI bạn đang dùng đọc màn hình rồi bấm, gõ, mở app thay bạn. Bạn gõ chữ hoặc nói đều được.",
   null
  ],
  "ob.welcome.facts": [
@@ -461,8 +461,8 @@ const COPY = {
   null
  ],
  "guide.chatgpt.note": [
-  "To use it by voice: in ChatGPT, go to Settings › Plugins, choose this plugin and set Permission to Allow all tools. In a voice chat, ChatGPT can’t ask you about each step.",
-  "Muốn điều khiển bằng giọng nói thì vào Settings, Plugins, chọn plugin này, đổi Permission thành Allow all tools. Khi đang nói chuyện, ChatGPT không hỏi được từng bước.",
+  "If you don’t see Add custom MCP server, your account can’t use it yet: OpenAI promises it only for Business, Enterprise and Edu. For voice, go to Settings › Plugins in ChatGPT, choose this plugin and set Permission to Allow all tools. In a voice chat, ChatGPT can’t ask you about each step.",
+  "Không thấy Add custom MCP server thì tài khoản của bạn chưa dùng được: OpenAI chỉ hứa cho gói Business, Enterprise và Edu. Muốn điều khiển bằng giọng nói thì vào Settings, Plugins trong ChatGPT, chọn plugin này, đổi Permission thành Allow all tools. Khi đang nói chuyện, ChatGPT không hỏi được từng bước.",
   null
  ],
  "guide.claude.1": [
@@ -481,8 +481,8 @@ const COPY = {
   null
  ],
  "guide.claude.note": [
-  "Claude’s own page describes this for Pro and Max plans only. Once added on the web, it also works in the Claude app on your phone.",
-  "Trang của Claude chỉ hướng dẫn cho gói Pro và Max. Thêm trên web xong thì app Claude trên điện thoại cũng dùng được.",
+  "We haven’t tried this one yet. Claude’s help page says it works on every plan. Free takes one custom connector; on Team and Enterprise an owner has to add it.",
+  "Chúng tôi chưa thử cách này. Trang trợ giúp của Claude nói gói nào cũng dùng được. Gói Free chỉ thêm được một connector; gói Team và Enterprise phải do chủ nhóm thêm.",
   null
  ],
  "guide.gemini.1": [
@@ -491,8 +491,8 @@ const COPY = {
   null
  ],
  "guide.gemini.2": [
-  "Under Custom apps, add an app and paste the address into MCP server URL.",
-  "Ở mục Custom apps, thêm app và dán địa chỉ vào ô MCP server URL.",
+  "Under Custom apps, choose Add a custom app. Paste the address, choose Next and follow the steps.",
+  "Ở mục Custom apps, chọn Add a custom app. Dán địa chỉ, bấm Next rồi làm theo các bước.",
   null
  ],
  "guide.gemini.3": [
@@ -501,8 +501,8 @@ const COPY = {
   null
  ],
  "guide.gemini.note": [
-  "So far Google offers this only to accounts in the US, for people 18 and over. Once added on the web, it also works in the Gemini app on your phone.",
-  "Google mới mở phần này cho tài khoản ở Mỹ, từ 18 tuổi. Thêm trên web xong thì app Gemini trên điện thoại cũng dùng được.",
+  "We haven’t tried this one yet, and it may refuse an address without a sign-in. Google offers it only in the USA, in English, from age 18, with a personal account. Gemini asks you before every action that changes something.",
+  "Chúng tôi chưa thử cách này, và Gemini có thể không nhận địa chỉ không cần đăng nhập. Google chỉ mở ở Mỹ, bằng tiếng Anh, từ 18 tuổi, với tài khoản cá nhân. Gemini hỏi bạn trước mỗi thao tác làm thay đổi gì đó.",
   null
  ],
  "test.title": [
@@ -921,8 +921,8 @@ const COPY = {
   null
  ],
  "home.guide": [
-  "Add to ChatGPT, Claude or Gemini",
-  "Cách thêm vào ChatGPT, Claude, Gemini",
+  "Add to your AI",
+  "Thêm vào AI của bạn",
   null
  ],
  "home.test": [

@@ -72,11 +72,11 @@ function theLine(control, mcp, copied) {
 
 const TALKS = () => [
   [say("Find a café that’s open now", "Tìm quán cà phê đang mở cửa"), "ChatGPT", say("5 minutes ago", "5 phút trước"), 12, 0],
-  [say("Read the latest notifications", "Đọc các thông báo mới nhất"), "Claude", say("yesterday", "hôm qua"), 6, 0],
+  [say("Read the latest notifications", "Đọc các thông báo mới nhất"), "Claude Code", say("yesterday", "hôm qua"), 6, 0],
   [say("Turn on dark mode", "Bật giao diện tối"), "ChatGPT", say("yesterday", "hôm qua"), 4, 1],
-  [say("Look up train times to the airport for tomorrow morning", "Xem giờ tàu ra sân bay sáng mai"), "Gemini", say("2 days ago", "2 ngày trước"), 19, 0],
+  [say("Look up train times to the airport for tomorrow morning", "Xem giờ tàu ra sân bay sáng mai"), "Codex", say("2 days ago", "2 ngày trước"), 19, 0],
   [say("Check the weather for Saturday", "Xem thời tiết thứ Bảy"), "ChatGPT", say("3 days ago", "3 ngày trước"), 5, 0],
-  [say("Add milk to the shopping list", "Thêm sữa vào danh sách mua đồ"), "Claude", say("last week", "tuần trước"), 8, 0],
+  [say("Add milk to the shopping list", "Thêm sữa vào danh sách mua đồ"), "Claude Code", say("last week", "tuần trước"), 8, 0],
   [say("Set an alarm for 6:30", "Đặt báo thức 6:30"), "ChatGPT", say("last week", "tuần trước"), 5, 0],
 ];
 const count = (key, n) => (lang === 0 && n === 1 ? esc(COPY[key][2]).replace("{n}", n) : t(key, { n }));
@@ -168,8 +168,8 @@ function start(at, kind = "busy", why, button = "common.retry", go = "ob-start")
 const AIS = { chatgpt: ["ChatGPT", 4, "chatgpt.com/plugins"], claude: ["Claude", 3, "claude.ai"], gemini: ["Gemini", 3, "gemini.google.com"] };
 const guideBody = (ai, prefix) => `<div class="picker">${Object.entries(AIS).map(([k, [name]]) => `<button class="${k === ai ? "on" : ""}" data-go="${prefix}-${k}">${name}</button>`).join("")}</div>
   ${stepsCard(Array.from({ length: AIS[ai][1] }, (_, i) => ["next", t(`guide.${ai}.${i + 1}`)]))}
-  ${btn(t("guide.open", { site: AIS[ai][2] }), { glyph: "arrow_outward" })}
-  ${note(ai === "chatgpt" ? "wait" : "", "info", "", t(`guide.${ai}.note`))}`;
+  ${note("wait", "info", "", t(`guide.${ai}.note`))}
+  ${btn(t("guide.open", { site: AIS[ai][2] }), { glyph: "arrow_outward" })}`;
 const addressAlone = () => card(`<div class="pad">${addressCard()}</div>`);
 const connect = (ai) => frame(obBar(ios() ? 4 : 3, ios() ? "ob-start-ready" : "ob-battery", "home-finish"), `${intro(t("ob.connect.title"), t("ob.connect.body"))}${addressAlone()}${note("", "devices", "", t("ob.connect.computer"))}${guideBody(ai, "ob-connect")}`, { dock: main(t("ob.connect.added"), "ob-test") });
 const guide = (ai) => frame(bar(t("guide.title")), `${guideBody(ai, "guide")}${addressAlone()}`);

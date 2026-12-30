@@ -339,7 +339,7 @@ Mockup names in brackets.
 2. One sentence in `title`: can the AI use this phone?
 3. Card: the line, the two switches, the address.
 4. Card: *Talk to AI*. On iOS with a second row to set up voice.
-5. Card: *Add to ChatGPT, Claude or Gemini* · *Test the connection* (disabled while either switch is off).
+5. Card: *Add to your AI* · *Test the connection* (disabled while either switch is off).
 6. *History*: the last five conversations and *See all*.
 
 If onboarding was left before its end, *Finish setting up* stands between 2 and 3.
@@ -388,7 +388,7 @@ The sentence, first match wins:
 | Screen | States |
 |---|---|
 | Test (`test-*`) | running, passed, failed (one leg red, later ones "The parts above have to work first."), missed the button. *Try again* disabled while running |
-| Add to your AI (`guide-*`) | ChatGPT, Claude, Gemini |
+| Add to your AI (`guide-*`) | ChatGPT, Claude, Gemini. They are not equals: the limits stand in a `wait` note directly above the *Open …* button, for all three. Facts from [`docs/clients.md`](../docs/clients.md) |
 | Voice (`voice`) | one page, iOS. Android: *Make it your phone's assistant*, only if the role works |
 | History (`history`, `history-empty`, `history-delete`) | list, swipe, ask before *Delete all*. Closes itself when the last one is gone |
 | Conversation (`conversation`) | calls on the line, reloads every 2 s, *Share* gives `calls.jsonl` |
@@ -518,7 +518,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | Key | English | Vietnamese | Note |
 | --- | --- | --- | --- |
 | `ob.welcome.title` | Your AI can use your phone. | AI của bạn dùng được điện thoại của bạn. |  |
-| `ob.welcome.body` | ChatGPT, Claude or Gemini reads the screen, then taps, types and opens apps for you. Ask by typing, or just say it. | ChatGPT, Claude hoặc Gemini đọc màn hình rồi bấm, gõ, mở app thay bạn. Bạn gõ chữ hoặc nói đều được. |  |
+| `ob.welcome.body` | The AI you already use reads the screen, then taps, types and opens apps for you. Ask by typing, or just say it. | AI bạn đang dùng đọc màn hình rồi bấm, gõ, mở app thay bạn. Bạn gõ chữ hoặc nói đều được. |  |
 | `ob.welcome.facts` | Open source. No computer, no account with us. | Mã nguồn mở. Không cần máy tính, không cần tài khoản riêng. |  |
 | `ob.demo.app` | Maps | Bản đồ | ob.demo.*: the drawn calls, put into did.open, did.tapOn, did.type |
 | `ob.demo.search` | Search | Tìm kiếm |  |
@@ -624,15 +624,15 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `guide.chatgpt.2` | Choose Add, then Add custom MCP server. | Chọn Add, rồi Add custom MCP server. | Button names stay in English: that’s what the page shows |
 | `guide.chatgpt.3` | Give it a name and paste the address into Server URL. For Authentication, choose No authentication. | Đặt tên, dán địa chỉ vào ô Server URL. Authentication chọn No authentication. |  |
 | `guide.chatgpt.4` | Tick I understand, then choose Create as a plugin, then Connect. | Đánh dấu ô I understand, bấm Create as a plugin, rồi Connect. |  |
-| `guide.chatgpt.note` | To use it by voice: in ChatGPT, go to Settings › Plugins, choose this plugin and set Permission to Allow all tools. In a voice chat, ChatGPT can’t ask you about each step. | Muốn điều khiển bằng giọng nói thì vào Settings, Plugins, chọn plugin này, đổi Permission thành Allow all tools. Khi đang nói chuyện, ChatGPT không hỏi được từng bước. |  |
+| `guide.chatgpt.note` | If you don’t see Add custom MCP server, your account can’t use it yet: OpenAI promises it only for Business, Enterprise and Edu. For voice, go to Settings › Plugins in ChatGPT, choose this plugin and set Permission to Allow all tools. In a voice chat, ChatGPT can’t ask you about each step. | Không thấy Add custom MCP server thì tài khoản của bạn chưa dùng được: OpenAI chỉ hứa cho gói Business, Enterprise và Edu. Muốn điều khiển bằng giọng nói thì vào Settings, Plugins trong ChatGPT, chọn plugin này, đổi Permission thành Allow all tools. Khi đang nói chuyện, ChatGPT không hỏi được từng bước. |  |
 | `guide.claude.1` | Open claude.ai/customize/connectors in a browser. | Mở claude.ai/customize/connectors bằng trình duyệt. |  |
 | `guide.claude.2` | Choose + Add, then Add custom connector. | Chọn + Add, rồi Add custom connector. |  |
 | `guide.claude.3` | Paste the address and choose Continue. For Sign-in method, choose No sign-in, then Add. | Dán địa chỉ, bấm Continue. Sign-in method chọn No sign-in, rồi Add. |  |
-| `guide.claude.note` | Claude’s own page describes this for Pro and Max plans only. Once added on the web, it also works in the Claude app on your phone. | Trang của Claude chỉ hướng dẫn cho gói Pro và Max. Thêm trên web xong thì app Claude trên điện thoại cũng dùng được. |  |
+| `guide.claude.note` | We haven’t tried this one yet. Claude’s help page says it works on every plan. Free takes one custom connector; on Team and Enterprise an owner has to add it. | Chúng tôi chưa thử cách này. Trang trợ giúp của Claude nói gói nào cũng dùng được. Gói Free chỉ thêm được một connector; gói Team và Enterprise phải do chủ nhóm thêm. |  |
 | `guide.gemini.1` | Open gemini.google.com in a browser and go to Settings › Connected Apps. | Mở gemini.google.com bằng trình duyệt, vào Settings, Connected Apps. |  |
-| `guide.gemini.2` | Under Custom apps, add an app and paste the address into MCP server URL. | Ở mục Custom apps, thêm app và dán địa chỉ vào ô MCP server URL. |  |
+| `guide.gemini.2` | Under Custom apps, choose Add a custom app. Paste the address, choose Next and follow the steps. | Ở mục Custom apps, chọn Add a custom app. Dán địa chỉ, bấm Next rồi làm theo các bước. |  |
 | `guide.gemini.3` | In a chat, type @ and choose PhoneConnector. | Khi chat, gõ @ rồi chọn PhoneConnector. |  |
-| `guide.gemini.note` | So far Google offers this only to accounts in the US, for people 18 and over. Once added on the web, it also works in the Gemini app on your phone. | Google mới mở phần này cho tài khoản ở Mỹ, từ 18 tuổi. Thêm trên web xong thì app Gemini trên điện thoại cũng dùng được. |  |
+| `guide.gemini.note` | We haven’t tried this one yet, and it may refuse an address without a sign-in. Google offers it only in the USA, in English, from age 18, with a personal account. Gemini asks you before every action that changes something. | Chúng tôi chưa thử cách này, và Gemini có thể không nhận địa chỉ không cần đăng nhập. Google chỉ mở ở Mỹ, bằng tiếng Anh, từ 18 tuổi, với tài khoản cá nhân. Gemini hỏi bạn trước mỗi thao tác làm thay đổi gì đó. |  |
 
 ### Test (both). Onboarding step and its own page
 
@@ -741,7 +741,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `home.address.copy` | Copy address | Sao chép địa chỉ |  |
 | `home.address.share` | Send to another of your devices | Gửi sang máy khác của bạn |  |
 | `home.address.warn` | Anyone who has this address can use your phone. Don’t post it or send it to anyone. | Ai có địa chỉ này cũng dùng được điện thoại của bạn. Đừng đăng lên đâu hoặc gửi cho người khác. |  |
-| `home.guide` | Add to ChatGPT, Claude or Gemini | Cách thêm vào ChatGPT, Claude, Gemini |  |
+| `home.guide` | Add to your AI | Thêm vào AI của bạn |  |
 | `home.test` | Test the connection | Kiểm tra kết nối |  |
 | `home.talk` | Talk to AI | Nói chuyện với AI |  |
 | `home.talk.body` | Opens ChatGPT Voice, then goes back to the home screen. | Mở ChatGPT Voice rồi về màn hình chính. |  |
