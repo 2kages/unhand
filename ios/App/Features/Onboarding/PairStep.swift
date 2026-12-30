@@ -6,12 +6,11 @@ struct PairStep: View {
     let flow: SetupFlow
     /// Whether to pair although it is paired.
     var isAgain = false
-    @State private var isDone = false
     @Environment(\.openURL) private var openURL
 
     var body: some View {
         let isOffered = model.step == .offered, isPairing = isOffered || model.step == .offering
-        if !isPairing, isDone || (model.isPaired && !isAgain && model.status?.phone != "pairing-rejected") {
+        if !isPairing, model.isPaired, !isAgain, model.status?.phone != "pairing-rejected" {
             paired
         } else {
             StepPage(flow: flow, back: isPairing || isAgain ? nil : .check) {
@@ -45,7 +44,7 @@ struct PairStep: View {
     /// What will happen.
     private var steps: [StepsCard.Step] {
         [
-            .init(mark: .current(1), title: String(localized: .obPairS1), detail: String(localized: .obPairS1Body)),
+            .init(mark: .current(1), title: String(localized: .obPairS1), detail: String(localized: .obPairS1Body), drawing: AnyView(DrawnQuestion(question: .obPairAsk))),
             .init(mark: .next(2), title: String(localized: .obPairS2(page: developerModePage)), detail: String(localized: .obPairS2Body)),
             .init(mark: .next(3), title: String(localized: .obPairS3)),
         ]
@@ -55,10 +54,29 @@ struct PairStep: View {
     private var stepsInSettings: [StepsCard.Step] {
         [
             .init(mark: .current(1), title: String(localized: .obPairGo1(page: developerModePage)), detail: String(localized: .obPairGo1Body),
-                  drawing: AnyView(SettingsDrawing(part: .search))),
+                  drawing: AnyView(search)),
             .init(mark: .next(2), title: String(localized: .obPairGo2), detail: String(localized: .obPairGo2Body)),
-            .init(mark: .next(3), title: String(localized: .obPairGo3), detail: String(localized: .obPairGo3Body), drawing: AnyView(SettingsDrawing(part: .page))),
+            .init(mark: .next(3), title: String(localized: .obPairGo3), detail: String(localized: .obPairGo3Body), drawing: AnyView(page)),
         ]
+    }
+
+    private var search: some View {
+        Drawing {
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass").font(.system(size: 14, weight: .medium)).foregroundStyle(.ink3)
+                Text(verbatim: developerModePage).type(.detail).frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(.horizontal, 12).frame(height: 36).background(.surface, in: .capsule)
+        }
+    }
+
+    private var page: some View {
+        Drawing {
+            DrawnEntry(name: developerModePage) {
+                Capsule().fill(.liveFill).frame(width: 50, height: 22).overlay(alignment: .trailing) { Capsule().fill(.white).frame(width: 30, height: 18).padding(2) }
+            }
+            DrawnEntry("Pair with PhoneConnector", symbol: "chevron.right")
+        }
     }
 
     @ViewBuilder private func dock(isOffered: Bool, isPairing: Bool) -> some View {
@@ -75,19 +93,19 @@ struct PairStep: View {
             } label: { Text(.obPairGo) }.buttonStyle(.primary)
             Button { model.cancelPairing() } label: { Text(.commonCancel) }.buttonStyle(.plainInk)
         } else {
-            Button { Task { isDone = await model.pair() } } label: { Text(isPairing ? .obPairPreparing : .obPairStart) }
+            Button { Task { if await model.pair() { flow.next() } } } label: { Text(isPairing ? .obPairPreparing : .obPairStart) }
                 .buttonStyle(.primary(isBusy: isPairing)).disabled(isPairing)
         }
     }
 
+    /// Only for the owner who goes back to it: once it is done, the next step comes by itself.
     private var paired: some View {
         StepPage(flow: flow) {
             BigNode(mark: .passed)
             Intro(title: .obPairDoneTitle, text: .obPairDoneBody)
         } dock: {
-            Button { flow.next() } label: { Text(isAgain ? .commonDone : .commonContinue) }.buttonStyle(.primary)
+            Button { flow.next() } label: { Text(.commonContinue) }.buttonStyle(.primary)
         }
-        .sensoryFeedback(.success, trigger: isDone, condition: { $1 })
     }
 }
 
@@ -98,42 +116,10 @@ struct PairAgainView: View {
 
     var body: some View {
         NavigationStack {
-            PairStep(model: model, flow: SetupFlow(step: .pair, assistant: model.assistant) { _ in dismiss() } later: {} close: {
+            PairStep(model: model, flow: SetupFlow(step: .pair) { _ in dismiss() } later: {} close: {
                 model.cancelPairing()
                 dismiss()
             }.with(isGuide: true, title: .settingsPairAgain), isAgain: true)
         }
-    }
-}
-
-/// What to look for in Settings, drawn with our own means.
-private struct SettingsDrawing: View {
-    enum Part { case search, page }
-    let part: Part
-
-    var body: some View {
-        VStack(spacing: 8) {
-            switch part {
-            case .search:
-                HStack(spacing: 8) {
-                    Image(systemName: "magnifyingglass").font(.system(size: 14, weight: .medium)).foregroundStyle(.ink3)
-                    Text(verbatim: developerModePage).type(.detail)
-                    Spacer(minLength: 0)
-                }
-                .padding(.horizontal, 12).frame(height: 36).background(.surface, in: .capsule)
-            case .page:
-                entry(developerModePage) { Capsule().fill(.liveFill).frame(width: 50, height: 22).overlay(alignment: .trailing) { Capsule().fill(.white).frame(width: 30, height: 18).padding(2) } }
-                entry("Pair with PhoneConnector") { Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(.ink3) }
-            }
-        }
-        .foregroundStyle(.ink)
-        .padding(10)
-        .background(.raised, in: .rect(cornerRadius: Layout.inner))
-        .accessibilityHidden(true)
-    }
-
-    private func entry(_ name: String, @ViewBuilder end: () -> some View) -> some View {
-        HStack(spacing: 8) { Text(verbatim: name).type(.detail); Spacer(minLength: 0); end() }
-            .padding(.horizontal, 12).padding(.vertical, 8).frame(minHeight: 40).background(.surface, in: .rect(cornerRadius: 12))
     }
 }

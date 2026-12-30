@@ -8,7 +8,12 @@ struct VpnStep: View {
     var body: some View {
         StepPage(flow: flow, back: model.isAsking ? nil : .pair) {
             Intro(title: .obVpnTitle, text: .obVpnBody)
-            if let problem = model.problem { Note(problem: explain(problem)) }
+            if let problem = model.problem {
+                Note(problem: explain(problem))
+            } else if model.isJustPaired {
+                Note(.live, "checkmark", title: .obPairDoneTitle, .obPairDoneBody)
+            }
+            DrawnQuestion(question: .obVpnAsk)
             Card {
                 Row("arrow.triangle.2.circlepath", .obVpnWhy1)
                 Row("square.grid.2x2", .obVpnWhy2)

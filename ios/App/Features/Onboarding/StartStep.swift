@@ -10,10 +10,8 @@ struct StartStep: View {
         StepPage(flow: flow) {
             Intro(title: isReady ? .obStartReady : .obStartTitle, text: isReady || condition.mark != .busy ? nil : .obStartWait)
             StepsCard(steps: names.indices.map { leg($0, at: at, condition) })
-        } dock: {
-            Button { flow.next() } label: { Text(.commonContinue) }.buttonStyle(.primary).disabled(!isReady)
-        }
-        .sensoryFeedback(.success, trigger: isReady) { $1 }
+        } dock: {}
+        .onChange(of: isReady, initial: true) { if isReady { flow.next() } }
         .sensoryFeedback(.error, trigger: condition.mark) { $1 == .fail }
     }
 

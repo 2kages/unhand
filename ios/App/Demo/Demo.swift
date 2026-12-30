@@ -57,6 +57,7 @@ enum Demo {
         case "ob-welcome": .welcome
         case "ob-does": .about
         case let name where name.hasPrefix("ob-needs"): .check
+        case "ob-vpn-paired": .pair
         case let name where name.hasPrefix("ob-pair"): .pair
         case "ob-vpn": .vpn
         case let name where name.hasPrefix("ob-vpn") || name.hasPrefix("ob-start"): .start
@@ -64,8 +65,6 @@ enum Demo {
         case "ob-connect", "home-finish": .connect
         case let name where name.hasPrefix("ob-connect-"): .add
         case let name where name.hasPrefix("ob-try"): .try
-        case "ob-voice": .voice
-        case "ob-done": .last
         default: .done
         }
         if name != "ob-pair" { defaults.set(setup.rawValue, forKey: "setup") }
@@ -74,7 +73,7 @@ enum Demo {
         defaults.set(name == "home-paused", forKey: "paused")
 
         var secrets = Secrets.sample
-        let isPaired = setup > .pair || name == "ob-pair-done"
+        let isPaired = setup > .pair
         secrets.pairing = isPaired ? Data([1]) : nil
         let tunnel = DemoTunnel(name)
         return Services(
@@ -83,6 +82,7 @@ enum Demo {
             pair: { onOffer in
                 let problems = ["ob-pair-wifi": "no-wifi", "ob-pair-local": "local-network", "ob-pair-stopped": "stopped"]
                 if let why = problems[name] { throw Core.Failure(why: why) }
+                if name == "ob-vpn-paired" { return Data([1]) }
                 if name == "ob-pair-waiting" { onOffer() }
                 try await Task.sleep(for: .seconds(3600))
                 return Data()
@@ -108,6 +108,7 @@ enum Demo {
     @MainActor static func start(_ model: AppModel) {
         if name == "ob-pair" { model.reach(.pair) } // for the first time, and not come back to
         if name == "ob-vpn-refused" { Task { try await Task.sleep(for: .milliseconds(300)); model.addVpn() } }
+        if name == "ob-vpn-paired" { Task { if await model.pair() { model.reach(.vpn) } } }
         guard let name, ["ob-pair-prompt", "ob-pair-waiting", "ob-pair-wifi", "ob-pair-local", "ob-pair-stopped"].contains(name) else { return }
         Task { await model.pair() }
     }
@@ -216,7 +217,7 @@ final class DemoTunnel: TunnelControl {
     private let name: String
     var isShown = false
     var isOn = false
-    var isNew: Bool { ["home-asking", "ob-vpn", "ob-vpn-prompt", "ob-vpn-refused"].contains(name) }
+    var isNew: Bool { ["home-asking", "ob-vpn", "ob-vpn-paired", "ob-vpn-prompt", "ob-vpn-refused"].contains(name) }
     private(set) var starts = 0
     /// What the tunnel answers in the end.
     var status = Status(relay: "ready", phone: "ready", calls: 12, network: "wifi")

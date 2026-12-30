@@ -64,23 +64,17 @@ import UIKit
 struct SetupTests {
     /// Also with what older versions stored, where the test came last and `connect` was one step.
     @Test(arguments: [
-        (nil, false, Setup.welcome), (nil, true, .done), ("test", true, .test), ("connect", true, .connect), ("voice", true, .voice), ("last", true, .last),
+        (nil, false, Setup.welcome), (nil, true, .done), ("test", true, .test), ("connect", true, .connect), ("voice", true, .done), ("last", true, .done), ("last", false, .pair),
         ("try", true, .try), ("test", false, .pair), ("check", false, .check), ("done", false, .pair), ("something new", true, .done),
     ])
     func resumes(_ stored: String?, _ isPaired: Bool, _ step: Setup) {
         #expect(Setup.resumed(from: stored, isPaired: isPaired) == step)
     }
 
-    private func steps(with assistant: Assistant) -> [Setup] {
-        var steps = [Setup.welcome]
-        while let last = steps.last, last != .done { steps.append(last.next(with: assistant)) }
-        return steps
-    }
-
     @Test func goesFromThePhoneToTheAI() {
-        #expect(steps(with: .chatGPT) == [.welcome, .about, .check, .pair, .vpn, .start, .test, .connect, .add, .try, .voice, .last, .done])
-        #expect(steps(with: .chatGPT).map(\.number) == [nil, nil, 1, 2, 3, 3, 3, 4, 4, 5, nil, nil, nil])
-        for assistant in Assistant.allCases where assistant != .chatGPT { #expect(!steps(with: assistant).contains(.voice)) }
+        #expect(Setup.allCases == [.welcome, .about, .check, .pair, .vpn, .start, .test, .connect, .add, .try, .done])
+        #expect(Setup.allCases.map(\.number) == [nil, nil, 1, 2, 3, 3, 3, 4, 4, 5, nil])
+        #expect(Setup.start.next == .test && Setup.done.next == .done)
     }
 }
 

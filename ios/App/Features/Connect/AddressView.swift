@@ -4,9 +4,11 @@ import UniformTypeIdentifiers
 /// What the owner gives to an AI. Whoever has it can use the phone, and that stands right below it.
 struct AddressView: View {
     let address: String
-    /// What to give instead: a command with the address in it.
-    var command: ((_ address: String) -> String)?
+    /// The one to give it to, if it is known. Its page opens as well, or there is a command to copy.
+    var assistant: Assistant?
     @State private var isCopied = Demo.shows("home-copied")
+    @Environment(\.openURL) private var openURL
+    private var command: ((_ address: String) -> String)? { assistant?.command }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -17,7 +19,7 @@ struct AddressView: View {
                 .background(.raised, in: .rect(cornerRadius: Layout.inner))
             HStack(spacing: 8) {
                 Button(action: copy) {
-                    Label { Text(isCopied ? .commonCopied : command == nil ? .homeAddressCopy : .guideCommandCopy) } icon: { Image(systemName: isCopied ? "checkmark" : "doc.on.doc") }
+                    Label { Text(isCopied ? .commonCopied : label) } icon: { Image(systemName: isCopied ? "checkmark" : assistant?.page == nil ? "doc.on.doc" : "arrow.up.right") }
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.small)
@@ -38,6 +40,11 @@ struct AddressView: View {
         }
     }
 
+    private var label: LocalizedStringResource {
+        guard let assistant else { return .homeAddressCopy }
+        return assistant.command != nil ? .guideCommandCopy : assistant.page != nil ? .guideGo(ai: assistant.name) : .homeAddressCopy
+    }
+
     private var secret: String { command?(address) ?? address }
     /// To look at only, with the middle of the address cut out.
     private var shown: String {
@@ -50,5 +57,6 @@ struct AddressView: View {
         // It doesn't stay in the clipboard.
         UIPasteboard.general.setItems([[UTType.utf8PlainText.identifier: secret]], options: [.expirationDate: Date.now + 600])
         isCopied = true
+        if let page = assistant?.page { openURL(page.url) }
     }
 }

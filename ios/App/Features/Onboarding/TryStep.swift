@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The first request to the AI. It is done when the history shows that the AI did something on this phone.
+/// The first request to the AI. When the history shows that the AI did something on this phone, setting up is done, and the page
+/// says so.
 struct TryStep: View {
     let model: AppModel
     let flow: SetupFlow
@@ -32,6 +33,14 @@ struct TryStep: View {
                 }
                 .padding(EdgeInsets(top: 4, leading: 16, bottom: 8, trailing: 16))
                 .modifier(CardSurface())
+                Card {
+                    Row("square.grid.2x2", .obDoneKeepIos, isSmall: true)
+                    Row("switch.2", .obDoneStop, isSmall: true)
+                    Row("arrow.triangle.2.circlepath", .obDoneRestartIos, isSmall: true)
+                    if assistant == .chatGPT {
+                        NavigationLink { VoiceView() } label: { Row("person.wave.2", .homeTalkSetup, end: .screen) }.buttonStyle(.row)
+                    }
+                }
             } else {
                 Intro(title: assistant.tryTitle, text: assistant.command == nil ? .obTryBody : .obTryBodyComputer(ai: assistant.name))
                 Card { Text(.obTryPrompt).type(.bodyMedium).foregroundStyle(.ink).padding(.horizontal, 16).padding(.vertical, 18) }
@@ -50,7 +59,7 @@ struct TryStep: View {
             }
         } dock: {
             if done != nil {
-                Button { flow.next() } label: { Text(.commonContinue) }.buttonStyle(.primary)
+                Button { flow.next() } label: { Text(.obDoneHome) }.buttonStyle(.primary)
             } else {
                 Button {
                     UIPasteboard.general.string = String(localized: .obTryPrompt)

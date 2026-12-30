@@ -29,18 +29,18 @@ struct SetupView: View {
         case .connect: ConnectStep(model: model, flow: flow)
         case .add: AddStep(model: model, flow: flow)
         case .try: TryStep(model: model, flow: flow)
-        case .voice: VoiceStep(flow: flow)
-        case .last, .done: LastStep(flow: flow)
+        case .done: EmptyView()
         }
     }
 
     private var flow: SetupFlow {
-        SetupFlow(step: isGuide ? own : model.setup, assistant: model.assistant) { step in
+        SetupFlow(step: isGuide ? own : model.setup) { step in
+            let step = step == .vpn && !model.isVpnNew ? .start : step // nothing to ask for
             if !isGuide { return model.reach(step) }
             if step == .done { return dismiss() }
             // It never turns on what the owner has switched off.
             let isSkipped = model.step == .paused && [.vpn, .start].contains(step) || !model.canTest && step == .test
-            own = isSkipped ? (own < step ? .connect : .pair) : step == .vpn && !model.isVpnNew ? .start : step
+            own = isSkipped ? (own < step ? .connect : .pair) : step
         } later: {
             model.setUpLater()
         } close: {
@@ -53,8 +53,6 @@ struct SetupView: View {
 /// Where the owner is, and where they can go from there.
 struct SetupFlow {
     let step: Setup
-    /// The AI that the owner picked.
-    let assistant: Assistant
     let go: (Setup) -> Void
     /// Home, for now.
     let later: () -> Void
@@ -63,8 +61,8 @@ struct SetupFlow {
     /// In place of the line of steps, when there is one step only.
     private(set) var title: LocalizedStringResource?
 
-    init(step: Setup, assistant: Assistant, go: @escaping (Setup) -> Void, later: @escaping () -> Void, close: @escaping () -> Void) {
-        (self.step, self.assistant, self.go, self.later, self.close) = (step, assistant, go, later, close)
+    init(step: Setup, go: @escaping (Setup) -> Void, later: @escaping () -> Void, close: @escaping () -> Void) {
+        (self.step, self.go, self.later, self.close) = (step, go, later, close)
     }
 
     func with(isGuide: Bool, title: LocalizedStringResource? = nil) -> SetupFlow {
@@ -73,7 +71,7 @@ struct SetupFlow {
         return flow
     }
 
-    func next() { go(step.next(with: assistant)) }
+    func next() { go(step.next) }
 }
 
 /// What all steps have in common: the bar with the line of steps, and the button at the bottom.

@@ -20,7 +20,6 @@ struct AssistantList: View {
 struct AddSteps: View {
     let assistant: Assistant
     let address: String
-    @Environment(\.openURL) private var openURL
 
     var body: some View {
         StepsCard(steps: steps)
@@ -28,22 +27,39 @@ struct AddSteps: View {
     }
 
     private var steps: [StepsCard.Step] {
-        if let command = assistant.command {
+        let give = AnyView(AddressView(address: address, assistant: assistant))
+        if assistant.command != nil {
             return [
-                .init(mark: .next(1), title: String(localized: .guideCommand), controls: AnyView(AddressView(address: address, command: command))),
+                .init(mark: .next(1), title: String(localized: .guideCommand), controls: give),
                 .init(mark: .next(2), title: String(localized: .guideCommandRun), detail: String(localized: .guideCommandRunBody)),
             ]
         }
-        let first = StepsCard.Step(mark: .next(1), title: String(localized: .guideAddress), detail: String(localized: .obConnectComputer),
-                                   controls: AnyView(AddressView(address: address)))
+        let first = StepsCard.Step(mark: .next(1), title: String(localized: .guideAddress),
+                                   detail: assistant.page.map { String(localized: .obConnectComputer(site: $0.site)) }, controls: give)
         return [first] + assistant.steps.enumerated().map { index, step in
-            .init(mark: .next(index + 2), title: String(localized: step), isSentence: true, controls: index == 0 ? open : nil)
+            .init(mark: .next(index + 2), title: String(localized: step), isSentence: true, drawing: drawings.indices.contains(index) ? drawings[index] : nil)
         }
     }
 
-    private var open: AnyView? {
-        assistant.page.map { page in
-            AnyView(Button { openURL(page.url) } label: { Label { Text(.guideOpen(site: page.site)) } icon: { Image(systemName: "arrow.up.right") } }.buttonStyle(.small))
+    /// What to look for on the page of the AI, with the names as that page has them. Gemini's we haven't seen.
+    private var drawings: [AnyView] {
+        switch assistant {
+        case .chatGPT: [
+            AnyView(Drawing { DrawnEntry("Add custom MCP server", symbol: "chevron.right") }),
+            AnyView(Drawing {
+                DrawnEntry("Server URL", value: Shared.relayHost + "…")
+                DrawnEntry("Authentication", value: "No authentication")
+            }),
+            AnyView(Drawing {
+                DrawnEntry("I understand", symbol: "checkmark")
+                DrawnEntry("Create as a plugin")
+            }),
+        ]
+        case .claude: [
+            AnyView(Drawing { DrawnEntry("Add custom connector", symbol: "chevron.right") }),
+            AnyView(Drawing { DrawnEntry("Sign-in method", value: "No sign-in") }),
+        ]
+        default: []
         }
     }
 }

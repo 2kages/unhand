@@ -878,6 +878,59 @@
         }
       }
     },
+    "ob.pair.ask" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow “PhoneConnector” to find devices on local networks?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cho phép “PhoneConnector” tìm các thiết bị trên mạng cục bộ?"
+          }
+        }
+      },
+      "comment" : "*.ask: the question of the system, drawn before it comes. The words are the system’s"
+    },
+    "ob.ask.allow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cho phép"
+          }
+        }
+      },
+      "comment" : "iOS’s buttons. Allow is the marked one"
+    },
+    "ob.ask.deny" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don’t Allow"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Từ chối"
+          }
+        }
+      }
+    },
     "ob.pair.s2" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -902,13 +955,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We copy the name for you, and show what to tap."
+            "value" : "The name is copied for you."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App sao chép sẵn tên mục này và chỉ chỗ cần bấm."
+            "value" : "Tên mục này được sao chép sẵn."
           }
         }
       }
@@ -1219,7 +1272,8 @@
             "value" : "Đã ghép đôi"
           }
         }
-      }
+      },
+      "comment" : "A note at the top of the VPN page. Nothing to tap: the setup goes on by itself"
     },
     "ob.pair.done.body" : {
       "extractionState" : "manual",
@@ -1365,13 +1419,30 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone will ask to add a VPN configuration. Choose Allow and enter your passcode."
+            "value" : "iPhone asks this next. Choose Allow, then enter your passcode."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone sẽ hỏi thêm cấu hình VPN. Chọn Cho phép và nhập mật mã."
+            "value" : "iPhone sẽ hỏi như dưới đây. Chọn Cho phép rồi nhập mật mã."
+          }
+        }
+      }
+    },
+    "ob.vpn.ask" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“PhoneConnector” Would Like to Add VPN Configurations"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“PhoneConnector” muốn thêm cấu hình VPN"
           }
         }
       }
@@ -1535,13 +1606,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep this screen open."
+            "value" : "Keep this screen open. It goes on by itself."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cứ để màn hình này mở."
+            "value" : "Cứ để màn hình này mở. Xong thì app tự sang bước tiếp."
           }
         }
       }
@@ -1740,17 +1811,17 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Easier on a computer: share the address to it."
+            "value" : "Easier on a computer: share the address to it, and open %(site)@ there."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Làm trên máy tính dễ hơn: gửi địa chỉ sang đó."
+            "value" : "Làm trên máy tính dễ hơn: gửi địa chỉ sang đó rồi mở %(site)@."
           }
         }
       },
-      "comment" : "In the first step of ChatGPT, Claude, Gemini and Another AI"
+      "comment" : "In the first step of ChatGPT, Claude, Gemini"
     },
     "guide.title" : {
       "extractionState" : "manual",
@@ -1976,42 +2047,25 @@
         }
       }
     },
-    "guide.open" : {
+    "guide.go" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open %(site)@"
+            "value" : "Copy it, open %(ai)@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở %(site)@"
+            "value" : "Sao chép và mở %(ai)@"
           }
         }
       },
-      "comment" : "chatgpt.com/plugins, claude.ai/customize/connectors, gemini.google.com"
+      "comment" : "Opens the page where that AI takes the address. ChatGPT, Claude, Gemini: one button for both, in step 1"
     },
     "guide.chatgpt.1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open chatgpt.com/plugins in a browser."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở chatgpt.com/plugins bằng trình duyệt."
-          }
-        }
-      }
-    },
-    "guide.chatgpt.2" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -2029,7 +2083,7 @@
       },
       "comment" : "Button names stay in English: that’s what the page shows"
     },
-    "guide.chatgpt.3" : {
+    "guide.chatgpt.2" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -2046,7 +2100,7 @@
         }
       }
     },
-    "guide.chatgpt.4" : {
+    "guide.chatgpt.3" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -2086,23 +2140,6 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open claude.ai/customize/connectors in a browser."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở claude.ai/customize/connectors bằng trình duyệt."
-          }
-        }
-      }
-    },
-    "guide.claude.2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
             "value" : "Choose + Add, then Add custom connector."
           }
         },
@@ -2114,7 +2151,7 @@
         }
       }
     },
-    "guide.claude.3" : {
+    "guide.claude.2" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -2154,13 +2191,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open gemini.google.com in a browser and go to Settings › Connected Apps. If it isn’t there, look under Personal Intelligence."
+            "value" : "Go to Settings › Connected Apps. If it isn’t there, look under Personal Intelligence."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở gemini.google.com bằng trình duyệt, vào Settings, Connected Apps. Nếu không thấy, tìm trong Personal Intelligence."
+            "value" : "Vào Settings, Connected Apps. Nếu không thấy, tìm trong Personal Intelligence."
           }
         }
       }
@@ -3161,40 +3198,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gọi bằng các cách này mà không mở app thì sau 15 phút không có lệnh nào, mọi thứ tự tắt."
-          }
-        }
-      }
-    },
-    "ob.done.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ready when you are"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dùng được rồi"
-          }
-        }
-      }
-    },
-    "ob.done.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Good to know:"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vài điều nên nhớ:"
           }
         }
       }

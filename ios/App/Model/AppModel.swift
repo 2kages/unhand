@@ -23,6 +23,8 @@ final class AppModel {
     private(set) var isAsking = false
     /// Why the last attempt failed. Nothing is tried again before `retry`.
     private(set) var problem: String?
+    /// Since the app started.
+    private(set) var isJustPaired = false
     /// Why the last pairing failed.
     private(set) var pairingProblem: String?
 
@@ -137,6 +139,7 @@ final class AppModel {
         do {
             secrets.pairing = try await services.pair { [weak self] in self?.step = .offered }
             try services.save(secrets)
+            isJustPaired = true
             try await tunnel.turnOff() // it still has the pairing before this one
             status = nil
         } catch { pairingProblem = reason(error) }

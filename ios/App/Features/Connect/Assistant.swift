@@ -32,7 +32,7 @@ enum Assistant: String, CaseIterable {
         }
     }
 
-    /// The page that takes the address, and how to call it in short.
+    /// The page that takes the address, and what to call it in short.
     var page: (url: URL, site: String)? {
         switch self {
         case .chatGPT: (URL(string: "https://chatgpt.com/plugins")!, "chatgpt.com/plugins")
@@ -45,8 +45,8 @@ enum Assistant: String, CaseIterable {
     /// What to do on that page.
     var steps: [LocalizedStringResource] {
         switch self {
-        case .chatGPT: [.guideChatgpt1, .guideChatgpt2, .guideChatgpt3, .guideChatgpt4]
-        case .claude: [.guideClaude1, .guideClaude2, .guideClaude3]
+        case .chatGPT: [.guideChatgpt1, .guideChatgpt2, .guideChatgpt3]
+        case .claude: [.guideClaude1, .guideClaude2]
         case .gemini: [.guideGemini1, .guideGemini2, .guideGemini3]
         case .other: [.guideOther1, .guideOther2]
         case .claudeCode, .codex: []
