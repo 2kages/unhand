@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.twokages.phoneconnector"
+    namespace = "com.twokages.unhand"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.twokages.phoneconnector"
+        applicationId = "com.twokages.unhand"
         minSdk = 30
         targetSdk = 35
         versionCode = 1

@@ -7,4 +7,4 @@
     android:canRetrieveWindowContent="true"
     android:canTakeScreenshot="true"
     android:description="@string/a_service_about"
-    android:settingsActivity="com.twokages.phoneconnector.MainActivity" />
+    android:settingsActivity="com.twokages.unhand.MainActivity" />

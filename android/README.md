@@ -1,4 +1,4 @@
-# PhoneConnector for Android
+# Unhand for Android
 
 An app that gives your AI an MCP address. With it the AI reads the screen of this phone and operates it. Android 11 or newer, no
 root, no computer, no Google services, no analytics.
@@ -10,13 +10,13 @@ What the project is and how the parts fit together: [the main README](../README.
 1. Get the APK from the [releases](../../../releases), open it on the phone, and allow your browser to install apps if Android asks.
    Google Play Protect may say *App scan recommended*, as it has not seen the app before. *Scan app* sends the APK to Google;
    *More details › Install without scanning* installs it as it is.
-2. Open PhoneConnector and follow the setup. It asks you to turn on its **accessibility service**: the only way Android lets an app
+2. Open Unhand and follow the setup. It asks you to turn on its **accessibility service**: the only way Android lets an app
    read the screen and tap.
 3. Copy the address into your AI: [`docs/clients.md`](../docs/clients.md).
 
 **Android 13 and newer may refuse the accessibility service to an app that did not come from a store.** A warning comes up when you
-choose PhoneConnector in the Accessibility settings: *Restricted setting*, or on Android 15 *App was denied access*. Android offers the way
-around it only after that: Settings › Apps › PhoneConnector › ⋮ › **Allow restricted settings**, then turn the service on again. The setup
+choose Unhand in the Accessibility settings: *Restricted setting*, or on Android 15 *App was denied access*. Android offers the way
+around it only after that: Settings › Apps › Unhand › ⋮ › **Allow restricted settings**, then turn the service on again. The setup
 has a button that leads there. It is a warning worth reading: an accessibility service sees everything on your screen. That is why this
 one is open source.
 
@@ -43,7 +43,7 @@ Closing the app stops nothing: the service goes on without it.
 - **Closing an app** means swiping its card out of the recent apps, as you would do it. Android lets no app end another one.
 - **Pictures and games without text** can only be seen in screenshots.
 - **Talk to AI** opens the voice mode of the ChatGPT app, waits until it listens, and goes Home. You can start it with the assistant
-  gesture: choose PhoneConnector under Settings › Apps › Default apps › Digital assistant app.
+  gesture: choose Unhand under Settings › Apps › Default apps › Digital assistant app.
 
 ## Build it
 
@@ -94,7 +94,7 @@ Only the debug build talks to a relay without a certificate, and only it tells i
 ## How it is made
 
 Kotlin and Compose, one module, OkHttp for the WebSocket, nothing else. All in
-[`app/src/main/kotlin/com/twokages/phoneconnector`](app/src/main/kotlin/com/twokages/phoneconnector):
+[`app/src/main/kotlin/com/twokages/unhand`](app/src/main/kotlin/com/twokages/unhand):
 
 | | |
 |---|---|

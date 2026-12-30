@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Made by design.mjs from ../design. Change it there. -->
 <resources>
-    <string name="common_app">PhoneConnector</string>
+    <string name="common_app">Unhand</string>
     <string name="common_continue">Continue</string>
     <string name="common_cancel">Cancel</string>
     <string name="common_back">Back</string>
@@ -67,7 +67,7 @@
     <string name="guide_claude_note">We haven’t tried this one yet. Claude’s help page says it works on every plan. Free takes one custom connector; on Team and Enterprise an owner has to add it.</string>
     <string name="guide_gemini_1">Go to Settings › Connected Apps. If it isn’t there, look under Personal Intelligence.</string>
     <string name="guide_gemini_2">Under Custom apps, paste the address into the link field. No field? Choose Add a custom app first. Then choose Next and follow the steps.</string>
-    <string name="guide_gemini_3">In a chat, type @ and choose the PhoneConnector app.</string>
+    <string name="guide_gemini_3">In a chat, type @ and choose the Unhand app.</string>
     <string name="guide_gemini_note">We haven’t tried this one yet, and it may refuse an address without a sign-in. Google offers it only in the USA, in English, from age 18, with a personal account. Gemini asks you before every action that changes something.</string>
     <string name="test_title">Test</string>
     <string name="ob_test_title">See it work</string>
@@ -88,7 +88,7 @@
     <string name="ob_try_title_other">Now ask your AI</string>
     <string name="ob_try_body">Send this in a new chat. This page notices when it works.</string>
     <string name="ob_try_body_computer">Send this in %1$s on your computer. This page notices when it works.</string>
-    <string name="ob_try_prompt">Use PhoneConnector to open Maps and find a café near me.</string>
+    <string name="ob_try_prompt">Use Unhand to open Maps and find a café near me.</string>
     <string name="ob_try_go">Copy it, open %1$s</string>
     <string name="ob_try_copy">Copy the request</string>
     <string name="ob_try_waiting">Waiting for its first command</string>
@@ -108,19 +108,19 @@
     <string name="voice_needs_3">An unlocked phone</string>
     <string name="ob_done_keep_android">It keeps working while you use other apps.</string>
     <string name="ob_done_stop">To stop it at any time, turn off Allow control.</string>
-    <string name="ob_done_home">Go to PhoneConnector</string>
+    <string name="ob_done_home">Go to Unhand</string>
     <string name="a_access_title">Turn on accessibility</string>
     <string name="a_access_body">Android lets an app read the screen and tap only through this service.</string>
     <string name="a_access_s1">Open Accessibility settings</string>
-    <string name="a_access_s2">Choose PhoneConnector</string>
+    <string name="a_access_s2">Choose Unhand</string>
     <string name="a_access_s2_body">Under Downloaded apps, on some phones Installed apps.</string>
     <string name="a_access_s3">Turn it on, then choose Allow</string>
-    <string name="a_access_drawn">Use PhoneConnector</string>
-    <string name="a_access_dialog">Allow PhoneConnector to have full control of your device?</string>
+    <string name="a_access_drawn">Use Unhand</string>
+    <string name="a_access_dialog">Allow Unhand to have full control of your device?</string>
     <string name="a_allow">Allow</string>
     <string name="a_deny">Deny</string>
     <string name="a_uninstall">Uninstall</string>
-    <string name="a_access_back">PhoneConnector opens again by itself.</string>
+    <string name="a_access_back">Unhand opens again by itself.</string>
     <string name="a_access_go">Open Accessibility</string>
     <string name="a_access_on">Accessibility is on</string>
     <string name="a_restricted_title">Still off? Android may block it</string>
