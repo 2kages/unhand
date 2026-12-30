@@ -210,7 +210,7 @@ const aiList = (prefix) => `${card(Object.entries(AIS).map(([k, [name]]) => row(
     Marked with the dot: where the address goes, and what has to be chosen. */
 const pasted = () => `<span class="tap">${value(`${HOST.slice(0, 16)}…`)}</span>`;
 const ART = {
-  chatgpt: () => [at("guide.at"), chain("Add", "Add custom MCP server"), entry("Name", value(t("common.app"))) + entry("Server URL", pasted()) + entry("Authentication", `<span class="tap">${value("No authentication")}</span>`), chain(`${icon("check", 16)}I understand`, "Create as a plugin")],
+  chatgpt: () => [at("guide.at"), chain("Add", "Add custom MCP server"), entry("Name", value(t("common.app"))) + entry("Server URL", pasted()) + entry("Authentication", `<span class="tap">${value("No authentication")}</span>`), chain(`${icon("check", 16)}I understand`, "Create as a plugin"), at("guide.chatgpt.install")],
   claude: () => [at("guide.at"), chain("+ Add", "Add custom connector"), `<div class="tap">${field(`${HOST.slice(0, 22)}…`)}</div>` + chain("Continue"), entry("Sign-in method", `<span class="tap">${value("No sign-in")}</span>`) + chain("Add")],
   gemini: () => [at("guide.at"), chain("Settings", "Connected Apps"), heading("Custom apps") + `<div class="tap">${field(`${HOST.slice(0, 22)}…`)}</div>` + chain("Next")],
   other: () => [entry(t("guide.other.field"), pasted()), entry(t("guide.other.auth"), value(t("guide.other.none")))],

@@ -101,6 +101,7 @@
   {"key": "guide.go", "en": "Copy address, open {ai}", "vi": "Chép địa chỉ, mở {ai}", "note": "ChatGPT, Claude, Gemini. Opens the page where that AI takes the address. Afterwards ob.connect.added becomes the main button"},
   {"key": "guide.computer", "en": "Use my computer", "vi": "Làm trên máy tính", "note": "Share sheet with the address and the page to open"},
   {"key": "guide.at", "en": "On the page that opens", "vi": "Ở trang vừa mở ra", "note": "Ours, in the drawing of an AI’s page"},
+  {"key": "guide.chatgpt.install", "en": "Then install the plugin", "vi": "Rồi cài plugin đó", "note": "Ours, under the drawing of ChatGPT’s page: one more tap after Create as a plugin (docs/clients.md, step 4). Nobody wrote down what its button says, so no button is drawn"},
   {"key": "ob.connect.added", "en": "I’ve added it", "vi": "Tôi thêm xong rồi", "note": "Main button once the address or the command was copied or shared. It stays with a relay that says hello: a hello can be missed"},
   {"key": "guide.command.title", "en": "Run this on your computer", "vi": "Chạy lệnh này trên máy tính", "note": "Claude Code, Codex. The command has the address in it"},
   {"key": "guide.command.send", "en": "Send to my computer", "vi": "Gửi sang máy tính", "note": "Share sheet"},

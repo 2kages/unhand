@@ -445,6 +445,11 @@ const COPY = {
   "Ở trang vừa mở ra",
   null
  ],
+ "guide.chatgpt.install": [
+  "Then install the plugin",
+  "Rồi cài plugin đó",
+  null
+ ],
  "ob.connect.added": [
   "I’ve added it",
   "Tôi thêm xong rồi",
