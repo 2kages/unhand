@@ -176,8 +176,8 @@ const COPY = {
   null
  ],
  "ob.needs.body": [
-  "About five minutes. You do this once.",
-  "Khoảng năm phút, chỉ làm một lần.",
+  "You do this once. If you leave, your place is kept.",
+  "Chỉ làm một lần. Thoát ra giữa chừng thì app vẫn nhớ chỗ.",
   null
  ],
  "ob.needs.ios": [
@@ -230,6 +230,21 @@ const COPY = {
   "iPhone chỉ chạy một VPN mỗi lúc, và PhoneConnector cần dùng nó.",
   null
  ],
+ "ob.needs.ai": [
+  "An AI that takes an address",
+  "AI nhận được địa chỉ MCP",
+  null
+ ],
+ "ob.needs.ai.body": [
+  "ChatGPT on the web, Claude, Claude Code or Codex. In ChatGPT, look for Add custom MCP server first: not every account has it.",
+  "ChatGPT bản web, Claude, Claude Code hoặc Codex. Dùng ChatGPT thì xem trước có mục Add custom MCP server không: không phải tài khoản nào cũng có.",
+  null
+ ],
+ "ob.needs.ai.title": [
+  "What you need",
+  "Bạn cần có",
+  null
+ ],
  "ob.pair.title": [
   "Pair this iPhone with itself",
   "Ghép đôi iPhone với app này",
@@ -251,33 +266,28 @@ const COPY = {
   null
  ],
  "ob.pair.s2": [
-  "Find {page} in Settings",
-  "Tìm {page} trong Cài đặt",
+  "Open {page} in Settings",
+  "Mở {page} trong Cài đặt",
   null
  ],
  "ob.pair.s2.body": [
-  "Open Settings, type {page} in the search field at the bottom, and choose the first result.",
-  "Mở Cài đặt, gõ {page} vào ô tìm kiếm ở dưới cùng, rồi chọn kết quả đầu tiên.",
+  "We copy the name for you, and show what to tap.",
+  "App sao chép sẵn tên mục này và chỉ chỗ cần bấm.",
   null
  ],
  "ob.pair.s3": [
-  "Tap “Pair with PhoneConnector”",
-  "Bấm “Pair with PhoneConnector”",
-  null
- ],
- "ob.pair.s3.body": [
-  "It’s at the bottom of that page. Enter your passcode, then come back here.",
-  "Dòng này ở cuối trang đó. Nhập mật mã, rồi quay lại đây.",
+  "Enter your passcode, then come back",
+  "Nhập mật mã rồi quay lại đây",
   null
  ],
  "ob.pair.restart.title": [
-  "Is the switch on that page off?",
-  "Công tắc ở trang đó đang tắt?",
+  "iPhone may restart once",
+  "iPhone có thể khởi động lại một lần",
   null
  ],
  "ob.pair.restart.body": [
-  "Turn it on. iPhone restarts. Then open PhoneConnector and pair from the start: your place here is kept.",
-  "Bật lên thì iPhone khởi động lại. Sau đó mở PhoneConnector và ghép đôi lại từ đầu, app nhớ bạn đang ở bước này.",
+  "That happens if {page} is still off. Open PhoneConnector again after it: your place is kept.",
+  "Chỉ khi {page} đang tắt. Máy lên lại thì mở PhoneConnector, app vẫn nhớ bạn đang ở bước này.",
   null
  ],
  "ob.pair.start": [
@@ -288,6 +298,51 @@ const COPY = {
  "ob.pair.preparing": [
   "Getting ready",
   "Đang chuẩn bị",
+  null
+ ],
+ "ob.pair.go.title": [
+  "Now in Settings",
+  "Giờ sang Cài đặt",
+  null
+ ],
+ "ob.pair.go.body": [
+  "Three things to do there, then come back here.",
+  "Làm ba việc bên đó, rồi quay lại đây.",
+  null
+ ],
+ "ob.pair.go1": [
+  "Search for {page}",
+  "Tìm {page}",
+  null
+ ],
+ "ob.pair.go1.body": [
+  "The name is copied. Paste it into the field at the bottom, and choose the first result.",
+  "Tên đã được sao chép. Dán vào ô tìm kiếm ở dưới cùng, chọn kết quả đầu tiên.",
+  null
+ ],
+ "ob.pair.go2": [
+  "Is the switch off? Turn it on",
+  "Công tắc đang tắt thì bật lên",
+  null
+ ],
+ "ob.pair.go2.body": [
+  "iPhone restarts. Then open PhoneConnector and do this step again.",
+  "iPhone khởi động lại. Sau đó mở PhoneConnector và làm lại bước này.",
+  null
+ ],
+ "ob.pair.go3": [
+  "Tap “Pair with PhoneConnector”",
+  "Bấm “Pair with PhoneConnector”",
+  null
+ ],
+ "ob.pair.go3.body": [
+  "It’s at the bottom of that page. Enter your passcode.",
+  "Dòng này ở cuối trang đó. Nhập mật mã.",
+  null
+ ],
+ "ob.pair.go": [
+  "Copy the name, open Settings",
+  "Sao chép tên và mở Cài đặt",
   null
  ],
  "ob.pair.waiting": [
@@ -411,13 +466,48 @@ const COPY = {
   null
  ],
  "ob.connect.title": [
-  "Connect your AI",
-  "Nối với AI của bạn",
+  "Which AI do you use?",
+  "Bạn dùng AI nào?",
   null
  ],
  "ob.connect.body": [
-  "Give your AI this address. That’s how it reaches this phone.",
-  "Đưa địa chỉ này cho AI. AI gọi vào máy bằng địa chỉ đó.",
+  "Start with one. You can add others later.",
+  "Chọn một cái trước. Sau này thêm AI khác cũng được.",
+  null
+ ],
+ "ai.chatgpt": [
+  "Tried on a real iPhone. Works by voice too.",
+  "Đã chạy trên iPhone thật. Nói cũng được.",
+  null
+ ],
+ "ai.claude": [
+  "Should work, says its help page. We haven’t tried it.",
+  "Trang trợ giúp của Claude nói dùng được. Chúng tôi chưa thử.",
+  null
+ ],
+ "ai.claudecode": [
+  "One command in the terminal. Tried with a simulated phone.",
+  "Một lệnh trong terminal. Đã thử với điện thoại giả lập.",
+  null
+ ],
+ "ai.codex": [
+  "One command in the terminal. Tried with a simulated phone.",
+  "Một lệnh trong terminal. Đã thử với điện thoại giả lập.",
+  null
+ ],
+ "ai.gemini": [
+  "USA and English only. We haven’t tried it.",
+  "Chỉ ở Mỹ và bằng tiếng Anh. Chúng tôi chưa thử.",
+  null
+ ],
+ "ai.other": [
+  "Another AI",
+  "AI khác",
+  null
+ ],
+ "ai.other.body": [
+  "If it takes a custom MCP server.",
+  "Nếu AI đó thêm được MCP server riêng.",
   null
  ],
  "ob.connect.added": [
@@ -426,13 +516,73 @@ const COPY = {
   null
  ],
  "ob.connect.computer": [
-  "Easier on your computer? Share the address to it, and add it there.",
-  "Làm trên máy tính dễ hơn? Gửi địa chỉ sang đó rồi thêm.",
+  "Easier on a computer: share the address to it.",
+  "Làm trên máy tính dễ hơn: gửi địa chỉ sang đó.",
   null
  ],
  "guide.title": [
   "Add to your AI",
   "Thêm vào AI",
+  null
+ ],
+ "guide.add": [
+  "Add it to {ai}",
+  "Thêm vào {ai}",
+  null
+ ],
+ "guide.address": [
+  "Copy the address of this phone",
+  "Sao chép địa chỉ của máy này",
+  null
+ ],
+ "guide.command": [
+  "Copy this command",
+  "Sao chép lệnh này",
+  null
+ ],
+ "guide.command.copy": [
+  "Copy command",
+  "Sao chép lệnh",
+  null
+ ],
+ "guide.command.warn": [
+  "The command has your address in it. Anyone who has it can use your phone.",
+  "Trong lệnh có địa chỉ của máy. Ai có nó cũng dùng được điện thoại của bạn.",
+  null
+ ],
+ "guide.command.run": [
+  "Run it in the terminal on your computer",
+  "Chạy lệnh trong terminal trên máy tính",
+  null
+ ],
+ "guide.command.run.body": [
+  "Use Share to get it there.",
+  "Bấm Chia sẻ để gửi lệnh sang đó.",
+  null
+ ],
+ "guide.claudecode.note": [
+  "Claude Code asks before it uses a tool for the first time. The command saves the address as plain text in its settings on that computer.",
+  "Claude Code hỏi bạn trước khi dùng mỗi công cụ lần đầu. Lệnh này lưu địa chỉ dạng chữ thường trong cài đặt của nó trên máy tính đó.",
+  null
+ ],
+ "guide.codex.note": [
+  "Codex asks before each step that changes something. The command saves the address as plain text in its settings on that computer.",
+  "Codex hỏi bạn trước mỗi bước làm thay đổi gì đó. Lệnh này lưu địa chỉ dạng chữ thường trong cài đặt của nó trên máy tính đó.",
+  null
+ ],
+ "guide.other.1": [
+  "Find custom MCP servers or connectors in its settings.",
+  "Tìm mục MCP server hoặc connector riêng trong cài đặt của AI đó.",
+  null
+ ],
+ "guide.other.2": [
+  "Paste the address. If it asks about a sign-in, choose none.",
+  "Dán địa chỉ. Nếu hỏi cách đăng nhập thì chọn không đăng nhập.",
+  null
+ ],
+ "guide.other.note": [
+  "It has to take a remote MCP server (Streamable HTTP) without a sign-in. Many AI apps don’t.",
+  "AI đó phải nhận MCP server từ xa (Streamable HTTP) không cần đăng nhập. Nhiều app AI chưa nhận.",
   null
  ],
  "guide.open": [
@@ -595,6 +745,96 @@ const COPY = {
   "Kiểm tra",
   null
  ],
+ "ob.try.title": [
+  "Now ask {ai}",
+  "Giờ thử nhờ {ai}",
+  null
+ ],
+ "ob.try.title.other": [
+  "Now ask your AI",
+  "Giờ thử nhờ AI của bạn",
+  null
+ ],
+ "ob.try.body": [
+  "Send this in a new chat. This page notices when it works.",
+  "Gửi câu này trong một cuộc chat mới. AI gọi được vào máy là trang này biết ngay.",
+  null
+ ],
+ "ob.try.body.computer": [
+  "Send this in {ai} on your computer. This page notices when it works.",
+  "Gửi câu này trong {ai} trên máy tính. AI gọi được vào máy là trang này biết ngay.",
+  null
+ ],
+ "ob.try.prompt": [
+  "Use PhoneConnector to open Maps and find a café near me.",
+  "Dùng PhoneConnector mở Bản đồ và tìm quán cà phê gần tôi.",
+  null
+ ],
+ "ob.try.go": [
+  "Copy it, open {ai}",
+  "Sao chép và mở {ai}",
+  null
+ ],
+ "ob.try.copy": [
+  "Copy the request",
+  "Sao chép câu này",
+  null
+ ],
+ "ob.try.waiting": [
+  "Waiting for its first command",
+  "Đang chờ lệnh đầu tiên từ AI",
+  null
+ ],
+ "ob.try.help": [
+  "Nothing happens?",
+  "Không thấy gì?",
+  null
+ ],
+ "ob.try.help.at": [
+  "Type @ in the chat and choose the name you gave it.",
+  "Gõ @ trong khung chat rồi chọn tên bạn đã đặt.",
+  null
+ ],
+ "ob.try.help.plus": [
+  "In the chat, choose + › Connectors and turn it on.",
+  "Trong khung chat, bấm + › Connectors rồi bật nó lên.",
+  null
+ ],
+ "ob.try.help.command": [
+  "Check that the command ended without an error, then start {ai} again.",
+  "Xem lệnh lúc nãy có báo lỗi không, rồi mở lại {ai}.",
+  null
+ ],
+ "ob.try.help.other": [
+  "Check that it is turned on for this chat.",
+  "Xem nó đã được bật trong cuộc chat này chưa.",
+  null
+ ],
+ "ob.try.help.ios": [
+  "Keep iPhone unlocked, and don’t swipe PhoneConnector closed.",
+  "Để iPhone mở khoá, và đừng vuốt đóng PhoneConnector.",
+  null
+ ],
+ "ob.try.help.android": [
+  "Keep the phone unlocked, and Allow control on.",
+  "Để điện thoại mở khoá, và bật Cho phép điều khiển.",
+  null
+ ],
+ "ob.try.help.again": [
+  "Still nothing? Go back and add the address once more.",
+  "Vẫn không được thì quay lại, thêm địa chỉ một lần nữa.",
+  null
+ ],
+ "ob.try.done": [
+  "It works",
+  "Chạy được rồi",
+  null
+ ],
+ "ob.try.done.body": [
+  "{ai} just did this on your phone:",
+  "{ai} vừa làm việc này trên máy bạn:",
+  null
+ ],
  "voice.title": [
   "Start it with your voice",
   "Gọi AI bằng giọng nói",
@@ -706,33 +946,33 @@ const COPY = {
   null
  ],
  "ob.done.body": [
-  "Open {ai} and ask for something. Try this:",
-  "Mở {ai} rồi nhờ một việc. Thử câu này:",
+  "Good to know:",
+  "Vài điều nên nhớ:",
   null
  ],
- "ob.done.prompt": [
-  "Use PhoneConnector to open Maps and find a café near me.",
-  "Dùng PhoneConnector mở Bản đồ và tìm quán cà phê gần tôi.",
+ "ob.done.keep.ios": [
+  "Leave PhoneConnector in the background. If you swipe it closed, everything stops, including the VPN.",
+  "Cứ để PhoneConnector chạy nền. Vuốt đóng app là tắt hết, kể cả VPN.",
   null
  ],
- "ob.done.open": [
-  "Open {ai}",
-  "Mở {ai}",
+ "ob.done.keep.android": [
+  "It keeps working while you use other apps.",
+  "Sang app khác vẫn chạy.",
+  null
+ ],
+ "ob.done.stop": [
+  "To stop it at any time, turn off Allow control.",
+  "Muốn dừng lúc nào cũng được: tắt Cho phép điều khiển.",
+  null
+ ],
+ "ob.done.restart.ios": [
+  "After a restart, open PhoneConnector once.",
+  "Khởi động lại máy thì mở PhoneConnector một lần.",
   null
  ],
  "ob.done.home": [
   "Go to PhoneConnector",
   "Vào PhoneConnector",
-  null
- ],
- "ob.done.note.ios": [
-  "Leave PhoneConnector in the background. If you swipe it closed, everything stops, including the VPN.",
-  "Cứ để PhoneConnector chạy nền. Vuốt đóng app là tắt hết, kể cả VPN.",
-  null
- ],
- "ob.done.note.android": [
-  "It keeps working while you use other apps. To stop, turn off Allow control.",
-  "Sang app khác vẫn chạy. Muốn dừng thì tắt công tắc Cho phép điều khiển.",
   null
  ],
  "a.access.title": [
@@ -781,13 +1021,13 @@ const COPY = {
   null
  ],
  "a.restricted.title": [
-  "Android says “Restricted setting”?",
-  "Android báo “Cài đặt bị hạn chế”?",
+  "Still off? Android may block it",
+  "Vẫn chưa bật được? Có thể Android đang chặn",
   null
  ],
  "a.restricted.body": [
-  "Android does this to apps installed outside Google Play. Open App info, tap ⋮ at the top, choose Allow restricted settings, then come back and try again.",
-  "Android chặn vậy với app cài ngoài Google Play. Mở Thông tin ứng dụng, bấm ⋮ ở góc trên, chọn “Cho phép cài đặt bị hạn chế”, rồi quay lại làm lại.",
+  "It says “Restricted setting” for apps from outside Google Play. Open App info, tap ⋮ at the top, choose Allow restricted settings, then try again.",
+  "App cài ngoài Google Play thì Android báo “Cài đặt bị hạn chế”. Mở Thông tin ứng dụng, bấm ⋮ ở góc trên, chọn “Cho phép cài đặt bị hạn chế”, rồi thử lại.",
   null
  ],
  "a.restricted.go": [
@@ -953,6 +1193,21 @@ const COPY = {
  "home.finish.body": [
   "Next: {step}",
   "Tiếp theo: {step}",
+  null
+ ],
+ "home.finish.test": [
+  "check this phone",
+  "kiểm tra máy",
+  null
+ ],
+ "home.finish.connect": [
+  "connect your AI",
+  "nối với AI",
+  null
+ ],
+ "home.finish.try": [
+  "make the first request",
+  "nhờ AI việc đầu tiên",
   null
  ],
  "home.recent": [
