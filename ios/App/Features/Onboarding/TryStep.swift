@@ -43,7 +43,7 @@ struct TryStep: View {
                 .modifier(StagePanel())
             } dock: {
                 Button {
-                    UIPasteboard.general.string = String(localized: .obTryPrompt)
+                    UIPasteboard.general.string = say(.obTryPrompt)
                     isCopied = true
                     if let chat = assistant.chat { UIApplication.shared.open(chat) }
                 } label: { Text(assistant.chat != nil ? .obTryGo(ai: assistant.name) : isCopied ? .commonCopied : .obTryCopy) }.buttonStyle(.primary)

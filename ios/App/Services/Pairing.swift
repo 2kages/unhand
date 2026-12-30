@@ -47,7 +47,7 @@ final class Pairing: NSObject, @MainActor NetServiceDelegate {
         do {
             let answer = try await Core.ask("accept")
             guard let record = (answer["pairing"] as? String).flatMap({ Data(base64Encoded: $0) }) else { throw Core.Failure(why: "accept") }
-            work?.updateTitle(String(localized: .obPairTaskDone), subtitle: String(localized: .obPairTaskDoneBody))
+            work?.updateTitle(say(.obPairTaskDone), subtitle: say(.obPairTaskDoneBody))
             return record
         } catch where isDenied {
             throw Core.Failure(why: "local-network")
@@ -97,8 +97,8 @@ final class Pairing: NSObject, @MainActor NetServiceDelegate {
         }
         let request = BGContinuedProcessingTaskRequest(
             identifier: Self.identifier,
-            title: String(localized: .obPairTaskTitle),
-            subtitle: String(localized: .obPairTaskBody(page: developerModePage))
+            title: say(.obPairTaskTitle),
+            subtitle: say(.obPairTaskBody(page: developerModePage))
         )
         request.strategy = .fail
         DispatchQueue.global(qos: .userInitiated).async { try? BGTaskScheduler.shared.submit(request) }

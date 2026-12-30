@@ -56,8 +56,8 @@ To use your own relay, deploy [`../relay`](../relay) and set `RELAY_HOST`.
 What the relay and the phone say to each other is in [`../docs/protocol.md`](../docs/protocol.md). The tools an AI sees are in
 `../relay/src/tools.js`.
 
-**See a screen without a phone:** run the app in the simulator with `-demo home-ready`. The names are those of
-[`../design/mockups`](../design/mockups/index.html), for example `ob-pair-waiting`, `home-mcp-off` or `call-error`. Add
+**See a screen without a phone:** run the app in the simulator with `-demo ctl-ready`. The names are in
+[`App/Demo/Demo.swift`](App/Demo/Demo.swift), for example `ob-pair-waiting`, `ctl-mcp-off` or `step-failed`. Add
 `-AppleLanguages "(vi)"` for Vietnamese.
 
 **Try the core on a Mac:** `cd core && PHONE_UDID=<your phone> cargo run --features usb --bin phonectl`, with the phone on a cable.

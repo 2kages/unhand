@@ -13,18 +13,56 @@ struct StagePanel: ViewModifier {
     }
 }
 
-/// The place for a real screenshot of what the owner will see outside of this app: one at a time, never drawn by us.
-/// TODO: the pictures. ../design says which, and where the mark is.
-struct Screenshot: View {
-    /// What to do there, for VoiceOver.
-    let says: [LocalizedStringResource]
-
-    init(_ says: LocalizedStringResource...) { self.says = says }
+/// Where iOS is about to ask: a plain sign of our own. Nothing of iOS is drawn.
+struct Emblem: View {
+    let symbol: String
 
     var body: some View {
-        Color.clear.modifier(StagePanel())
-            .accessibilityElement()
-            .accessibilityLabel(Text(verbatim: says.map { String(localized: $0) }.joined(separator: ". ")))
+        Image(systemName: symbol).font(.system(size: 56, weight: .medium)).foregroundStyle(.ink)
+            .frame(width: 152, height: 152).background(.raised, in: .circle)
+            .frame(maxWidth: .infinity, minHeight: 172, maxHeight: .infinity)
+            .accessibilityHidden(true)
+    }
+}
+
+/// The end of something: it worked, or it did not.
+struct BigMark: View {
+    let isGood: Bool
+
+    var body: some View {
+        Image(systemName: isGood ? "checkmark" : "xmark").font(.system(size: 42, weight: .semibold)).foregroundStyle(isGood ? .onLive : .fail)
+            .frame(width: 108, height: 108).background(isGood ? .liveFill : .failSoft, in: .circle)
+            .frame(maxWidth: .infinity, minHeight: 128, maxHeight: .infinity)
+            .accessibilityHidden(true)
+    }
+}
+
+/// What to do, line by line, where there is no picture.
+struct NumberedLines: View {
+    let lines: [LocalizedStringResource]
+    var style = TextStyle.headline
+    var size: CGFloat = 28
+    var spacing: CGFloat = 18
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: spacing) {
+            ForEach(lines.indices, id: \.self) { index in
+                HStack(alignment: .firstTextBaseline, spacing: 14) {
+                    NumberDisc(number: index + 1, size: size)
+                    Text(lines[index]).type(style).foregroundStyle(.ink).frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+}
+
+struct NumberDisc: View {
+    let number: Int, size: CGFloat
+
+    var body: some View {
+        Text(verbatim: "\(number)").font(.custom("Geist-SemiBold", fixedSize: size / 2)).foregroundStyle(.onInk)
+            .frame(width: size, height: size).background(.ink, in: .circle)
     }
 }
 
@@ -55,7 +93,7 @@ struct DrawnCalls: View {
                 let isLast = index == calls.count - 1
                 HStack(spacing: 14 * zoom) {
                     Text(calls[index].title).type(.body, zoom: zoom).foregroundStyle(.ink).lineLimit(2).frame(maxWidth: .infinity, alignment: .leading)
-                    Text(.callSeconds(n: CallView.seconds(calls[index].seconds))).type(.stamp, zoom: zoom).foregroundStyle(.ink3)
+                    Text(.callSeconds(n: Call.seconds(calls[index].seconds))).type(.stamp, zoom: zoom).foregroundStyle(.ink3)
                 }
                 .padding(.vertical, 8 * zoom).frame(minHeight: 43 * zoom).padding(.leading, 38 * zoom)
                 .background(alignment: .leading) {

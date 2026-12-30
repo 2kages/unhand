@@ -4,7 +4,8 @@ import SwiftUI
 struct WelcomeStep: View {
     let model: AppModel
     let flow: SetupFlow
-    @State private var isListOpen = false
+    @State private var isListOpen = Demo.shows("ob-which")
+    @State private var isLanguageOpen = Demo.shows("ob-welcome-lang")
 
     var body: some View {
         let canPair = model.services.canPair
@@ -22,19 +23,38 @@ struct WelcomeStep: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: flow.close) { Label { Text(.commonClose) } icon: { Image(systemName: "xmark") } }
                 }
+            } else {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { isLanguageOpen = true } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "globe").font(.system(size: 15, weight: .medium)).foregroundStyle(.ink2)
+                            Text(verbatim: Language.now.name).type(.button)
+                        }
+                        .fixedSize()
+                    }
+                    .accessibilityLabel(Text("\(Text(.settingsLanguage)), \(Language.now.name)"))
+                }
             }
         }
-        .navigationDestination(isPresented: $isListOpen) {
-            Page { AssistantList() }.pageTitle(.obWelcomeWhich)
+        .sheet(isPresented: $isListOpen) {
+            SheetPage(.whichTitle) {
+                Card(inset: 16) {
+                    ForEach(Assistant.allCases) { Row(title: $0.name, isStrong: true, value: say($0.tag)) {} }
+                }
+                Text(.obConnectSees).type(.detail).foregroundStyle(.ink2)
+            }
         }
+        .sheet(isPresented: $isLanguageOpen) { LanguageSheet() }
     }
 
     /// What an AI does with one request, as History shows it. The times of a tap and of typing are measured.
-    private let calls: [(title: String, seconds: Double)] = [
-        (String(localized: .didOpen(app: String(localized: .obDemoApp))), 2.0), (String(localized: .didTapOn(name: String(localized: .obDemoSearch))), 1.8),
-        (String(localized: .didType(text: String(localized: .obDemoTyped))), 5.8), (String(localized: .didScroll), 1.5),
-        (String(localized: .didTapOn(name: String(localized: .obDemoFilter))), 1.8),
-    ]
+    private var calls: [(title: String, seconds: Double)] {
+        [
+            (say(.didOpen(app: say(.obDemoApp))), 2.0), (say(.didTapOn(name: say(.obDemoSearch))), 1.8),
+            (say(.didType(text: say(.obDemoTyped))), 5.8), (say(.didScroll), 1.5),
+            (say(.didTapOn(name: say(.obDemoFilter))), 1.8),
+        ]
+    }
 }
 
 private struct Example: View {

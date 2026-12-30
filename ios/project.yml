@@ -27,6 +27,7 @@ targets:
       - App
       - Shared
       - { path: licenses, type: folder, buildPhase: resources } # shown in Settings
+      - { path: shots, type: folder, buildPhase: resources } # pictures for the setup, from ../design
     dependencies: [{ target: UnhandTunnel }]
     settings:
       base:

@@ -23,6 +23,10 @@ struct Services {
     var canPair: Bool
     /// Nil: iOS doesn't say.
     var isDeveloperModeOn: () -> Bool?
+    /// How long to wait for an AI after the owner tapped a number, if the tunnel doesn't say whether it was the right one.
+    var patience: TimeInterval = 15
+    /// How long to wait for the relay before the owner may give it a push.
+    var push: TimeInterval = 5
 
     static var live: Services {
         var pairing: Pairing? // a new one each time: it remembers what went wrong

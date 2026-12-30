@@ -68,7 +68,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         }
     }
 
-    /// The app asks for the status. Before it: "open" or "closed" to let AIs call in or not, "account" when the address is
+    /// The app asks for the status, and gets what the core said to its word with it. Before it: "open" or "closed" to let AIs call in or not, "account" when the address is
     /// another one, "woke" to look for the phone again, "talk" to have ChatGPT listen in the background, "tap" with the number
     /// the owner tapped for an AI that asks to sign in (none: no), "remove" with the AI whose access they take away.
     override func handleAppMessage(_ message: Data, completionHandler: ((Data?) -> Void)?) {
@@ -80,15 +80,16 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             isShown = word.isShown
             follow(word.app)
             begin()
+            var said: [String: Any] = [:]
             switch word.what {
             case let what where ["open", "closed"].contains(what): _ = try? Core.call("let_in", ["open": what == "open"])
             case "account": _ = Secrets.load().map { try? Core.call("account", $0.account) }
             case let what where ["woke", "talk"].contains(what): _ = try? Core.call(what)
-            case "tap": _ = try? Core.call("tap", word.with.map { ["number": $0] } ?? [:])
+            case "tap": said = (try? Core.call("tap", word.with.map { ["number": $0] } ?? [:])) ?? [:]
             case "remove": _ = try? Core.call("remove", ["grant": word.with ?? ""])
             default: break
             }
-            completionHandler?((try? Core.call("status")).flatMap { try? JSONSerialization.data(withJSONObject: $0) })
+            completionHandler?((try? Core.call("status")).flatMap { try? JSONSerialization.data(withJSONObject: $0.merging(said) { status, _ in status }) })
         }
     }
 

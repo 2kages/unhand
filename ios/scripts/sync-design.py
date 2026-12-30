@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the String Catalogs, the colours, the icon and the wordmark of the app from ../design. Run it after a change there:
+"""Writes the String Catalogs, the colours, the pictures, the icon and the wordmark of the app from ../design. Run it after a change there:
 
     python3 scripts/sync-design.py            writes App/Resources and App/Assets.xcassets
     python3 scripts/sync-design.py --unused   also lists the strings that no Swift file uses
@@ -13,7 +13,7 @@ IOS = pathlib.Path(__file__).resolve().parent.parent
 DESIGN, OUT = IOS.parent / "design", IOS / "App/Resources"
 
 # Of the values in {braces}, those that are whole numbers. All others are text.
-NUMBERS = {("common.step", "n"), ("common.step", "total"), ("home.recent.all", "n"), ("history.deleteAll.body", "n"), ("history.calls", "n"), ("history.failed", "n")}
+NUMBERS = {("common.step", "n"), ("common.step", "total"), ("home.recent.all", "n"), ("history.deleteAll.body", "n"), ("history.calls", "n"), ("history.steps", "n"), ("history.failed", "n")}
 
 
 def rows():
@@ -22,7 +22,7 @@ def rows():
         key, note = row["key"], row.get("note", "")
         # "Android: …" says how Android does it. Without the colon it is there only.
         is_android = note.startswith("Android") and not note.startswith("Android:")
-        if not (key.startswith("a.") or key.endswith(".android") or key == "ob.needs.ai.title" or is_android):
+        if not (key.startswith(("a.", "shot.a.")) or key.endswith(".android") or key == "ob.needs.ai.title" or is_android):
             yield row
 
 
@@ -104,6 +104,14 @@ def brand():
     })
 
 
+def shots():
+    """What the owner will see in Settings and on ChatGPT's page. `rebuilt-*` are stand-ins until somebody takes the real ones."""
+    folder = IOS / "shots"
+    shutil.rmtree(folder, ignore_errors=True)
+    for part in ("ios", "web"):
+        shutil.copytree(DESIGN / "mockups/shots" / part, folder / part)
+
+
 def unused():
     swift = "\n".join(p.read_text() for d in ("App", "Shared") for p in (IOS / d).rglob("*.swift"))
     used = {name.lower() for name in re.findall(r"\.([A-Za-z_]\w*)", swift)}
@@ -114,6 +122,7 @@ def unused():
 
 texts()
 colours()
+shots()
 brand()
 if "--unused" in sys.argv:
     unused()

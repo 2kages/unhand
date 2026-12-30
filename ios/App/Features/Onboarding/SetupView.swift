@@ -25,8 +25,7 @@ struct SetupView: View {
             // Until the VPN is on, whatever goes wrong is about the VPN.
             let isVpn = flow.step == .vpn || model.isAsking || (model.status == nil && model.isVpnNew) || ["vpn", "vpn-refused"].contains(model.problem)
             if isVpn { VpnStep(model: model, flow: flow) } else { ReadyStep(model: model, flow: flow) }
-        case .connect: ConnectStep(model: model, flow: flow)
-        case .add: AddStep(model: model, flow: flow)
+        case .add: AddPage(model: model, flow: flow) { flow.next() }
         case .try: TryStep(model: model, flow: flow)
         case .done: EmptyView()
         }
@@ -56,7 +55,7 @@ struct SetupView: View {
     private func after(_ step: Setup) -> Setup {
         let next = step.next
         // The guide never turns on what the owner has switched off.
-        let isOff = isGuide && (model.step == .paused && next == .vpn || !model.canTest && next == .start)
+        let isOff = isGuide && (model.step == .paused && [.vpn, .start].contains(next) || !model.isOpen && next == .start)
         return model.isNeedless(next) || isOff ? after(next) : next
     }
 }

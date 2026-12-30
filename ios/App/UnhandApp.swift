@@ -6,11 +6,7 @@ struct UnhandApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView(model: model)
-                // Text has one size, whatever the phone is set to. This is for the parts that the system draws.
-                .dynamicTypeSize(.large)
-                .tint(.ink)
-                .symbolRenderingMode(.monochrome)
+            Styled { RootView(model: model) }
                 .task { Demo.start(model); await model.run() }
         }
     }
@@ -27,9 +23,20 @@ private struct RootView: View {
                 SetupView(model: model)
             }
         }
-        // Whatever the owner is doing: the AI's page waits for two minutes.
-        .fullScreenCover(item: Binding { model.status?.asking } set: { _ in }) { asking in
-            SignInRequest(asking: asking) { await model.answer($0) }
-        }
+        .onChange(of: model.signIn != nil, initial: true) { SignInWindow.show($1, model) }
+    }
+}
+
+/// What holds for every window of the app.
+struct Styled<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        content
+            // Text has one size, whatever the phone is set to. This is for the parts that the system draws.
+            .dynamicTypeSize(.large)
+            .tint(.ink)
+            .symbolRenderingMode(.monochrome)
+            .environment(\.locale, Language.now.locale)
     }
 }

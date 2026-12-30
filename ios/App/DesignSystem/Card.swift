@@ -57,7 +57,8 @@ struct SectionTitle: View {
 /// What stands below a card.
 struct Footer: View {
     let text: String
-    init(_ text: LocalizedStringResource) { self.text = String(localized: text) }
+    init(_ text: LocalizedStringResource) { self.text = say(text) }
+    init(verbatim text: String) { self.text = text }
 
     var body: some View {
         Text(text).type(.detail).foregroundStyle(.ink3).padding(.horizontal, 16).frame(maxWidth: .infinity, alignment: .leading)

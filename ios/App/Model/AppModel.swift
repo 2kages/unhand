@@ -35,6 +35,19 @@ final class AppModel {
     /// This app has been in Settings once, so iOS has asked about the local network.
     private(set) var hasOffered: Bool
 
+    /// An AI that asks to sign in, until the owner has seen how it ended.
+    private(set) var signIn: SignIn?
+    /// How many AIs the owner has let in since the app started.
+    private(set) var connections = 0
+    /// The connection to the relay takes a moment each time. This one takes longer, and the owner may give it a push.
+    private(set) var isStuck = false
+    /// How long screenshots stay.
+    private(set) var keep: Keep
+    /// When the access of an AI was taken away. See `User.all`.
+    private(set) var cut: [String: Date]
+    /// The phone was on mobile data and waits for the owner to turn on Airplane Mode until control is open.
+    private(set) var needsAirplaneMode = false
+
     /// One for the screen and for Siri, which starts the app without a screen.
     static let shared = AppModel(Demo.services ?? .live)
 
@@ -43,9 +56,13 @@ final class AppModel {
     /// When the tunnel was last started anew for Wi-Fi.
     @ObservationIgnored private var renewed = Date.distantPast
     @ObservationIgnored private var isPairingCancelled = false
+    /// When old screenshots were last looked for.
+    @ObservationIgnored private var cleaned = Date.distantPast
+    /// Since when the relay doesn't answer.
+    @ObservationIgnored private var lost: Date?
     private var tunnel: TunnelControl { services.tunnel }
 
-    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered" }
+    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered", keep = "keepPictures", cut = "cut" }
 
     init(_ services: Services) {
         self.services = services
@@ -58,9 +75,14 @@ final class AppModel {
         setup = Setup.resumed(from: stored, isPaired: isPaired, hasOffered: hasOffered, isDeveloperModeOn: services.isDeveloperModeOn())
         isSetupLater = services.defaults.bool(forKey: Key.isSetupLater)
         assistant = services.defaults.string(forKey: Key.assistant).flatMap(Assistant.init) ?? .chatGPT
+        keep = Keep(rawValue: services.defaults.integer(forKey: Key.keep)) ?? .day
+        cut = services.defaults.dictionary(forKey: Key.cut) as? [String: Date] ?? [:]
     }
 
     var isPaired: Bool { secrets.pairing != nil }
+
+    /// The pages of the setup are on the screen.
+    var isSettingUp: Bool { setup != .done && !isSetupLater }
 
     /// It can't be said yet whether it works.
     var isStarting: Bool {
@@ -86,9 +108,18 @@ final class AppModel {
                 tunnel.isShown = true
                 // While setting up, the VPN waits until the owner has read what it is for.
                 if step == .on, problem == nil, setup > .vpn { await attempt(look) }
+                if let next = SignIn(status), signIn == nil { signIn = next } else { signIn?.follow(status, patience: services.patience) }
+                watchRelay()
+                if cleaned.timeIntervalSinceNow < -600 { await clean() }
             }
             try? await Task.sleep(for: .seconds(1))
         }
+    }
+
+    private func watchRelay() {
+        lost = mcp.mark == .busy && status?.network != "none" ? lost ?? .now : nil
+        let isStuck = lost.map { $0.timeIntervalSinceNow < -services.push } ?? false
+        if isStuck != self.isStuck { self.isStuck = isStuck }
     }
 
     /// One look at a time: Home, Siri and `run` may all want one.
@@ -107,6 +138,7 @@ final class AppModel {
             try await tunnel.turnOn()
         }
         status = await tunnel.ask(isOpen ? "open" : "closed")
+        if status?.phone == "mobile-data" { needsAirplaneMode = true } else if status?.network != "none" { needsAirplaneMode = false }
         // iOS ties a tunnel to the network the phone is on, and at times misses that Wi-Fi came after mobile data. Only a new
         // tunnel helps then, and should that not help, it is not done over and over.
         if status?.phone == "mobile-data", status?.network == "wifi", renewed.timeIntervalSinceNow < -20 {
@@ -191,6 +223,13 @@ final class AppModel {
         Task { status = await tunnel.ask(isOpen ? "open" : "closed") ?? status }
     }
 
+    /// Off and on, for a connection to the relay that is stuck.
+    func connectAgain() async {
+        (lost, isStuck) = (nil, false)
+        _ = await tunnel.ask("closed")
+        status = await tunnel.ask("open") ?? status
+    }
+
     // MARK: the AI
 
     /// For Siri and Home, before they open ChatGPT: switches everything on, and tells the tunnel, as iOS may stop this app right
@@ -209,8 +248,8 @@ final class AppModel {
         _ = await tunnel.ask("talk")
     }
 
-    /// From the button on Home, which has a place to say why not. The answer: whether ChatGPT can be opened.
-    func talkFromHome() async -> Bool {
+    /// From the button in the app, which has a place to say why not. The answer: whether ChatGPT can be opened.
+    func talkFromApp() async -> Bool {
         await attempt(talk)
         return problem == nil
     }
@@ -222,15 +261,53 @@ final class AppModel {
     func changeAddress() async {
         secrets.changeAddress()
         await attempt { try services.save(secrets) }
+        cutOff("")
         status = await tunnel.ask("account")
     }
 
     // MARK: AIs that sign in
 
     /// The owner's answer to the AI that asks: the number they tapped, or nil for a no.
-    func answer(_ number: String?) async { status = await tunnel.ask("tap", with: number) ?? status }
+    func answer(_ number: String?) async {
+        let answer = await tunnel.ask("tap", with: number)
+        status = answer ?? status
+        if number != nil { signIn?.tapped(answer) } else if answer != nil { signIn = nil }
+    }
 
-    func remove(_ grant: Status.Grant) async { status = await tunnel.ask("remove", with: grant.grant) ?? status }
+    /// The owner has seen how it ended.
+    func closeSignIn() {
+        if signIn?.stage == .connected {
+            connections += 1
+            // Also when it was added outside of the setup.
+            if setup == .add { store(.try) }
+        }
+        signIn = nil
+    }
+
+    func remove(_ grant: Status.Grant) async {
+        guard let answer = await tunnel.ask("remove", with: grant.grant) else { return }
+        status = answer
+        cutOff(grant.name)
+    }
+
+    private func cutOff(_ name: String) {
+        cut[name] = .now
+        services.defaults.set(cut, forKey: Key.cut)
+    }
+
+    // MARK: history
+
+    func keep(_ keep: Keep) async {
+        self.keep = keep
+        services.defaults.set(keep.rawValue, forKey: Key.keep)
+        await clean()
+    }
+
+    /// Only the app deletes screenshots by their age, so it happens while it is open.
+    private func clean() async {
+        cleaned = .now
+        await services.history.deletePictures(before: keep.start)
+    }
 
     // MARK: setting up
 
@@ -245,9 +322,18 @@ final class AppModel {
     }
 
     func reach(_ step: Setup) {
+        store(step)
+        setLater(false)
+    }
+
+    private func store(_ step: Setup) {
         setup = step
         services.defaults.set(step.rawValue, forKey: Key.setup)
-        setLater(false)
+    }
+
+    /// An AI has used this phone, so nothing is left to set up.
+    func finishIfUsed() {
+        if isSetupLater, setup >= .add { reach(.done) }
     }
 
     /// The owner goes to turn on Developer Mode. That restarts the phone, so what is stored is the step after it.

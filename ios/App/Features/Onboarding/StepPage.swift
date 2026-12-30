@@ -9,11 +9,13 @@ struct Trouble {
     var icon = "exclamationmark.circle"
 }
 
-/// What only some people need: closed until they ask.
+/// What only some people need: closed until they ask. `link`: a sentence of its own, and what a tap on its end does.
 struct Question {
+    typealias Link = (text: LocalizedStringResource, end: LocalizedStringResource, action: () -> Void)
     let title: LocalizedStringResource, answer: String
-    init(_ title: LocalizedStringResource, _ answer: LocalizedStringResource...) {
-        (self.title, self.answer) = (title, answer.map { String(localized: $0) }.joined(separator: " "))
+    let link: Link?
+    init(_ title: LocalizedStringResource, _ answer: LocalizedStringResource..., link: Link? = nil) {
+        (self.title, self.answer, self.link) = (title, answer.map { say($0) }.joined(separator: " "), link)
     }
 }
 
@@ -92,19 +94,15 @@ struct StagePage<Art: View, Dock: View>: View {
     @ViewBuilder private var more: some View {
         if let waiting { WaitingLine(text: waiting).padding(.horizontal, 6).padding(.vertical, 4) }
         if let question {
-            VStack(alignment: .leading, spacing: 0) {
-                Button { withAnimation(Motion.change) { isOpen.toggle() } } label: {
-                    HStack(spacing: 6) {
-                        Text(question.title).type(.bodyMedium)
-                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).rotationEffect(.degrees(isOpen ? 90 : 0))
+            Disclosure(title: question.title, shared: $isOpen) {
+                Text(verbatim: question.answer)
+                if let link = question.link {
+                    Button(action: link.action) {
+                        Text("\(Text(link.text)) \(Text(link.end).underline().foregroundStyle(.ink))").multilineTextAlignment(.leading)
                     }
-                    .frame(minHeight: 44).contentShape(.rect)
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
-                if isOpen { Text(verbatim: question.answer).type(.body).transition(.opacity) }
             }
-            .foregroundStyle(.ink2)
-            .padding(.horizontal, 4)
         }
     }
 }

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Whether an AI can operate this iPhone. The app does what an AI does: it calls its own address, and has a button on this
-/// page pressed.
+/// Whether an AI can operate this iPhone. The app does what an AI does: it calls its own address, and has a button on the
+/// page pressed (`TestTarget`).
 @MainActor @Observable
 final class SelfTest {
     struct Leg {
@@ -31,27 +31,80 @@ final class SelfTest {
         for _ in 0..<40 where model.isStarting { try? await Task.sleep(for: .milliseconds(250)) }
         // Right after the first start the relay may be a moment behind.
         for _ in 0..<20 where model.status?.relay != "ready" { try? await Task.sleep(for: .milliseconds(250)) }
-        why = await model.press(String(localized: .testTarget))
+        why = await model.press(say(.testTarget))
         guard !Task.isCancelled else { return }
         // With one of the others broken this one can't work, and says nothing new.
-        if model.status?.relay != "ready" || model.status?.phone != "ready", why != nil { why = String(localized: .testBlocked) }
+        if model.status?.relay != "ready" || model.status?.phone != "ready", why != nil { why = say(.testBlocked) }
         if Demo.isPressed { isPressed = true }
         isRunning = false
     }
 
     var legs: [Leg] {
         [
-            leg(.testLegVpn, model.status == nil ? model.problem ?? String(localized: .testVpnSilent) : "ready"),
+            leg(.testLegVpn, model.status == nil ? model.problem ?? say(.testVpnSilent) : "ready"),
             leg(.testLegRelay, model.status?.relay),
             leg(.testLegPhone, model.status?.phone),
-            leg(.testLegPress, why ?? (isPressed ? "ready" : String(localized: .testMissed))),
+            leg(.testLegPress, why ?? (isPressed ? "ready" : say(.testMissed))),
         ]
+    }
+
+    /// The same for the owner to read once one is broken: what comes after it is not known.
+    var line: [Leg] {
+        let all = legs
+        guard let broken = all.firstIndex(where: { $0.mark != .passed }) else { return all }
+        return all.enumerated().map { index, leg in
+            index <= broken ? leg : Leg(mark: .off, title: leg.title, why: index == broken + 1 ? say(.testBlocked) : nil)
+        }
     }
 
     /// `word`: "ready", or why not. Nil: can't be known.
     private func leg(_ title: LocalizedStringResource, _ word: String?) -> Leg {
         let isGood = word == "ready"
-        let why = ["connecting", "off"].contains(word) ? String(localized: .mcpConnecting) : word.map(explain)
+        let why = ["connecting", "off"].contains(word) ? say(.testNoAnswer) : word.map(explain)
         return Leg(mark: isGood ? .passed : isRunning ? .busy : word == nil ? .unknown : .fail, title: title, why: isGood || isRunning ? nil : why)
+    }
+}
+
+/// The button that gets pressed. The AI finds it by its words, so they stand on the screen once and stay until the end. The owner may
+/// press it as well.
+struct TestTarget: View {
+    let test: SelfTest
+
+    var body: some View {
+        Button { test.pressed() } label: {
+            HStack(spacing: 10) {
+                ZStack {
+                    Circle().strokeBorder(test.isPressed ? .liveFill : .outline, lineWidth: 2)
+                    if test.isPressed { Circle().fill(.liveFill) }
+                }
+                .frame(width: 18, height: 18).accessibilityHidden(true)
+                Text(test.hasPassed ? .testPressed : .testTarget).type(.button).foregroundStyle(test.hasPassed ? .live : .ink)
+            }
+            .frame(maxWidth: .infinity, minHeight: 48)
+            .overlay { Capsule().strokeBorder(test.isPressed ? .liveFill : .outline, lineWidth: 2) }
+            .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .animation(Motion.change, value: test.isPressed)
+    }
+}
+
+/// The same, large, on a page of its own.
+struct LargeTestTarget: View {
+    let test: SelfTest
+
+    var body: some View {
+        Button { test.pressed() } label: {
+            VStack(spacing: 10) {
+                Circle().strokeBorder(test.isPressed ? .liveFill : .outline, lineWidth: 4).frame(width: 96, height: 96)
+                    .overlay { if test.isPressed { Circle().fill(.liveFill).frame(width: 44, height: 44) } }
+                    .accessibilityHidden(true)
+                Text(test.hasPassed ? .testPressed : .testTarget).type(.headline).foregroundStyle(test.hasPassed ? .live : .ink)
+            }
+            .padding(.horizontal, 16)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .animation(Motion.change, value: test.isPressed)
     }
 }

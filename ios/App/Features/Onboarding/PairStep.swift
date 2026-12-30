@@ -10,7 +10,7 @@ struct LocalStep: View {
     var body: some View {
         let isDenied = model.pairingProblem == "local-network"
         StagePage(trouble: .pairing(model, isOnWifi: isOnWifi), title: .obLocalTitle, text: .obLocalBody) {
-            Screenshot(.obPairAsk, .obAskAllow)
+            Emblem(symbol: "wifi")
         } dock: {
             if isDenied, !model.isOffering {
                 Button(action: SettingsApp.openOwnPage) { Text(.commonOpenSettings) }.buttonStyle(.primary)
@@ -43,7 +43,7 @@ struct DeveloperStep: View {
     var body: some View {
         StagePage(title: .obDevTitle(page: developerModePage), text: isAway ? nil : .obDevBody, waiting: isAway ? .obPairWaiting : nil,
                   question: isAway ? .init(.obPairMissingTitle, .obPairMissingBody) : .init(.obDevWhyTitle, .obDevWhyBody)) {
-            Screenshot(.obDevTitle(page: developerModePage), .obDevRestart, .obDevTurnOnAsk, .obAtReopen)
+            Shots(shots: Shot.developerMode, lines: [.shotSearch, .shotDevRestart, .shotDevTurnOn])
         } dock: {
             Button {
                 Task {
@@ -89,7 +89,7 @@ struct PairStep: View {
         StagePage(trouble: isDone ? nil : .pairing(model, isOnWifi: isOnWifi), title: isDone ? .obPairOn : .obPairTitle,
                   text: isDone || isWaiting ? nil : .obPairBody(page: developerModePage), waiting: isWaiting ? .obPairWaiting : nil,
                   question: isWaiting ? .init(.obPairMissingTitle, .obPairMissingBody) : nil) {
-            Screenshot(.obPairTitle)
+            Shots(shots: Shot.pair, lines: [.shotSearch, .shotPairRow])
         } dock: {
             if isDone {
                 Button { flow.next() } label: { Text(.commonContinue) }.buttonStyle(.primary)

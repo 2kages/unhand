@@ -7,7 +7,7 @@ struct VpnStep: View {
 
     var body: some View {
         StagePage(trouble: model.problem.map { .init(text: explain($0)) }, title: .obVpnTitle, text: .obVpnBody, question: .init(.obVpnOtherTitle, .obVpnOtherBody)) {
-            Screenshot(.obVpnAsk, .obVpnAskBody, .obAskAllow)
+            Emblem(symbol: "key")
         } dock: {
             if model.problem != nil {
                 Button { Task { await model.retry() } } label: { Text(.commonRetry) }.buttonStyle(.primary)

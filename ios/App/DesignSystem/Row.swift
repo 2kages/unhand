@@ -2,7 +2,7 @@ import SwiftUI
 
 /// One row of a card. In a button it leads somewhere, and says so at its end.
 struct Row<Extra: View>: View {
-    enum End: String { case screen = "chevron.right", web = "arrow.up.right", remove = "minus.circle" }
+    enum End: String { case screen = "chevron.right", choice = "chevron.up.chevron.down", chosen = "checkmark" }
     var icon: String?
     let title: String
     var isStrong = false, isSmall = false
@@ -20,8 +20,11 @@ struct Row<Extra: View>: View {
                 extra
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            if let value { Text(value).type(.body).foregroundStyle(.ink3) }
-            if let end { Image(systemName: end.rawValue).font(.system(size: 14, weight: .semibold)).foregroundStyle(.ink3).accessibilityHidden(true) }
+            if let value { Text(value).type(.body).foregroundStyle(.ink3).lineLimit(1).layoutPriority(1) }
+            if let end {
+                Image(systemName: end.rawValue).font(.system(size: end == .chosen ? 17 : 14, weight: .semibold))
+                    .foregroundStyle(end == .chosen ? .live : .ink3).accessibilityHidden(end != .chosen)
+            }
         }
         .foregroundStyle(.ink)
         .multilineTextAlignment(.leading)
@@ -38,7 +41,7 @@ struct Row<Extra: View>: View {
 
 extension Row where Extra == EmptyView {
     init(_ icon: String? = nil, _ title: LocalizedStringResource, isStrong: Bool = false, isSmall: Bool = false, detail: LocalizedStringResource? = nil, value: String? = nil, end: End? = nil) {
-        self.init(icon: icon, title: String(localized: title), isStrong: isStrong, isSmall: isSmall, detail: detail.map { String(localized: $0) }, value: value, end: end) {}
+        self.init(icon: icon, title: say(title), isStrong: isStrong, isSmall: isSmall, detail: detail.map { say($0) }, value: value, end: end) {}
     }
 }
 

@@ -1,123 +1,85 @@
 import SwiftUI
 
-/// The pages that Home leads to.
+/// The first pages of the app after setting up.
+enum Tab: Hashable { case control, history, ai, settings }
+
+/// The pages inside a tab.
 enum Route: Hashable {
-    case guide, test, voice, history, settings, signIns, privacy, licences
-    case add(Assistant), conversation(Conversation), call(Call), licence(Licence)
+    case conversation(Conversation), add, talk, privacy, licences, licence(Licence)
 }
 
+/// The app after setting up: four tabs.
 struct HomeView: View {
     let model: AppModel
-    @State private var path = Demo.path
+    @State private var tab = Demo.tab
+    @State private var history = Demo.path(.history)
+    @State private var ai = Demo.path(.ai)
+    @State private var settings = Demo.path(.settings)
     @State private var conversations: [Conversation]?
-    @State private var isPairingAgain = false
+    @State private var isPairingAgain = Demo.shows("set-pair")
+
+    init(model: AppModel) {
+        self.model = model
+        let look = UITabBarAppearance()
+        for item in [look.stackedLayoutAppearance, look.inlineLayoutAppearance, look.compactInlineLayoutAppearance] {
+            item.normal.badgeBackgroundColor = UIColor(.wait)
+            item.selected.badgeBackgroundColor = UIColor(.wait)
+        }
+        UITabBar.appearance().standardAppearance = look
+    }
 
     var body: some View {
-        NavigationStack(path: $path) {
-            // A list, for the swipe that deletes a conversation. The other cards are rows of it as well.
-            List {
-                sentence
-                if model.isSetupLater { finish }
-                card { LineCard(model: model) { isPairingAgain = true } }
-                card { TalkCard(model: model) { path.append(.voice) } }
-                card {
-                    Card {
-                        Button { path.append(.guide) } label: { Row("plus.circle", .homeGuide, end: .screen) }
-                        Button { path.append(.test) } label: { Row("hand.tap", .homeTest, end: .screen) }.disabled(!model.canTest)
-                    }
-                }
-                RecentSection(conversations: $conversations) { path.append($0) }
-            }
-            .listStyle(.insetGrouped)
-            .listSectionSpacing(Layout.cardGap)
-            .contentMargins(.top, 0, for: .scrollContent)
-            .environment(\.defaultMinListRowHeight, 0)
-            .buttonStyle(.row)
-            .scrollContentBackground(.hidden)
-            .background(Color.page)
-            .navigationTitle(Text(.commonApp))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                Wordmark.item
-                ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1).accessibilityHidden(true) }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { path.append(.settings) } label: { Label { Text(.homeSettings) } icon: { Image(systemName: "gearshape") } }
-                }
-            }
-            .navigationDestination(for: Route.self, destination: page)
+        let users = conversations.map { User.all(grants: model.status?.grants ?? [], history: $0, cut: model.cut) }
+        TabView(selection: $tab) {
+            SwiftUI.Tab(value: Tab.control) {
+                ControlView(model: model, last: conversations?.first, open: open) { isPairingAgain = true }
+            } label: { label(.tabControl, "switch.2") }
+            SwiftUI.Tab(value: Tab.history) {
+                stack($history) { HistoryView(model: model, conversations: $conversations, open: open) }
+            } label: { label(.tabHistory, "clock.arrow.circlepath") }
+            SwiftUI.Tab(value: Tab.ai) {
+                stack($ai) { AIView(model: model, users: users) { ai.append($0) } seeHistory: { open(nil) } }
+            } label: { label(.tabAi, "bubble.left.and.text.bubble.right") }
+                // The owner has something to do there: a dot, in the colour of `Mark.wait`.
+                .badge(users?.isEmpty == true ? Text(verbatim: " ") : nil)
+            SwiftUI.Tab(value: Tab.settings) {
+                stack($settings) { SettingsView(model: model) { settings.append($0) } pairAgain: { isPairingAgain = true } }
+            } label: { label(.tabSettings, "gearshape") }
         }
-        .task(id: model.status?.calls) { conversations = await model.services.history.all() }
+        .task(id: Reading(calls: model.status?.calls, language: .now)) { 
+            conversations = await model.services.history.all()
+            if conversations?.isEmpty == false { model.finishIfUsed() }
+        }
         .fullScreenCover(isPresented: $isPairingAgain) { PairAgainView(model: model) }
     }
 
-    @ViewBuilder private func page(_ route: Route) -> some View {
+    /// Titles are in the language they were read in.
+    private struct Reading: Equatable { let calls: Int?, language: Language }
+
+    private func label(_ text: LocalizedStringResource, _ symbol: String) -> some View {
+        Label { Text(verbatim: say(text)) } icon: { Image(systemName: symbol) }
+    }
+
+    /// Goes to the history, or to one conversation there.
+    private func open(_ conversation: Conversation?) {
+        history = conversation.map { [.conversation($0)] } ?? []
+        tab = .history
+    }
+
+    private func stack(_ path: Binding<[Route]>, @ViewBuilder _ first: () -> some View) -> some View {
+        NavigationStack(path: path) {
+            first().withoutBar().navigationDestination(for: Route.self) { page($0, path) }
+        }
+    }
+
+    @ViewBuilder private func page(_ route: Route, _ path: Binding<[Route]>) -> some View {
         switch route {
-        case .guide: GuideView { model.choose($0); path.append(.add($0)) } seePrivacy: { path.append(.privacy) }
-        case .add(let assistant): AddPage(assistant: assistant, address: model.secrets.address).pageTitle(.guideTitle)
-        case .test: TestView(model: model)
-        case .voice: VoiceView()
-        case .history: HistoryView(history: model.services.history, conversations: $conversations) { path.append($0) }
-        case .conversation(let conversation): ConversationView(conversation: conversation) { path.append($0) }
-        case .call(let call): CallView(call: call)
-        case .settings: SettingsView(model: model) { path.append($0) }
-        case .signIns: SignInsView(model: model)
-        case .privacy: PrivacyView()
-        case .licences: LicencesView { path.append($0) }
+        case .conversation(let conversation): ConversationView(model: model, conversation: conversation)
+        case .add: AddPage(model: model) { path.wrappedValue.removeAll() }
+        case .talk: TalkView(model: model)
+        case .privacy: PrivacyView(keep: model.keep)
+        case .licences: LicencesView { path.wrappedValue.append($0) }
         case .licence(let licence): LicenceView(licence: licence)
-        }
-    }
-
-    private var sentence: some View {
-        Section {
-            Text(model.sentence).type(.title).foregroundStyle(.ink)
-                .contentTransition(.opacity).animation(Motion.change, value: model.sentence.key)
-                .padding(.vertical, 6)
-                .accessibilityAddTraits(.isHeader)
-                .listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden)
-        }
-        .listSectionMargins(.horizontal, Layout.margin)
-    }
-
-    private var finish: some View {
-        let step: LocalizedStringResource = switch model.setup {
-        case .start: .homeFinishTest
-        case .try: .homeFinishTry
-        default: .homeFinishConnect
-        }
-        return card {
-            Card {
-                Button { model.resumeSetup() } label: {
-                    Row("list.bullet.rectangle", .homeFinish, isStrong: true,
-                        detail: .homeFinishBody(step: String(localized: step)), end: .screen)
-                }
-            }
-        }
-    }
-
-    private func card(@ViewBuilder _ content: () -> some View) -> some View {
-        Section { content().listRowInsets(EdgeInsets()).listRowBackground(Color.clear).listRowSeparator(.hidden) }
-            .listSectionMargins(.horizontal, Layout.margin)
-    }
-}
-
-/// "Hey Siri, AI", as a button.
-private struct TalkCard: View {
-    let model: AppModel
-    let setUp: () -> Void
-    @State private var isStarting = false
-    @Environment(\.openURL) private var openURL
-
-    var body: some View {
-        Card {
-            Button {
-                Task {
-                    isStarting = true
-                    defer { isStarting = false }
-                    if await model.talkFromHome() { openURL(Talk.voice) }
-                }
-            } label: { Row("waveform", .homeTalk, isStrong: true, detail: isStarting ? .talkStarting : .homeTalkBody, end: .web) }
-                .disabled(isStarting)
-            Button(action: setUp) { Row("person.wave.2", .homeTalkSetup, end: .screen) }
         }
     }
 }

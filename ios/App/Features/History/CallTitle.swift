@@ -8,7 +8,7 @@ enum CallTitle {
         guard let title = title(tool, with, touched: did.flatMap(quoted)) else { return did ?? tool }
         let times = min(max(with["times"] as? Int ?? 1, 1), 10)
         let isRepeated = times > 1 && ["scroll", "volume_up", "volume_down"].contains((with["action"] ?? with["button"]) as? String)
-        return String(localized: title) + (isRepeated ? " × \(times)" : "")
+        return say(title) + (isRepeated ? " × \(times)" : "")
     }
 
     private static func title(_ tool: String, _ with: [String: Any], touched: String?) -> LocalizedStringResource? {

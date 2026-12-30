@@ -14,14 +14,14 @@ enum AddressCall {
         request.allHTTPHeaderFields = ["Content-Type": "application/json", "Accept": "application/json, text/event-stream", "User-Agent": client]
         request.httpBody = try? JSONSerialization.data(withJSONObject: [
             "jsonrpc": "2.0", "id": 1, "method": "tools/call",
-            "params": ["name": "phone_touch", "arguments": ["action": "tap", "text": name, "why": String(localized: .testWhy)]],
+            "params": ["name": "phone_touch", "arguments": ["action": "tap", "text": name, "why": say(.testWhy)]],
         ])
         do {
             let (data, _) = try await URLSession.shared.data(for: request)
             let result = (try JSONSerialization.jsonObject(with: data) as? [String: Any])?["result"] as? [String: Any]
             guard result?["isError"] as? Bool != false else { return nil }
             let text = (result?["content"] as? [[String: Any]])?.first?["text"] as? String
-            return text.map(reason) ?? String(localized: .testOddAnswer)
+            return text.map(reason) ?? say(.testOddAnswer)
         } catch { return error.localizedDescription }
     }
 

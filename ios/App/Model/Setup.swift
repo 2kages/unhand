@@ -4,8 +4,8 @@ import Foundation
 /// is on the AI's side. The raw value is stored.
 enum Setup: String, CaseIterable, Comparable {
     /// `local` asks for the local network, without which Settings doesn't show Developer Mode. `start` is the first start and the
-    /// test. `connect` asks which AI, `add` shows how to add the address to it, `try` waits for its first command.
-    case welcome, local, developer, pair, vpn, start, connect, add, `try`, done
+    /// test. `add` gives the address to an AI, `try` waits for its first command.
+    case welcome, local, developer, pair, vpn, start, add, `try`, done
 
     static func < (a: Setup, b: Setup) -> Bool { a.index < b.index }
     var next: Setup { self == .done ? .done : Self.allCases[index + 1] }
@@ -17,7 +17,7 @@ enum Setup: String, CaseIterable, Comparable {
         case .local, .developer: 1
         case .pair: 2
         case .vpn, .start: 3
-        case .connect, .add: 4
+        case .add: 4
         case .try: 5
         case .welcome, .done: nil
         }
@@ -32,6 +32,7 @@ enum Setup: String, CaseIterable, Comparable {
         // The steps of older versions.
         case "about", "check": .local
         case "test": .start
+        case "connect": .add
         case "voice", "last": .done
         default: stored.flatMap(Setup.init)
         }

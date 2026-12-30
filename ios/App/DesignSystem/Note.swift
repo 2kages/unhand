@@ -44,7 +44,7 @@ struct Note<Extra: View>: View {
 
 extension Note where Extra == EmptyView {
     init(_ kind: Kind = .neutral, _ icon: String, title: LocalizedStringResource? = nil, _ text: LocalizedStringResource) {
-        self.init(kind: kind, icon: icon, title: title, text: String(localized: text)) {}
+        self.init(kind: kind, icon: icon, title: title, text: say(text)) {}
     }
     init(problem: String) { self.init(kind: .fail, icon: "exclamationmark.circle", text: problem) {} }
 }

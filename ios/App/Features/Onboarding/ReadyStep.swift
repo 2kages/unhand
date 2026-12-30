@@ -21,7 +21,7 @@ struct ReadyStep: View {
         StagePage(trouble: trouble, title: isDone ? .obStartReadyIos : trouble == nil ? .obStartTitle : .testFailed,
                   text: isDone ? .obStartReadyBody : nil, waiting: isDone || trouble != nil ? nil : leg) {
             // A real button, not a drawing: the test finds it the way VoiceOver does.
-            TestTarget(test: test, isLarge: true).modifier(StagePanel())
+            LargeTestTarget(test: test).modifier(StagePanel())
         } dock: {
             if isDone {
                 Button { flow.next() } label: { Text(.commonContinue) }.buttonStyle(.primary)
@@ -29,7 +29,7 @@ struct ReadyStep: View {
                 switch round == nil ? model.control.fix : .retry {
                 case .retry: Button(action: retry) { Text(.commonRetry) }.buttonStyle(.primary)
                 case .pairAgain: Button { flow.go(.pair) } label: { Text(.settingsPairAgain) }.buttonStyle(.primary)
-                case nil: EmptyView() // it goes on by itself
+                default: EmptyView() // it goes on by itself
                 }
             }
         }
