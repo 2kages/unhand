@@ -1,4 +1,4 @@
-// Between an AI and a phone that runs PhoneConnector. The phone keeps a WebSocket open to here, so it needs no
+// Between an AI and a phone that runs Unhand. The phone keeps a WebSocket open to here, so it needs no
 // address of its own and works on any network. One Durable Object per phone.
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { phoneServer } from "./tools.js";

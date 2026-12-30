@@ -1,12 +1,12 @@
 <!-- HERO:START — the lead fills this block: hero section, demo videos, tagline. Everything below it is the technical README. -->
-# PhoneConnector
+# Unhand
 
 Let an AI you already use, such as ChatGPT, read your phone's screen and operate it for you, over
 [MCP](https://modelcontextprotocol.io).
 <!-- HERO:END -->
 
 - **It works on the phone itself.** No computer has to stay connected, no jailbreak, no root.
-- **You bring the AI.** PhoneConnector has no model and no account of its own. It gives your AI an MCP address with ten tools.
+- **You bring the AI.** Unhand has no model and no account of its own. It gives your AI an MCP address with ten tools.
 - **Works with** ChatGPT, proven on a real iPhone, and with Claude Code, Codex CLI and Antigravity CLI, proven with a simulated phone. The
   Claude app should work by its documentation; we have not tried it. The Gemini app is limited: USA and English only, not tried, and it asks
   before every action that changes something. Details and steps: [`docs/clients.md`](docs/clients.md).
@@ -27,7 +27,7 @@ Your AI, such as ChatGPT or Claude Code
 relay   (relay/, Cloudflare Worker)     passes commands on, stores none of them
    ▲
    │   WebSocket, opened by the phone, so it works on Wi-Fi and on mobile data
-PhoneConnector on your phone
+Unhand on your phone
    │
    ├─ iPhone    a VPN that leads only back to the phone itself, where Apple's own developer services
    │            (the ones Xcode uses) read the screen, touch, type and open apps

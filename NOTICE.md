@@ -1,6 +1,6 @@
 # Notices
 
-PhoneConnector's own code is under the [MIT License](LICENSE). The code and fonts below come from others and stay under their
+Unhand's own code is under the [MIT License](LICENSE). The code and fonts below come from others and stay under their
 licences and copyright. Which file holds what: [`ios/NOTICE.md`](ios/NOTICE.md).
 
 ## In the iPhone app
@@ -38,4 +38,4 @@ from npm under their own licences.
 ## Names
 
 iPhone, iOS, Siri and Safari are trademarks of Apple Inc. Android and Gemini are trademarks of Google LLC. ChatGPT is a trademark of
-OpenAI, Claude of Anthropic. PhoneConnector is an independent project and is not affiliated with any of them.
+OpenAI, Claude of Anthropic. Unhand is an independent project and is not affiliated with any of them.

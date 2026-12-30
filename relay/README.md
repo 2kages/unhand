@@ -24,11 +24,11 @@ npx wrangler@4 login
 npx wrangler@4 deploy
 ```
 
-It prints your address, such as `https://phone-connector-relay.<you>.workers.dev`. Test it there with pretended phones
+It prints your address, such as `https://unhand-relay.<you>.workers.dev`. Test it there with pretended phones
 (right after a deploy, wait a minute first, as the old version may still answer):
 
 ```sh
-node test.mjs https://phone-connector-relay.<you>.workers.dev
+node test.mjs https://unhand-relay.<you>.workers.dev
 ```
 
 **A domain of your own:** it has to be on the same Cloudflare account. Put it in `wrangler.toml` and deploy again:

@@ -1,5 +1,5 @@
-# `npx wrangler deploy` puts this on your own Cloudflare account, at https://phone-connector-relay.<you>.workers.dev.
-name = "phone-connector-relay"
+# `npx wrangler deploy` puts this on your own Cloudflare account, at https://unhand-relay.<you>.workers.dev.
+name = "unhand-relay"
 main = "src/index.js"
 compatibility_date = "2026-05-27"
 compatibility_flags = ["nodejs_compat"]

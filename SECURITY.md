@@ -32,7 +32,7 @@ pretend to be the phone.
 |---|---|
 | **Your AI's company** | everything the AI reads from your screen, and every command. Its own privacy rules apply. |
 | **The relay** | the same, on its way through: it is encrypted to the relay and from the relay, not end to end. The relay stores only the SHA-256 of `secret` and `key`, the platform, and whether you switched it off. It writes no logs. Whoever runs a relay could change its code to look, and Cloudflare, where it runs, could too. |
-| **Other apps on the phone** | not the address: it lies where only PhoneConnector can read it. |
+| **Other apps on the phone** | not the address: it lies where only Unhand can read it. |
 | **Us** | no accounts, no analytics. The relay that the published app uses is run by the maintainers, with the code in `relay/`. |
 
 If you don't want to trust our relay, [run your own](relay/README.md#run-your-own).

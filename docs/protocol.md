@@ -196,7 +196,7 @@ What they do:
 - **`phone_open`** brings an app to the front, found by its name without regard to case and accents, or opens an `http(s)`
   link in the browser. With both, the link goes to that app.
 - **`phone_close`** ends an app on an iPhone. Android lets no app end another one, so there it swipes the app out of the recent apps,
-  and parts of it may go on in the background. It refuses to end PhoneConnector itself.
+  and parts of it may go on in the background. It refuses to end Unhand itself.
 - **`phone_touch`**: the place is `el`, else the one thing on the screen that shows `text`, else `x,y`. `swipe` and `drag` go on
   to `x2,y2`. `scroll` names the side whose content should come into view, `down` if left out. `zoom_*` without a place
   uses the middle of the screen.
