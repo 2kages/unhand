@@ -9,7 +9,7 @@ Let an AI you already use, such as ChatGPT, read your phone's screen and operate
 - **You bring the AI.** PhoneConnector has no model and no account of its own. It gives your AI an MCP address with ten tools.
 - **Works with** ChatGPT, proven on a real iPhone, and with Claude Code, Codex CLI and Antigravity CLI, proven with a simulated phone. The
   Claude app should work by its documentation; we have not tried it. The Gemini app is limited: USA and English only, not tried, and it asks
-  before every action. Details and steps: [`docs/clients.md`](docs/clients.md).
+  before every action that changes something. Details and steps: [`docs/clients.md`](docs/clients.md).
 - **It is yours to read and run**: both apps, and the relay between the phone and the AI, which you can host yourself.
 
 | Part | State |
