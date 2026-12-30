@@ -629,9 +629,9 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `guide.claude.2` | Choose + Add, then Add custom connector. | Chọn + Add, rồi Add custom connector. |  |
 | `guide.claude.3` | Paste the address and choose Continue. For Sign-in method, choose No sign-in, then Add. | Dán địa chỉ, bấm Continue. Sign-in method chọn No sign-in, rồi Add. |  |
 | `guide.claude.note` | We haven’t tried this one yet. Claude’s help page says it works on every plan. Free takes one custom connector; on Team and Enterprise an owner has to add it. | Chúng tôi chưa thử cách này. Trang trợ giúp của Claude nói gói nào cũng dùng được. Gói Free chỉ thêm được một connector; gói Team và Enterprise phải do chủ nhóm thêm. |  |
-| `guide.gemini.1` | Open gemini.google.com in a browser and go to Settings › Connected Apps. | Mở gemini.google.com bằng trình duyệt, vào Settings, Connected Apps. |  |
-| `guide.gemini.2` | Under Custom apps, choose Add a custom app. Paste the address, choose Next and follow the steps. | Ở mục Custom apps, chọn Add a custom app. Dán địa chỉ, bấm Next rồi làm theo các bước. |  |
-| `guide.gemini.3` | In a chat, type @ and choose PhoneConnector. | Khi chat, gõ @ rồi chọn PhoneConnector. |  |
+| `guide.gemini.1` | Open gemini.google.com in a browser and go to Settings › Connected Apps. If it isn’t there, look under Personal Intelligence. | Mở gemini.google.com bằng trình duyệt, vào Settings, Connected Apps. Nếu không thấy, tìm trong Personal Intelligence. |  |
+| `guide.gemini.2` | Under Custom apps, paste the address into the link field. No field? Choose Add a custom app first. Then choose Next and follow the steps. | Ở mục Custom apps, dán địa chỉ vào ô nhập link. Nếu không thấy ô này, chọn Add a custom app trước. Sau đó bấm Next rồi làm theo các bước. |  |
+| `guide.gemini.3` | In a chat, type @ and choose the PhoneConnector app. | Khi chat, gõ @ rồi chọn app PhoneConnector. |  |
 | `guide.gemini.note` | We haven’t tried this one yet, and it may refuse an address without a sign-in. Google offers it only in the USA, in English, from age 18, with a personal account. Gemini asks you before every action that changes something. | Chúng tôi chưa thử cách này, và Gemini có thể không nhận địa chỉ không cần đăng nhập. Google chỉ mở ở Mỹ, bằng tiếng Anh, từ 18 tuổi, với tài khoản cá nhân. Gemini hỏi bạn trước mỗi thao tác làm thay đổi gì đó. |  |
 
 ### Test (both). Onboarding step and its own page

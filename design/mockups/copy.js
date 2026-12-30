@@ -486,18 +486,18 @@ const COPY = {
   null
  ],
  "guide.gemini.1": [
-  "Open gemini.google.com in a browser and go to Settings › Connected Apps.",
-  "Mở gemini.google.com bằng trình duyệt, vào Settings, Connected Apps.",
+  "Open gemini.google.com in a browser and go to Settings › Connected Apps. If it isn’t there, look under Personal Intelligence.",
+  "Mở gemini.google.com bằng trình duyệt, vào Settings, Connected Apps. Nếu không thấy, tìm trong Personal Intelligence.",
   null
  ],
  "guide.gemini.2": [
-  "Under Custom apps, choose Add a custom app. Paste the address, choose Next and follow the steps.",
-  "Ở mục Custom apps, chọn Add a custom app. Dán địa chỉ, bấm Next rồi làm theo các bước.",
+  "Under Custom apps, paste the address into the link field. No field? Choose Add a custom app first. Then choose Next and follow the steps.",
+  "Ở mục Custom apps, dán địa chỉ vào ô nhập link. Nếu không thấy ô này, chọn Add a custom app trước. Sau đó bấm Next rồi làm theo các bước.",
   null
  ],
  "guide.gemini.3": [
-  "In a chat, type @ and choose PhoneConnector.",
-  "Khi chat, gõ @ rồi chọn PhoneConnector.",
+  "In a chat, type @ and choose the PhoneConnector app.",
+  "Khi chat, gõ @ rồi chọn app PhoneConnector.",
   null
  ],
  "guide.gemini.note": [
