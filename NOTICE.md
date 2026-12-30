@@ -1,32 +1,34 @@
 # Notices
 
-PhoneConnector's own code is under the [MIT License](LICENSE). It stands on the work of the projects below. What comes from
-them stays under their licences and copyright. Where it was changed, the changes are ours.
+PhoneConnector's own code is under the [MIT License](LICENSE). The code and fonts below come from others and stay under their
+licences and copyright. Which file holds what: [`ios/NOTICE.md`](ios/NOTICE.md).
 
 ## In the iPhone app
 
-| Project | Licence | What it is here for |
+| Project | Licence | What is in here |
 |---|---|---|
-| [idevice](https://github.com/jkcoxson/idevice), © 2026 Jackson Coxson | [MIT](ios/licenses/idevice-MIT.txt) | The library that talks to the iPhone's own control services. |
-| [iphone-control](https://github.com/Derrors/iphone-control), © 2026 iphone-control contributors | [MIT](ios/core/vendor/ictl-ax/LICENSE) | Reads the screen. Its `ictl-ax` is copied into `ios/core/vendor/ictl-ax`. |
-| [Mobile Dive](https://github.com/PallavAg/mobile-dive), © 2026 PallavAg | [Apache-2.0](ios/licenses/Apache-2.0.txt) | How to pair an iPhone with itself, and how to keep the app running while its owner is in Settings. |
-| [cell-use](https://github.com/Raynan00/cell-use), © 2026 Raynan Wuyep and cell-use contributors | [Apache-2.0](ios/licenses/Apache-2.0.txt) | The VPN that leads the iPhone back to itself, and how to load Apple's developer image. |
-| [Pinky](https://github.com/DIYgod/pinky), by DIYgod | [Apache-2.0](ios/licenses/Apache-2.0.txt) | The same two things. |
-| [Freefall](https://github.com/senoldogann/freefall), © 2026 Senol Dogan | [MIT](ios/licenses/Freefall-MIT.txt) | How to keep the connection when the iPhone moves to mobile data. |
+| [idevice](https://github.com/jkcoxson/idevice), Copyright 2026 Jackson Coxson | [MIT](ios/licenses/idevice-MIT.txt) | Used as a library: it talks to the iPhone's own control services. |
+| [iphone-control](https://github.com/Derrors/iphone-control), Copyright 2026 iphone-control contributors | [MIT](ios/licenses/iphone-control-MIT.txt) | Its `ictl-ax`, which reads the screen, copied and cut down. Adapted: finding where the keyboard begins. |
+| [Mobile Dive](https://github.com/PallavAg/mobile-dive), Copyright 2026 PallavAg | [Apache-2.0](ios/licenses/Apache-2.0.txt) | Adapted: pairing the iPhone with itself, the list of apps, the download of Apple's developer image. |
+| [Freefall](https://github.com/senoldogann/freefall), Copyright 2026 Senol Dogan | [MIT](ios/licenses/Freefall-MIT.txt) | Adapted: pairing, installing the developer image, the tunnel back to the phone, staying connected after Wi-Fi, keeping the secrets. |
 
-We came to cell-use through [PhoneDive](https://github.com/tamtom/phonedive), whose `ios/` folder carried it under Apache-2.0
-at the time ([`015b699`](https://github.com/tamtom/phonedive/tree/015b69940508d4795733507e4c32a8c0403ae16b/ios), 28 December
-2026). PhoneDive moved to GPL-3.0 on 30 December 2026, after this code was written.
+From the notice that comes with Mobile Dive ([all of it](https://github.com/PallavAg/mobile-dive/blob/HEAD/NOTICE)):
 
-The notice that comes with cell-use:
-
-> cell-use
-> Copyright 2026 Raynan Wuyep and cell-use contributors.
+> Mobile Dive
+> Copyright 2026 PallavAg
 >
-> Original project code is licensed under the Apache License, Version 2.0.
-> Third-party components retain their own licenses and copyright notices.
+> Original Mobile Dive code is licensed under the Apache License, Version 2.0, in LICENSE.
+
+The idea of a VPN that leads the phone back to itself is also that of [cell-use](https://github.com/Raynan00/cell-use) and
+[Pinky](https://github.com/DIYgod/pinky). We came to cell-use through [PhoneDive](https://github.com/tamtom/phonedive). A comparison of
+the files found no code of PhoneDive in here.
 
 Apple's developer image is not part of this repository. The iPhone app downloads it, and Apple's terms apply to it.
+
+## Fonts
+
+[Geist and Geist Mono](https://github.com/vercel/geist-font), Copyright 2026 The Geist Project Authors, under the
+[SIL Open Font License 1.1](ios/licenses/Geist-OFL.txt). They are in both apps, the website and the design mockups.
 
 ## In the relay
 

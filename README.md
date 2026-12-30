@@ -101,6 +101,6 @@ Want to help? [`CONTRIBUTING.md`](CONTRIBUTING.md).
 To [idevice](https://github.com/jkcoxson/idevice), [iphone-control](https://github.com/Derrors/iphone-control),
 [Mobile Dive](https://github.com/PallavAg/mobile-dive), [cell-use](https://github.com/Raynan00/cell-use),
 [PhoneDive](https://github.com/tamtom/phonedive), [Pinky](https://github.com/DIYgod/pinky) and
-[Freefall](https://github.com/senoldogann/freefall). What we took from whom: [`NOTICE.md`](NOTICE.md).
+[Freefall](https://github.com/senoldogann/freefall). Whose code and whose ideas are in here: [`NOTICE.md`](NOTICE.md).
 
 [MIT](LICENSE). Not affiliated with Apple, Google, OpenAI or Anthropic.
