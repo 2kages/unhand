@@ -1,0 +1,13 @@
+name: Idea
+description: Something PhoneConnector should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like to do with your phone that doesn't work today?
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes:
+      label: Do you have an idea how?

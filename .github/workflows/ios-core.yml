@@ -1,0 +1,26 @@
+name: ios-core
+on:
+  push:
+    branches: [main]
+    paths: [ios/core/**, .github/workflows/ios-core.yml]
+  pull_request:
+    paths: [ios/core/**, .github/workflows/ios-core.yml]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest # it binds sockets to an interface the way Apple's systems do
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ios/core
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable --no-self-update && rustup default stable
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ios/core/target
+          key: ios-core-${{ runner.os }}-${{ hashFiles('ios/core/Cargo.lock') }}
+      - run: cargo test --locked

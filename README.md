@@ -1,0 +1,102 @@
+<!-- HERO:START — the lead fills this block: hero section, demo videos, tagline. Everything below it is the technical README. -->
+# PhoneConnector
+
+Let the AI you already use (ChatGPT, Claude or Gemini) read your phone's screen and operate it for you, over
+[MCP](https://modelcontextprotocol.io).
+<!-- HERO:END -->
+
+- **It works on the phone itself.** No computer has to stay connected, no jailbreak, no root.
+- **You bring the AI.** PhoneConnector has no model and no account of its own. It gives your AI an MCP address with ten tools.
+- **It is yours to read and run**: both apps, and the relay between the phone and the AI, which you can host yourself.
+
+| Part | State |
+|---|---|
+| [`ios/`](ios/README.md): iPhone app, iOS 27 | works, in beta |
+| [`android/`](android/README.md): Android app | in the making |
+| [`relay/`](relay/README.md): the relay, a Cloudflare Worker | works |
+
+## How it works
+
+```
+ChatGPT / Claude / Gemini
+   │   MCP over HTTPS, at an address only you and your AI know
+   ▼
+relay   (relay/, Cloudflare Worker)     passes commands on, stores none of them
+   ▲
+   │   WebSocket, opened by the phone, so it works on Wi-Fi and on mobile data
+PhoneConnector on your phone
+   │
+   ├─ iPhone    a VPN that leads only back to the phone itself, where Apple's own developer services
+   │            (the ones Xcode uses) read the screen, touch, type and open apps
+   └─ Android   an accessibility service
+```
+
+The AI asks for the screen as text: every visible button, field and label with a number. Then it says "tap 12", and gets the
+new screen back. When text is not enough, it takes a screenshot. The protocol is described in
+[`docs/protocol.md`](docs/protocol.md).
+
+## What the AI can do
+
+| Tool | |
+|---|---|
+| `phone_read`, `phone_screenshot` | read the text and buttons on the screen; take a picture |
+| `phone_wait` | wait for a text to appear or go away, or for the screen to change (up to 40 seconds) |
+| `phone_apps`, `phone_open`, `phone_close` | list the apps, open an app or a web page, close an app |
+| `phone_touch` | tap, double tap, hold, swipe, drag, scroll, zoom |
+| `phone_button` | back, home, open apps, notifications, Control Centre / Quick Settings, volume, lock |
+| `phone_type` | type into a field, and press Enter; not into password fields |
+| `phone_clipboard` | read or set the clipboard |
+
+The AI is told to read out the content and the amount and wait for your yes before it orders, pays, sends, posts or deletes, and
+never to enter passwords or codes. That is an instruction to the AI, not a lock: see [Security](#security).
+
+## What you need, and what it can't do
+
+**iPhone**
+- iOS 27. Pairing happens once, in Settings › Developer Mode, over Wi-Fi.
+- The phone has to be **unlocked** while the AI uses it.
+- It runs as a VPN, and iOS allows only one VPN at a time. Only traffic from the phone to itself goes through it.
+- iOS opens its control services only on **Wi-Fi** or in Airplane Mode. Once open, they keep working on mobile data until you close
+  the app.
+- Closing the app ends everything: VPN, reading and touching. After a restart of the phone, open the app once.
+- It uses services that Apple made for developers. A future iOS may change them, and the App Store is unlikely to accept
+  the app.
+
+**Android**: see [`android/README.md`](android/README.md).
+
+**The AI**
+- It must be able to use a custom MCP server by address. Whether yours can depends on its maker and your plan.
+- It is as good, as fast and as careful as the model behind it. It makes mistakes; watch it when it matters.
+
+## Security
+
+**The MCP address is the key to your phone.** There is no other password. Whoever has it can see and operate the phone while both
+switches in the app are on.
+
+- Give it only to your own AI. If it got out, make a new one in the app: the old one stops at once.
+- What the AI sees of your screen goes to the company behind that AI, and passes through the relay on the way. The relay stores and
+  logs none of it, but whoever runs a relay could change that. If this matters to you,
+  [run your own](relay/README.md#run-your-own).
+- The history of what was done, with its pictures, stays on your phone.
+- Text on the screen can try to give your AI orders ("prompt injection"). The tools mark it as data, which helps but is no guarantee.
+
+More, and how to report a hole: [`SECURITY.md`](SECURITY.md).
+
+## Build it
+
+| | |
+|---|---|
+| iPhone app | [`ios/README.md`](ios/README.md); you need a Mac with Xcode, and a paid Apple developer account, because the app has a VPN |
+| Android app | [`android/README.md`](android/README.md) |
+| Relay | [`relay/README.md`](relay/README.md); `npm ci && npx wrangler@4 deploy` puts it on your own Cloudflare account |
+
+Want to help? [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## Thanks
+
+To [idevice](https://github.com/jkcoxson/idevice), [iphone-control](https://github.com/Derrors/iphone-control),
+[Mobile Dive](https://github.com/PallavAg/mobile-dive), [cell-use](https://github.com/Raynan00/cell-use),
+[PhoneDive](https://github.com/tamtom/phonedive), [Pinky](https://github.com/DIYgod/pinky) and
+[Freefall](https://github.com/senoldogann/freefall). What we took from whom: [`NOTICE.md`](NOTICE.md).
+
+[MIT](LICENSE). Not affiliated with Apple, Google, OpenAI or Anthropic.

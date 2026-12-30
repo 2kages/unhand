@@ -1,0 +1,30 @@
+name: Something doesn't work
+description: A bug in one of the apps or the relay
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Never paste your MCP address**: it is the key to your phone. Check your screenshots for it, too. For a security hole use *Security › Report a vulnerability* instead."
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options: [iPhone app, Android app, Relay (self-hosted), I don't know]
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes:
+      label: Phone, system version, app version
+      placeholder: iPhone 17, iOS 27.1, PhoneConnector 1.0
+    validations: { required: true }
+  - type: input
+    id: ai
+    attributes:
+      label: Which AI, and how do you talk to it?
+      placeholder: ChatGPT, by voice
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, what did you expect, what happened?
+      description: The app's history shows each step and its error. The result of the app's test page helps as well.
+    validations: { required: true }
