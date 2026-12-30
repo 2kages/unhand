@@ -63,7 +63,7 @@
   {"key": "ob.pair.s1.body", "en": "If iPhone asks about devices on your local network, choose Allow.", "vi": "iPhone hỏi về Mạng cục bộ thì chọn Cho phép."},
   {"key": "ob.pair.ask", "en": "Allow “PhoneConnector” to find devices on local networks?", "vi": "Cho phép “PhoneConnector” tìm các thiết bị trên mạng cục bộ?", "note": "*.ask: the question of the system, drawn before it comes. The words are the system’s"},
   {"key": "ob.ask.allow", "en": "Allow", "vi": "Cho phép", "note": "iOS’s buttons. Allow is the marked one"},
-  {"key": "ob.ask.deny", "en": "Don’t Allow", "vi": "Không cho phép"},
+  {"key": "ob.ask.deny", "en": "Don’t Allow", "vi": "Từ chối"},
   {"key": "ob.pair.s2", "en": "Open {page} in Settings", "vi": "Mở {page} trong Cài đặt", "note": "{page} is in the language of the phone: Developer Mode / Chế độ nhà phát triển"},
   {"key": "ob.pair.s2.body", "en": "The name is copied for you.", "vi": "Tên mục này được sao chép sẵn."},
   {"key": "ob.pair.s3", "en": "Enter your passcode, then come back", "vi": "Nhập mật mã rồi quay lại đây"},
@@ -95,7 +95,7 @@
 {"id":"ob.vpn","title":"Onboarding · Allow the VPN (iOS)","rows":[
   {"key": "ob.vpn.title", "en": "Allow the VPN", "vi": "Cho phép VPN"},
   {"key": "ob.vpn.body", "en": "iPhone asks this next. Choose Allow, then enter your passcode.", "vi": "iPhone sẽ hỏi như dưới đây. Chọn Cho phép rồi nhập mật mã."},
-  {"key": "ob.vpn.ask", "en": "“PhoneConnector” would like to add VPN configurations", "vi": "“PhoneConnector” muốn thêm cấu hình VPN"},
+  {"key": "ob.vpn.ask", "en": "“PhoneConnector” Would Like to Add VPN Configurations", "vi": "“PhoneConnector” muốn thêm cấu hình VPN"},
   {"key": "ob.vpn.why1", "en": "It only leads this phone back to itself.", "vi": "VPN này chỉ dẫn điện thoại về chính nó."},
   {"key": "ob.vpn.why2", "en": "Traffic from your other apps does not go through it.", "vi": "Mạng của các app khác không đi qua đây."},
   {"key": "ob.vpn.why3", "en": "It stops when you close PhoneConnector.", "vi": "Đóng PhoneConnector là VPN tắt theo."},

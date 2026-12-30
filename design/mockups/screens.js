@@ -156,14 +156,14 @@ function pair(mode = "start", problem) {
   const dock = mode === "prompt" ? busyMain()
     : waiting ? `<div class="part" style="padding:0 4px 10px;align-items:center;gap:10px">${node("busy")}<p style="padding:0;font:var(--type-detail);color:var(--ink2);letter-spacing:0">${t("ob.pair.waiting")}</p></div>${main(t("ob.pair.go"), "ob-vpn-paired")}${btn(t("common.cancel"), { kind: "plain", go: "ob-pair-stopped" })}`
     : main(t("ob.pair.start"), "ob-pair-prompt");
-  return frame(obBar(2, waiting ? undefined : "ob-needs"), `${waiting ? intro(t("ob.pair.go.title"), t("ob.pair.go.body"), 2) : intro(t("ob.pair.title"), t("ob.pair.body"), 2)}${top}${steps}${bottom}`, { dock, over: mode === "prompt" ? alertBox(say("Allow “PhoneConnector” to find devices on local networks?", "Cho phép “PhoneConnector” tìm các thiết bị trên mạng cục bộ?"), t("sys.localNetwork"), [[say("Don’t Allow", "Không cho phép"), "", "ob-pair-local"], [say("Allow", "Cho phép"), "main", "ob-pair-waiting"]], { system: true }) : "" });
+  return frame(obBar(2, waiting ? undefined : "ob-needs"), `${waiting ? intro(t("ob.pair.go.title"), t("ob.pair.go.body"), 2) : intro(t("ob.pair.title"), t("ob.pair.body"), 2)}${top}${steps}${bottom}`, { dock, over: mode === "prompt" ? alertBox(say("Allow “PhoneConnector” to find devices on local networks?", "Cho phép “PhoneConnector” tìm các thiết bị trên mạng cục bộ?"), t("sys.localNetwork"), [[say("Don’t Allow", "Từ chối"), "", "ob-pair-local"], [say("Allow", "Cho phép"), "main", "ob-pair-waiting"]], { system: true }) : "" });
 }
 /** `paired`: just come from Settings. */
 const vpn = (problem, prompt, paired) => frame(obBar(3, "ob-pair"), `${intro(t("ob.vpn.title"), t("ob.vpn.body"), 3)}
   ${problem ? note("fail", "error", "", t(problem)) : paired ? note("live", "check", t("ob.pair.done.title"), t("ob.pair.done.body")) : ""}
   ${iosAsk("ob.vpn.ask").replace('"drawn"', '"drawn alone"')}
   ${card(["ob.vpn.why1", "ob.vpn.why2", "ob.vpn.why3"].map((k, i) => row(["sync", "apps", "toggle_on"][i], t(k), { more: "" })).join(""))}`,
-  { dock: prompt ? busyMain() : main(t(problem ? "common.retry" : "ob.vpn.go"), "ob-vpn-prompt"), over: prompt ? alertBox(say("“PhoneConnector” would like to add VPN configurations", "“PhoneConnector” muốn thêm cấu hình VPN"), say("All network activity on this iPhone may be filtered or monitored when using VPN.", "Mọi hoạt động mạng trên iPhone này có thể bị lọc hoặc theo dõi khi dùng VPN."), [[say("Don’t Allow", "Không cho phép"), "", "ob-vpn-refused"], [say("Allow", "Cho phép"), "main", "ob-start"]], { system: true }) : "" });
+  { dock: prompt ? busyMain() : main(t(problem ? "common.retry" : "ob.vpn.go"), "ob-vpn-prompt"), over: prompt ? alertBox(say("“PhoneConnector” Would Like to Add VPN Configurations", "“PhoneConnector” muốn thêm cấu hình VPN"), say("All network activity on this iPhone may be filtered or monitored when using VPN.", "Mọi hoạt động mạng trên iPhone này có thể bị lọc hoặc theo dõi khi dùng VPN."), [[say("Don’t Allow", "Từ chối"), "", "ob-vpn-refused"], [say("Allow", "Cho phép"), "main", "ob-start"]], { system: true }) : "" });
 
 /** The first start: three legs. `at`: which one is going on or broken. */
 function start(at, kind = "busy", why, button = "common.retry", go = "ob-start") {

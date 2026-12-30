@@ -582,7 +582,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `ob.pair.s1.body` | If iPhone asks about devices on your local network, choose Allow. | iPhone hỏi về Mạng cục bộ thì chọn Cho phép. |  |
 | `ob.pair.ask` | Allow “PhoneConnector” to find devices on local networks? | Cho phép “PhoneConnector” tìm các thiết bị trên mạng cục bộ? | *.ask: the question of the system, drawn before it comes. The words are the system’s |
 | `ob.ask.allow` | Allow | Cho phép | iOS’s buttons. Allow is the marked one |
-| `ob.ask.deny` | Don’t Allow | Không cho phép |  |
+| `ob.ask.deny` | Don’t Allow | Từ chối |  |
 | `ob.pair.s2` | Open {page} in Settings | Mở {page} trong Cài đặt | {page} is in the language of the phone: Developer Mode / Chế độ nhà phát triển |
 | `ob.pair.s2.body` | The name is copied for you. | Tên mục này được sao chép sẵn. |  |
 | `ob.pair.s3` | Enter your passcode, then come back | Nhập mật mã rồi quay lại đây |  |
@@ -617,7 +617,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | --- | --- | --- | --- |
 | `ob.vpn.title` | Allow the VPN | Cho phép VPN |  |
 | `ob.vpn.body` | iPhone asks this next. Choose Allow, then enter your passcode. | iPhone sẽ hỏi như dưới đây. Chọn Cho phép rồi nhập mật mã. |  |
-| `ob.vpn.ask` | “PhoneConnector” would like to add VPN configurations | “PhoneConnector” muốn thêm cấu hình VPN |  |
+| `ob.vpn.ask` | “PhoneConnector” Would Like to Add VPN Configurations | “PhoneConnector” muốn thêm cấu hình VPN |  |
 | `ob.vpn.why1` | It only leads this phone back to itself. | VPN này chỉ dẫn điện thoại về chính nó. |  |
 | `ob.vpn.why2` | Traffic from your other apps does not go through it. | Mạng của các app khác không đi qua đây. |  |
 | `ob.vpn.why3` | It stops when you close PhoneConnector. | Đóng PhoneConnector là VPN tắt theo. |  |

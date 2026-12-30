@@ -277,7 +277,7 @@ const COPY = {
  ],
  "ob.ask.deny": [
   "Don’t Allow",
-  "Không cho phép",
+  "Từ chối",
   null
  ],
  "ob.pair.s2": [
@@ -426,7 +426,7 @@ const COPY = {
   null
  ],
  "ob.vpn.ask": [
-  "“PhoneConnector” would like to add VPN configurations",
+  "“PhoneConnector” Would Like to Add VPN Configurations",
   "“PhoneConnector” muốn thêm cấu hình VPN",
   null
  ],
