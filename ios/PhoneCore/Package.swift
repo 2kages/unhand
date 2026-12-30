@@ -12,7 +12,7 @@ let layers: [(name: String, on: [String])] = [
     ("PhoneXPC", []), // the list of the phone's services, and Apple's XPC over HTTP/2
     ("PhoneServices", ["PhoneXPC"]), // apps, touch and keys, pictures of the screen
     ("PhoneAX", []), // the screen reader, over DTX
-    ("PhoneImage", []), // Apple's developer image
+    ("PhoneImage", ["PhoneXPC"]), // Apple's developer image, which the phone takes over XPC
     ("PhoneCore", ["PhonePairing", "PhoneTcp", "PhoneXPC", "PhoneServices", "PhoneAX", "PhoneImage"]), // tools, relay, history
 ]
 let made = layers.filter { name, _ in FileManager.default.fileExists(atPath: "\(Context.packageDirectory)/Sources/\(name)") }.map(\.name)
