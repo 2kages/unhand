@@ -42,6 +42,7 @@ X-Platform: android
 `X-Address-Key` is the hash of the 32 characters of `key` as ASCII text, not of any decoded bytes.
 `X-Platform` is `ios` or `android`. Without the header the phone counts as `ios`, because the first iPhone builds do not
 send it. The relay remembers it and words its tools, instructions and errors for that device.
+Newer iPhone builds also send `X-App-Version`. It is optional, and the relay ignores it.
 
 | Answer | Meaning |
 |---|---|
@@ -175,7 +176,8 @@ What they do:
 - **`phone_apps`** replies with the names of the apps as they stand under their icons.
 - **`phone_open`** brings an app to the front, found by its name without regard to case and accents, or opens an `http(s)`
   link in the browser. With both, the link goes to that app.
-- **`phone_close`** ends an app. It refuses to end PhoneConnector itself.
+- **`phone_close`** ends an app on an iPhone. Android lets no app end another one, so there it swipes the app out of the recent apps,
+  and parts of it may go on in the background. It refuses to end PhoneConnector itself.
 - **`phone_touch`**: the place is `el`, else the one thing on the screen that shows `text`, else `x,y`. `swipe` and `drag` go on
   to `x2,y2`. `scroll` names the side whose content should come into view, `down` if left out. `zoom_*` without a place
   uses the middle of the screen.

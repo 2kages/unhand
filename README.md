@@ -15,7 +15,7 @@ Let an AI you already use, such as ChatGPT, read your phone's screen and operate
 | Part | State |
 |---|---|
 | [`ios/`](ios/README.md): iPhone app, iOS 27 | works, in beta |
-| [`android/`](android/README.md): Android app | in the making |
+| [`android/`](android/README.md): Android app, Android 11 or newer | tested on an emulator (Android 15), not yet on a real phone |
 | [`relay/`](relay/README.md): the relay, a Cloudflare Worker | works |
 
 ## How it works

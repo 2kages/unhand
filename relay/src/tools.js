@@ -3,8 +3,11 @@ import { z } from "zod";
 
 /** What differs between the phones in the words for the AI. The key is what the phone says in `X-Platform`. */
 export const DEVICES = {
-  ios: { name: "iPhone", browser: "Safari", controls: "Control Centre", volume: " (the whole range has 16 steps)" },
-  android: { name: "Android phone", browser: "the default browser", controls: "Quick Settings", volume: "" },
+  ios: { name: "iPhone", browser: "Safari", controls: "Control Centre", volume: " (the whole range has 16 steps)",
+    close: "Fully quit a running app", missing: "" },
+  android: { name: "Android phone", browser: "the default browser", controls: "Quick Settings", volume: "",
+    close: "Close an app (swipes it out of the recent apps; parts of it may go on in the background)",
+    missing: " A few protected controls, such as the Airplane mode switch, are never in the text but are in the picture: touch those by x,y." },
 };
 
 // ChatGPT calls tools from code: the picture sits in result.content_items and the model sees it only after image(item).
@@ -30,11 +33,11 @@ const moves = { readOnlyHint: false, destructiveHint: false, idempotentHint: fal
 // A touch may buy something, or send it to someone.
 const acts = { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true };
 
-const tools = ({ name, browser, controls, volume }) => ({
+const tools = ({ name, browser, controls, volume, close, missing }) => ({
   phone_read: { title: "Read the screen", annotations: looks, inputSchema: {},
     description: `Read the text, buttons, input fields and their positions on the ${name}'s screen now. Fast; use this first.` },
   phone_screenshot: { title: "Take a screenshot", annotations: looks, inputSchema: {},
-    description: `Take a picture of the ${name}'s screen, together with the same content as phone_read. Use it when phone_read misses something (buttons without a name, games, maps) or when you need to see the picture. ${SEE} Coordinates x,y count in pixels of this picture.` },
+    description: `Take a picture of the ${name}'s screen, together with the same content as phone_read. Use it when phone_read misses something (buttons without a name, games, maps) or when you need to see the picture. ${SEE} Coordinates x,y count in pixels of this picture.${missing}` },
   phone_wait: { title: "Wait for the screen", annotations: looks,
     description: "Wait until text appears on the screen (gone=true: until that text is gone; without text: until the screen changes), then return that screen. seconds: how long to wait at most, up to 40.",
     inputSchema: { text: text(200), gone: z.boolean().optional(), seconds: z.number().min(1).max(40).optional() } },
@@ -43,7 +46,7 @@ const tools = ({ name, browser, controls, volume }) => ({
     description: `Open an app, or go back to one that is running (app is the name under its icon), or open a web page in ${browser} (url). Returns the new screen.`,
     inputSchema: { app: text(100), url: text(2000) } },
   phone_close: { title: "Close an app", annotations: moves,
-    description: "Fully quit a running app, for example when it hangs or the user wants it closed. Returns the new screen.",
+    description: `${close}, for example when it hangs or the user wants it closed. Returns the new screen.`,
     inputSchema: { app: z.string().max(100) } },
   phone_touch: { title: "Touch the screen", annotations: acts,
     description: "One finger gesture, then returns the new screen. tap, double_tap, long_press: give el, or text (the words on the button), or x,y. swipe: a quick swipe from x,y to x2,y2. drag: hold, then drag from el or x,y to x2,y2 (sliders, moving icons). scroll: direction is the side whose content you want to see, el to scroll one particular list, times to scroll more than once. zoom_in, zoom_out: enlarge or shrink a map or picture, around el or x,y.",
