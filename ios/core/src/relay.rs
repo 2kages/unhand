@@ -73,6 +73,8 @@ struct State {
     phone: Option<Result<()>>,
     /// How many commands were done, and whether there is one right now.
     calls: u64,
+    /// How often an AI connected to the address. An older relay doesn't tell, and it can get lost.
+    hellos: u64,
     busy: bool,
     /// When the last one was done, or else this started.
     used: SystemTime,
@@ -102,7 +104,7 @@ impl Line {
     pub fn start(account: Account, route: Route, history: History, network: Network, open: bool) -> std::io::Result<Arc<Self>> {
         let (jobs, todo) = mpsc::unbounded_channel();
         let (answers, done) = mpsc::unbounded_channel();
-        let state = State { relay: Err("connecting".into()), phone: None, calls: 0, busy: false, used: SystemTime::now(), network, heard: UNIX_EPOCH };
+        let state = State { relay: Err("connecting".into()), phone: None, calls: 0, hellos: 0, busy: false, used: SystemTime::now(), network, heard: UNIX_EPOCH };
         let line = Arc::new(Self { account: Mutex::new(account), open: watch::Sender::new(open), state: Mutex::new(state), kick: Notify::new(), look: Notify::new(), jobs });
         line.look.notify_one();
         let own = line.clone();
@@ -175,7 +177,7 @@ impl Line {
             Network::Wifi => "wifi",
             Network::Mobile => "mobile",
         };
-        json!({ "relay": word(&state.relay), "phone": state.phone.as_ref().map_or("checking".into(), word), "calls": state.calls, "network": network })
+        json!({ "relay": word(&state.relay), "phone": state.phone.as_ref().map_or("checking".into(), word), "calls": state.calls, "hellos": state.hellos, "network": network })
     }
 
     /// One command after the other: the phone has one screen.
@@ -341,6 +343,10 @@ impl Line {
     /// Passes a command on. For one that is finished already: its answer.
     fn take(&self, taken: &mut Taken, message: &str) -> Option<String> {
         let mut message: Value = serde_json::from_str(message).ok()?;
+        if message["hello"].is_object() {
+            self.state.lock().unwrap().hellos += 1;
+            return None;
+        }
         let id = message["id"].as_str()?.to_string();
         if let Some((_, answer)) = taken.iter().find(|t| t.0 == id) {
             return answer.clone();
@@ -381,7 +387,7 @@ async fn until(moment: Option<Instant>) {
 async fn call_in(account: &Account) -> Result<Socket> {
     let mut request = format!("{}/phone/{}", account.relay, account.id).into_client_request().map_err(|e| e.to_string())?;
     let key: String = ring::digest::digest(&ring::digest::SHA256, account.key.as_bytes()).as_ref().iter().map(|b| format!("{b:02x}")).collect();
-    for (name, value) in [("Authorization", format!("Bearer {}", account.secret)), ("X-Address-Key", key), ("X-Platform", "ios".into()), ("X-App-Version", account.version.clone())] {
+    for (name, value) in [("Authorization", format!("Bearer {}", account.secret)), ("X-Address-Key", key), ("X-Platform", "ios".into()), ("X-App-Version", account.version.clone()), ("X-Hello", "1".into())] {
         request.headers_mut().insert(name, value.parse().map_err(|_| "bad account")?);
     }
     match timeout(Duration::from_secs(15), connect_async(request)).await {
@@ -413,8 +419,22 @@ mod tests {
         assert!(answer.is_err());
         assert!(request.starts_with("get /phone/me "));
         // SHA-256 of "k"
-        for line in ["authorization: bearer s", "x-address-key: 8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a", "x-platform: ios", "x-app-version: 1.0+45"] { // gitleaks:allow
+        for line in ["authorization: bearer s", "x-address-key: 8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a", "x-platform: ios", "x-app-version: 1.0+45", "x-hello: 1"] { // gitleaks:allow
             assert!(request.contains(&format!("{line}\r\n")), "{line} not in {request}");
         }
+    }
+
+    #[test]
+    fn counts_the_ais_that_connect() {
+        let account = Account { relay: "ws://x".into(), id: "me".into(), secret: "s".into(), key: "k".into(), version: "1".into() };
+        let (jobs, mut todo) = mpsc::unbounded_channel();
+        let state = State { relay: Ok(()), phone: None, calls: 0, hellos: 0, busy: false, used: SystemTime::now(), network: Network::Wifi, heard: UNIX_EPOCH };
+        let line = Line { account: Mutex::new(account), open: watch::Sender::new(true), state: Mutex::new(state), kick: Notify::new(), look: Notify::new(), jobs };
+        let mut taken = Taken::new();
+        for _ in 0..2 {
+            assert_eq!(line.take(&mut taken, r#"{"hello":{"client":"Claude"}}"#), None);
+        }
+        assert_eq!((line.status()["hellos"].as_u64(), line.status()["calls"].as_u64()), (Some(2), Some(0)));
+        assert!(taken.is_empty() && todo.try_recv().is_err(), "a hello is not a command");
     }
 }
