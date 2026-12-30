@@ -23,8 +23,8 @@ async function phone({ of = id, platform, addressKey, as = secret, answer }) {
   await new Promise((ok, bad) => { socket.addEventListener("open", ok); socket.addEventListener("error", () => bad(new Error("refused"))); });
   return { socket, seen };
 }
-async function ai(addressKey, of = id) {
-  const client = new Client({ name: "test", version: "1" });
+async function ai(addressKey, of = id, name = "test") {
+  const client = new Client({ name, version: "1" });
   await client.connect(new StreamableHTTPClientTransport(new URL(`${BASE}/mcp/${of}${addressKey}`)));
   return client;
 }
@@ -74,6 +74,10 @@ await status(`/mcp/${id}${key("a")}`, bare);
 const [a, b, c, d, e, f] = callers;
 assert.ok(a.client === "test" && !a.lasting && a.session === b.session && a.session !== c.session);
 assert.deepEqual([d, e, f], [...Array(2).fill({ client: "ChatGPT", session: "v1/abc", lasting: true }), { client: "Claude", session: "Claude-User", lasting: false }]);
+// The names these clients give themselves.
+callers.length = 0;
+for (const name of ["claude-code", "codex-mcp-client", "gemini-cli-mcp-client", "antigravity-client"]) await (await ai(key("a"), id, name)).callTool({ name: "phone_read", arguments: {} });
+assert.deepEqual(callers.map((c) => c.client), ["Claude", "Codex", "Gemini", "Antigravity"]);
 step("the phone hears who calls and in which conversation");
 
 const many = await Promise.all(Array.from({ length: 8 }, (_, i) => client.callTool({ name: "phone_type", arguments: { text: `n${i}` } })));

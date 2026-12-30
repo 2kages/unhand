@@ -7,7 +7,7 @@ export { Phone } from "./phone.js";
 // An address is the phone's id and a key only its owner's app knows: whoever has it can use the phone.
 const ADDRESS = /^\/mcp\/([a-z0-9]{20})([a-z0-9]{32})$/;
 const PHONE = /^\/phone\/([a-z0-9]{20})$/;
-const NAMES = [[/openai|chatgpt/i, "ChatGPT"], [/claude|anthropic/i, "Claude"], [/gemini|google/i, "Gemini"]];
+const NAMES = [[/codex/i, "Codex"], [/antigravity/i, "Antigravity"], [/openai|chatgpt/i, "ChatGPT"], [/claude|anthropic/i, "Claude"], [/gemini|google/i, "Gemini"]];
 
 export default {
   async fetch(request, env) {
