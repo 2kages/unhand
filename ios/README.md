@@ -34,6 +34,9 @@ To put it on your own phone you need a **paid** Apple developer account, because
 3. `./build.sh CODE_SIGNING_ALLOWED=YES -allowProvisioningUpdates`, then distribute the archive with Xcode's Organizer. Or run
    `xcodegen generate` and run the app from Xcode.
 
+After a change of the core's dependencies run `python3 scripts/rust-licences.py`: it checks their licences and writes
+`licenses/Rust-crates.txt`, which the app shows.
+
 To use your own relay, deploy [`../relay`](../relay) and set `RELAY_HOST`.
 
 ## Where things are

@@ -32,6 +32,7 @@ enum Demo {
         case "settings-privacy": [.settings, .privacy]
         case "settings-licences": [.settings, .licences]
         case "licence": [.settings, .licences, .licence(.mobileDive)]
+        case "licence-crates": [.settings, .licences, .licence(.crates)]
         case "settings", "settings-address", "pair-again": [.settings]
         default: []
         }
@@ -48,6 +49,7 @@ enum Demo {
     // MARK: what the phone would say
 
     @MainActor static func services(for name: String) -> Services {
+        _ = samples // writes them in the language of this run
         let defaults = UserDefaults(suiteName: "demo")!
         defaults.removePersistentDomain(forName: "demo")
         let setup: Setup = switch name {
@@ -130,7 +132,7 @@ enum Demo {
         }
         for (index, talk) in talks.enumerated() where index > 0 {
             write((0..<talk.calls).map { call in
-                ["at": now - talk.ago + Double(call), "client": talk.client, "tool": "phone_touch", "args": ["action": "tap", "why": talk.why], "did": "Tapped", "text": "", "error": call < talk.failed, "ms": 600]
+                ["at": now - talk.ago + Double(6 * call), "client": talk.client, "tool": "phone_touch", "args": ["action": "tap", "why": talk.why], "did": "Tapped", "text": "", "error": call < talk.failed, "ms": 1800]
             }, to: samplesFolder.appending(path: "\(Int(now - talk.ago))-\(index)"))
         }
         let search = say("Search", "Tìm kiếm"), open = say("Open now", "Đang mở cửa"), cafe = say("café", "cà phê"), maps = say("Maps", "Bản đồ")
@@ -140,14 +142,14 @@ enum Demo {
             "App: Bản đồ · screen 402x874\n[0] \"cà phê\" text field @201,37\n[1] \"Corner Café\" button @201,257\n[2] \"Green Bean\" button @201,295"
         )
         let steps: [(Double, String, [String: Any], String, String?, Bool, Int, String?)] = [
-            (0, "phone_open", ["app": maps, "why": talks[0].why], "Opened \(maps)", nil, false, 900, nil),
-            (3, "phone_touch", ["action": "tap", "text": search, "why": say("Start a search", "Bắt đầu tìm")], "Tapped “\(search)”", nil, false, 600, nil),
-            (5, "phone_type", ["text": cafe, "why": say("Look for cafés nearby", "Tìm quán gần đây")], "Typed “\(cafe)”", nil, false, 1200, nil),
-            (9, "phone_touch", ["action": "tap", "text": open, "why": onlyOpen], "Tapped “\(open)”", say("Couldn’t find “\(open)”, nothing was tapped.", "Không thấy “\(open)”, chưa bấm gì."), true, 700, nil),
-            (12, "phone_touch", ["action": "scroll", "direction": "down", "why": say("Bring the filters into view", "Kéo tới phần bộ lọc")], "Scrolled", nil, false, 500, nil),
-            (14, "phone_touch", ["action": "tap", "text": open, "why": onlyOpen], "Tapped “\(open)”", nil, false, 600, nil),
-            (18, "phone_screenshot", ["why": results], "Took a screenshot", screen, false, 800, "1.png"),
-            (22, "phone_screenshot", ["why": results], "Took a screenshot", screen, false, 800, "gone.png"),
+            (0, "phone_open", ["app": maps, "why": talks[0].why], "Opened \(maps)", nil, false, 2000, nil),
+            (6, "phone_touch", ["action": "tap", "text": search, "why": say("Start a search", "Bắt đầu tìm")], "Tapped “\(search)”", nil, false, 1800, nil),
+            (12, "phone_type", ["text": cafe, "why": say("Look for cafés nearby", "Tìm quán gần đây")], "Typed “\(cafe)”", nil, false, 5800, nil),
+            (22, "phone_touch", ["action": "tap", "text": open, "why": onlyOpen], "Tapped “\(open)”", say("Couldn’t find “\(open)”, nothing was tapped.", "Không thấy “\(open)”, chưa bấm gì."), true, 700, nil),
+            (27, "phone_touch", ["action": "scroll", "direction": "down", "why": say("Bring the filters into view", "Kéo tới phần bộ lọc")], "Scrolled", nil, false, 1500, nil),
+            (33, "phone_touch", ["action": "tap", "text": open, "why": onlyOpen], "Tapped “\(open)”", nil, false, 1800, nil),
+            (39, "phone_screenshot", ["why": results], "Took a screenshot", screen, false, 800, "1.png"),
+            (45, "phone_screenshot", ["why": results], "Took a screenshot", screen, false, 800, "gone.png"),
         ]
         let folder = samplesFolder.appending(path: "\(Int(now - 300))-0")
         write(steps.map { at, tool, with, did, text, isFailed, took, picture in

@@ -3560,25 +3560,31 @@
         "en" : {
           "variations" : {
             "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%(n)lld conversation and every screenshot in it will be gone for good."
-                }
-              },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%(n)lld conversations and every screenshot in them will be gone for good."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(n)lld conversation and every screenshot in it will be gone for good."
                 }
               }
             }
           }
         },
         "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%(n)lld cuộc trò chuyện và mọi ảnh màn hình trong đó sẽ mất hẳn, không lấy lại được."
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(n)lld cuộc trò chuyện và mọi ảnh màn hình trong đó sẽ mất hẳn, không lấy lại được."
+                }
+              }
+            }
           }
         }
       }
@@ -3589,25 +3595,31 @@
         "en" : {
           "variations" : {
             "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%(n)lld call"
-                }
-              },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%(n)lld calls"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(n)lld call"
                 }
               }
             }
           }
         },
         "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%(n)lld lần gọi"
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(n)lld lần gọi"
+                }
+              }
+            }
           }
         }
       }

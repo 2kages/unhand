@@ -36,8 +36,8 @@ struct WelcomeStep: View {
 /// What an AI does with one request, as History shows it.
 private struct Example: View {
     private let calls: [(what: LocalizedStringResource, seconds: Double)] = [
-        (.didOpen(app: String(localized: .obDemoApp)), 0.9), (.didTapOn(name: String(localized: .obDemoSearch)), 0.6),
-        (.didType(text: String(localized: .obDemoTyped)), 1.2), (.didScroll, 0.5), (.didTapOn(name: String(localized: .obDemoFilter)), 0.7),
+        (.didOpen(app: String(localized: .obDemoApp)), 2.0), (.didTapOn(name: String(localized: .obDemoSearch)), 1.8),
+        (.didType(text: String(localized: .obDemoTyped)), 5.8), (.didScroll, 1.5), (.didTapOn(name: String(localized: .obDemoFilter)), 1.8),
     ]
 
     var body: some View {

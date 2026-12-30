@@ -86,6 +86,15 @@ struct CallTitleTests {
 }
 
 struct AppTests {
+    /// Every string of the app in the other language, plurals too: they once came in English.
+    @Test func vietnameseIsWhole() throws {
+        let folder = try #require(Bundle.main.path(forResource: "vi", ofType: "lproj")), vietnamese = try #require(Bundle(path: folder))
+        #expect(String(format: vietnamese.localizedString(forKey: "history.deleteAll.body", value: nil, table: nil), locale: Locale(identifier: "vi"), 3).hasPrefix("3 cuộc"))
+        let plurals = { (language: String) in Bundle.main.path(forResource: "Localizable", ofType: "stringsdict", inDirectory: nil, forLocalization: language).flatMap(NSDictionary.init(contentsOfFile:))?.allKeys as? [String] ?? [] }
+        #expect(Set(plurals("en")) == Set(plurals("vi")))
+        #expect(!plurals("vi").isEmpty)
+    }
+
     @Test func relayHearsTheVersion() {
         let account = Secrets().account
         #expect((account["version"] as? String)?.firstMatch(of: /^\d+\.\d+\+[\d.]+$/) != nil)
@@ -103,7 +112,13 @@ struct AppTests {
         for name in ["Geist-Regular", "Geist-Medium", "Geist-SemiBold", "GeistMono-Regular", "GeistMono-Medium"] { #expect(UIFont(name: name, size: 16) != nil) }
     }
 
+    /// App Store Connect refuses an app for iPad that is only upright.
+    @Test func isForIPhoneOnly() {
+        #expect(Bundle.main.object(forInfoDictionaryKey: "UIDeviceFamily") as? [Int] == [1])
+    }
+
     @Test func licencesAreThere() {
+        #expect(Licence.mobileDive.text.contains("Copyright 2026 PallavAg"))
         for licence in Licence.allCases { #expect(licence.text.count > 500, "\(licence)") }
     }
 

@@ -5,7 +5,7 @@ struct HistoryView: View {
     let history: History
     @Binding var conversations: [Conversation]?
     let open: (Route) -> Void
-    @State private var isDeletingAll = Demo.shows("history-delete")
+    @State private var isDeletingAll = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -36,6 +36,7 @@ struct HistoryView: View {
             Text(.historyDeleteAllBody(n: conversations?.count ?? 0))
         }
         .sensoryFeedback(.warning, trigger: isDeletingAll) { $1 }
+        .task(id: conversations == nil) { if conversations != nil, Demo.shows("history-delete") { isDeletingAll = true } }
         .onChange(of: conversations?.isEmpty) { if conversations?.isEmpty == true { dismiss() } }
     }
 }

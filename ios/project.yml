@@ -11,7 +11,6 @@ settings:
     CODE_SIGN_STYLE: Automatic
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
-    TARGETED_DEVICE_FAMILY: "1"
     CODE_SIGN_ENTITLEMENTS: Shared/PhoneConnector.entitlements
     ENABLE_DEBUG_DYLIB: NO
     # The Rust core, built by build.sh
@@ -32,6 +31,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID)
+        TARGETED_DEVICE_FAMILY: "1" # in each target: xcodegen gives them iPhone and iPad, which wins over `settings`
         INFOPLIST_FILE: App/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
@@ -46,6 +46,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).tunnel
+        TARGETED_DEVICE_FAMILY: "1"
         INFOPLIST_FILE: Tunnel/Info.plist
         APPLICATION_EXTENSION_API_ONLY: YES
   PhoneConnectorTests:

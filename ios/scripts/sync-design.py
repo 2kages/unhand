@@ -56,9 +56,11 @@ def texts():
         if row.get("note"):
             entry["comment"] = row["note"]
         for language in ("en", "vi"):
-            text = filled(key, row[language])
-            one = row.get(f"{language}One")
-            entry["localizations"][language] = {"variations": {"plural": {"one": unit(filled(key, one)), "other": unit(text)}}} if one else unit(text)
+            text, one = unit(filled(key, row[language])), row.get(f"{language}One")
+            # If one language has a plural, all need one: else iOS takes the English text in Vietnamese too.
+            has_plural = "enOne" in row or "viOne" in row
+            plural = {"other": text} | ({"one": unit(filled(key, one))} if one else {})
+            entry["localizations"][language] = {"variations": {"plural": plural}} if has_plural else text
         app[key] = entry
     write(OUT / "Localizable.xcstrings", catalog(app))
 
