@@ -1,7 +1,7 @@
 // Every screen of the app, as templates over copy.js. `os` is "ios" or "android", `lang` 0 English, 1 Vietnamese.
 let os = "ios", lang = 0;
 
-const HOST = "phoneconnector.kiennt.com";
+const HOST = "mcp.unhand.dev";
 const ADDRESS = `https://${HOST}/mcp/`;
 const esc = (s) => String(s).replace(/[&<]/g, (c) => ({ "&": "&amp;", "<": "&lt;" })[c]);
 const t = (key, values = {}) => esc(COPY[key]?.[lang] ?? `?${key}?`).replace(/{(\w+)}/g, (_, k) => values[k] ?? { host: HOST, page: page(), ai: "ChatGPT" }[k] ?? `{${k}}`);
