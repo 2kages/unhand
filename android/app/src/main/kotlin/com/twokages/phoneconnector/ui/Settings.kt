@@ -112,6 +112,15 @@ fun LicencesPage(back: () -> Unit) {
 fun Context.openPage(action: String, ofApp: Boolean = false) =
     startActivity(Intent(action).apply { if (ofApp) data = Uri.parse("package:$packageName") })
 
+/**
+ * Opens a web page in a browser, even if an app has taken the links of that site for itself: what is to be done there
+ * is on the website, not in the app.
+ */
+fun Context.browse(page: String) {
+    val anyPage = Intent(Intent.ACTION_VIEW, Uri.fromParts("https", "", null)).addCategory(Intent.CATEGORY_BROWSABLE)
+    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(page)).apply { selector = anyPage })
+}
+
 /** The page with the switch of the service is one tap further: Android opens that one only for itself. */
 fun Context.openAccessibility(connector: Connector) {
     connector.isAwaited = true

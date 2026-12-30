@@ -54,6 +54,8 @@ import com.twokages.phoneconnector.Stage
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -216,11 +218,18 @@ fun Setup(connector: Connector, isUnlimited: Boolean, isGuide: Boolean, leave: (
                 }
             }
 
-            Stage.ADD -> Page({ bar(false) }, dock = {
-                BigButton(stringResource(R.string.ob_connect_added), Modifier.fillMaxWidth()) { show(Stage.TRY) }
-            }) {
-                item { Intro(ai.adding, step = stage.number) }
-                steps(ai, account)
+            Stage.ADD -> {
+                // A relay that knows of it says when an AI has connected: then there is nothing to confirm.
+                LaunchedEffect(Unit) {
+                    connector.line.hellos.drop(1).first()
+                    show(Stage.TRY)
+                }
+                Page({ bar(false) }, dock = {
+                    BigButton(stringResource(R.string.ob_connect_added), Modifier.fillMaxWidth()) { show(Stage.TRY) }
+                }) {
+                    item { Intro(ai.adding, step = stage.number) }
+                    steps(ai, account)
+                }
             }
 
             else -> {

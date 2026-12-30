@@ -35,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -186,14 +185,14 @@ private fun Head(name: String, isOn: Boolean, set: (Boolean) -> Unit) {
 /** The address, which is a key: it says so, always. [open]: a page that takes it, to open once it is copied, and what the button says then. */
 @Composable
 fun Address(account: Account, open: Pair<String, String>? = null) {
-    val uri = LocalUriHandler.current
+    val context = LocalContext.current
     Text(
         account.address.removePrefix("https://"), Modifier.padding(top = 8.dp).fillMaxWidth().background(colors.raised, RoundedCornerShape(14.dp)).padding(horizontal = 14.dp, vertical = 11.dp),
         style = Type.code, maxLines = 1, overflow = TextOverflow.MiddleEllipsis, softWrap = false,
     )
     SecretRow(account.address) { modifier ->
         if (open == null) CopyButton(stringResource(R.string.home_address_copy), account.address, modifier, Look.SECONDARY, isSmall = true, isSecret = true)
-        else CopyButton(open.first, account.address, modifier, Look.SECONDARY, isSmall = true, isSecret = true, icon = R.drawable.ic_arrow_outward) { uri.openUri(open.second) }
+        else CopyButton(open.first, account.address, modifier, Look.SECONDARY, isSmall = true, isSecret = true, icon = R.drawable.ic_arrow_outward) { context.browse(open.second) }
     }
     Text(stringResource(R.string.home_address_warn), Modifier.padding(top = 10.dp, bottom = 10.dp), style = Type.detail, color = colors.ink3)
 }

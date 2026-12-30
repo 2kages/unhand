@@ -66,6 +66,13 @@ class Line(
     private val _work = MutableStateFlow<Work?>(null)
     val work: StateFlow<Work?> = _work
 
+    /**
+     * How often an AI has connected to the address since the app started. Not to rely on: only a relay that knows of it says
+     * so, and only to a phone that is connected at that moment.
+     */
+    private val _hellos = MutableStateFlow(0)
+    val hellos: StateFlow<Int> = _hellos
+
     private val account = MutableStateFlow(account)
     private val open = MutableStateFlow(false)
     private val kick = Channel<Unit>(Channel.CONFLATED)
@@ -197,10 +204,15 @@ class Line(
         }
     }
 
-    /** Passes a command on. For one that is finished already: its answer. */
+    /** Passes a command on. For one that is finished already: its answer. A hello is only counted. */
     private fun take(message: String, taken: Taken): String? {
         val command = try {
-            read(JSONObject(message))
+            val said = JSONObject(message)
+            if (said.has("hello")) {
+                _hellos.value++
+                return null
+            }
+            read(said)
         } catch (_: JSONException) {
             return null // not ours
         }
@@ -225,6 +237,7 @@ class Line(
         .header("Authorization", "Bearer ${account.secret}")
         .header("X-Address-Key", sha256(account.key))
         .header("X-Platform", "android")
+        .header("X-Hello", "1") // tell this phone when an AI connects
         .build()
 }
 

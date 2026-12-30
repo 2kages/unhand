@@ -75,6 +75,20 @@ class LineTest {
     }
 
     @Test
+    fun `hears when an AI connects, and has nothing to answer`() {
+        expectPhone()
+        line
+        assertEquals("1", request().getHeader("X-Hello"))
+        val socket = sockets.next()
+        socket.send("""{"hello":{"client":"Claude"}}""")
+        socket.send(command("a"))
+        heard.next() // the answer to the command, so the hello before it was read
+        assertEquals(1, line.hellos.value)
+        assertEquals(1, runs.get())
+        assertTrue(heard.isEmpty())
+    }
+
+    @Test
     fun `does nothing twice when the relay asks again after a break`() {
         expectPhone()
         expectPhone()
