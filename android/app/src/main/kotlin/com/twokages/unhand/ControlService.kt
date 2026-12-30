@@ -44,7 +44,8 @@ class ControlService : AccessibilityService() {
             combine(connector.line.work, connector.isAllowed) { work, allowed -> work.takeIf { allowed } }.collectLatest { work ->
                 if (work != null && (work.ended == 0L || bar != null)) show(work.client) else return@collectLatest hide()
                 if (work.ended != 0L) {
-                    delay(REST)
+                    // After a command of the app itself, as in its test, no AI is there to stop.
+                    if (work.client != getString(R.string.common_app)) delay(REST)
                     hide()
                 }
             }

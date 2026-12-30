@@ -141,7 +141,6 @@ private fun ConversationRow(conversation: Conversation, isFirst: Boolean, open: 
                         }
                     }, style = Type.detail, color = colors.ink2)
                 }
-                Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.size(20.dp), colors.ink3)
             }
             DropdownMenu(hasMenu, { hasMenu = false }, containerColor = colors.surface) {
                 DropdownMenuItem({ Text(stringResource(R.string.common_delete), color = colors.fail) }, {

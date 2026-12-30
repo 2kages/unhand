@@ -59,8 +59,8 @@ fun App(connector: Connector, isUnlimited: Boolean) {
             holder.SaveableStateProvider(route.toString()) {
                 Box {
                     when (route) {
-                        Route.Setup -> Setup(connector, isUnlimited, isGuide = false) { way = arrayListOf(Route.Home) }
-                        Route.Guided -> Setup(connector, isUnlimited, isGuide = true, back)
+                        Route.Setup -> Setup(connector, isUnlimited, isGuide = false, go) { way = arrayListOf(Route.Home) }
+                        Route.Guided -> Setup(connector, isUnlimited, isGuide = true, go, back)
                         Route.Home -> Home(connector, isUnlimited, go)
                         Route.Settings -> SettingsPage(connector, isUnlimited, go, back)
                         Route.Voice -> VoicePage(back)

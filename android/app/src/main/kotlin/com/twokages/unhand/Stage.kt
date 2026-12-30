@@ -5,7 +5,7 @@ package com.twokages.unhand
  * [DONE] is no page: the setup is finished.
  */
 enum class Stage(val number: Int = 0) {
-    WELCOME, DOES, ACCESS(1), BATTERY(2), TEST(3), CHOOSE(4), ADD(4), TRY(5), DONE;
+    WELCOME, ACCESS(1), BATTERY(2), TEST(3), CHOOSE(4), ADD(4), TRY(5), DONE;
 
     /** From the test on the app can do something, so the rest may wait. */
     val canWait get() = this in TEST..TRY

@@ -46,7 +46,8 @@ object Type {
     val button = style(16, 20, FontWeight.Medium, -0.08)
     val detail = style(14, 20, FontWeight.Normal)
     val label = style(13, 18, FontWeight.Medium)
-    val code = style(14, 20, FontWeight.Normal, font = GeistMono)
+    // Without the font's ligatures: they draw " --" of a command as one long dash, and a command is read letter by letter.
+    val code = style(14, 20, FontWeight.Normal, font = GeistMono).copy(fontFeatureSettings = "\"liga\" 0, \"calt\" 0")
     val stamp = style(12, 16, FontWeight.Normal, font = GeistMono)
 }
 

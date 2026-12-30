@@ -47,12 +47,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -62,7 +64,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -74,42 +75,6 @@ import com.twokages.unhand.R
 // The components of design/DESIGN.md, section 8.
 
 private val EASE = CubicBezierEasing(0.2f, 0f, 0f, 1f)
-
-// What the owner will see elsewhere, drawn before it comes. The text beside it says the same, so TalkBack leaves it out.
-
-@Composable
-fun Drawn(content: @Composable ColumnScope.() -> Unit) = Column(
-    Modifier.padding(top = 10.dp).fillMaxWidth().background(colors.raised, RoundedCornerShape(14.dp)).padding(10.dp).clearAndSetSemantics {},
-    Arrangement.spacedBy(6.dp), content = content,
-)
-
-/** A row of that page. [isSwitch]: with a switch that is on. */
-@Composable
-fun DrawnRow(name: String, value: String? = null, @DrawableRes icon: Int? = null, isSwitch: Boolean = false) = Row(
-    Modifier.fillMaxWidth().background(colors.surface, RoundedCornerShape(12.dp)).heightIn(min = 40.dp).padding(horizontal = 12.dp, vertical = 7.dp),
-    Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
-) {
-    Text(name, if (value == null) Modifier.weight(1f) else Modifier, style = Type.detail)
-    if (value != null) Text(value, Modifier.weight(1f), style = Type.detail, color = colors.ink3, textAlign = TextAlign.End, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    if (icon != null) Icon(painterResource(icon), null, Modifier.size(18.dp), colors.ink)
-    if (isSwitch) Box(Modifier.size(42.dp, 26.dp).background(colors.liveFill, CircleShape).padding(3.dp), Alignment.CenterEnd) { Box(Modifier.size(20.dp).background(colors.onLive, CircleShape)) }
-}
-
-/** A question of Android, with the answer to choose marked: the first of [answers]. [isStacked]: one below the other, as Android has them there. */
-@Composable
-fun DrawnAsk(question: String, answers: List<String>, isStacked: Boolean = false) = Drawn {
-    Column(Modifier.fillMaxWidth().background(colors.surface, RoundedCornerShape(12.dp)).padding(12.dp), Arrangement.spacedBy(10.dp)) {
-        Text(question, style = Type.detail.copy(fontWeight = Type.strong.fontWeight))
-        val answer: @Composable (Int, Modifier) -> Unit = { i, modifier ->
-            Text(
-                answers[i], modifier.background(if (i == 0) colors.ink else colors.raised, CircleShape).padding(vertical = 6.dp),
-                style = Type.detail.copy(fontWeight = Type.strong.fontWeight), color = if (i == 0) colors.onInk else colors.ink2, textAlign = TextAlign.Center,
-            )
-        }
-        if (isStacked) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { answers.indices.forEach { answer(it, Modifier.fillMaxWidth()) } }
-        else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { answers.indices.reversed().forEach { answer(it, Modifier.weight(1f)) } }
-    }
-}
 
 // Pages
 
@@ -323,24 +288,13 @@ fun StepsMark(step: Int, total: Int, modifier: Modifier = Modifier) = Row(modifi
     }
 }
 
-/** A step to follow. [isSentence]: its title is one. [isDone]: null, if the app can't tell. */
-@Composable
-fun Step(number: Int, count: Int, title: String, detail: String? = null, isSentence: Boolean = false, isDone: Boolean? = null, content: @Composable () -> Unit = {}) {
-    val rail = if (isDone == true) Rail.LIVE else Rail.PLAIN
-    val node = if (isDone == true) Node.PASSED else if (isDone == false && number == 1) Node.CURRENT else Node.NEXT
-    Part({ NodeMark(node, number) }, if (number == 1) Rail.NONE else rail, if (number == count) Rail.NONE else rail) {
-        Text(title, style = if (isSentence) Type.body else Type.headline)
-        if (detail != null) Text(detail, Modifier.padding(top = 2.dp), style = Type.detail, color = colors.ink2)
-        content()
-    }
-}
-
 // Rows and notes
 
+/** [end]: only where a tap leads out of the app. Android's rows have no chevron: a row is simply tappable. */
 @Composable
 fun Entry(
     title: String, @DrawableRes icon: Int? = null, detail: String? = null, value: String? = null, isFirst: Boolean = false, isEnabled: Boolean = true, isStrong: Boolean = false, isSmall: Boolean = false,
-    @DrawableRes end: Int? = R.drawable.ic_chevron_right, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null,
+    @DrawableRes end: Int? = null, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null,
 ) {
     val line = colors.hairline
     val inset = if (icon != null) 50.dp else 16.dp
@@ -382,4 +336,24 @@ fun Note(
             if (action != null) BigButton(action, Modifier.padding(top = 10.dp), Look.SECONDARY, isSmall = true, onCard = true, onClick = onAction)
         }
     }
+}
+
+/** Closed until the owner asks: what only some people need. */
+@Composable
+fun More(title: String, body: String) {
+    var isOpen by rememberSaveable { mutableStateOf(false) }
+    Column {
+        Row(Modifier.clip(CircleShape).clickable(role = Role.Button) { isOpen = !isOpen }.heightIn(min = 44.dp), Arrangement.spacedBy(2.dp), Alignment.CenterVertically) {
+            Text(title, style = Type.strong, color = colors.ink2)
+            Icon(painterResource(R.drawable.ic_chevron_right), null, Modifier.size(18.dp).rotate(if (isOpen) -90f else 90f), colors.ink2)
+        }
+        if (isOpen) Text(body, style = Type.body, color = colors.ink2)
+    }
+}
+
+/** What the page waits for. */
+@Composable
+fun Waiting(text: String) = Row(Modifier.padding(horizontal = 2.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+    NodeMark(Node.BUSY)
+    Text(text, style = Type.body)
 }

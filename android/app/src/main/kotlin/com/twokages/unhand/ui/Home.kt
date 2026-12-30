@@ -111,7 +111,7 @@ fun Home(connector: Connector, isUnlimited: Boolean, go: (Route) -> Unit) {
                             Node.OFF -> State(control, stringResource(R.string.control_off), stringResource(R.string.control_off_body))
                             Node.WAIT -> State(control, stringResource(R.string.control_access), stringResource(R.string.control_access_body), stringResource(R.string.a_access_go)) { context.openAccessibility(connector) }
                             else -> {
-                                State(control, stringResource(R.string.control_ready), stringResource(R.string.control_ready_body_android))
+                                State(control, stringResource(R.string.control_ready)) // what works needs no sentence
                                 if (!isUnlimited) Box(Modifier.padding(top = 10.dp)) {
                                     Note(null, stringResource(R.string.control_battery), Tone.WAIT, R.drawable.ic_battery_charging_full, stringResource(R.string.a_battery_go)) { context.askForBackground() }
                                 }
@@ -129,7 +129,7 @@ fun Home(connector: Connector, isUnlimited: Boolean, go: (Route) -> Unit) {
                         when {
                             !isOpen -> State(mcp, stringResource(R.string.mcp_off), stringResource(R.string.mcp_off_body))
                             !isReady -> State(mcp, stringResource(R.string.mcp_waitControl))
-                            isLive -> State(mcp, stringResource(R.string.mcp_on), stringResource(R.string.mcp_on_body))
+                            isLive -> State(mcp, stringResource(R.string.mcp_on))
                             !isOnline -> State(mcp, stringResource(R.string.mcp_waitNetwork))
                             else -> State(mcp, stringResource(R.string.mcp_connecting), (relay as? Line.Status.Lost)?.why)
                         }
@@ -182,18 +182,14 @@ private fun Head(name: String, isOn: Boolean, set: (Boolean) -> Unit) {
     }
 }
 
-/** The address, which is a key: it says so, always. [open]: a page that takes it, to open once it is copied, and what the button says then. */
+/** The address, which is a key: it says so, always. */
 @Composable
-fun Address(account: Account, open: Pair<String, String>? = null) {
-    val context = LocalContext.current
+fun Address(account: Account) {
     Text(
         account.address.removePrefix("https://"), Modifier.padding(top = 8.dp).fillMaxWidth().background(colors.raised, RoundedCornerShape(14.dp)).padding(horizontal = 14.dp, vertical = 11.dp),
         style = Type.code, maxLines = 1, overflow = TextOverflow.MiddleEllipsis, softWrap = false,
     )
-    SecretRow(account.address) { modifier ->
-        if (open == null) CopyButton(stringResource(R.string.home_address_copy), account.address, modifier, Look.SECONDARY, isSmall = true, isSecret = true)
-        else CopyButton(open.first, account.address, modifier, Look.SECONDARY, isSmall = true, isSecret = true, icon = R.drawable.ic_arrow_outward) { context.browse(open.second) }
-    }
+    SecretRow(account.address) { CopyButton(stringResource(R.string.home_address_copy), account.address, it, Look.SECONDARY, isSmall = true, isSecret = true) }
     Text(stringResource(R.string.home_address_warn), Modifier.padding(top = 10.dp, bottom = 10.dp), style = Type.detail, color = colors.ink3)
 }
 
@@ -239,5 +235,5 @@ fun CopyButton(
 /** `ClipDescription.EXTRA_IS_SENSITIVE`, which only Android 13 has a name for. */
 private const val SENSITIVE = "android.content.extra.IS_SENSITIVE"
 
-private fun Context.shareText(text: String) =
+fun Context.shareText(text: String) =
     startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))
