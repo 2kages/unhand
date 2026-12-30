@@ -3,10 +3,12 @@ package com.twokages.phoneconnector
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
 import android.graphics.PixelFormat
+import android.os.Build
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityWindowInfo
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CompletableDeferred
@@ -15,8 +17,8 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -47,9 +49,7 @@ class ControlService : AccessibilityService() {
     }
 
     private fun show(client: String) {
-        val bar = bar ?: StopBar(this) {
-            connector.allow(false)
-        }.also {
+        val bar = bar ?: StopBar(this) { connector.allow(false) }.also {
             // Only so large as the bar, so that everything around it stays free to touch.
             val place = WindowManager.LayoutParams(
                 WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
@@ -57,7 +57,11 @@ class ControlService : AccessibilityService() {
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON, PixelFormat.TRANSLUCENT,
             )
             place.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-            windows.addView(it, place)
+            try {
+                windows.addView(it, place)
+            } catch (_: WindowManager.BadTokenException) {
+                return // the owner is just switching the service off
+            }
             bar = it
         }
         bar.show(client)
@@ -68,6 +72,15 @@ class ControlService : AccessibilityService() {
         bar = null
     }
 
+    /** Nothing is to happen before the owner can see it, and stop it. */
+    suspend fun barShown() = untilBar(isShown = true)
+
+    private suspend fun untilBar(isShown: Boolean) {
+        withTimeoutOrNull(1.seconds) {
+            while (getWindows().any { it.type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY } != isShown) delay(30.milliseconds)
+        }
+    }
+
     /**
      * Does something with the Stop bar out of the way: it must not be in a picture, nor take a touch meant for the app
      * below. [strokes]: only needed if one of them comes near it.
@@ -75,8 +88,9 @@ class ControlService : AccessibilityService() {
     suspend fun <T> withoutBar(strokes: List<Stroke>? = null, act: suspend () -> T): T {
         val bar = bar?.takeIf { strokes == null || strokes.any(it::isInTheWayOf) } ?: return act()
         withContext(Dispatchers.Main) { bar.visibility = View.GONE }
-        delay(100.milliseconds) // until Android has drawn the screen without it
         try {
+            untilBar(isShown = false)
+            delay(70.milliseconds) // until Android has drawn the screen without it
             return act()
         } finally {
             withContext(NonCancellable + Dispatchers.Main) { bar.visibility = View.VISIBLE }
@@ -100,6 +114,11 @@ class ControlService : AccessibilityService() {
         }
     }
 
+    /** Android remembers the views it handed out, and does not notice one that only fades in. */
+    fun forgetViews() {
+        if (Build.VERSION.SDK_INT >= 33) clearCache() else serviceInfo = serviceInfo // which does the same
+    }
+
     override fun onUnbind(intent: Intent?): Boolean {
         connector.service.value = null
         hide()
@@ -107,7 +126,7 @@ class ControlService : AccessibilityService() {
         return super.onUnbind(intent)
     }
 
-    override fun onAccessibilityEvent(event: AccessibilityEvent) = Unit // Android keeps the views it hands out up to date with these
+    override fun onAccessibilityEvent(event: AccessibilityEvent) = Unit
 
     override fun onInterrupt() = Unit
 }

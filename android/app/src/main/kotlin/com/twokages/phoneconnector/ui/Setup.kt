@@ -216,11 +216,11 @@ private fun Demo() = Column(Modifier.padding(start = 6.dp, end = 6.dp, top = 30.
     val ask = stringResource(R.string.ob_does_ask1).trim('“', '”')
     Text(ask, Modifier.background(colors.raised, RoundedCornerShape(20.dp, 20.dp, 20.dp, 6.dp)).padding(horizontal = 16.dp, vertical = 11.dp), style = Type.body)
     val calls = listOf(
-        stringResource(R.string.did_open, stringResource(R.string.ob_demo_app)) to 0.9,
-        stringResource(R.string.did_tapOn, stringResource(R.string.ob_demo_search)) to 0.6,
-        stringResource(R.string.did_type, stringResource(R.string.ob_demo_typed)) to 1.2,
-        stringResource(R.string.did_scroll) to 0.5,
-        stringResource(R.string.did_tapOn, stringResource(R.string.ob_demo_filter)) to 0.7,
+        stringResource(R.string.did_open, stringResource(R.string.ob_demo_app)) to 2.0,
+        stringResource(R.string.did_tapOn, stringResource(R.string.ob_demo_search)) to 1.8,
+        stringResource(R.string.did_type, stringResource(R.string.ob_demo_typed)) to 5.8,
+        stringResource(R.string.did_scroll) to 1.5,
+        stringResource(R.string.did_tapOn, stringResource(R.string.ob_demo_filter)) to 1.8,
     )
     calls.forEachIndexed { i, (did, seconds) ->
         val isLast = i == calls.lastIndex

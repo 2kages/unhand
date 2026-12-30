@@ -113,6 +113,7 @@ class Connector(private val context: Context) {
     private suspend fun run(command: Command): Reply {
         val service = service.value ?: return Reply.failed("the accessibility service of PhoneConnector is off. Ask the user to open PhoneConnector and turn it on.")
         val (_, tools) = tools?.takeIf { it.first == service } ?: (service to Tools(AndroidPhone(service))).also { tools = it }
+        service.barShown()
         return tools.call(command)
     }
 

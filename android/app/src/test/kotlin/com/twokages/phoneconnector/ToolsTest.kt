@@ -147,14 +147,15 @@ class ToolsTest {
     }
 
     @Test
-    fun `closes an app by swiping its card away`() = test { tools ->
+    fun `closes an app by swiping its card away, again if that is lost`() = test { tools ->
         phone.app = App("Google Maps", "id.google maps")
         phone.show(text("Map", 300))
         val card = Node(Box(100, 400, 980, 1900), "FrameLayout", description = "Google Maps", flags = setOf(Flag.CLICKABLE), ref = "card")
-        phone.doing = { if (it.pressed.lastOrNull() == Button.RECENTS && it.touches.isEmpty()) it.show(card) else it.show(text("Home", 300)) }
+        phone.doing = { if (it.pressed.lastOrNull() == Button.RECENTS && it.touches.size < 2) it.show(card) else it.show(text("Home", 300)) }
         val reply = tools.call(command("phone_close", """{"app":"Google Maps"}"""))
         assertTrue(reply.text, reply.text.startsWith("Closed."))
-        assertTrue(phone.touches.single().single().run { from == Point(540f, 1150f) && to.y < 100 })
+        assertEquals(2, phone.touches.size)
+        assertTrue(phone.touches.all { it.single().from == Point(540f, 1150f) && it.single().to.y < 100 })
         assertEquals(listOf(Button.RECENTS, Button.HOME), phone.pressed)
     }
 

@@ -79,8 +79,8 @@ class Tools(private val phone: Phone, private val clock: TimeSource = TimeSource
         delay(300.milliseconds)
         var now = read()
         while (true) {
-            // An app may need a moment before anything moves at all.
-            val isWaiting = before != null && before.same(now) && start.elapsedNow() < 1300.milliseconds
+            // An app may need a moment before anything moves at all. Between two apps there is nothing to read.
+            val isWaiting = before != null && before.same(now) && start.elapsedNow() < 1300.milliseconds || now.id.isEmpty()
             delay(150.milliseconds)
             val next = read()
             val isStill = next.same(now)
@@ -150,14 +150,18 @@ class Tools(private val phone: Phone, private val clock: TimeSource = TimeSource
             screen = settled(seen)
             if (screen.same(seen)) break
         }
-        val card = card()
-        if (card != null) {
-            val from = Point(card.box.x, card.box.y)
-            phone.touch(Stroke(from, Point(from.x, screen.height * 0.02f), 200))
-            delay(500.milliseconds)
+        val isOpen = card() != null
+        // Something that pops up may take the first swipe.
+        repeat(3) {
+            val card = card() ?: return@repeat
+            phone.touch(Stroke(Point(card.box.x, card.box.y), Point(card.box.x, screen.height * 0.02f), 200))
+            screen = settled(null)
         }
-        phone.press(if (before.id == app.id || card == null && before.over > 0) Button.HOME else Button.BACK)
-        return told(settled(null), if (card != null) "Closed." else "This app is not in the list of recent apps, so it was not open.")
+        val isClosed = isOpen && card() == null
+        phone.press(if (before.id == app.id || !isOpen && before.over > 0) Button.HOME else Button.BACK)
+        val now = settled(null)
+        if (isOpen && !isClosed) throw Failure("${app.name} did not close.\n${now.told()}")
+        return told(now, if (isOpen) "Closed." else "This app is not in the list of recent apps, so it was not open.")
     }
 
     // Touch

@@ -58,6 +58,7 @@ class AndroidPhone(private val service: ControlService) : Phone {
 
     override suspend fun read(): Screen {
         needUnlocked()
+        service.forgetViews()
         val metrics = windowManager.maximumWindowMetrics
         val (width, height) = metrics.bounds.run { width() to height() }
         val bars = metrics.windowInsets.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars())

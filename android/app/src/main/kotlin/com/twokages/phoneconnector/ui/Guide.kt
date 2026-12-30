@@ -53,11 +53,11 @@ fun LazyListScope.guide(guide: Guide, choose: (Guide) -> Unit) {
             }
         }
     }
+    item { Note(null, stringResource(guide.note), Tone.WAIT) }
     item {
         val uri = LocalUriHandler.current
         BigButton(stringResource(R.string.guide_open, guide.site), Modifier.fillMaxWidth(), Look.SECONDARY, icon = R.drawable.ic_arrow_outward) { uri.openUri(guide.page) }
     }
-    item { Note(null, stringResource(guide.note), if (guide == Guide.CHATGPT) Tone.WAIT else Tone.NEUTRAL) }
 }
 
 @Composable
