@@ -3,6 +3,8 @@ import SwiftUI
 /// The text styles of ../design (tokens.json, `type`). Their size is fixed: they don't follow the text size of the phone.
 enum TextStyle {
     case display, title, headline, body, bodyMedium, button, smallButton, detail, detailMedium, label, code, stamp
+    /// What the owner says to the AI, in a drawing.
+    case request
 
     private var values: (font: String, size: CGFloat, line: CGFloat, tracking: CGFloat) {
         switch self {
@@ -18,15 +20,17 @@ enum TextStyle {
         case .label: ("Geist-Medium", 13, 18, 0)
         case .code: ("GeistMono-Regular", 14, 20, 0)
         case .stamp: ("GeistMono-Regular", 12, 16, 0)
+        case .request: ("Geist-Medium", 20, 28, 0)
         }
     }
-    var font: Font { .custom(values.font, fixedSize: values.size) }
+    func font(_ zoom: CGFloat) -> Font { .custom(values.font, fixedSize: values.size * zoom) }
     var line: CGFloat { values.line }
     var tracking: CGFloat { values.tracking }
 }
 
 extension View {
-    func type(_ style: TextStyle) -> some View {
-        font(style.font).tracking(style.tracking).lineHeight(.exact(points: style.line))
+    /// `zoom`: in a drawing, see `EnvironmentValues.zoom`.
+    func type(_ style: TextStyle, zoom: CGFloat = 1) -> some View {
+        font(style.font(zoom)).tracking(style.tracking * zoom).lineHeight(.exact(points: style.line * zoom))
     }
 }

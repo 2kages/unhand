@@ -1,77 +1,42 @@
 import SwiftUI
 
-/// The AIs to pick from. They are not equals, and the line below each name says so.
+/// The AIs. They are not equals, and the tag at the end of each row says so. Without `pick` it is there to read.
 struct AssistantList: View {
-    let pick: (Assistant) -> Void
+    var pick: ((Assistant) -> Void)?
+    var seePrivacy: (() -> Void)?
 
     var body: some View {
         Card(inset: 16) {
             ForEach(Assistant.allCases, id: \.self) { assistant in
-                Button { pick(assistant) } label: {
-                    Row(title: assistant.name, isStrong: true, detail: String(localized: assistant.detail), end: .screen) {}
-                }
+                if let pick { Button { pick(assistant) } label: { row(assistant) } } else { row(assistant) }
             }
         }
         .buttonStyle(.row)
-    }
-}
-
-/// How to add the address to one AI. What a step needs stands in the step.
-struct AddSteps: View {
-    let assistant: Assistant
-    let address: String
-
-    var body: some View {
-        StepsCard(steps: steps)
-        Note(assistant.command == nil ? .wait : .neutral, "info.circle", assistant.note)
-    }
-
-    private var steps: [StepsCard.Step] {
-        let give = AnyView(AddressView(address: address, assistant: assistant))
-        if assistant.command != nil {
-            return [
-                .init(mark: .next(1), title: String(localized: .guideCommand), controls: give),
-                .init(mark: .next(2), title: String(localized: .guideCommandRun), detail: String(localized: .guideCommandRunBody)),
-            ]
-        }
-        let first = StepsCard.Step(mark: .next(1), title: String(localized: .guideAddress),
-                                   detail: assistant.page.map { String(localized: .obConnectComputer(site: $0.site)) }, controls: give)
-        return [first] + assistant.steps.enumerated().map { index, step in
-            .init(mark: .next(index + 2), title: String(localized: step), isSentence: true, drawing: drawings.indices.contains(index) ? drawings[index] : nil)
+        if let seePrivacy {
+            Button(action: seePrivacy) {
+                Text("\(Text(.obConnectSees)) \(Text(.settingsPrivacy).underline())").type(.detail).foregroundStyle(.ink3).multilineTextAlignment(.leading)
+                    .padding(.horizontal, 16).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+        } else {
+            Footer(.obConnectSees)
         }
     }
 
-    /// What to look for on the page of the AI, with the names as that page has them. Gemini's we haven't seen.
-    private var drawings: [AnyView] {
-        switch assistant {
-        case .chatGPT: [
-            AnyView(Drawing { DrawnEntry("Add custom MCP server", symbol: "chevron.right") }),
-            AnyView(Drawing {
-                DrawnEntry("Server URL", value: Shared.relayHost + "…")
-                DrawnEntry("Authentication", value: "No authentication")
-            }),
-            AnyView(Drawing {
-                DrawnEntry("I understand", symbol: "checkmark")
-                DrawnEntry("Create as a plugin")
-            }),
-        ]
-        case .claude: [
-            AnyView(Drawing { DrawnEntry("Add custom connector", symbol: "chevron.right") }),
-            AnyView(Drawing { DrawnEntry("Sign-in method", value: "No sign-in") }),
-        ]
-        default: []
+    private func row(_ assistant: Assistant) -> some View {
+        HStack(spacing: 14) {
+            Text(assistant.name).type(.bodyMedium).foregroundStyle(.ink).lineLimit(1).layoutPriority(1)
+            Text(assistant.tag).type(.body).foregroundStyle(.ink3).lineLimit(1).minimumScaleFactor(0.8).frame(maxWidth: .infinity, alignment: .trailing)
+            if pick != nil { Image(systemName: "chevron.right").font(.system(size: 14, weight: .semibold)).foregroundStyle(.ink3).accessibilityHidden(true) }
         }
+        .padding(.horizontal, 16).frame(minHeight: 60).contentShape(.rect)
+        .accessibilityElement(children: .combine)
     }
 }
 
 /// "Add to your AI" on Home: the list, and then a page for one of them.
 struct GuideView: View {
     let pick: (Assistant) -> Void
-    var body: some View { Page { AssistantList(pick: pick) }.pageTitle(.guideTitle) }
-}
-
-struct AddView: View {
-    let assistant: Assistant
-    let address: String
-    var body: some View { Page { AddSteps(assistant: assistant, address: address) }.pageTitle(assistant.addTitle) }
+    let seePrivacy: () -> Void
+    var body: some View { Page { AssistantList(pick: pick, seePrivacy: seePrivacy) }.pageTitle(.guideTitle) }
 }

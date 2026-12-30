@@ -21,7 +21,7 @@ extension AppModel {
         let why = explain(status.phone)
         switch status.phone {
         case "ready" where status.network == "none": return Condition(mark: .live, title: .controlAirplane, detail: String(localized: .controlAirplaneBody))
-        case "ready": return Condition(mark: .live, title: .controlReady, detail: String(localized: .controlReadyBodyIos))
+        case "ready": return Condition(mark: .live, title: .controlReady)
         case "mobile-data": return Condition(mark: .wait, title: .controlWifi, detail: why)
         case "pairing-rejected": return Condition(mark: .wait, title: .controlPairAgain, detail: why, fix: .pairAgain)
         default: return Condition(mark: .fail, title: .controlUnreachable, detail: why, fix: .retry)
@@ -36,7 +36,7 @@ extension AppModel {
         guard let status, control.mark == .live else { return Condition(mark: .off, title: .mcpWaitControl) }
         guard status.network != "none" else { return Condition(mark: .busy, title: .mcpWaitNetwork) }
         switch status.relay {
-        case "ready": return Condition(mark: .live, title: .mcpOn, detail: String(localized: .mcpOnBody))
+        case "ready": return Condition(mark: .live, title: .mcpOn)
         case "connecting", "off": return Condition(mark: .busy, title: .mcpConnecting)
         case let why: return Condition(mark: .busy, title: .mcpConnecting, detail: why)
         }

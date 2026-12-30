@@ -1,24 +1,13 @@
 import SwiftUI
 
-/// Says what the VPN is for, before iOS asks about it.
+/// iOS's question about the VPN, before it comes.
 struct VpnStep: View {
     let model: AppModel
     let flow: SetupFlow
 
     var body: some View {
-        StepPage(flow: flow, back: model.isAsking ? nil : .pair) {
-            Intro(title: .obVpnTitle, text: .obVpnBody)
-            if let problem = model.problem {
-                Note(problem: explain(problem))
-            } else if model.isJustPaired {
-                Note(.live, "checkmark", title: .obPairDoneTitle, .obPairDoneBody)
-            }
-            DrawnQuestion(question: .obVpnAsk)
-            Card {
-                Row("arrow.triangle.2.circlepath", .obVpnWhy1)
-                Row("square.grid.2x2", .obVpnWhy2)
-                Row("switch.2", .obVpnWhy3)
-            }
+        StagePage(trouble: model.problem.map { .init(text: explain($0)) }, title: .obVpnTitle, text: .obVpnBody, question: .init(.obVpnOtherTitle, .obVpnOtherBody)) {
+            Screenshot(.obVpnAsk, .obVpnAskBody, .obAskAllow)
         } dock: {
             if model.problem != nil {
                 Button { Task { await model.retry() } } label: { Text(.commonRetry) }.buttonStyle(.primary)
@@ -27,6 +16,7 @@ struct VpnStep: View {
                     .buttonStyle(.primary(isBusy: model.isAsking)).disabled(model.isAsking)
             }
         }
+        .stepBar(flow, back: model.isAsking ? nil : { flow.go(.pair) })
         .sensoryFeedback(.error, trigger: model.problem) { $1 != nil }
     }
 }

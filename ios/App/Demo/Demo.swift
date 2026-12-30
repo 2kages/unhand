@@ -43,9 +43,13 @@ enum Demo {
         let words = name.split(separator: "-")
         return Assistant.allCases.first { words.contains(Substring($0.rawValue.lowercased().replacing(" ", with: ""))) } ?? .chatGPT
     }
-    static var version: String? { name.map { $0 == "ob-needs-old" ? "26.4" : "27.2" } }
+    static var version: String? { name.map { $0 == "ob-welcome-old" ? "26.4" : "27.2" } }
     /// Nothing presses the button of the test here.
     static var isPressed: Bool { name?.hasSuffix("test-passed") == true }
+    /// The closed question of a page is open.
+    static var isAnswerOpen: Bool { name?.hasSuffix("-help") == true || name == "ob-dev-why" }
+    /// The owner was sent to Settings.
+    static var isAway: Bool { name?.contains("-waiting") == true }
 
     // MARK: what the phone would say
 
@@ -54,36 +58,34 @@ enum Demo {
         let defaults = UserDefaults(suiteName: "demo")!
         defaults.removePersistentDomain(forName: "demo")
         let setup: Setup = switch name {
-        case "ob-welcome": .welcome
-        case "ob-does": .about
-        case let name where name.hasPrefix("ob-needs"): .check
-        case "ob-vpn-paired": .pair
+        case let name where name.hasPrefix("ob-welcome"): .welcome
+        case let name where name.hasPrefix("ob-local"): .local
+        case let name where name.hasPrefix("ob-dev"): .developer
         case let name where name.hasPrefix("ob-pair"): .pair
-        case "ob-vpn": .vpn
-        case let name where name.hasPrefix("ob-vpn") || name.hasPrefix("ob-start"): .start
-        case let name where name.hasPrefix("ob-test"): .test
+        case let name where name.hasPrefix("ob-vpn"): .vpn
+        case let name where name.hasPrefix("ob-start") || name.hasPrefix("ob-test"): .start
         case "ob-connect", "home-finish": .connect
         case let name where name.hasPrefix("ob-connect-"): .add
         case let name where name.hasPrefix("ob-try"): .try
         default: .done
         }
-        if name != "ob-pair" { defaults.set(setup.rawValue, forKey: "setup") }
+        defaults.set(setup.rawValue, forKey: "setup")
+        defaults.set(setup != .local, forKey: "offered")
         defaults.set(assistant(in: name).rawValue, forKey: "assistant")
         defaults.set(name == "home-finish", forKey: "setupLater")
         defaults.set(name == "home-paused", forKey: "paused")
 
         var secrets = Secrets.sample
-        let isPaired = setup > .pair
+        let isPaired = setup > .pair || name == "ob-pair-on"
         secrets.pairing = isPaired ? Data([1]) : nil
         let tunnel = DemoTunnel(name)
         return Services(
             secrets: secrets, save: { _ in }, defaults: defaults,
             isOpen: name != "home-mcp-off", setOpen: { _ in }, tunnel: tunnel,
             pair: { onOffer in
-                let problems = ["ob-pair-wifi": "no-wifi", "ob-pair-local": "local-network", "ob-pair-stopped": "stopped"]
+                let problems = ["ob-local-refused": "local-network", "ob-pair-local": "local-network", "ob-pair-stopped": "stopped"]
                 if let why = problems[name] { throw Core.Failure(why: why) }
-                if name == "ob-vpn-paired" { return Data([1]) }
-                if name == "ob-pair-waiting" { onOffer() }
+                if name != "ob-local-prompt" { onOffer() }
                 try await Task.sleep(for: .seconds(3600))
                 return Data()
             },
@@ -99,18 +101,19 @@ enum Demo {
             },
             history: History(folder: ["home-empty", "home-finish"].contains(name) ? .temporaryDirectory.appending(path: "none")
                 : name.hasPrefix("ob-try") ? firstFolder(isDone: name.hasSuffix("done")) : samplesFolder),
-            wifi: { AsyncStream { $0.yield(name != "ob-needs-wifi") } },
-            canPair: name != "ob-needs-old"
+            wifi: { AsyncStream { $0.yield(!["ob-local-wifi", "ob-pair-wifi"].contains(name)) } },
+            canPair: name != "ob-welcome-old",
+            isDeveloperModeOn: { setup == .developer ? false : nil }
         )
     }
 
     /// Steps that only a tap leads to.
     @MainActor static func start(_ model: AppModel) {
-        if name == "ob-pair" { model.reach(.pair) } // for the first time, and not come back to
-        if name == "ob-vpn-refused" { Task { try await Task.sleep(for: .milliseconds(300)); model.addVpn() } }
-        if name == "ob-vpn-paired" { Task { if await model.pair() { model.reach(.vpn) } } }
-        guard let name, ["ob-pair-prompt", "ob-pair-waiting", "ob-pair-wifi", "ob-pair-local", "ob-pair-stopped"].contains(name) else { return }
-        Task { await model.pair() }
+        guard let name else { return }
+        if ["ob-vpn-prompt", "ob-vpn-refused", "ob-vpn-other"].contains(name) { Task { try await Task.sleep(for: .milliseconds(300)); model.addVpn() } }
+        if ["ob-local-prompt", "ob-local-refused", "ob-pair-waiting", "ob-pair-waiting-help", "ob-pair-local", "ob-pair-stopped"].contains(name) {
+            Task { _ = await model.offer {} }
+        }
     }
 
     // MARK: made up conversations
@@ -217,7 +220,7 @@ final class DemoTunnel: TunnelControl {
     private let name: String
     var isShown = false
     var isOn = false
-    var isNew: Bool { ["home-asking", "ob-vpn", "ob-vpn-paired", "ob-vpn-prompt", "ob-vpn-refused"].contains(name) }
+    var isNew: Bool { ["home-asking", "ob-vpn", "ob-vpn-help", "ob-vpn-prompt", "ob-vpn-refused"].contains(name) }
     private(set) var starts = 0
     /// What the tunnel answers in the end.
     var status = Status(relay: "ready", phone: "ready", calls: 12, network: "wifi")
@@ -225,8 +228,8 @@ final class DemoTunnel: TunnelControl {
     init(_ name: String) {
         self.name = name
         let ends = { (words: String...) in words.contains { name.hasSuffix($0) } }
-        if ends("home-starting") { set(phone: "checking") }
-        if ends("loading", "download", "restart", "ob-start") { set(phone: "developer-image-missing") }
+        if ends("home-starting", "ob-start") { set(phone: "checking") }
+        if ends("loading", "download", "restart", "ob-start-image") { set(phone: "developer-image-missing") }
         if ends("home-relay", "test-failed") { set(relay: "connecting") }
         if ends("home-offline") { set(relay: "connecting", network: "none") }
         if ends("home-wifi", "ob-start-wifi") { set(phone: "mobile-data", network: "mobile") }
@@ -260,6 +263,8 @@ enum Demo {
     static var path: [Route] { [] }
     static var version: String? { nil }
     static var isPressed: Bool { false }
+    static var isAnswerOpen: Bool { false }
+    static var isAway: Bool { false }
     static func start(_ model: AppModel) {}
 }
 #endif

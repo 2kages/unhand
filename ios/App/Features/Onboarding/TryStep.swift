@@ -10,76 +10,66 @@ struct TryStep: View {
     /// When the guide is opened again, what was done before doesn't count.
     @State private var start = Date.now
     @Environment(\.scenePhase) private var phase
-    @Environment(\.openURL) private var openURL
 
     var body: some View {
-        let assistant = model.assistant
-        StepPage(flow: flow, back: done == nil ? .add : nil, later: done == nil ? flow.later : nil) {
-            if let done {
-                BigNode(mark: .live)
-                Intro(title: .obTryDone, text: .obTryDoneBody(ai: done.client))
-                VStack(spacing: 0) {
-                    ForEach(done.calls) { call in
-                        LinePart(above: call == done.calls.first ? .none : .live, below: call == done.calls.last ? .none : .live, top: 20, nodeHeight: 12) {
-                            Circle().fill(.liveFill).frame(width: 8, height: 8)
-                        } content: {
-                            HStack(alignment: .firstTextBaseline, spacing: 20) {
-                                Text(call.title).type(.body).foregroundStyle(.ink).lineLimit(2).frame(maxWidth: .infinity, alignment: .leading)
-                                Text(.callSeconds(n: CallView.seconds(Double(call.milliseconds) / 1000))).type(.stamp).foregroundStyle(.ink3)
-                            }
-                            .accessibilityElement(children: .combine)
-                        }
-                    }
-                }
-                .padding(EdgeInsets(top: 4, leading: 16, bottom: 8, trailing: 16))
-                .modifier(CardSurface())
-                Card {
-                    Row("square.grid.2x2", .obDoneKeepIos, isSmall: true)
-                    Row("switch.2", .obDoneStop, isSmall: true)
-                    Row("arrow.triangle.2.circlepath", .obDoneRestartIos, isSmall: true)
-                    if assistant == .chatGPT {
-                        NavigationLink { VoiceView() } label: { Row("person.wave.2", .homeTalkSetup, end: .screen) }.buttonStyle(.row)
-                    }
-                }
-            } else {
-                Intro(title: assistant.tryTitle, text: assistant.command == nil ? .obTryBody : .obTryBodyComputer(ai: assistant.name))
-                Card { Text(.obTryPrompt).type(.bodyMedium).foregroundStyle(.ink).padding(.horizontal, 16).padding(.vertical, 18) }
-                HStack(spacing: 12) {
-                    Node(mark: .busy)
-                    Text(.obTryWaiting).type(.body).foregroundStyle(.ink)
-                }
-                .padding(.horizontal, 6).padding(.vertical, 4)
-                .accessibilityElement(children: .combine)
-                SectionTitle(.obTryHelp)
-                Card {
-                    Row(assistant.command == nil ? "bubble.left.and.text.bubble.right" : "terminal", assistant.help, isSmall: true)
-                    Row("lock", .obTryHelpIos, isSmall: true)
-                    Row("arrow.triangle.2.circlepath", .obTryHelpAgain, isSmall: true)
-                }
+        page
+            .stepBar(flow, isDone: done != nil, back: done == nil ? { flow.go(.add) } : nil, later: done == nil ? flow.later : nil)
+            // The AI may have been at work while this app was not on the screen.
+            .task(id: phase) { await look() }
+            .task(id: model.status?.calls) { await look() }
+            .task(id: isCopied) {
+                try? await Task.sleep(for: .seconds(3))
+                isCopied = false
             }
-        } dock: {
-            if done != nil {
+            .sensoryFeedback(.success, trigger: isCopied) { $1 }
+            .sensoryFeedback(.success, trigger: done != nil) { $1 }
+    }
+
+    @ViewBuilder private var page: some View {
+        let assistant = model.assistant
+        if let done {
+            StagePage(title: .obTryDone, text: .obDoneKeepIos) {
+                Won(client: done.client, calls: done.calls.map { ($0.title, Double($0.milliseconds) / 1000) })
+            } dock: {
                 Button { flow.next() } label: { Text(.obDoneHome) }.buttonStyle(.primary)
-            } else {
+            }
+        } else {
+            StagePage(title: assistant.tryTitle, text: assistant.command == nil ? .obTryBody : .obTryBodyComputer,
+                      question: .init(.obTryHelp, assistant.help, .obTryHelpUnlocked)) {
+                VStack(alignment: .leading, spacing: 10) {
+                    DrawnRequest(text: .obTryPrompt)
+                    WaitingLine(text: assistant == .other ? .obTryWaitingOther : .obTryWaiting(ai: assistant.name)).padding(.horizontal, 4)
+                }
+                .modifier(StagePanel())
+            } dock: {
                 Button {
                     UIPasteboard.general.string = String(localized: .obTryPrompt)
                     isCopied = true
-                    if let chat = assistant.chat { openURL(chat) }
+                    if let chat = assistant.chat { UIApplication.shared.open(chat) }
                 } label: { Text(assistant.chat != nil ? .obTryGo(ai: assistant.name) : isCopied ? .commonCopied : .obTryCopy) }.buttonStyle(.primary)
             }
         }
-        // The AI may have been at work while this app was not on the screen.
-        .task(id: phase) { await look() }
-        .task(id: model.status?.calls) { await look() }
-        .task(id: isCopied) {
-            try? await Task.sleep(for: .seconds(3))
-            isCopied = false
-        }
-        .sensoryFeedback(.success, trigger: isCopied) { $1 }
-        .sensoryFeedback(.success, trigger: done != nil) { $1 }
     }
 
     private func look() async {
         if let latest = await model.services.history.latest(since: flow.isGuide ? start : .distantPast) { done = latest }
+    }
+}
+
+/// Who called, and its latest calls.
+private struct Won: View {
+    let client: String, calls: [(title: String, seconds: Double)]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                Node(mark: .live)
+                Text(verbatim: client).type(.headline).foregroundStyle(.ink)
+            }
+            .padding(.horizontal, 4)
+            DrawnCalls(calls: calls).padding(.horizontal, 14).padding(.vertical, 4).background(.surface, in: .rect(cornerRadius: 16))
+        }
+        .accessibilityElement(children: .combine)
+        .modifier(StagePanel())
     }
 }

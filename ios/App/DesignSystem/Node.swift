@@ -69,9 +69,3 @@ private struct TouchRing: View {
             }
     }
 }
-
-/// A large node at the top of a page.
-struct BigNode: View {
-    let mark: Mark
-    var body: some View { Node(mark: mark).scaleEffect(2.4, anchor: .topLeading).frame(width: 58, height: 58, alignment: .topLeading).padding(.top, 28).padding(.bottom, 4) }
-}

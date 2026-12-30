@@ -19,6 +19,9 @@ final class SelfTest {
 
     var hasPassed: Bool { !isRunning && legs.allSatisfy { $0.mark == .passed } }
 
+    /// The first part that doesn't work.
+    var broken: Leg? { isRunning ? nil : legs.first { $0.mark != .passed } }
+
     func pressed() { isPressed = true }
 
     func run() async {
@@ -26,6 +29,8 @@ final class SelfTest {
         await model.retry()
         try? await Task.sleep(for: .seconds(1)) // for the page to come to rest
         for _ in 0..<40 where model.isStarting { try? await Task.sleep(for: .milliseconds(250)) }
+        // Right after the first start the relay may be a moment behind.
+        for _ in 0..<20 where model.status?.relay != "ready" { try? await Task.sleep(for: .milliseconds(250)) }
         why = await model.press(String(localized: .testTarget))
         guard !Task.isCancelled else { return }
         // With one of the others broken this one can't work, and says nothing new.

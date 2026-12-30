@@ -52,8 +52,8 @@ struct HomeView: View {
 
     @ViewBuilder private func page(_ route: Route) -> some View {
         switch route {
-        case .guide: GuideView { model.choose($0); path.append(.add($0)) }
-        case .add(let assistant): AddView(assistant: assistant, address: model.secrets.address)
+        case .guide: GuideView { model.choose($0); path.append(.add($0)) } seePrivacy: { path.append(.privacy) }
+        case .add(let assistant): AddPage(assistant: assistant, address: model.secrets.address).pageTitle(.guideTitle)
         case .test: TestView(model: model)
         case .voice: VoiceView()
         case .history: HistoryView(history: model.services.history, conversations: $conversations) { path.append($0) }
@@ -79,7 +79,7 @@ struct HomeView: View {
 
     private var finish: some View {
         let step: LocalizedStringResource = switch model.setup {
-        case .test: .homeFinishTest
+        case .start: .homeFinishTest
         case .try: .homeFinishTry
         default: .homeFinishConnect
         }

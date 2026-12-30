@@ -61,4 +61,6 @@ struct Status: Codable, Equatable {
     let calls: Int
     /// "wifi", "mobile" or, as in Airplane Mode, "none".
     let network: String
+    /// How many times an AI has connected to the address since the tunnel started. That isn't a command yet.
+    var hellos: Int?
 }

@@ -23,8 +23,6 @@ final class AppModel {
     private(set) var isAsking = false
     /// Why the last attempt failed. Nothing is tried again before `retry`.
     private(set) var problem: String?
-    /// Since the app started.
-    private(set) var isJustPaired = false
     /// Why the last pairing failed.
     private(set) var pairingProblem: String?
 
@@ -34,8 +32,8 @@ final class AppModel {
     private(set) var isSetupLater: Bool
     /// The AI that the owner picked last.
     private(set) var assistant: Assistant
-    /// Setting up goes on where it was left when the app was last closed.
-    let resumed: Setup?
+    /// This app has been in Settings once, so iOS has asked about the local network.
+    private(set) var hasOffered: Bool
 
     /// One for the screen and for Siri, which starts the app without a screen.
     static let shared = AppModel(Demo.services ?? .live)
@@ -44,9 +42,10 @@ final class AppModel {
     @ObservationIgnored private var looking: Task<Void, Error>?
     /// When the tunnel was last started anew for Wi-Fi.
     @ObservationIgnored private var renewed = Date.distantPast
+    @ObservationIgnored private var isPairingCancelled = false
     private var tunnel: TunnelControl { services.tunnel }
 
-    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant" }
+    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered" }
 
     init(_ services: Services) {
         self.services = services
@@ -54,8 +53,9 @@ final class AppModel {
         isOpen = services.isOpen
         let isPaired = services.secrets.pairing != nil, stored = services.defaults.string(forKey: Key.setup)
         step = !isPaired ? .unpaired : services.defaults.bool(forKey: Key.paused) ? .paused : .on
-        let place = Setup.resumed(from: stored, isPaired: isPaired)
-        (setup, resumed) = (place, stored == nil ? nil : place)
+        let hasOffered = services.defaults.bool(forKey: Key.hasOffered)
+        self.hasOffered = hasOffered
+        setup = Setup.resumed(from: stored, isPaired: isPaired, hasOffered: hasOffered, isDeveloperModeOn: services.isDeveloperModeOn())
         isSetupLater = services.defaults.bool(forKey: Key.isSetupLater)
         assistant = services.defaults.string(forKey: Key.assistant).flatMap(Assistant.init) ?? .chatGPT
     }
@@ -131,24 +131,49 @@ final class AppModel {
 
     // MARK: pairing
 
-    /// The answer: whether it is done.
-    @discardableResult
-    func pair() async -> Bool {
-        (problem, pairingProblem) = (nil, nil)
-        step = .offering
-        do {
-            secrets.pairing = try await services.pair { [weak self] in self?.step = .offered }
-            try services.save(secrets)
-            isJustPaired = true
-            try await tunnel.turnOff() // it still has the pairing before this one
-            status = nil
-        } catch { pairingProblem = reason(error) }
-        // Whoever stops pairing again goes on with what there was.
-        setPaused(false)
-        return pairingProblem == nil
+    /// Settings shows this app, or will in a moment.
+    var isOffering: Bool { step == .offering || step == .offered }
+
+    /// Offers this app to Settings, where the owner pairs it, unless that goes on already. `done`: it is paired. The answer: whether
+    /// Settings shows it now, else `pairingProblem` says why not.
+    func offer(done: @escaping () -> Void) async -> Bool {
+        if !isOffering {
+            step = .offering
+            Task { if await pair() { done() } }
+        }
+        while step == .offering {
+            guard (try? await Task.sleep(for: .milliseconds(50))) != nil else { return false }
+        }
+        return step == .offered
     }
 
-    func cancelPairing() { services.cancelPairing() }
+    private func pair() async -> Bool {
+        (problem, pairingProblem, isPairingCancelled) = (nil, nil, false)
+        // Whoever stops pairing again goes on with what there was.
+        defer { setPaused(false) }
+        do {
+            secrets.pairing = try await services.pair { [weak self] in self?.offered() }
+            try services.save(secrets)
+            try await tunnel.turnOff() // it still has the pairing before this one
+            status = nil
+            return true
+        } catch {
+            if !isPairingCancelled { pairingProblem = reason(error) }
+            return false
+        }
+    }
+
+    private func offered() {
+        step = .offered
+        hasOffered = true
+        services.defaults.set(true, forKey: Key.hasOffered)
+    }
+
+    func cancelPairing() {
+        guard isOffering else { return }
+        isPairingCancelled = true
+        services.cancelPairing()
+    }
 
     // MARK: the two switches
 
@@ -202,10 +227,26 @@ final class AppModel {
 
     // MARK: setting up
 
+    /// Whether a step has nothing to do on this phone.
+    func isNeedless(_ step: Setup) -> Bool {
+        switch step {
+        case .local: isPaired || hasOffered
+        case .developer: services.isDeveloperModeOn() == true
+        case .vpn: !tunnel.isNew
+        default: false
+        }
+    }
+
     func reach(_ step: Setup) {
         setup = step
         services.defaults.set(step.rawValue, forKey: Key.setup)
         setLater(false)
+    }
+
+    /// The owner goes to turn on Developer Mode. That restarts the phone, so what is stored is the step after it.
+    func leaveForDeveloperMode() {
+        guard setup == .developer else { return }
+        services.defaults.set(Setup.pair.rawValue, forKey: Key.setup)
     }
 
     func choose(_ assistant: Assistant) {

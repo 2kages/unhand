@@ -62,20 +62,118 @@ import UIKit
 }
 
 struct SetupTests {
-    /// Also with what older versions stored, where the test came last and `connect` was one step.
+    private func resumed(_ stored: String?, isPaired: Bool = false, hasOffered: Bool = true, isDeveloperModeOn: Bool? = nil) -> Setup {
+        Setup.resumed(from: stored, isPaired: isPaired, hasOffered: hasOffered, isDeveloperModeOn: isDeveloperModeOn)
+    }
+
+    /// Also with what older versions stored.
     @Test(arguments: [
-        (nil, false, Setup.welcome), (nil, true, .done), ("test", true, .test), ("connect", true, .connect), ("voice", true, .done), ("last", true, .done), ("last", false, .pair),
-        ("try", true, .try), ("test", false, .pair), ("check", false, .check), ("done", false, .pair), ("something new", true, .done),
-    ])
-    func resumes(_ stored: String?, _ isPaired: Bool, _ step: Setup) {
-        #expect(Setup.resumed(from: stored, isPaired: isPaired) == step)
+        (nil, .done), ("start", .start), ("test", .start), ("connect", .connect), ("add", .add), ("try", .try), ("voice", .done), ("last", .done), ("done", .done), ("something new", .done),
+    ] as [(String?, Setup)])
+    func resumesPaired(_ stored: String?, _ step: Setup) { #expect(resumed(stored, isPaired: true) == step) }
+
+    @Test(arguments: [
+        (nil, true, nil, .welcome), ("welcome", true, true, .welcome),
+        // The question about the local network comes first, whatever was stored.
+        ("local", false, true, .local), ("pair", false, nil, .local), ("check", false, nil, .local), ("done", false, true, .local),
+        // Then Developer Mode, if it isn't on.
+        ("local", true, nil, .developer), ("local", true, true, .pair), ("developer", true, nil, .developer), ("developer", true, true, .pair), ("about", true, nil, .developer),
+        // After the restart, unless iOS says that it is still off.
+        ("pair", true, nil, .pair), ("pair", true, true, .pair), ("pair", true, false, .developer), ("done", true, nil, .pair),
+    ] as [(String?, Bool, Bool?, Setup)])
+    func resumesWithoutPairing(_ stored: String?, _ hasOffered: Bool, _ isOn: Bool?, _ step: Setup) {
+        #expect(resumed(stored, hasOffered: hasOffered, isDeveloperModeOn: isOn) == step)
     }
 
     @Test func goesFromThePhoneToTheAI() {
-        #expect(Setup.allCases == [.welcome, .about, .check, .pair, .vpn, .start, .test, .connect, .add, .try, .done])
-        #expect(Setup.allCases.map(\.number) == [nil, nil, 1, 2, 3, 3, 3, 4, 4, 5, nil])
-        #expect(Setup.start.next == .test && Setup.done.next == .done)
+        #expect(Setup.allCases == [.welcome, .local, .developer, .pair, .vpn, .start, .connect, .add, .try, .done])
+        #expect(Setup.allCases.map(\.number) == [nil, 1, 1, 2, 3, 3, 4, 4, 5, nil])
+        #expect(Setup.done.next == .done)
     }
+
+    /// Turning on Developer Mode restarts the phone, and the app has to open on the step after it.
+    @MainActor @Test func opensOnPairingAfterTheRestart() {
+        var services = Demo.services(for: "ob-dev")
+        let before = AppModel(services)
+        #expect(before.setup == .developer)
+        before.leaveForDeveloperMode()
+        #expect(before.setup == .developer) // it is still on the screen
+        services.isDeveloperModeOn = { nil }
+        #expect(AppModel(services).setup == .pair)
+        services.isDeveloperModeOn = { false }
+        #expect(AppModel(services).setup == .developer)
+    }
+
+    @MainActor @Test func leavesOutWhatIsDone() {
+        let new = AppModel(Demo.services(for: "ob-local"))
+        #expect(!new.isNeedless(.local) && !new.isNeedless(.developer))
+        var services = Demo.services(for: "ob-pair")
+        services.isDeveloperModeOn = { true }
+        let later = AppModel(services)
+        #expect(later.isNeedless(.local) && later.isNeedless(.developer) && later.isNeedless(.vpn) && !later.isNeedless(.start))
+    }
+}
+
+/// The offer to pair, which outlives the page that starts it.
+@MainActor struct OfferTests {
+    /// Settings shows the app at once. The pairing comes, or fails, when the test says so.
+    private func model(_ name: String = "ob-local") -> (AppModel, finish: (Result<Data, Error>) -> Void) {
+        var services = Demo.services(for: name)
+        let (answers, tell) = AsyncStream<Result<Data, Error>>.makeStream()
+        services.pair = { onOffer in
+            onOffer()
+            for await answer in answers { return try answer.get() }
+            throw CancellationError()
+        }
+        services.cancelPairing = { tell.yield(.failure(Core.Failure(why: "stopped"))) }
+        return (AppModel(services), { tell.yield($0) })
+    }
+
+    private func wait(until isRight: () -> Bool) async { for _ in 0..<60 where !isRight() { try? await Task.sleep(for: .milliseconds(20)) } }
+
+    @Test func pairsOnce() async {
+        let (model, finish) = model()
+        var count = 0
+        #expect(await model.offer { count += 1 })
+        #expect(model.hasOffered && model.isOffering)
+        #expect(await model.offer { count += 10 }) // the next page asks too, and joins the same offer
+        finish(.success(Data([1])))
+        await wait { model.isPaired && !model.isOffering }
+        #expect(count == 1)
+        #expect(model.isPaired && model.pairingProblem == nil)
+    }
+
+    /// The back arrow is no failure, four minutes without an answer are one.
+    @Test func saysWhyItEnded() async {
+        let (model, finish) = model()
+        _ = await model.offer {}
+        model.cancelPairing()
+        await wait { !model.isOffering }
+        #expect(!model.isOffering && model.pairingProblem == nil && !model.isPaired)
+        _ = await model.offer {}
+        finish(.failure(Core.Failure(why: "stopped")))
+        await wait { !model.isOffering }
+        #expect(model.pairingProblem == "stopped")
+    }
+
+    @Test func refused() async {
+        let model = AppModel(Demo.services(for: "ob-local-refused"))
+        #expect(await !model.offer {})
+        #expect(model.pairingProblem == "local-network" && !model.hasOffered)
+    }
+}
+
+struct DeveloperModeTests {
+    /// A name that iOS doesn't have is answered like one that it keeps to itself.
+    @Test func unknownIsNotOff() { #expect(DeveloperMode.read("security.mac.amfi.no_such_name") == nil) }
+
+    @Test func readsOnAndOff() {
+        #expect(DeveloperMode.read("hw.physicalcpu") == true)
+        #expect(DeveloperMode.read("kern.singleuser") == false)
+    }
+
+    /// Longer or shorter than a number: not the value that we know.
+    @Test func otherSizesAreUnknown() { #expect(DeveloperMode.read("kern.osversion") == nil) }
 }
 
 struct AssistantTests {
@@ -92,6 +190,13 @@ struct AssistantTests {
         #expect(Assistant.claudeCode.command?(address) == "claude mcp add --transport http --scope user phone https://example.com/mcp/abc123")
         #expect(Assistant.codex.command?(address) == "codex mcp add phone --url https://example.com/mcp/abc123")
         for assistant in [Assistant.chatGPT, .claude, .gemini, .other] { #expect(assistant.command == nil) }
+    }
+
+    /// The page that takes the address is a web page, and the app of that AI must not take its link.
+    @Test func opensThePageInTheBrowser() {
+        #expect(Assistant.chatGPT.pageInBrowser?.absoluteString == "https://chatgpt.com/plugins#no_universal_links")
+        #expect(Assistant.claude.pageInBrowser?.fragment() == "no_universal_links")
+        #expect(Assistant.codex.pageInBrowser == nil)
     }
 }
 
@@ -150,6 +255,13 @@ struct CallTitleTests {
 }
 
 struct AppTests {
+    /// The tunnel counts the hellos of AIs only since a certain version of the core.
+    @Test func readsTheStatusOfTheCore() throws {
+        let new = try JSONDecoder().decode(Status.self, from: Data(#"{"relay":"ready","phone":"ready","calls":3,"hellos":2,"network":"wifi"}"#.utf8))
+        #expect(new.hellos == 2 && new.calls == 3)
+        #expect(try JSONDecoder().decode(Status.self, from: Data(#"{"relay":"ready","phone":"ready","calls":3,"network":"wifi"}"#.utf8)).hellos == nil)
+    }
+
     /// Every string of the app in the other language, plurals too: they once came in English.
     @Test func vietnameseIsWhole() throws {
         let folder = try #require(Bundle.main.path(forResource: "vi", ofType: "lproj")), vietnamese = try #require(Bundle(path: folder))

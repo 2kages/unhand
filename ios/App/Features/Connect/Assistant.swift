@@ -7,8 +7,8 @@ enum Assistant: String, CaseIterable {
 
     var name: String { self == .other ? String(localized: .aiOther) : rawValue }
 
-    /// How well it is known to work.
-    var detail: LocalizedStringResource {
+    /// What is true of this one, in a few words.
+    var tag: LocalizedStringResource {
         switch self {
         case .chatGPT: .aiChatgpt
         case .claude: .aiClaude
@@ -32,26 +32,19 @@ enum Assistant: String, CaseIterable {
         }
     }
 
-    /// The page that takes the address, and what to call it in short.
-    var page: (url: URL, site: String)? {
+    /// The page that takes the address.
+    var page: URL? {
         switch self {
-        case .chatGPT: (URL(string: "https://chatgpt.com/plugins")!, "chatgpt.com/plugins")
-        case .claude: (URL(string: "https://claude.ai/customize/connectors")!, "claude.ai")
-        case .gemini: (URL(string: "https://gemini.google.com/app")!, "gemini.google.com")
+        case .chatGPT: URL(string: "https://chatgpt.com/plugins")
+        case .claude: URL(string: "https://claude.ai/customize/connectors")
+        case .gemini: URL(string: "https://gemini.google.com/app")
         default: nil
         }
     }
 
-    /// What to do on that page.
-    var steps: [LocalizedStringResource] {
-        switch self {
-        case .chatGPT: [.guideChatgpt1, .guideChatgpt2, .guideChatgpt3]
-        case .claude: [.guideClaude1, .guideClaude2]
-        case .gemini: [.guideGemini1, .guideGemini2, .guideGemini3]
-        case .other: [.guideOther1, .guideOther2]
-        case .claudeCode, .codex: []
-        }
-    }
+    /// The apps of ChatGPT and Claude take the links to their sites, but have no such page. Both sites let a link that ends like this
+    /// stay in the browser (`apple-app-site-association`).
+    var pageInBrowser: URL? { page.flatMap { URL(string: $0.absoluteString + "#no_universal_links") } }
 
     var note: LocalizedStringResource {
         switch self {
