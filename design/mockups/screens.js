@@ -231,7 +231,7 @@ function call(mode) {
   const bad = mode === "error";
   const [tool, sent, answer, did] = bad
     ? ["phone_touch", `action: tap\ntext: ${say("Open now", "Đang mở cửa")}`, say("Couldn’t find “Open now”, nothing was tapped.", "Không thấy “Đang mở cửa”, chưa bấm gì."), t("did.tapOn", { name: say("Open now", "Đang mở cửa") })]
-    : ["phone_screenshot", "", say("App: Maps · screen 402x874\n[0] “café” field\n[1] “Corner Café” button\n[2] “Green Bean” button", "App: Bản đồ · màn hình 402x874\n[0] “cà phê” ô nhập\n[1] “Corner Café” nút\n[2] “Green Bean” nút"), t("did.screenshot")];
+    : ["phone_screenshot", "", say("App: Maps · screen 402x874\n[0] \"café\" text field @201,37\n[1] \"Corner Café\" button @201,257\n[2] \"Green Bean\" button @201,295", "App: Bản đồ · screen 402x874\n[0] \"cà phê\" text field @201,37\n[1] \"Corner Café\" button @201,257\n[2] \"Green Bean\" button @201,295"), t("did.screenshot")];
   const pair = (k, v) => `<div class="row bare"><div class="kv"><span>${t(k)}</span><span>${v}</span></div></div>`;
   return frame(bar(did, { to: "conversation" }), `
     ${card(pair("call.at", say("30 Dec 2026, 9:36:20", "30 thg 12, 2026, 9:36:20")) + pair("call.took", t("call.seconds", { n: say("0.8", "0,8") })) + pair("call.why", bad ? say("Only those that are open", "Chỉ lấy quán đang mở") : say("See the results", "Xem kết quả")))}

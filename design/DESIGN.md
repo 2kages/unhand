@@ -469,7 +469,7 @@ The numbered steps show at the top as a small horizontal line with 5 (4) nodes, 
 
 ## 13. Web notes
 
-`mockups/tokens.css` has the tokens as CSS variables (`--ink`, `--live`, …), light and dark through `prefers-color-scheme`. Load Geist and Geist Mono from files in the repo (`woff2`, variable), not from a third party. Larger titles for landing pages: 56/60 and 40/44, weight 600, tracking −0.04 em. Use the line to explain the product: phone, two switches, AI. Text at most 68 characters wide.
+`mockups/tokens.css` has the tokens as CSS variables (`--ink`, `--live`, …), light and dark through `prefers-color-scheme`. Load Geist and Geist Mono from files in the repo (`woff2`, variable), not from a third party. Larger titles, as in [`site/site.css`](../site/site.css): 44 to 88 px at the top of a page, 32 to 48 px for a section, line height 1 to 1.06, weight 600, tracking −0.04 to −0.048 em. Use the line to explain the product: phone, two switches, AI. Text at most 68 characters wide.
 
 ## 14. Voice and tone
 
