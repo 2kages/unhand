@@ -1653,13 +1653,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open gemini.google.com in a browser and go to Settings › Connected Apps."
+            "value" : "Open gemini.google.com in a browser and go to Settings › Connected Apps. If it isn’t there, look under Personal Intelligence."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở gemini.google.com bằng trình duyệt, vào Settings, Connected Apps."
+            "value" : "Mở gemini.google.com bằng trình duyệt, vào Settings, Connected Apps. Nếu không thấy, tìm trong Personal Intelligence."
           }
         }
       }
@@ -1670,13 +1670,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Under Custom apps, choose Add a custom app. Paste the address, choose Next and follow the steps."
+            "value" : "Under Custom apps, paste the address into the link field. No field? Choose Add a custom app first. Then choose Next and follow the steps."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ở mục Custom apps, chọn Add a custom app. Dán địa chỉ, bấm Next rồi làm theo các bước."
+            "value" : "Ở mục Custom apps, dán địa chỉ vào ô nhập link. Nếu không thấy ô này, chọn Add a custom app trước. Sau đó bấm Next rồi làm theo các bước."
           }
         }
       }
@@ -1687,13 +1687,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In a chat, type @ and choose PhoneConnector."
+            "value" : "In a chat, type @ and choose the PhoneConnector app."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi chat, gõ @ rồi chọn PhoneConnector."
+            "value" : "Khi chat, gõ @ rồi chọn app PhoneConnector."
           }
         }
       }
