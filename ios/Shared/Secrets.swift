@@ -2,9 +2,10 @@ import Foundation
 import Security
 
 /// What lets into this phone. It lies in the Keychain, for the app and its tunnel only, and goes into no backup.
+///
+/// How `load` and `save` use the Keychain is adapted from Freefall, ios/App/Alone.swift, Copyright (c) 2026 Senol Dogan, MIT
+/// (licenses/Freefall-MIT.txt).
 struct Secrets: Codable {
-    private static let host = "phoneconnector.kiennt.com"
-
     private(set) var id = random(20)
     private(set) var secret = random(40)
     private(set) var key = random(32)
@@ -12,10 +13,16 @@ struct Secrets: Codable {
     var pairing: Data?
 
     /// What the owner gives to an AI. Whoever has it can use the phone.
-    var address: String { "https://\(Self.host)/mcp/\(id)\(key)" }
+    var address: String { "https://\(Shared.relayHost)/mcp/\(id)\(key)" }
 
     /// For the core.
-    var account: [String: Any] { ["relay": "wss://\(Self.host)", "id": id, "secret": secret, "key": key] }
+    var account: [String: Any] {
+        ["relay": "wss://\(Shared.relayHost)", "id": id, "secret": secret, "key": key, "version": Self.version]
+    }
+
+    /// What the relay is told about this app, as "1.0+261230.2010".
+    private static let version = ["CFBundleShortVersionString", "CFBundleVersion"]
+        .compactMap { Bundle.main.object(forInfoDictionaryKey: $0) as? String }.joined(separator: "+")
 
     mutating func changeAddress() { key = Self.random(32) }
 

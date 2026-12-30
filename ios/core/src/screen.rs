@@ -1,4 +1,7 @@
 //! What is on the screen, as short lines an AI can read and act on.
+//!
+//! Where the keyboard begins (in `Screen::of`) is adapted from iphone-control, crates/ictl-ax/src/node.rs,
+//! Copyright (c) 2026 iphone-control contributors, MIT (ios/licenses/iphone-control-MIT.txt).
 
 use std::collections::{HashMap, HashSet};
 

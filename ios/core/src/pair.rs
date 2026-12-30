@@ -1,4 +1,8 @@
 //! Pairs the phone with itself, without a computer: the owner picks this app in Settings (iOS 27), and iOS calls in.
+//!
+//! Adapted from Mobile Dive, iOS/Native/Pair.rs, Copyright 2026 PallavAg, Apache-2.0, and Freefall,
+//! mac/src/invitation.rs, Copyright (c) 2026 Senol Dogan, MIT. Changed: one request to offer and one to accept, other names, our own errors.
+//! The licences are in ios/licenses.
 
 use std::{collections::BTreeMap, net::IpAddr, time::Duration};
 

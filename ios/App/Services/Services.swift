@@ -1,0 +1,60 @@
+import Foundation
+
+/// What the model needs from the phone. A demo (`App/Demo`) and the tests put others in their place.
+@MainActor
+struct Services {
+    var secrets: Secrets
+    var save: (Secrets) throws -> Void
+    /// What this app remembers for itself.
+    var defaults: UserDefaults
+    /// Whether AIs may call in, for the tunnel to read.
+    var isOpen: Bool
+    var setOpen: (Bool) -> Void
+    var tunnel: TunnelControl
+    /// Pairs the phone with itself. It calls back when Settings shows this app.
+    var pair: (@escaping () -> Void) async throws -> Data
+    var cancelPairing: () -> Void
+    var mountDeveloperImage: (_ pairing: Data) async throws -> Void
+    /// Has the button of this name pressed by way of the address. The answer: why it failed.
+    var press: (_ name: String, _ address: String) async -> String?
+    var history: History
+    var wifi: () -> AsyncStream<Bool>
+    /// Whether this iOS can pair with itself.
+    var canPair: Bool
+
+    static var live: Services {
+        let pairing = Pairing()
+        var canPair = false
+        if #available(iOS 27, *) { canPair = true }
+        return Services(
+            secrets: Secrets.load() ?? Secrets(),
+            save: { try $0.save() },
+            defaults: .standard,
+            isOpen: Shared.isOpen,
+            setOpen: { Shared.isOpen = $0 },
+            tunnel: Vpn(),
+            pair: { try await pairing.run(onOffer: $0) },
+            cancelPairing: { pairing.cancel() },
+            mountDeveloperImage: DeveloperImage.mount,
+            press: AddressCall.press,
+            history: History(folder: Shared.history),
+            wifi: Pairing.wifi,
+            canPair: canPair
+        )
+    }
+}
+
+/// Turns the tunnel on and off, and asks it things. See `Vpn`.
+@MainActor
+protocol TunnelControl: AnyObject {
+    /// Whether the app has been on the screen since it started.
+    var isShown: Bool { get set }
+    var isOn: Bool { get }
+    /// The owner has not agreed to the VPN yet.
+    var isNew: Bool { get }
+    func load() async
+    func turnOn() async throws
+    func turnOff() async throws
+    /// Nil: it does not answer.
+    func ask(_ what: String) async -> Status?
+}

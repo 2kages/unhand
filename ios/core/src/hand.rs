@@ -1,4 +1,6 @@
 //! What a finger and a keyboard do.
+//!
+//! That the question about a paste comes from `dtpasteboardd` was learned from iphone-control (MIT).
 
 use std::time::{Duration, Instant};
 

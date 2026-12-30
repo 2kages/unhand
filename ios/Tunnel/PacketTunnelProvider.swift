@@ -7,6 +7,10 @@ import os
 ///
 /// The core runs in here and not in the app, because iOS stops an app that is not in front, but not its tunnel. It is there
 /// for the app all the same: once that is closed, nothing of it goes on.
+///
+/// The way back to the phone itself (10.7.0.1, `turned`), and watching the real networks beside the tunnel (`paths`), are
+/// adapted from Freefall, ios/Route/RouteProvider.swift, Copyright (c) 2026 Senol Dogan, MIT (licenses/Freefall-MIT.txt).
+/// cell-use and Pinky (Apache-2.0) go the same way.
 final class PacketTunnelProvider: NEPacketTunnelProvider {
     private let queue = DispatchQueue(label: "phoneconnector")
     private let paths = NWPathMonitor(prohibitedInterfaceTypes: [.other, .loopback])

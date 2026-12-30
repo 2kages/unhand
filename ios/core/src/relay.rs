@@ -413,7 +413,7 @@ mod tests {
         assert!(answer.is_err());
         assert!(request.starts_with("get /phone/me "));
         // SHA-256 of "k"
-        for line in ["authorization: bearer s", "x-address-key: 8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a", "x-platform: ios", "x-app-version: 1.0+45"] {
+        for line in ["authorization: bearer s", "x-address-key: 8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a", "x-platform: ios", "x-app-version: 1.0+45"] { // gitleaks:allow
             assert!(request.contains(&format!("{line}\r\n")), "{line} not in {request}");
         }
     }

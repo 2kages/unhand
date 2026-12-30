@@ -1,4 +1,7 @@
 //! Opening apps by the name on their icon, and links.
+//!
+//! Which apps count, and the few fields asked for (`load_apps`), are adapted from Mobile Dive, iOS/Native/Names.rs,
+//! Copyright 2026 PallavAg, Apache-2.0 (ios/licenses/Apache-2.0.txt). Changed: the folder of the app is kept too.
 
 use std::time::Duration;
 

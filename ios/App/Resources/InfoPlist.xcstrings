@@ -1,0 +1,23 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSLocalNetworkUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lets this iPhone pair with itself, so the AI you choose can control it."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để iPhone này ghép đôi với chính nó, nhờ vậy AI bạn chọn mới điều khiển được."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}

@@ -3,8 +3,13 @@ import Foundation
 /// What the app and its tunnel have in common.
 enum Shared {
     /// The only entitlement both need: iOS opens its folder and its part of the Keychain to them, and to nobody else.
-    /// Named after the app, whose ID stands in project.yml.
-    static let group = "group." + Bundle.main.bundleIdentifier!.replacingOccurrences(of: ".tunnel", with: "")
+    static let group = setting("AppGroup")
+
+    /// The relay (`../relay`) that the AIs call and this phone connects to.
+    static let relayHost = setting("RelayHost")
+
+    /// From Config.xcconfig, by way of Info.plist.
+    private static func setting(_ name: String) -> String { Bundle.main.object(forInfoDictionaryKey: name) as! String }
 
     /// Whether AIs may call in. It stands here for the tunnel, which runs before the app can tell it.
     static var isOpen: Bool {
@@ -15,7 +20,9 @@ enum Shared {
 
     /// What every conversation did (`core/src/history.rs`). Kept out of backups, as it holds pictures of the screen.
     static let history: URL = {
-        var folder = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)!.appending(path: "history", directoryHint: .isDirectory)
+        // Without a signature, as in the simulator, there is no shared folder.
+        let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) ?? .cachesDirectory
+        var folder = container.appending(path: "history", directoryHint: .isDirectory)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         var values = URLResourceValues()
         values.isExcludedFromBackup = true

@@ -1,4 +1,7 @@
 //! The way to the phone's own control services: over the phone's loopback (inside the app) or the cable (Mac tests).
+//!
+//! The address pair 10.7.0.1 / 10.7.0.2, and keeping the link when the phone moves to mobile data, are adapted from Freefall,
+//! mac/src/alone.rs, Copyright (c) 2026 Senol Dogan, MIT (ios/licenses/Freefall-MIT.txt).
 
 use std::{net::{IpAddr, Ipv4Addr}, num::NonZeroU32, os::fd::AsRawFd, time::Duration};
 

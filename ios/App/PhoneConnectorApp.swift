@@ -2,16 +2,28 @@ import SwiftUI
 
 @main
 struct PhoneConnectorApp: App {
-    private let model = Model.shared
+    private let model = AppModel.shared
 
     var body: some Scene {
         WindowGroup {
-            HomeView(model: model)
-                // Text has one size, whatever the phone is set to.
+            RootView(model: model)
+                // Text has one size, whatever the phone is set to. This is for the parts that the system draws.
                 .dynamicTypeSize(.large)
-                // The app speaks Vietnamese only, also where iOS writes a date for it.
-                .environment(\.locale, Locale(identifier: "vi"))
-                .task { await model.run() }
+                .tint(.ink)
+                .symbolRenderingMode(.monochrome)
+                .task { Demo.start(model); await model.run() }
+        }
+    }
+}
+
+private struct RootView: View {
+    let model: AppModel
+
+    var body: some View {
+        if model.setup == .done || model.isSetupLater {
+            HomeView(model: model)
+        } else {
+            SetupView(model: model)
         }
     }
 }

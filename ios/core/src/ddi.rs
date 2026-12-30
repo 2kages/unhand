@@ -1,5 +1,8 @@
 //! Apple's developer image, which brings the services that read and operate the phone. iOS keeps it, also over a restart.
 //! Apple signs it for each phone and each time: `request` is what to send to Apple, `install` takes the answer.
+//!
+//! What the request to Apple says, and waiting for the services after the install, are adapted from Freefall, mac/src/image.rs,
+//! Copyright (c) 2026 Senol Dogan, MIT (ios/licenses/Freefall-MIT.txt).
 
 use std::path::Path;
 

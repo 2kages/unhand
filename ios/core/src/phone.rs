@@ -1,4 +1,6 @@
 //! The phone as the tools see it: one connection, opened when needed and opened again when it broke.
+//!
+//! Opening the screen reader only when a command needs it (`ax`) follows iphone-control (MIT).
 
 use std::{collections::{HashMap, HashSet}, time::Duration};
 

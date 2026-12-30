@@ -1,3 +1,4 @@
 build
 core/target
 PhoneConnector.xcodeproj
+Config.local.xcconfig
