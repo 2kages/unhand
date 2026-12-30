@@ -116,8 +116,11 @@ Not tried by us yet. From [Google's help page](https://support.google.com/gemini
 
 1. On a computer, open [gemini.google.com](https://gemini.google.com), then **Settings** › **Connected Apps**. If it isn't there, look
    under **Personal Intelligence**.
-2. Under **Custom apps**, choose **Add a custom app**.
-3. Paste the address, choose **Next**, and follow the steps.
+2. Under **Custom apps**, paste the address into the field **Add a custom app link to get started**. If you already have a custom app, choose
+   **Add a custom app** first.
+3. Choose **Next**, and follow the steps.
+4. In a chat, type `@` and select the app. Google gives this as the way to make sure that Gemini uses it. The page doesn't say under which
+   name the app is listed.
 
 Good to know:
 - **Who**: only people in the USA who are 18 or over, with a personal Google account, in English, and with History on. The page names no

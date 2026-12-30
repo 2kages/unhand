@@ -1,12 +1,15 @@
 <!-- HERO:START — the lead fills this block: hero section, demo videos, tagline. Everything below it is the technical README. -->
 # PhoneConnector
 
-Let the AI you already use (ChatGPT, Claude or Gemini) read your phone's screen and operate it for you, over
+Let an AI you already use, such as ChatGPT, read your phone's screen and operate it for you, over
 [MCP](https://modelcontextprotocol.io).
 <!-- HERO:END -->
 
 - **It works on the phone itself.** No computer has to stay connected, no jailbreak, no root.
 - **You bring the AI.** PhoneConnector has no model and no account of its own. It gives your AI an MCP address with ten tools.
+- **Works with** ChatGPT, proven on a real iPhone, and with Claude Code, Codex CLI and Antigravity CLI, proven with a simulated phone. The
+  Claude app should work by its documentation; we have not tried it. The Gemini app is limited: USA and English only, not tried, and it asks
+  before every action. Details and steps: [`docs/clients.md`](docs/clients.md).
 - **It is yours to read and run**: both apps, and the relay between the phone and the AI, which you can host yourself.
 
 | Part | State |
@@ -18,7 +21,7 @@ Let the AI you already use (ChatGPT, Claude or Gemini) read your phone's screen 
 ## How it works
 
 ```
-ChatGPT / Claude / Gemini
+Your AI, such as ChatGPT or Claude Code
    │   MCP over HTTPS, at an address only you and your AI know
    ▼
 relay   (relay/, Cloudflare Worker)     passes commands on, stores none of them
@@ -66,8 +69,7 @@ never to enter passwords or codes. That is an instruction to the AI, not a lock:
 
 **The AI**
 - It must be able to use a custom MCP server by address. Whether yours can depends on its maker, your plan and your country.
-  ChatGPT is proven with a real phone; Claude Code, Codex CLI and Antigravity CLI with a simulated one; the Claude and Gemini apps only by
-  their makers' documentation. How to add it to each: [`docs/clients.md`](docs/clients.md).
+  Which ones we tried, and how to add it to each: [`docs/clients.md`](docs/clients.md).
 - It is as good, as fast and as careful as the model behind it. It makes mistakes; watch it when it matters.
 
 ## Security
