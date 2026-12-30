@@ -210,11 +210,6 @@ const COPY = {
   "Tự động điền",
   null
  ],
- "ob.dev.restart.ask": [
-  "When Developer Mode is turned on, your device’s security will be reduced. Restart your device to turn on Developer Mode.",
-  "Khi Chế độ nhà phát triển được bật, tính năng bảo mật trên thiết bị của bạn sẽ bị giảm. Hãy khởi động lại thiết bị của bạn để bật Chế độ nhà phát triển.",
-  null
- ],
  "ob.dev.restart": [
   "Restart",
   "Khởi động lại",

@@ -429,7 +429,7 @@ Welcome → **1 Developer Mode** (first the local network) → **2 Pair** → **
 |---|---|---|---|---|
 | Welcome `ob-welcome` | one request and the five things the AI did | `ob.welcome.*` | *Set it up* · quiet *Which AIs work?* (the list of 8.7, to read) | |
 | 1 `ob-local` | iOS's question about the local network, with our sentence in it (`sys.localNetwork`) | `ob.local.*` | *Continue*: starts the offer to pair, which brings the question | allowed and the offer is up → `ob-dev`, or `ob-pair` if the switch is on |
-| 1 `ob-dev` | *In Settings:* 1 the search, *Paste* · 2 the result · 3 the switch · 4 the question with *Restart* · *After the restart:* 5 *Turn On*, passcode · *Then open Unhand again* | `ob.dev.*`, closed *Not a developer?* | *Open Settings* · quiet *It's already on* → step 2 | the restart closes the app; opened again, it is on step 2 |
+| 1 `ob-dev` | *In Settings:* 1 the search, *Paste* · 2 the result · 3 the switch · 4 *Restart*, in its panel without the sentence · *After the restart:* 5 *Turn On*, passcode · *Then open Unhand again* | `ob.dev.*`, closed *Not a developer?* | *Open Settings* · quiet *It's already on* → step 2 | the restart closes the app; opened again, it is on step 2 |
 | 1 waiting `ob-dev-waiting` | the same | no line; `ob.pair.waiting`, closed *Can't find it?* | the same | pairing arrives (it was on already) → 3 |
 | 2 `ob-pair` | *In Settings:* 1 the search, *Paste* · 2 the result · 3 the row *Pair with Unhand* · 4 passcode | `ob.pair.*` | *Open Settings* | paired → 3 |
 | 2 waiting `ob-pair-waiting` | the same | `ob.pair.waiting`, closed *Can't find it?* | *Open Settings* | |
@@ -473,7 +473,7 @@ Welcome → **1 Accessibility** → **2 Background** → **3 Getting ready** (th
 - **The way back.** *Open Accessibility* leads to the list of services: Android keeps the direct page for system apps. Settings opens inside our task, so one *back* returns to the app. When the service starts during setup, the app comes to the front by itself.
 - **Android's back gesture** works on every page, also where no arrow is drawn: one step back, and on the last page the same as *Done*.
 - **No chevrons.** Android's rows have none; a row is simply tappable. A closed question has the arrow that points down.
-- **Opening an AI.** *Copy address, open ChatGPT* opens the browser, also when the AI's app is installed: the page that takes the address is a web page. *Copy, open ChatGPT* of the first request may open the app.
+- **Opening an AI.** *Copy address, open ChatGPT* opens the browser, also when the AI's app is installed: the page that takes the address is a web page. For ChatGPT that page is `https://chatgpt.com/plugins`; the home page on a phone only offers the app. An installed app may take the link over, so each app opens it in a way that stays in the browser (iOS: the address ends in `#no_universal_links`). Seen at phone size in a desktop browser only (pictures in `.private/design/chatgpt-phone/`); on a real phone, and on Free and Plus accounts, nobody has tried it. *Copy, open ChatGPT* of the first request may open the app.
 - **Android's Stop bar** lies over the top of the screen while an AI works. After the app's own test it goes away at once (8.11), so that the line of steps, the arrow and *Later* are free.
 - **Not asked:** notifications. "Install unknown apps" and Play Protect come before the app opens; the website and the README cover them.
 
@@ -635,8 +635,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `ob.dev.paste` | Paste | Dán | ob.dev.paste … ob.dev.turnOn, ob.ask.*, ob.pair.ask, ob.vpn.ask: iOS’s own words, for the drawings. Read from the iOS 26.5 runtime |
 | `ob.dev.search` | Search | Tìm kiếm | The empty search field of Settings |
 | `ob.dev.autofill` | AutoFill | Tự động điền | Next to Paste in iOS’s edit menu, the bubble above the field |
-| `ob.dev.restart.ask` | When Developer Mode is turned on, your device’s security will be reduced. Restart your device to turn on Developer Mode. | Khi Chế độ nhà phát triển được bật, tính năng bảo mật trên thiết bị của bạn sẽ bị giảm. Hãy khởi động lại thiết bị của bạn để bật Chế độ nhà phát triển. | A floating panel like an alert, without a title: the text in black, Restart (red) at the left, Cancel at the right |
-| `ob.dev.restart` | Restart | Khởi động lại |  |
+| `ob.dev.restart` | Restart | Khởi động lại | In a floating panel without a title: Restart (red) at the left, Cancel at the right. iOS’s sentence above them is not drawn: at the size of the drawing nobody can read it |
 | `ob.dev.cancel` | Cancel | Hủy | iOS spells it Hủy |
 | `ob.dev.turnOn.ask` | Turn On Developer Mode? | Bật Chế độ nhà phát triển? | After the restart. iOS also holds “Ready to Enable Developer Mode” with Enable; in Vietnamese the button is Bật in both |
 | `ob.dev.turnOn` | Turn On | Bật |  |

@@ -119,7 +119,7 @@ const stage = (...items) => {
 };
 // The system's own things look the way the system draws them (.n-*), never like ours. Only the dot that marks where to tap is ours.
 /** A question of the system: [answer, "tap" for the one to choose, "red" as the system shows it]. `list`: one below the other. */
-const sysAsk = (text, answers, { list, body, sheet, dark, glyph = "" } = {}) => `<div class="n-alert ${list ? "list" : ""} ${sheet ? "sheet" : ""} ${dark ? "dark" : ""}">${glyph}${text ? `<b>${text}</b>` : ""}${body ? `<p>${body}</p>` : ""}<div>${answers.map(([label, cls = ""]) => `<span class="${cls}">${label}</span>`).join("")}</div></div>`;
+const sysAsk = (text, answers, { list, body, dark, glyph = "" } = {}) => `<div class="n-alert ${list ? "list" : ""} ${dark ? "dark" : ""}">${glyph}${text ? `<b>${text}</b>` : ""}${body ? `<p>${body}</p>` : ""}<div>${answers.map(([label, cls = ""]) => `<span class="${cls}">${label}</span>`).join("")}</div></div>`;
 /** iOS marks neither answer about the local network, and Don't Allow for the VPN: Allow is never drawn as the filled one. */
 const iosAsk = (key, body) => sysAsk(t(key), [[t("ob.ask.deny")], [t("ob.ask.allow"), "tap"]], { body });
 const sysRow = (name, end = "", cls = "") => `<div class="n-row ${cls}"><span>${name}</span>${end}</div>`;
@@ -167,7 +167,7 @@ function local(problem, prompt) {
 function devMode(mode = "start", { help, why } = {}) {
   const waiting = mode === "waiting";
   return obPage({ step: 1, back: "ob-welcome",
-    art: stage(...toPage(), sysRow(page(), sysSwitch()), sysAsk("", [[t("ob.dev.restart"), "tap red"], [t("ob.dev.cancel")]], { sheet: true, body: t("ob.dev.restart.ask") }),
+    art: stage(...toPage(), sysRow(page(), sysSwitch()), sysAsk("", [[t("ob.dev.restart"), "tap red"], [t("ob.dev.cancel")]]),
       at("ob.at.restart"), sysAsk(t("ob.dev.turnOn.ask"), [[t("ob.dev.cancel")], [t("ob.dev.turnOn"), "tap"]]) + sysCode(), at("ob.at.reopen")),
     title: t("ob.dev.title"), body: waiting ? "" : t("ob.dev.body"), extra: waiting ? inSettings(help) : more(t("ob.dev.why.title"), t("ob.dev.why.body"), why),
     dock: main(t("ob.dev.go"), waiting ? "ob-pair" : "ob-dev-waiting") + quiet(t("ob.dev.already"), "ob-pair") });
@@ -210,7 +210,7 @@ const aiList = (prefix) => `${card(Object.entries(AIS).map(([k, [name]]) => row(
     Marked with the dot: where the address goes, and what has to be chosen. */
 const pasted = () => `<span class="tap">${value(`${HOST.slice(0, 16)}…`)}</span>`;
 const ART = {
-  chatgpt: () => [at("guide.at"), chain("Add", "Add custom MCP server"), entry("Name", value(t("common.app"))) + entry("Server URL", pasted()) + entry("Authentication", `<span class="tap">${value("No authentication")}</span>`), chain(`${icon("check", 16)}I understand`, "Create as a plugin", "Connect")],
+  chatgpt: () => [at("guide.at"), chain("Add", "Add custom MCP server"), entry("Name", value(t("common.app"))) + entry("Server URL", pasted()) + entry("Authentication", `<span class="tap">${value("No authentication")}</span>`), chain(`${icon("check", 16)}I understand`, "Create as a plugin")],
   claude: () => [at("guide.at"), chain("+ Add", "Add custom connector"), `<div class="tap">${field(`${HOST.slice(0, 22)}…`)}</div>` + chain("Continue"), entry("Sign-in method", `<span class="tap">${value("No sign-in")}</span>`) + chain("Add")],
   gemini: () => [at("guide.at"), chain("Settings", "Connected Apps"), heading("Custom apps") + `<div class="tap">${field(`${HOST.slice(0, 22)}…`)}</div>` + chain("Next")],
   other: () => [entry(t("guide.other.field"), pasted()), entry(t("guide.other.auth"), value(t("guide.other.none")))],

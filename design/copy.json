@@ -46,8 +46,7 @@
   {"key": "ob.dev.paste", "en": "Paste", "vi": "Dán", "note": "ob.dev.paste … ob.dev.turnOn, ob.ask.*, ob.pair.ask, ob.vpn.ask: iOS’s own words, for the drawings. Read from the iOS 26.5 runtime"},
   {"key": "ob.dev.search", "en": "Search", "vi": "Tìm kiếm", "note": "The empty search field of Settings"},
   {"key": "ob.dev.autofill", "en": "AutoFill", "vi": "Tự động điền", "note": "Next to Paste in iOS’s edit menu, the bubble above the field"},
-  {"key": "ob.dev.restart.ask", "en": "When Developer Mode is turned on, your device’s security will be reduced. Restart your device to turn on Developer Mode.", "vi": "Khi Chế độ nhà phát triển được bật, tính năng bảo mật trên thiết bị của bạn sẽ bị giảm. Hãy khởi động lại thiết bị của bạn để bật Chế độ nhà phát triển.", "note": "A floating panel like an alert, without a title: the text in black, Restart (red) at the left, Cancel at the right"},
-  {"key": "ob.dev.restart", "en": "Restart", "vi": "Khởi động lại"},
+  {"key": "ob.dev.restart", "en": "Restart", "vi": "Khởi động lại", "note": "In a floating panel without a title: Restart (red) at the left, Cancel at the right. iOS’s sentence above them is not drawn: at the size of the drawing nobody can read it"},
   {"key": "ob.dev.cancel", "en": "Cancel", "vi": "Hủy", "note": "iOS spells it Hủy"},
   {"key": "ob.dev.turnOn.ask", "en": "Turn On Developer Mode?", "vi": "Bật Chế độ nhà phát triển?", "note": "After the restart. iOS also holds “Ready to Enable Developer Mode” with Enable; in Vietnamese the button is Bật in both"},
   {"key": "ob.dev.turnOn", "en": "Turn On", "vi": "Bật"}
