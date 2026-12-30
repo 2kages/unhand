@@ -111,8 +111,9 @@ const stepsCard = (steps) => card(`<div style="padding:4px 16px 12px">${steps.ma
     `<div class="${strong ? "head" : ""}" style="${strong ? "" : "line-height:24px"}">${title}</div>${body ? `<p class="say">${body}</p>` : ""}${more}`);
 }).join("")}</div>`);
 
+// Realistic step times: tap and type as measured on an iPhone 14 Plus, open and scroll estimated. The AI also thinks for seconds between steps, see CALLS.
 const demo = () => {
-  const calls = [["did.open", { app: t("ob.demo.app") }, "0.9"], ["did.tapOn", { name: t("ob.demo.search") }, "0.6"], ["did.type", { text: t("ob.demo.typed") }, "1.2"], ["did.scroll", {}, "0.5"], ["did.tapOn", { name: t("ob.demo.filter") }, "0.7"]];
+  const calls = [["did.open", { app: t("ob.demo.app") }, "2.0"], ["did.tapOn", { name: t("ob.demo.search") }, "1.8"], ["did.type", { text: t("ob.demo.typed") }, "5.8"], ["did.scroll", {}, "1.5"], ["did.tapOn", { name: t("ob.demo.filter") }, "1.8"]];
   return `<div class="demo"><p class="ask">${t("ob.does.ask1").replace(/[“”]/g, "")}</p>${calls.map(([key, values, s], i) => part("live", i === 4 ? node("live") : node("dot"), i === 4 ? "none" : "live", `<p>${t(key, values)}</p><span class="stamp">${lang ? s.replace(".", ",") : s} s</span>`)).join("")}</div>`;
 };
 const welcome = () => `${statusBar()}<div class="bar">${brand()}</div><div class="scroll" style="flex:1">${demo()}${intro(t("ob.welcome.title"), t("ob.welcome.body"))}</div><div class="dock" style="padding-top:4px">${main(t("ob.welcome.start"), "ob-does")}<p class="after" style="text-align:center;padding-top:8px">${t("ob.welcome.facts")}</p></div><div class="foot"></div>`;
@@ -217,12 +218,12 @@ const history = ({ swiped, ask } = {}) => frame(bar(t("history.title"), { right:
   <p class="after">${t("history.onPhone")}</p>`, { over: ask ? alertBox(t("history.deleteAll.ask"), t("history.deleteAll.body", { n: 7 }), [[t("common.cancel"), "", "history"], [t("history.deleteAll"), "bad", "home-empty"]]) : "" });
 const CALLS = () => [
   ["9:36:02", "did.open", { app: say("Maps", "Bản đồ") }, say("Open the map", "Mở bản đồ")],
-  ["9:36:05", "did.tapOn", { name: say("Search", "Tìm kiếm") }, say("Start a search", "Bắt đầu tìm")],
-  ["9:36:07", "did.type", { text: say("café", "cà phê") }, say("Look for cafés nearby", "Tìm quán gần đây")],
-  ["9:36:11", "did.tapOn", { name: say("Open now", "Đang mở cửa") }, say("Only those that are open", "Chỉ lấy quán đang mở"), say("Couldn’t find “Open now”, nothing was tapped.", "Không thấy “Đang mở cửa”, chưa bấm gì.")],
-  ["9:36:14", "did.scroll", {}, say("Bring the filters into view", "Kéo tới phần bộ lọc")],
-  ["9:36:16", "did.tapOn", { name: say("Open now", "Đang mở cửa") }, say("Only those that are open", "Chỉ lấy quán đang mở")],
-  ["9:36:20", "did.screenshot", {}, say("See the results", "Xem kết quả")],
+  ["9:36:08", "did.tapOn", { name: say("Search", "Tìm kiếm") }, say("Start a search", "Bắt đầu tìm")],
+  ["9:36:14", "did.type", { text: say("café", "cà phê") }, say("Look for cafés nearby", "Tìm quán gần đây")],
+  ["9:36:24", "did.tapOn", { name: say("Open now", "Đang mở cửa") }, say("Only those that are open", "Chỉ lấy quán đang mở"), say("Couldn’t find “Open now”, nothing was tapped.", "Không thấy “Đang mở cửa”, chưa bấm gì.")],
+  ["9:36:29", "did.scroll", {}, say("Bring the filters into view", "Kéo tới phần bộ lọc")],
+  ["9:36:35", "did.tapOn", { name: say("Open now", "Đang mở cửa") }, say("Only those that are open", "Chỉ lấy quán đang mở")],
+  ["9:36:41", "did.screenshot", {}, say("See the results", "Xem kết quả")],
 ];
 const conversation = () => frame(bar("ChatGPT", { to: "history", sub: say("30 Dec 2026, 9:36", "30 thg 12, 2026, 9:36"), right: `<button class="round">${icon("share", 21)}</button>` }), `
   ${card(`<div style="padding:2px 16px 10px">${CALLS().map(([time, key, values, why, error], i, all) => `<div data-go="${error ? "call-error" : "call"}">${part(i ? "" : "none", node("dot" + (error ? " bad" : "")), i < all.length - 1 ? "" : "none", `<div class="kv" style="line-height:24px"><span style="font-weight:500">${t(key, values)}</span><span class="stamp" style="line-height:24px">${time}</span></div><p class="say" style="margin:0">${why}</p>${error ? `<p class="say bad two" style="margin:0">${error}</p>` : ""}`)}</div>`).join("")}</div>`)}`);
@@ -234,7 +235,7 @@ function call(mode) {
     : ["phone_screenshot", "", say("App: Maps · screen 402x874\n[0] \"café\" text field @201,37\n[1] \"Corner Café\" button @201,257\n[2] \"Green Bean\" button @201,295", "App: Bản đồ · screen 402x874\n[0] \"cà phê\" text field @201,37\n[1] \"Corner Café\" button @201,257\n[2] \"Green Bean\" button @201,295"), t("did.screenshot")];
   const pair = (k, v) => `<div class="row bare"><div class="kv"><span>${t(k)}</span><span>${v}</span></div></div>`;
   return frame(bar(did, { to: "conversation" }), `
-    ${card(pair("call.at", say("30 Dec 2026, 9:36:20", "30 thg 12, 2026, 9:36:20")) + pair("call.took", t("call.seconds", { n: say("0.8", "0,8") })) + pair("call.why", bad ? say("Only those that are open", "Chỉ lấy quán đang mở") : say("See the results", "Xem kết quả")))}
+    ${card(pair("call.at", say("30 Dec 2026, ", "30 thg 12, 2026, ") + (bad ? "9:36:24" : "9:36:41")) + pair("call.took", t("call.seconds", { n: say("0.8", "0,8") })) + pair("call.why", bad ? say("Only those that are open", "Chỉ lấy quán đang mở") : say("See the results", "Xem kết quả")))}
     ${bad ? "" : section("call.picture") + card(mode === "gone" ? `<div class="pad lead">${t("call.picture.gone")}</div>` : shot() + row("share", t("call.picture.share"), { more: "" }))}
     <div class="section">${t("call.sent", { tool: `<span style="font-family:var(--mono)">${tool}</span>` })}</div>${card(`<div class="code">${sent || "–"}</div>`)}
     <div class="section ${bad ? "bad" : ""}">${t(bad ? "call.returnedError" : "call.returned")}</div>${card(`<div class="code">${answer}</div>`)}`);
