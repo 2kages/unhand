@@ -29,7 +29,7 @@ const frame = (bar, body, { dock = "", over = "" } = {}) => `${statusBar()}${bar
 const back = (go = "home-ready") => `<button class="round" data-go="${go}">${icon(ios() ? "chevron_left" : "arrow_back", ios() ? 26 : 24)}</button>`;
 const bar = (title, { to, right = `<span class="gap"></span>`, sub } = {}) => `<div class="bar">${back(to)}<div class="mid">${title}${sub ? `<small>${sub}</small>` : ""}</div>${right}</div>`;
 const WORDMARK = { light: "../brand/wordmark-light.svg", dark: "../brand/wordmark-dark.svg" };
-const brand = () => `<div class="brand"><img class="wm" src="${WORDMARK[document.documentElement.dataset.mode ?? "light"]}" alt="PhoneConnector" height="${ios() ? 26 : 25}"></div>`;
+const brand = () => `<div class="brand"><img class="wm" src="${WORDMARK[document.documentElement.dataset.mode ?? "light"]}" alt="Unhand" height="${ios() ? 26 : 25}"></div>`;
 
 // ---------- the line on Home ----------
 const CONTROL = {
@@ -176,7 +176,7 @@ function devMode(mode = "start", { help, why } = {}) {
 function pair(mode = "start", problem, { again, help } = {}) {
   const waiting = mode === "waiting", on = mode === "on", local = problem === "local-network", noWifi = problem === "no-wifi";
   return obPage({ step: 2, back: again ? "settings" : "ob-dev", bar: again ? bar(t("settings.pairAgain"), { to: "settings" }) : undefined, top: pairProblem(problem),
-    art: stage(...toPage(), sysRow("Pair with PhoneConnector", "", "tap"), sysCode()),
+    art: stage(...toPage(), sysRow("Pair with Unhand", "", "tap"), sysCode()),
     title: t(on ? "ob.pair.on" : "ob.pair.title"), body: waiting || on ? "" : t("ob.pair.body"), extra: waiting ? inSettings(help) : "",
     dock: on ? main(t("common.continue"), "ob-vpn") : main(t("common.openSettings"), noWifi || local ? undefined : waiting ? "ob-vpn" : "ob-pair-waiting", noWifi ? "off" : "") + (local ? quiet(t("common.retry"), "ob-pair") : "") });
 }
@@ -210,7 +210,7 @@ const aiList = (prefix) => `${card(Object.entries(AIS).map(([k, [name]]) => row(
     Marked with the dot: where the address goes, and what has to be chosen. */
 const pasted = () => `<span class="tap">${value(`${HOST.slice(0, 16)}…`)}</span>`;
 const ART = {
-  chatgpt: () => [at("guide.at"), chain("Add", "Add custom MCP server"), entry("Name", value(t("guide.anyName"))) + entry("Server URL", pasted()) + entry("Authentication", `<span class="tap">${value("No authentication")}</span>`), chain(`${icon("check", 16)}I understand`, "Create as a plugin", "Connect")],
+  chatgpt: () => [at("guide.at"), chain("Add", "Add custom MCP server"), entry("Name", value(t("common.app"))) + entry("Server URL", pasted()) + entry("Authentication", `<span class="tap">${value("No authentication")}</span>`), chain(`${icon("check", 16)}I understand`, "Create as a plugin", "Connect")],
   claude: () => [at("guide.at"), chain("+ Add", "Add custom connector"), `<div class="tap">${field(`${HOST.slice(0, 22)}…`)}</div>` + chain("Continue"), entry("Sign-in method", `<span class="tap">${value("No sign-in")}</span>`) + chain("Add")],
   gemini: () => [at("guide.at"), chain("Settings", "Connected Apps"), heading("Custom apps") + `<div class="tap">${field(`${HOST.slice(0, 22)}…`)}</div>` + chain("Next")],
   other: () => [entry(t("guide.other.field"), pasted()), entry(t("guide.other.auth"), value(t("guide.other.none")))],
@@ -270,8 +270,8 @@ const assistant = () => frame(bar(t("settings.voice")), `${intro(t("voice.title"
 const APP = `<i class="n-app"><svg viewBox="172 152 720 720"><path d="M324 812V420a208 208 0 1 1 208 208" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round"/><circle cx="532" cy="420" r="92" fill="#00B8A0"/></svg></i>`;
 const SHIELD = `<svg class="glyph line" width="20" height="20" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.9 8.5 7 10 4.1-1.5 7-5.4 7-10V6z"/></svg>`;
 const OPEN = `<svg class="line" width="18" height="18" viewBox="0 0 24 24"><path d="M11 5H5v14h14v-6M14 4h6v6M20 4l-9 9"/></svg>`;
-/** PhoneConnector in Android's list of services: its icon, the name, and a second line. `grey`: restricted. */
-const appRow = (second, cls = "") => `<div class="n-row app ${cls}">${APP}<span><b>PhoneConnector</b><small>${second}</small></span></div>`;
+/** Unhand in Android's list of services: its icon, the name, and a second line. `grey`: restricted. */
+const appRow = (second, cls = "") => `<div class="n-row app ${cls}">${APP}<span><b>Unhand</b><small>${second}</small></span></div>`;
 /** Android step 1, the way Android goes: an app that came as a file may be refused at the first try, and can be allowed in App info only after that.
     `first`: Android says the app came as a file, so the refusal is announced. `blocked`: the owner came back and it is still off. */
 const access = (on, blocked, first) => (blocked
@@ -285,7 +285,7 @@ const access = (on, blocked, first) => (blocked
 const battery = (on, prompt) => obPage({ step: 2, back: "ob-access", art: stage(sysAsk(t("a.battery.dialog"), [[t("a.deny")], [t("a.allow"), "tap"]])),
   title: t(on ? "a.battery.on" : "a.battery.title"), body: on ? "" : t("a.battery.body"),
   dock: on ? main(t("common.continue"), "ob-test") : main(t("a.battery.go"), "ob-battery-prompt") + quiet(t("a.battery.skip"), "ob-test"),
-  over: prompt ? alertBox(say("Let app always run in background?", "Cho phép ứng dụng luôn chạy trong nền?"), say("Allowing PhoneConnector to always run in the background may reduce battery life.", "Việc cho phép PhoneConnector luôn chạy trong nền có thể làm giảm thời lượng pin."), [[say("Deny", "Từ chối"), "", "ob-battery"], [say("Allow", "Cho phép"), "", "ob-battery-on"]]) : "" });
+  over: prompt ? alertBox(say("Let app always run in background?", "Cho phép ứng dụng luôn chạy trong nền?"), say("Allowing Unhand to always run in the background may reduce battery life.", "Việc cho phép Unhand luôn chạy trong nền có thể làm giảm thời lượng pin."), [[say("Deny", "Từ chối"), "", "ob-battery"], [say("Allow", "Cho phép"), "", "ob-battery-on"]]) : "" });
 
 // ---------- history ----------
 const history = ({ swiped, ask } = {}) => frame(bar(t("history.title"), { right: `<button class="pill fail" data-go="history-delete">${t("history.deleteAll")}</button>` }), `

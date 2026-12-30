@@ -1,8 +1,8 @@
 // Made by design/sync.mjs from design/copy.json. Don't edit.
 const COPY = {
  "common.app": [
-  "PhoneConnector",
-  "PhoneConnector",
+  "Unhand",
+  "Unhand",
   null
  ],
  "common.continue": [
@@ -176,8 +176,8 @@ const COPY = {
   null
  ],
  "ob.at.reopen": [
-  "Then open PhoneConnector again",
-  "Rồi mở lại PhoneConnector",
+  "Then open Unhand again",
+  "Rồi mở lại Unhand",
   null
  ],
  "ob.code": [
@@ -236,8 +236,8 @@ const COPY = {
   null
  ],
  "ob.pair.title": [
-  "Pair with PhoneConnector",
-  "Ghép đôi với PhoneConnector",
+  "Pair with Unhand",
+  "Ghép đôi với Unhand",
   null
  ],
  "ob.pair.body": [
@@ -251,8 +251,8 @@ const COPY = {
   null
  ],
  "ob.pair.ask": [
-  "Allow “PhoneConnector” to find devices on local networks?",
-  "Cho phép “PhoneConnector” tìm các thiết bị trên mạng cục bộ?",
+  "Allow “Unhand” to find devices on local networks?",
+  "Cho phép “Unhand” tìm các thiết bị trên mạng cục bộ?",
   null
  ],
  "ob.ask.allow": [
@@ -296,8 +296,8 @@ const COPY = {
   null
  ],
  "ob.pair.task.done.body": [
-  "Go back to PhoneConnector",
-  "Mở lại PhoneConnector",
+  "Go back to Unhand",
+  "Mở lại Unhand",
   null
  ],
  "ob.vpn.title": [
@@ -311,8 +311,8 @@ const COPY = {
   null
  ],
  "ob.vpn.ask": [
-  "“PhoneConnector” Would Like to Add VPN Configurations",
-  "“PhoneConnector” muốn thêm cấu hình VPN",
+  "“Unhand” Would Like to Add VPN Configurations",
+  "“Unhand” muốn thêm cấu hình VPN",
   null
  ],
  "ob.vpn.ask.body": [
@@ -331,8 +331,8 @@ const COPY = {
   null
  ],
  "ob.vpn.other.body": [
-  "iPhone runs one VPN at a time. While PhoneConnector is on, the other one is off.",
-  "iPhone chỉ chạy một VPN mỗi lúc. Khi PhoneConnector đang bật thì VPN kia tắt.",
+  "iPhone runs one VPN at a time. While Unhand is on, the other one is off.",
+  "iPhone chỉ chạy một VPN mỗi lúc. Khi Unhand đang bật thì VPN kia tắt.",
   null
  ],
  "ob.start.title": [
@@ -448,11 +448,6 @@ const COPY = {
  "guide.at": [
   "On the page that opens",
   "Ở trang vừa mở ra",
-  null
- ],
- "guide.anyName": [
-  "any name",
-  "tên gì cũng được",
   null
  ],
  "ob.connect.added": [
@@ -636,8 +631,8 @@ const COPY = {
   null
  ],
  "ob.try.prompt": [
-  "Use PhoneConnector to open Maps and find a café near me.",
-  "Dùng PhoneConnector mở Bản đồ và tìm quán cà phê gần tôi.",
+  "Use Unhand to open Maps and find a café near me.",
+  "Dùng Unhand mở Bản đồ và tìm quán cà phê gần tôi.",
   null
  ],
  "ob.try.go": [
@@ -666,8 +661,8 @@ const COPY = {
   null
  ],
  "ob.try.help.at": [
-  "Type @ in the chat and choose PhoneConnector.",
-  "Gõ @ trong khung chat rồi chọn PhoneConnector.",
+  "Type @ in the chat and choose Unhand.",
+  "Gõ @ trong khung chat rồi chọn Unhand.",
   null
  ],
  "ob.try.help.plus": [
@@ -796,8 +791,8 @@ const COPY = {
   null
  ],
  "voice.needs.1": [
-  "ChatGPT, with PhoneConnector added",
-  "ChatGPT đã thêm PhoneConnector",
+  "ChatGPT, with Unhand added",
+  "ChatGPT đã thêm Unhand",
   null
  ],
  "voice.needs.2": [
@@ -836,13 +831,13 @@ const COPY = {
   null
  ],
  "a.access.drawn": [
-  "Use PhoneConnector",
-  "Sử dụng tính năng PhoneConnector",
+  "Use Unhand",
+  "Sử dụng tính năng Unhand",
   null
  ],
  "a.access.dialog": [
-  "Allow PhoneConnector to have full control of your device?",
-  "Cho phép PhoneConnector toàn quyền kiểm soát thiết bị của bạn?",
+  "Allow Unhand to have full control of your device?",
+  "Cho phép Unhand toàn quyền kiểm soát thiết bị của bạn?",
   null
  ],
  "a.allow": [
@@ -896,8 +891,8 @@ const COPY = {
   null
  ],
  "a.restricted.title": [
-  "Unblock PhoneConnector",
-  "Mở chặn cho PhoneConnector",
+  "Unblock Unhand",
+  "Mở chặn cho Unhand",
   null
  ],
  "a.restricted.body": [
@@ -1236,8 +1231,8 @@ const COPY = {
   null
  ],
  "why.unpaired": [
-  "Open PhoneConnector and pair first.",
-  "Mở PhoneConnector rồi ghép đôi trước.",
+  "Open Unhand and pair first.",
+  "Mở Unhand rồi ghép đôi trước.",
   null
  ],
  "why.stopped": [
@@ -1251,8 +1246,8 @@ const COPY = {
   null
  ],
  "why.local-network": [
-  "Turn on Local Network in Settings › Apps › PhoneConnector.",
-  "Bật Mạng cục bộ trong Cài đặt › Ứng dụng › PhoneConnector.",
+  "Turn on Local Network in Settings › Apps › Unhand.",
+  "Bật Mạng cục bộ trong Cài đặt › Ứng dụng › Unhand.",
   null
  ],
  "why.vpn-refused": [
@@ -1721,8 +1716,8 @@ const COPY = {
   null
  ],
  "sys.localNetwork": [
-  "PhoneConnector uses it to reach this iPhone itself, so your AI can control it.",
-  "PhoneConnector dùng nó để nối với chính iPhone này, nhờ vậy AI mới điều khiển được máy.",
+  "Unhand uses it to reach this iPhone itself, so your AI can control it.",
+  "Unhand dùng nó để nối với chính iPhone này, nhờ vậy AI mới điều khiển được máy.",
   null
  ],
  "sys.vpnServer": [

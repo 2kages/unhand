@@ -1,4 +1,4 @@
-# PhoneConnector design
+# Unhand design
 
 What the app looks like, how it behaves and what it says, on iOS, Android and the web.
 
@@ -28,7 +28,7 @@ Contents: [1 Decision](#1-the-decision) · [2 Principles](#2-principles) · [3 C
 
 Seen in the neighbourhood: ChatGPT, Raycast, Tailscale and Linear are all nearly monochrome, and let one mark carry the brand. Purple gradients, sparkles and glowing orbs are the uniform of AI apps, so we use none. Tailscale puts its switch at the top of the first screen and the state next to it, and so do we.
 
-PhoneConnector is not connected with Vercel. We use the font under its licence and follow the method. Our names and roles are our own.
+Unhand is not connected with Vercel. We use the font under its licence and follow the method. Our names and roles are our own.
 
 ## 2. Principles
 
@@ -429,9 +429,9 @@ Welcome → **1 Developer Mode** (first the local network) → **2 Pair** → **
 |---|---|---|---|---|
 | Welcome `ob-welcome` | one request and the five things the AI did | `ob.welcome.*` | *Set it up* · quiet *Which AIs work?* (the list of 8.7, to read) | |
 | 1 `ob-local` | iOS's question about the local network, with our sentence in it (`sys.localNetwork`) | `ob.local.*` | *Continue*: starts the offer to pair, which brings the question | allowed and the offer is up → `ob-dev`, or `ob-pair` if the switch is on |
-| 1 `ob-dev` | *In Settings:* 1 the search, *Paste* · 2 the result · 3 the switch · 4 the question with *Restart* · *After the restart:* 5 *Turn On*, passcode · *Then open PhoneConnector again* | `ob.dev.*`, closed *Not a developer?* | *Open Settings* · quiet *It's already on* → step 2 | the restart closes the app; opened again, it is on step 2 |
+| 1 `ob-dev` | *In Settings:* 1 the search, *Paste* · 2 the result · 3 the switch · 4 the question with *Restart* · *After the restart:* 5 *Turn On*, passcode · *Then open Unhand again* | `ob.dev.*`, closed *Not a developer?* | *Open Settings* · quiet *It's already on* → step 2 | the restart closes the app; opened again, it is on step 2 |
 | 1 waiting `ob-dev-waiting` | the same | no line; `ob.pair.waiting`, closed *Can't find it?* | the same | pairing arrives (it was on already) → 3 |
-| 2 `ob-pair` | *In Settings:* 1 the search, *Paste* · 2 the result · 3 the row *Pair with PhoneConnector* · 4 passcode | `ob.pair.*` | *Open Settings* | paired → 3 |
+| 2 `ob-pair` | *In Settings:* 1 the search, *Paste* · 2 the result · 3 the row *Pair with Unhand* · 4 passcode | `ob.pair.*` | *Open Settings* | paired → 3 |
 | 2 waiting `ob-pair-waiting` | the same | `ob.pair.waiting`, closed *Can't find it?* | *Open Settings* | |
 | 2 `ob-pair-on` | the same | `ob.pair.on` | *Continue* | only when the owner goes back to it |
 | 3 `ob-vpn` | 1 the VPN question with its second line · 2 passcode | `ob.vpn.*`, closed *Have another VPN?* | *Add the VPN* | allowed → getting ready. Left out if the configuration exists |
@@ -445,7 +445,7 @@ Welcome → **1 Developer Mode** (first the local network) → **2 Pair** → **
 - **The local network comes first, on its own page.** Apple shows the Developer Mode page only once pairing was started (or the iPhone was paired with a Mac before), and starting our offer makes iOS ask about the local network. So `ob-local` draws that question, and *Continue* starts the offer. It needs Wi-Fi: without it the button is off and `why.no-wifi` stands on top; it turns on by itself. The page shows until one offer of ours has been up: iOS has no way to tell whether the question was answered. After a reinstall it may be drawn although iOS doesn't ask again; then *Continue* just goes on.
 - **Step 1 counts as done** when *Open Settings* was tapped with our offer up, not before. The offer stays up while the owner is in Settings.
 - **Can the app see the switch?** It reads `security.mac.amfi.developer_mode_status`. On → `ob-dev` is left out. Off, or the read fails → it shows. That read is undocumented, so `ob-dev` always makes sense to someone who has it on: *It's already on*.
-- **After the restart** the app is closed, and nothing can call the owner back: the drawing ends with *Then open PhoneConnector again*. A cold start with "step 1 done" stored opens on step 2, unless the read says off.
+- **After the restart** the app is closed, and nothing can call the owner back: the drawing ends with *Then open Unhand again*. A cold start with "step 1 done" stored opens on step 2, unless the read says off.
 - **The switch off and a row *Pair with* are never drawn together:** iOS builds that list only once the switch is on.
 - **Paired by itself.** While step 1 waits, an owner whose switch was on may pair right there. The app then goes straight to step 3.
 - **Back.** On step 1 it leads to Welcome and stops the offer. On `ob-pair` it leads to `ob-dev`, or to Welcome if that page was left out. While a page waits for Settings, the back arrow stays; there is no *Cancel*.
@@ -462,9 +462,9 @@ Welcome → **1 Accessibility** → **2 Background** → **3 Getting ready** (th
 
 | Page | Drawing (numbered) | Words | Buttons | Goes on |
 |---|---|---|---|---|
-| 1 `ob-access-first` | 1 the row PhoneConnector under *Downloaded apps*, greyed, with *Controlled by Restricted Setting* · 2 Android's warning with *OK* | `a.restricted.first.*` | *Open Accessibility* | back, still off → `ob-access-blocked` |
+| 1 `ob-access-first` | 1 the row Unhand under *Downloaded apps*, greyed, with *Controlled by Restricted Setting* · 2 Android's warning with *OK* | `a.restricted.first.*` | *Open Accessibility* | back, still off → `ob-access-blocked` |
 | 1 `ob-access-blocked` | 1 ⋮ at the top of *App info* · 2 *Allow restricted settings* · 3 the unlock | `a.restricted.title`, `.body` | *Open App info* · quiet *It wasn't blocked* → `ob-access` | back from App info → `ob-access` |
-| 1 `ob-access` | 1 the row, *Off* · 2 the switch *Use PhoneConnector*, off · 3 the question about full control, *Allow* first of three | `a.access.*` | *Open Accessibility* | the service starts → the app comes to the front by itself, step 2 |
+| 1 `ob-access` | 1 the row, *Off* · 2 the switch *Use Unhand*, off · 3 the question about full control, *Allow* first of three | `a.access.*` | *Open Accessibility* | the service starts → the app comes to the front by itself, step 2 |
 | 2 `ob-battery` | Android's question, *Allow* marked | `a.battery.*` | *Allow background use* · quiet *Not now* | allowed → 3 |
 | 3 `ob-test` | the button for the AI to press | `ob.start.title`, `ob.start.test` | none · *Later* at the top | |
 | 3 `ob-test-passed` | the button, pressed | `ob.start.ready.*` | *Continue* | |
@@ -583,7 +583,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 
 | Key | English | Vietnamese | Note |
 | --- | --- | --- | --- |
-| `common.app` | PhoneConnector | PhoneConnector | Never translated, always one word |
+| `common.app` | Unhand | Unhand | Never translated, always one word |
 | `common.continue` | Continue | Tiếp tục |  |
 | `common.cancel` | Cancel | Huỷ |  |
 | `common.back` | Back | Quay lại | Spoken label of the back arrow (Android) |
@@ -628,7 +628,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `ob.dev.already` | It’s already on | Đang bật sẵn rồi |  |
 | `ob.at.settings` | In Settings | Trong Cài đặt | ob.at.*, ob.code: ours, in a drawing: where or when its pieces come |
 | `ob.at.restart` | After the restart | Sau khi khởi động lại |  |
-| `ob.at.reopen` | Then open PhoneConnector again | Rồi mở lại PhoneConnector |  |
+| `ob.at.reopen` | Then open Unhand again | Rồi mở lại Unhand |  |
 | `ob.code` | Your iPhone passcode | Mật mã iPhone của bạn | Under the drawn dots |
 | `ob.dev.why.title` | Not a developer? | Bạn không phải lập trình viên? | Closed question, until the owner has been to Settings |
 | `ob.dev.why.body` | You don’t need to be. This app uses Apple’s tools for developers to control the screen. You can turn the mode off in Settings at any time. | Không sao. App này dùng bộ công cụ Apple làm cho lập trình viên để điều khiển màn hình. Muốn tắt chế độ này, vào Cài đặt lúc nào cũng được. |  |
@@ -645,10 +645,10 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 
 | Key | English | Vietnamese | Note |
 | --- | --- | --- | --- |
-| `ob.pair.title` | Pair with PhoneConnector | Ghép đôi với PhoneConnector | The words of the row in Settings, which iOS shows in English on every iPhone |
+| `ob.pair.title` | Pair with Unhand | Ghép đôi với Unhand | The words of the row in Settings, which iOS shows in English on every iPhone |
 | `ob.pair.body` | At the bottom of {page}. Only once. | Ở cuối trang {page}. Chỉ làm một lần. |  |
 | `ob.pair.on` | Paired | Đã ghép đôi | Only when the owner goes back to this page |
-| `ob.pair.ask` | Allow “PhoneConnector” to find devices on local networks? | Cho phép “PhoneConnector” tìm các thiết bị trên mạng cục bộ? | *.ask: the question of the system, drawn before it comes. The words are the system’s |
+| `ob.pair.ask` | Allow “Unhand” to find devices on local networks? | Cho phép “Unhand” tìm các thiết bị trên mạng cục bộ? | *.ask: the question of the system, drawn before it comes. The words are the system’s |
 | `ob.ask.allow` | Allow | Cho phép | iOS’s buttons. Allow is the marked one |
 | `ob.ask.deny` | Don’t Allow | Từ chối |  |
 | `ob.pair.waiting` | Waiting for you in Settings | Đang chờ bạn bên Cài đặt |  |
@@ -657,7 +657,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `ob.pair.task.title` | Pairing iPhone | Ghép đôi iPhone | iOS Live Activity of BGContinuedProcessingTask |
 | `ob.pair.task.body` | Find {page} in Settings | Tìm {page} trong Cài đặt |  |
 | `ob.pair.task.done` | Paired | Đã ghép đôi |  |
-| `ob.pair.task.done.body` | Go back to PhoneConnector | Mở lại PhoneConnector |  |
+| `ob.pair.task.done.body` | Go back to Unhand | Mở lại Unhand |  |
 
 ### Onboarding · 3 Allow the VPN (iOS)
 
@@ -665,11 +665,11 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | --- | --- | --- | --- |
 | `ob.vpn.title` | Allow the VPN | Cho phép VPN |  |
 | `ob.vpn.body` | iPhone says this about every VPN. Your internet doesn’t go through this one. | iPhone báo vậy với mọi VPN. Mạng của bạn không đi qua VPN này. |  |
-| `ob.vpn.ask` | “PhoneConnector” Would Like to Add VPN Configurations | “PhoneConnector” muốn thêm cấu hình VPN |  |
+| `ob.vpn.ask` | “Unhand” Would Like to Add VPN Configurations | “Unhand” muốn thêm cấu hình VPN |  |
 | `ob.vpn.ask.body` | All network activity on this iPhone may be filtered or monitored when using VPN. | Tất cả hoạt động mạng trên iPhone này có thể được lọc hoặc giám sát khi sử dụng VPN. | iOS’s second line. Drawn too: it is the sentence that worries people |
 | `ob.vpn.go` | Add the VPN | Thêm VPN |  |
 | `ob.vpn.other.title` | Have another VPN? | Đang dùng VPN khác? | Closed question |
-| `ob.vpn.other.body` | iPhone runs one VPN at a time. While PhoneConnector is on, the other one is off. | iPhone chỉ chạy một VPN mỗi lúc. Khi PhoneConnector đang bật thì VPN kia tắt. |  |
+| `ob.vpn.other.body` | iPhone runs one VPN at a time. While Unhand is on, the other one is off. | iPhone chỉ chạy một VPN mỗi lúc. Khi Unhand đang bật thì VPN kia tắt. |  |
 
 ### Onboarding · Getting ready (iOS step 3, Android step 3): first start and test on one page
 
@@ -702,8 +702,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `guide.secret` | This address is the key to your phone. You can change it in Settings. | Địa chỉ này là chìa khoá vào máy bạn. Đổi được trong Cài đặt. | The one line under the title |
 | `guide.go` | Copy address, open {ai} | Chép địa chỉ, mở {ai} | ChatGPT, Claude, Gemini. Opens the page where that AI takes the address. Afterwards ob.connect.added becomes the main button |
 | `guide.computer` | Use my computer | Làm trên máy tính | Share sheet with the address and the page to open |
-| `guide.at` | On the page that opens | Ở trang vừa mở ra | guide.at, guide.anyName: ours, in the drawing of an AI’s page |
-| `guide.anyName` | any name | tên gì cũng được |  |
+| `guide.at` | On the page that opens | Ở trang vừa mở ra | Ours, in the drawing of an AI’s page |
 | `ob.connect.added` | I’ve added it | Tôi thêm xong rồi | Main button once the address or the command was copied or shared. It stays with a relay that says hello: a hello can be missed |
 | `guide.command.title` | Run this on your computer | Chạy lệnh này trên máy tính | Claude Code, Codex. The command has the address in it |
 | `guide.command.send` | Send to my computer | Gửi sang máy tính | Share sheet |
@@ -750,13 +749,13 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `ob.try.title.other` | Ask your AI this | Nhờ AI việc này |  |
 | `ob.try.body` | In a new chat. Then just watch. | Trong cuộc chat mới. Rồi cứ để yên mà xem. |  |
 | `ob.try.body.computer` | On your computer. Then watch this phone. | Trên máy tính. Rồi nhìn máy này. | Claude Code, Codex |
-| `ob.try.prompt` | Use PhoneConnector to open Maps and find a café near me. | Dùng PhoneConnector mở Bản đồ và tìm quán cà phê gần tôi. |  |
+| `ob.try.prompt` | Use Unhand to open Maps and find a café near me. | Dùng Unhand mở Bản đồ và tìm quán cà phê gần tôi. |  |
 | `ob.try.go` | Copy, open {ai} | Sao chép, mở {ai} | ChatGPT, Claude, Gemini. The others: ob.try.copy |
 | `ob.try.copy` | Copy | Sao chép |  |
 | `ob.try.waiting` | Waiting for {ai} | Đang chờ {ai} | For another AI: ob.try.waiting.other |
 | `ob.try.waiting.other` | Waiting for your AI | Đang chờ AI |  |
 | `ob.try.help` | Nothing happens? | Không thấy gì? | Disclosure: one line for the AI, then ob.try.help.unlocked |
-| `ob.try.help.at` | Type @ in the chat and choose PhoneConnector. | Gõ @ trong khung chat rồi chọn PhoneConnector. | ChatGPT, Gemini |
+| `ob.try.help.at` | Type @ in the chat and choose Unhand. | Gõ @ trong khung chat rồi chọn Unhand. | ChatGPT, Gemini |
 | `ob.try.help.plus` | In the chat, choose + › Connectors and turn it on. | Trong khung chat, bấm + › Connectors rồi bật nó lên. | Claude |
 | `ob.try.help.command` | Start {ai} again. | Mở lại {ai}. | Claude Code, Codex |
 | `ob.try.help.other` | Turn it on for this chat. | Bật nó trong cuộc chat này. | Another AI |
@@ -787,7 +786,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `voice.shortcut.body` | Make a shortcut with “Talk to AI”, then choose it in Settings › Accessibility. | Tạo phím tắt với “Nói chuyện với AI”, rồi chọn nó trong Cài đặt › Trợ năng. |  |
 | `voice.shortcut.open` | Open Shortcuts | Mở Phím tắt |  |
 | `voice.needs` | For voice you need | Muốn dùng giọng nói thì cần |  |
-| `voice.needs.1` | ChatGPT, with PhoneConnector added | ChatGPT đã thêm PhoneConnector |  |
+| `voice.needs.1` | ChatGPT, with Unhand added | ChatGPT đã thêm Unhand |  |
 | `voice.needs.2` | Its Permission set to Allow all tools | Permission đặt là Allow all tools |  |
 | `voice.needs.3` | An unlocked phone | Điện thoại đang mở khoá |  |
 | `voice.idle` | Turns itself off after 15 minutes without a command. | Sau 15 phút không có lệnh nào thì tự tắt. | When it was started without opening the app |
@@ -798,10 +797,10 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | --- | --- | --- | --- |
 | `a.access.title` | Turn on accessibility | Bật trợ năng |  |
 | `a.access.body` | It lets your AI see the screen and tap. You can turn it off any time. | Để AI thấy màn hình và bấm được. Muốn tắt lúc nào cũng được. |  |
-| `a.access.list` | Downloaded apps | Ứng dụng đã tải xuống | Android’s heading above PhoneConnector in the list; “Installed apps” on some phones |
+| `a.access.list` | Downloaded apps | Ứng dụng đã tải xuống | Android’s heading above Unhand in the list; “Installed apps” on some phones |
 | `a.access.off` | Off | Đang tắt | Android’s second line of the row |
-| `a.access.drawn` | Use PhoneConnector | Sử dụng tính năng PhoneConnector | The drawn switch in step 3 |
-| `a.access.dialog` | Allow PhoneConnector to have full control of your device? | Cho phép PhoneConnector toàn quyền kiểm soát thiết bị của bạn? | Android’s own words, checked on Android 15. Its three buttons stand one below the other |
+| `a.access.drawn` | Use Unhand | Sử dụng tính năng Unhand | The drawn switch in step 3 |
+| `a.access.dialog` | Allow Unhand to have full control of your device? | Cho phép Unhand toàn quyền kiểm soát thiết bị của bạn? | Android’s own words, checked on Android 15. Its three buttons stand one below the other |
 | `a.allow` | Allow | Cho phép | Android’s own buttons |
 | `a.deny` | Deny | Từ chối |  |
 | `a.uninstall` | Uninstall | Gỡ cài đặt | Android’s third button in that question |
@@ -812,7 +811,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `a.restricted.row` | Controlled by Restricted Setting | Do chế độ Cài đặt hạn chế kiểm soát | Android’s second line of the greyed row |
 | `a.restricted.warning` | App was denied access | Ứng dụng đã bị từ chối cấp quyền | Android 15’s warning, for the drawing: dark also in light mode. Android 13 and 14: Restricted setting |
 | `a.restricted.ok` | OK | OK |  |
-| `a.restricted.title` | Unblock PhoneConnector | Mở chặn cho PhoneConnector | Android 13 or later. Shown once the owner came back and the service is still off |
+| `a.restricted.title` | Unblock Unhand | Mở chặn cho Unhand | Android 13 or later. Shown once the owner came back and the service is still off |
 | `a.restricted.body` | Android does this to every app from outside Google Play. Then go back. | Android làm vậy với mọi app cài ngoài Google Play. Xong thì quay lại. |  |
 | `a.restricted.go` | Open App info | Mở Thông tin ứng dụng |  |
 | `a.restricted.page` | App info | Thông tin ứng dụng | Android’s title of that page, for the drawing |
@@ -900,10 +899,10 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 
 | Key | English | Vietnamese | Note |
 | --- | --- | --- | --- |
-| `why.unpaired` | Open PhoneConnector and pair first. | Mở PhoneConnector rồi ghép đôi trước. | unpaired; Siri says it too |
+| `why.unpaired` | Open Unhand and pair first. | Mở Unhand rồi ghép đôi trước. | unpaired; Siri says it too |
 | `why.stopped` | Pairing didn’t finish. Try again. | Chưa ghép đôi xong. Thử lại nhé. | stopped; also after 4 minutes |
 | `why.no-wifi` | Connect to Wi-Fi first. | Nối Wi-Fi trước đã. | no-wifi |
-| `why.local-network` | Turn on Local Network in Settings › Apps › PhoneConnector. | Bật Mạng cục bộ trong Cài đặt › Ứng dụng › PhoneConnector. | local-network |
+| `why.local-network` | Turn on Local Network in Settings › Apps › Unhand. | Bật Mạng cục bộ trong Cài đặt › Ứng dụng › Unhand. | local-network |
 | `why.vpn-refused` | iPhone needs your Allow. Your internet doesn’t go through this VPN. | Cần bạn chọn Cho phép. Mạng của bạn không đi qua VPN này. | vpn-refused |
 | `why.vpn` | Turn off your other VPN first. iPhone runs one at a time. | Tắt VPN khác trước. iPhone chỉ chạy một VPN mỗi lúc. | vpn, tunnel-off: ours didn’t start. The app can’t see another VPN, so it says what helps most often |
 | `why.pairing-rejected` | iPhone no longer accepts the earlier pairing. | iPhone không nhận lần ghép đôi trước nữa. | pairing-rejected |
@@ -1022,7 +1021,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 
 | Key | English | Vietnamese | Note |
 | --- | --- | --- | --- |
-| `sys.localNetwork` | PhoneConnector uses it to reach this iPhone itself, so your AI can control it. | PhoneConnector dùng nó để nối với chính iPhone này, nhờ vậy AI mới điều khiển được máy. | NSLocalNetworkUsageDescription |
+| `sys.localNetwork` | Unhand uses it to reach this iPhone itself, so your AI can control it. | Unhand dùng nó để nối với chính iPhone này, nhờ vậy AI mới điều khiển được máy. | NSLocalNetworkUsageDescription |
 | `sys.vpnServer` | This iPhone | iPhone này | NETunnelProviderProtocol.serverAddress |
 | `sys.siri1` | AI | AI | App Shortcuts, as today |
 | `sys.siri2` | Start AI | Bật AI |  |

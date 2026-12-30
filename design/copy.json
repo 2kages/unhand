@@ -1,6 +1,6 @@
 [
 {"id":"common","title":"Common","rows":[
-  {"key": "common.app", "en": "PhoneConnector", "vi": "PhoneConnector", "note": "Never translated, always one word"},
+  {"key": "common.app", "en": "Unhand", "vi": "Unhand", "note": "Never translated, always one word"},
   {"key": "common.continue", "en": "Continue", "vi": "Tiếp tục"},
   {"key": "common.cancel", "en": "Cancel", "vi": "Huỷ"},
   {"key": "common.back", "en": "Back", "vi": "Quay lại", "note": "Spoken label of the back arrow (Android)"},
@@ -39,7 +39,7 @@
   {"key": "ob.dev.already", "en": "It’s already on", "vi": "Đang bật sẵn rồi"},
   {"key": "ob.at.settings", "en": "In Settings", "vi": "Trong Cài đặt", "note": "ob.at.*, ob.code: ours, in a drawing: where or when its pieces come"},
   {"key": "ob.at.restart", "en": "After the restart", "vi": "Sau khi khởi động lại"},
-  {"key": "ob.at.reopen", "en": "Then open PhoneConnector again", "vi": "Rồi mở lại PhoneConnector"},
+  {"key": "ob.at.reopen", "en": "Then open Unhand again", "vi": "Rồi mở lại Unhand"},
   {"key": "ob.code", "en": "Your iPhone passcode", "vi": "Mật mã iPhone của bạn", "note": "Under the drawn dots"},
   {"key": "ob.dev.why.title", "en": "Not a developer?", "vi": "Bạn không phải lập trình viên?", "note": "Closed question, until the owner has been to Settings"},
   {"key": "ob.dev.why.body", "en": "You don’t need to be. This app uses Apple’s tools for developers to control the screen. You can turn the mode off in Settings at any time.", "vi": "Không sao. App này dùng bộ công cụ Apple làm cho lập trình viên để điều khiển màn hình. Muốn tắt chế độ này, vào Cài đặt lúc nào cũng được."},
@@ -53,10 +53,10 @@
   {"key": "ob.dev.turnOn", "en": "Turn On", "vi": "Bật"}
 ]},
 {"id":"ob.pair","title":"Onboarding · 2 Pair (iOS). Also “Pair again”","rows":[
-  {"key": "ob.pair.title", "en": "Pair with PhoneConnector", "vi": "Ghép đôi với PhoneConnector", "note": "The words of the row in Settings, which iOS shows in English on every iPhone"},
+  {"key": "ob.pair.title", "en": "Pair with Unhand", "vi": "Ghép đôi với Unhand", "note": "The words of the row in Settings, which iOS shows in English on every iPhone"},
   {"key": "ob.pair.body", "en": "At the bottom of {page}. Only once.", "vi": "Ở cuối trang {page}. Chỉ làm một lần."},
   {"key": "ob.pair.on", "en": "Paired", "vi": "Đã ghép đôi", "note": "Only when the owner goes back to this page"},
-  {"key": "ob.pair.ask", "en": "Allow “PhoneConnector” to find devices on local networks?", "vi": "Cho phép “PhoneConnector” tìm các thiết bị trên mạng cục bộ?", "note": "*.ask: the question of the system, drawn before it comes. The words are the system’s"},
+  {"key": "ob.pair.ask", "en": "Allow “Unhand” to find devices on local networks?", "vi": "Cho phép “Unhand” tìm các thiết bị trên mạng cục bộ?", "note": "*.ask: the question of the system, drawn before it comes. The words are the system’s"},
   {"key": "ob.ask.allow", "en": "Allow", "vi": "Cho phép", "note": "iOS’s buttons. Allow is the marked one"},
   {"key": "ob.ask.deny", "en": "Don’t Allow", "vi": "Từ chối"},
   {"key": "ob.pair.waiting", "en": "Waiting for you in Settings", "vi": "Đang chờ bạn bên Cài đặt"},
@@ -65,16 +65,16 @@
   {"key": "ob.pair.task.title", "en": "Pairing iPhone", "vi": "Ghép đôi iPhone", "note": "iOS Live Activity of BGContinuedProcessingTask"},
   {"key": "ob.pair.task.body", "en": "Find {page} in Settings", "vi": "Tìm {page} trong Cài đặt"},
   {"key": "ob.pair.task.done", "en": "Paired", "vi": "Đã ghép đôi"},
-  {"key": "ob.pair.task.done.body", "en": "Go back to PhoneConnector", "vi": "Mở lại PhoneConnector"}
+  {"key": "ob.pair.task.done.body", "en": "Go back to Unhand", "vi": "Mở lại Unhand"}
 ]},
 {"id":"ob.vpn","title":"Onboarding · 3 Allow the VPN (iOS)","rows":[
   {"key": "ob.vpn.title", "en": "Allow the VPN", "vi": "Cho phép VPN"},
   {"key": "ob.vpn.body", "en": "iPhone says this about every VPN. Your internet doesn’t go through this one.", "vi": "iPhone báo vậy với mọi VPN. Mạng của bạn không đi qua VPN này."},
-  {"key": "ob.vpn.ask", "en": "“PhoneConnector” Would Like to Add VPN Configurations", "vi": "“PhoneConnector” muốn thêm cấu hình VPN"},
+  {"key": "ob.vpn.ask", "en": "“Unhand” Would Like to Add VPN Configurations", "vi": "“Unhand” muốn thêm cấu hình VPN"},
   {"key": "ob.vpn.ask.body", "en": "All network activity on this iPhone may be filtered or monitored when using VPN.", "vi": "Tất cả hoạt động mạng trên iPhone này có thể được lọc hoặc giám sát khi sử dụng VPN.", "note": "iOS’s second line. Drawn too: it is the sentence that worries people"},
   {"key": "ob.vpn.go", "en": "Add the VPN", "vi": "Thêm VPN"},
   {"key": "ob.vpn.other.title", "en": "Have another VPN?", "vi": "Đang dùng VPN khác?", "note": "Closed question"},
-  {"key": "ob.vpn.other.body", "en": "iPhone runs one VPN at a time. While PhoneConnector is on, the other one is off.", "vi": "iPhone chỉ chạy một VPN mỗi lúc. Khi PhoneConnector đang bật thì VPN kia tắt."}
+  {"key": "ob.vpn.other.body", "en": "iPhone runs one VPN at a time. While Unhand is on, the other one is off.", "vi": "iPhone chỉ chạy một VPN mỗi lúc. Khi Unhand đang bật thì VPN kia tắt."}
 ]},
 {"id":"ob.start","title":"Onboarding · Getting ready (iOS step 3, Android step 3): first start and test on one page","rows":[
   {"key": "ob.start.title", "en": "Getting ready", "vi": "Đang chuẩn bị"},
@@ -101,8 +101,7 @@
   {"key": "guide.secret", "en": "This address is the key to your phone. You can change it in Settings.", "vi": "Địa chỉ này là chìa khoá vào máy bạn. Đổi được trong Cài đặt.", "note": "The one line under the title"},
   {"key": "guide.go", "en": "Copy address, open {ai}", "vi": "Chép địa chỉ, mở {ai}", "note": "ChatGPT, Claude, Gemini. Opens the page where that AI takes the address. Afterwards ob.connect.added becomes the main button"},
   {"key": "guide.computer", "en": "Use my computer", "vi": "Làm trên máy tính", "note": "Share sheet with the address and the page to open"},
-  {"key": "guide.at", "en": "On the page that opens", "vi": "Ở trang vừa mở ra", "note": "guide.at, guide.anyName: ours, in the drawing of an AI’s page"},
-  {"key": "guide.anyName", "en": "any name", "vi": "tên gì cũng được"},
+  {"key": "guide.at", "en": "On the page that opens", "vi": "Ở trang vừa mở ra", "note": "Ours, in the drawing of an AI’s page"},
   {"key": "ob.connect.added", "en": "I’ve added it", "vi": "Tôi thêm xong rồi", "note": "Main button once the address or the command was copied or shared. It stays with a relay that says hello: a hello can be missed"},
   {"key": "guide.command.title", "en": "Run this on your computer", "vi": "Chạy lệnh này trên máy tính", "note": "Claude Code, Codex. The command has the address in it"},
   {"key": "guide.command.send", "en": "Send to my computer", "vi": "Gửi sang máy tính", "note": "Share sheet"},
@@ -143,13 +142,13 @@
   {"key": "ob.try.title.other", "en": "Ask your AI this", "vi": "Nhờ AI việc này"},
   {"key": "ob.try.body", "en": "In a new chat. Then just watch.", "vi": "Trong cuộc chat mới. Rồi cứ để yên mà xem."},
   {"key": "ob.try.body.computer", "en": "On your computer. Then watch this phone.", "vi": "Trên máy tính. Rồi nhìn máy này.", "note": "Claude Code, Codex"},
-  {"key": "ob.try.prompt", "en": "Use PhoneConnector to open Maps and find a café near me.", "vi": "Dùng PhoneConnector mở Bản đồ và tìm quán cà phê gần tôi."},
+  {"key": "ob.try.prompt", "en": "Use Unhand to open Maps and find a café near me.", "vi": "Dùng Unhand mở Bản đồ và tìm quán cà phê gần tôi."},
   {"key": "ob.try.go", "en": "Copy, open {ai}", "vi": "Sao chép, mở {ai}", "note": "ChatGPT, Claude, Gemini. The others: ob.try.copy"},
   {"key": "ob.try.copy", "en": "Copy", "vi": "Sao chép"},
   {"key": "ob.try.waiting", "en": "Waiting for {ai}", "vi": "Đang chờ {ai}", "note": "For another AI: ob.try.waiting.other"},
   {"key": "ob.try.waiting.other", "en": "Waiting for your AI", "vi": "Đang chờ AI"},
   {"key": "ob.try.help", "en": "Nothing happens?", "vi": "Không thấy gì?", "note": "Disclosure: one line for the AI, then ob.try.help.unlocked"},
-  {"key": "ob.try.help.at", "en": "Type @ in the chat and choose PhoneConnector.", "vi": "Gõ @ trong khung chat rồi chọn PhoneConnector.", "note": "ChatGPT, Gemini"},
+  {"key": "ob.try.help.at", "en": "Type @ in the chat and choose Unhand.", "vi": "Gõ @ trong khung chat rồi chọn Unhand.", "note": "ChatGPT, Gemini"},
   {"key": "ob.try.help.plus", "en": "In the chat, choose + › Connectors and turn it on.", "vi": "Trong khung chat, bấm + › Connectors rồi bật nó lên.", "note": "Claude"},
   {"key": "ob.try.help.command", "en": "Start {ai} again.", "vi": "Mở lại {ai}.", "note": "Claude Code, Codex"},
   {"key": "ob.try.help.other", "en": "Turn it on for this chat.", "vi": "Bật nó trong cuộc chat này.", "note": "Another AI"},
@@ -177,7 +176,7 @@
   {"key": "voice.shortcut.body", "en": "Make a shortcut with “Talk to AI”, then choose it in Settings › Accessibility.", "vi": "Tạo phím tắt với “Nói chuyện với AI”, rồi chọn nó trong Cài đặt › Trợ năng."},
   {"key": "voice.shortcut.open", "en": "Open Shortcuts", "vi": "Mở Phím tắt"},
   {"key": "voice.needs", "en": "For voice you need", "vi": "Muốn dùng giọng nói thì cần"},
-  {"key": "voice.needs.1", "en": "ChatGPT, with PhoneConnector added", "vi": "ChatGPT đã thêm PhoneConnector"},
+  {"key": "voice.needs.1", "en": "ChatGPT, with Unhand added", "vi": "ChatGPT đã thêm Unhand"},
   {"key": "voice.needs.2", "en": "Its Permission set to Allow all tools", "vi": "Permission đặt là Allow all tools"},
   {"key": "voice.needs.3", "en": "An unlocked phone", "vi": "Điện thoại đang mở khoá"},
   {"key": "voice.idle", "en": "Turns itself off after 15 minutes without a command.", "vi": "Sau 15 phút không có lệnh nào thì tự tắt.", "note": "When it was started without opening the app"}
@@ -185,10 +184,10 @@
 {"id":"ob.android","title":"Onboarding · Android only","rows":[
   {"key": "a.access.title", "en": "Turn on accessibility", "vi": "Bật trợ năng"},
   {"key": "a.access.body", "en": "It lets your AI see the screen and tap. You can turn it off any time.", "vi": "Để AI thấy màn hình và bấm được. Muốn tắt lúc nào cũng được."},
-  {"key": "a.access.list", "en": "Downloaded apps", "vi": "Ứng dụng đã tải xuống", "note": "Android’s heading above PhoneConnector in the list; “Installed apps” on some phones"},
+  {"key": "a.access.list", "en": "Downloaded apps", "vi": "Ứng dụng đã tải xuống", "note": "Android’s heading above Unhand in the list; “Installed apps” on some phones"},
   {"key": "a.access.off", "en": "Off", "vi": "Đang tắt", "note": "Android’s second line of the row"},
-  {"key": "a.access.drawn", "en": "Use PhoneConnector", "vi": "Sử dụng tính năng PhoneConnector", "note": "The drawn switch in step 3"},
-  {"key": "a.access.dialog", "en": "Allow PhoneConnector to have full control of your device?", "vi": "Cho phép PhoneConnector toàn quyền kiểm soát thiết bị của bạn?", "note": "Android’s own words, checked on Android 15. Its three buttons stand one below the other"},
+  {"key": "a.access.drawn", "en": "Use Unhand", "vi": "Sử dụng tính năng Unhand", "note": "The drawn switch in step 3"},
+  {"key": "a.access.dialog", "en": "Allow Unhand to have full control of your device?", "vi": "Cho phép Unhand toàn quyền kiểm soát thiết bị của bạn?", "note": "Android’s own words, checked on Android 15. Its three buttons stand one below the other"},
   {"key": "a.allow", "en": "Allow", "vi": "Cho phép", "note": "Android’s own buttons"},
   {"key": "a.deny", "en": "Deny", "vi": "Từ chối"},
   {"key": "a.uninstall", "en": "Uninstall", "vi": "Gỡ cài đặt", "note": "Android’s third button in that question"},
@@ -199,7 +198,7 @@
   {"key": "a.restricted.row", "en": "Controlled by Restricted Setting", "vi": "Do chế độ Cài đặt hạn chế kiểm soát", "note": "Android’s second line of the greyed row"},
   {"key": "a.restricted.warning", "en": "App was denied access", "vi": "Ứng dụng đã bị từ chối cấp quyền", "note": "Android 15’s warning, for the drawing: dark also in light mode. Android 13 and 14: Restricted setting"},
   {"key": "a.restricted.ok", "en": "OK", "vi": "OK"},
-  {"key": "a.restricted.title", "en": "Unblock PhoneConnector", "vi": "Mở chặn cho PhoneConnector", "note": "Android 13 or later. Shown once the owner came back and the service is still off"},
+  {"key": "a.restricted.title", "en": "Unblock Unhand", "vi": "Mở chặn cho Unhand", "note": "Android 13 or later. Shown once the owner came back and the service is still off"},
   {"key": "a.restricted.body", "en": "Android does this to every app from outside Google Play. Then go back.", "vi": "Android làm vậy với mọi app cài ngoài Google Play. Xong thì quay lại."},
   {"key": "a.restricted.go", "en": "Open App info", "vi": "Mở Thông tin ứng dụng"},
   {"key": "a.restricted.page", "en": "App info", "vi": "Thông tin ứng dụng", "note": "Android’s title of that page, for the drawing"},
@@ -275,10 +274,10 @@
   {"key": "mcp.on", "en": "Open", "vi": "Đang bật", "note": "Not “On”: next to “MCP on” that reads wrong when it is off"}
 ]},
 {"id":"why","title":"Why it doesn’t work (Words.explain)","rows":[
-  {"key": "why.unpaired", "en": "Open PhoneConnector and pair first.", "vi": "Mở PhoneConnector rồi ghép đôi trước.", "note": "unpaired; Siri says it too"},
+  {"key": "why.unpaired", "en": "Open Unhand and pair first.", "vi": "Mở Unhand rồi ghép đôi trước.", "note": "unpaired; Siri says it too"},
   {"key": "why.stopped", "en": "Pairing didn’t finish. Try again.", "vi": "Chưa ghép đôi xong. Thử lại nhé.", "note": "stopped; also after 4 minutes"},
   {"key": "why.no-wifi", "en": "Connect to Wi-Fi first.", "vi": "Nối Wi-Fi trước đã.", "note": "no-wifi"},
-  {"key": "why.local-network", "en": "Turn on Local Network in Settings › Apps › PhoneConnector.", "vi": "Bật Mạng cục bộ trong Cài đặt › Ứng dụng › PhoneConnector.", "note": "local-network"},
+  {"key": "why.local-network", "en": "Turn on Local Network in Settings › Apps › Unhand.", "vi": "Bật Mạng cục bộ trong Cài đặt › Ứng dụng › Unhand.", "note": "local-network"},
   {"key": "why.vpn-refused", "en": "iPhone needs your Allow. Your internet doesn’t go through this VPN.", "vi": "Cần bạn chọn Cho phép. Mạng của bạn không đi qua VPN này.", "note": "vpn-refused"},
   {"key": "why.vpn", "en": "Turn off your other VPN first. iPhone runs one at a time.", "vi": "Tắt VPN khác trước. iPhone chỉ chạy một VPN mỗi lúc.", "note": "vpn, tunnel-off: ours didn’t start. The app can’t see another VPN, so it says what helps most often"},
   {"key": "why.pairing-rejected", "en": "iPhone no longer accepts the earlier pairing.", "vi": "iPhone không nhận lần ghép đôi trước nữa.", "note": "pairing-rejected"},
@@ -382,7 +381,7 @@
   {"key": "talk.stop", "en": "Stop", "vi": "Dừng"}
 ]},
 {"id":"system","title":"Strings the system shows","rows":[
-  {"key": "sys.localNetwork", "en": "PhoneConnector uses it to reach this iPhone itself, so your AI can control it.", "vi": "PhoneConnector dùng nó để nối với chính iPhone này, nhờ vậy AI mới điều khiển được máy.", "note": "NSLocalNetworkUsageDescription"},
+  {"key": "sys.localNetwork", "en": "Unhand uses it to reach this iPhone itself, so your AI can control it.", "vi": "Unhand dùng nó để nối với chính iPhone này, nhờ vậy AI mới điều khiển được máy.", "note": "NSLocalNetworkUsageDescription"},
   {"key": "sys.vpnServer", "en": "This iPhone", "vi": "iPhone này", "note": "NETunnelProviderProtocol.serverAddress"},
   {"key": "sys.siri1", "en": "AI", "vi": "AI", "note": "App Shortcuts, as today"},
   {"key": "sys.siri2", "en": "Start AI", "vi": "Bật AI"},
