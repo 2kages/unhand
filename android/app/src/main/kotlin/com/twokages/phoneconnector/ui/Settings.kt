@@ -34,7 +34,7 @@ fun SettingsPage(connector: Connector, isUnlimited: Boolean, go: (Route) -> Unit
         item {
             Card {
                 Entry(stringResource(R.string.settings_changeAddress), R.drawable.ic_sync, isFirst = true) { isAsking = true }
-                Entry(stringResource(R.string.settings_access), R.drawable.ic_accessibility_new, value = stringResource(if (service != null) R.string.settings_on else R.string.settings_off), end = R.drawable.ic_arrow_outward) { context.openAccessibility() }
+                Entry(stringResource(R.string.settings_access), R.drawable.ic_accessibility_new, value = stringResource(if (service != null) R.string.settings_on else R.string.settings_off), end = R.drawable.ic_arrow_outward) { context.openAccessibility(connector) }
                 Entry(stringResource(R.string.settings_battery), R.drawable.ic_battery_charging_full, value = stringResource(if (isUnlimited) R.string.settings_allowed else R.string.settings_notAllowed), end = R.drawable.ic_arrow_outward) {
                     if (isUnlimited) context.openPage(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS) else context.askForBackground()
                 }
@@ -112,7 +112,11 @@ fun LicencesPage(back: () -> Unit) {
 fun Context.openPage(action: String, ofApp: Boolean = false) =
     startActivity(Intent(action).apply { if (ofApp) data = Uri.parse("package:$packageName") })
 
-fun Context.openAccessibility() = openPage(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+/** The page with the switch of the service is one tap further: Android opens that one only for itself. */
+fun Context.openAccessibility(connector: Connector) {
+    connector.isAwaited = true
+    openPage(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+}
 
 /** Android asks the owner itself. Google Play would not allow this; this app is not there. */
 @SuppressLint("BatteryLife")

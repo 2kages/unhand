@@ -15,8 +15,8 @@ class HistoryTest {
     @get:Rule val folder = TemporaryFolder()
     private val start = System.currentTimeMillis()
 
-    private fun History.add(session: String, lasting: Boolean, minutes: Long, tool: String = "phone_read", args: String = "{}", image: ByteArray? = null, error: Boolean = false) {
-        val command = Command("1", tool, JSONObject(args), Caller("ChatGPT", session, lasting), 0)
+    private fun History.add(session: String, lasting: Boolean, minutes: Long, tool: String = "phone_read", args: String = "{}", image: ByteArray? = null, error: Boolean = false, client: String = "ChatGPT") {
+        val command = Command("1", tool, JSONObject(args), Caller(client, session, lasting), 0)
         add(command, Reply("a\nb", image, error), start + minutes * MINUTE, 12)
         // When a file was written tells whether a conversation is still going on.
         folder.root.listFiles()!!.filter { it.name.endsWith(sha256(session).take(12)) }.maxBy { it.name }.let { File(it, "calls.jsonl").setLastModified(start + minutes * MINUTE) }
@@ -34,6 +34,23 @@ class HistoryTest {
         history.add("one", true, 100)
         history.add("two", false, 100)
         assertEquals(listOf(1, 2, 3), history.all().map { it.calls })
+    }
+
+    @Test
+    fun `finds the first request of an AI, and not the app's own test`() {
+        val history = History(folder.root)
+        history.add("test", false, 0, "phone_touch", client = "PhoneConnector")
+        assertTrue(history.latest(0, own = "PhoneConnector").isEmpty())
+        for (tool in listOf("phone_apps", "phone_open", "phone_read", "phone_touch")) history.add("one", true, 1, tool)
+        history.add("two", true, 2, "phone_type", client = "Codex")
+        history.add("test", false, 3, "phone_touch", client = "PhoneConnector")
+        // The AI that called last, and no more than three of its calls.
+        assertEquals(listOf("Codex"), history.latest(0, "PhoneConnector").map { it.client })
+        history.add("one", true, 4, "phone_scroll")
+        assertEquals(listOf("phone_read", "phone_touch", "phone_scroll"), history.latest(0, "PhoneConnector").map { it.tool })
+        // Looked at again, only what came since then counts.
+        assertEquals(listOf("phone_scroll"), history.latest(start + 4 * MINUTE, "PhoneConnector").map { it.tool })
+        assertTrue(history.latest(start + 5 * MINUTE, "PhoneConnector").isEmpty())
     }
 
     @Test

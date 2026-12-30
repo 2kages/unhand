@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.PersistableBundle
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.Image
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -44,6 +46,7 @@ import com.twokages.phoneconnector.Account
 import com.twokages.phoneconnector.Connector
 import com.twokages.phoneconnector.Line
 import com.twokages.phoneconnector.R
+import com.twokages.phoneconnector.Stage
 import kotlinx.coroutines.delay
 
 @Composable
@@ -79,12 +82,15 @@ fun Home(connector: Connector, isUnlimited: Boolean, go: (Route) -> Unit) {
                 },
             )
         }
-        connector.setup?.let { step ->
-            item {
-                Card {
-                    val name = listOf(R.string.a_access_title, R.string.a_battery_title, R.string.ob_connect_title, R.string.ob_test_title)[(step - FIRST_STEP).coerceIn(0, 3)]
-                    Entry(stringResource(R.string.home_finish), R.drawable.ic_checklist, stringResource(R.string.home_finish_body, stringResource(name)), isFirst = true, isStrong = true) { go(Route.Setup) }
-                }
+        val stage = connector.setup
+        if (stage != Stage.DONE) item {
+            Card {
+                val next = stringResource(when (stage) {
+                    Stage.CHOOSE, Stage.ADD -> R.string.home_finish_connect
+                    Stage.TRY -> R.string.home_finish_try
+                    else -> R.string.home_finish_test
+                })
+                Entry(stringResource(R.string.home_finish), R.drawable.ic_checklist, stringResource(R.string.home_finish_body, next), isFirst = true, isStrong = true) { go(Route.Setup) }
             }
         }
         item {
@@ -104,7 +110,7 @@ fun Home(connector: Connector, isUnlimited: Boolean, go: (Route) -> Unit) {
                         Head(stringResource(R.string.home_control), isAllowed, connector::allow)
                         when (control) {
                             Node.OFF -> State(control, stringResource(R.string.control_off), stringResource(R.string.control_off_body))
-                            Node.WAIT -> State(control, stringResource(R.string.control_access), stringResource(R.string.control_access_body), stringResource(R.string.a_access_go)) { context.openAccessibility() }
+                            Node.WAIT -> State(control, stringResource(R.string.control_access), stringResource(R.string.control_access_body), stringResource(R.string.a_access_go)) { context.openAccessibility(connector) }
                             else -> {
                                 State(control, stringResource(R.string.control_ready), stringResource(R.string.control_ready_body_android))
                                 if (!isUnlimited) Box(Modifier.padding(top = 10.dp)) {
@@ -177,26 +183,36 @@ private fun Head(name: String, isOn: Boolean, set: (Boolean) -> Unit) {
     }
 }
 
+/** The address, which is a key: it says so, always. [open]: a page that takes it, to open once it is copied, and what the button says then. */
 @Composable
-fun AddressCard(account: Account) = Card { Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 8.dp)) { Address(account) } }
-
-/** The address, which is a key: it says so, always. */
-@Composable
-fun Address(account: Account) {
-    val context = LocalContext.current
+fun Address(account: Account, open: Pair<String, String>? = null) {
+    val uri = LocalUriHandler.current
     Text(
         account.address.removePrefix("https://"), Modifier.padding(top = 8.dp).fillMaxWidth().background(colors.raised, RoundedCornerShape(14.dp)).padding(horizontal = 14.dp, vertical = 11.dp),
         style = Type.code, maxLines = 1, overflow = TextOverflow.MiddleEllipsis, softWrap = false,
     )
-    Row(Modifier.padding(top = 8.dp), Arrangement.spacedBy(8.dp)) {
-        CopyButton(R.string.home_address_copy, account.address, Modifier.weight(1f), isSecret = true)
-        RoundButton(R.drawable.ic_share, stringResource(R.string.home_address_share), { context.shareText(account.address) }, fill = colors.raised, size = 40.dp)
+    SecretRow(account.address) { modifier ->
+        if (open == null) CopyButton(stringResource(R.string.home_address_copy), account.address, modifier, Look.SECONDARY, isSmall = true, isSecret = true)
+        else CopyButton(open.first, account.address, modifier, Look.SECONDARY, isSmall = true, isSecret = true, icon = R.drawable.ic_arrow_outward) { uri.openUri(open.second) }
     }
     Text(stringResource(R.string.home_address_warn), Modifier.padding(top = 10.dp, bottom = 10.dp), style = Type.detail, color = colors.ink3)
 }
 
+/** A button that copies a secret, and one beside it that sends it to another device of the owner. */
 @Composable
-fun CopyButton(label: Int, text: String, modifier: Modifier = Modifier, isSecret: Boolean = false) {
+fun SecretRow(secret: String, copy: @Composable (Modifier) -> Unit) {
+    val context = LocalContext.current
+    Row(Modifier.padding(top = 8.dp), Arrangement.spacedBy(8.dp)) {
+        copy(Modifier.weight(1f))
+        RoundButton(R.drawable.ic_share, stringResource(R.string.home_address_share), { context.shareText(secret) }, fill = colors.raised, size = 40.dp)
+    }
+}
+
+@Composable
+fun CopyButton(
+    label: String, text: String, modifier: Modifier = Modifier, look: Look = Look.PRIMARY, isSmall: Boolean = false, isSecret: Boolean = false,
+    @DrawableRes icon: Int? = R.drawable.ic_content_copy, then: () -> Unit = {},
+) {
     val context = LocalContext.current
     val view = LocalView.current
     var copies by remember { mutableIntStateOf(0) }
@@ -208,8 +224,8 @@ fun CopyButton(label: Int, text: String, modifier: Modifier = Modifier, isSecret
         isCopied = false
     }
     BigButton(
-        stringResource(if (isCopied) R.string.common_copied else label), modifier, Look.SECONDARY, isSmall = true,
-        icon = if (isCopied) R.drawable.ic_check else R.drawable.ic_content_copy,
+        if (isCopied) stringResource(R.string.common_copied) else label, modifier, look, isSmall,
+        icon = if (isCopied) R.drawable.ic_check else icon,
     ) {
         val clip = ClipData.newPlainText("", text)
         // Android shows what was copied, unless it is told not to.
@@ -217,6 +233,7 @@ fun CopyButton(label: Int, text: String, modifier: Modifier = Modifier, isSecret
         context.getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
         view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
         copies++
+        then()
     }
 }
 

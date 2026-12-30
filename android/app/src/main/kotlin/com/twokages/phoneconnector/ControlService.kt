@@ -37,6 +37,9 @@ class ControlService : AccessibilityService() {
 
     override fun onServiceConnected() {
         connector.service.value = this
+        // The owner turned it on from the app: back to there, without having to find the way.
+        if (connector.isAwaited) startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        connector.isAwaited = false
         scope.launch {
             combine(connector.line.work, connector.isAllowed) { work, allowed -> work.takeIf { allowed } }.collectLatest { work ->
                 if (work != null && (work.ended == 0L || bar != null)) show(work.client) else return@collectLatest hide()

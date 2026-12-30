@@ -16,6 +16,9 @@ data class Account(
     /** What the owner gives to an AI. Whoever has it can use the phone. */
     val address get() = "$relay/mcp/$id$key"
 
+    /** The address without most of the key, for where it is only shown. */
+    val shown get() = "$relay/mcp/…${key.takeLast(8)}"
+
     /** The address before it ends to work. */
     fun withNewAddress() = copy(key = random(32))
 

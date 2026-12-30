@@ -30,5 +30,6 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         isUnlimited.value = getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
+        connector.isAwaited = false // the owner is back without it
     }
 }

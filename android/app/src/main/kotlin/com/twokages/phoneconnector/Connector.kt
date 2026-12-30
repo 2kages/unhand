@@ -188,10 +188,18 @@ class Connector(private val context: Context) {
         }
     }
 
-    /** Which step of the setup the owner has got to; null: it is done. */
-    var setup: Int?
-        get() = settings.getInt("setup", 0).takeIf { it >= 0 }
-        set(step) = settings.edit().putInt("setup", step ?: -1).apply()
+    /** The owner went to Android's settings to turn the service on. When it starts, it brings the app back. */
+    @Volatile var isAwaited = false
+
+    /** Which page of the setup the owner has got to. [Stage.DONE]: it is finished. */
+    var setup: Stage
+        get() = Stage.entries.find { it.name == settings.getString("setup", null) } ?: Stage.WELCOME
+        set(stage) = settings.edit().putString("setup", stage.name).apply()
+
+    /** The AI that the owner has chosen. */
+    var ai: Ai
+        get() = Ai.entries.find { it.name == settings.getString("ai", null) } ?: Ai.CHATGPT
+        set(ai) = settings.edit().putString("ai", ai.name).apply()
 }
 
 const val CHATGPT = "com.openai.chatgpt"

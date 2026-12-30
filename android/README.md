@@ -8,13 +8,17 @@ What the project is and how the parts fit together: [the main README](../README.
 ## Install
 
 1. Get the APK from the [releases](../../../releases), open it on the phone, and allow your browser to install apps if Android asks.
+   Google Play Protect may say *App scan recommended*, as it has not seen the app before. *Scan app* sends the APK to Google;
+   *More details › Install without scanning* installs it as it is.
 2. Open PhoneConnector and follow the setup. It asks you to turn on its **accessibility service**: the only way Android lets an app
    read the screen and tap.
 3. Copy the address into your AI: [`docs/clients.md`](../docs/clients.md).
 
-**Android 13 and newer block the accessibility service of an app that did not come from a store** ("Restricted setting"). Once you have
-tried to turn it on: Settings › Apps › PhoneConnector › ⋮ › **Allow restricted settings**, then turn it on again. The setup has a button that
-leads there. It is a warning worth reading: an accessibility service sees everything on your screen. That is why this one is open source.
+**Android 13 and newer may refuse the accessibility service to an app that did not come from a store.** A warning comes up when you
+choose PhoneConnector in the Accessibility settings: *Restricted setting*, or on Android 15 *App was denied access*. Android offers the way
+around it only after that: Settings › Apps › PhoneConnector › ⋮ › **Allow restricted settings**, then turn the service on again. The setup
+has a button that leads there. It is a warning worth reading: an accessibility service sees everything on your screen. That is why this
+one is open source.
 
 **Let it run in the background** when the setup asks. Otherwise Android cuts the connection to save battery. Some makers add limits of
 their own: [dontkillmyapp.com](https://dontkillmyapp.com).

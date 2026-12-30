@@ -54,6 +54,14 @@ class History(private val place: File, private val room: Long = ROOM) {
         }
     }
 
+    /**
+     * The latest three calls of the AI that called last, if it was after [since], the latest at the end. [own]: the client
+     * that the app's own calls name, which don't count.
+     */
+    fun latest(since: Long, own: String): List<Call> = listed(place)
+        .map { folder -> folder.calls().filter { it.at >= since && it.client != own } }
+        .filter { it.isNotEmpty() }.maxByOrNull { it.last().at }.orEmpty().takeLast(3)
+
     /** What was done in it, in this order. */
     fun calls(id: String): List<Call> = File(place, id).calls()
 

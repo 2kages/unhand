@@ -19,7 +19,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.twokages.phoneconnector.Ai
 import com.twokages.phoneconnector.Connector
+import com.twokages.phoneconnector.Stage
 import java.io.Serializable
 
 /** Where the owner is. */
@@ -34,6 +36,7 @@ sealed interface Route : Serializable {
     data object Privacy : Route { private fun readResolve(): Any = Privacy }
     data object Licences : Route { private fun readResolve(): Any = Licences }
     data object Guide : Route { private fun readResolve(): Any = Guide }
+    data class Add(val ai: Ai) : Route
     data object Test : Route { private fun readResolve(): Any = Test }
     data object History : Route { private fun readResolve(): Any = History }
     data class Talk(val id: String) : Route
@@ -42,7 +45,7 @@ sealed interface Route : Serializable {
 
 @Composable
 fun App(connector: Connector, isUnlimited: Boolean) {
-    var way by rememberSaveable { mutableStateOf(ArrayList(listOf(if (connector.setup == null) Route.Home else Route.Setup))) }
+    var way by rememberSaveable { mutableStateOf(ArrayList(listOf(if (connector.setup == Stage.DONE) Route.Home else Route.Setup))) }
     val go = { to: Route -> way = ArrayList(way + to) }
     val back = { if (way.size > 1) way = ArrayList(way.dropLast(1)) }
     val holder = rememberSaveableStateHolder()
@@ -63,7 +66,8 @@ fun App(connector: Connector, isUnlimited: Boolean) {
                         Route.Voice -> VoicePage(back)
                         Route.Privacy -> PrivacyPage(back)
                         Route.Licences -> LicencesPage(back)
-                        Route.Guide -> GuidePage(connector, back)
+                        Route.Guide -> GuidePage(connector, go, back)
+                        is Route.Add -> AddPage(connector, route.ai, back)
                         Route.Test -> TestPage(connector, back)
                         Route.History -> HistoryPage(connector, go, back)
                         is Route.Talk -> ConversationPage(connector, route.id, go, back)
