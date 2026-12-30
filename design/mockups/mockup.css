@@ -161,7 +161,8 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 .drawn .asks div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 .drawn .asks div span { text-align: center; border-radius: 16px; line-height: 32px; background: var(--raised); color: var(--ink2); }
 .drawn .asks div .yes { background: var(--ink); color: var(--on-ink); font-weight: 500; }
-.drawn .entry > span:first-child { flex: none; max-width: 100%; }
+.drawn .entry > span:has(+ .dimmed) { flex: none; max-width: 100%; }
+.drawn .asks.list div { grid-template-columns: 1fr; gap: 6px; }
 .drawn .dimmed { color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .quote { font: 500 16px/23px var(--sans); }
 .demo { display: flex; flex-direction: column; justify-content: flex-end; padding: 30px 6px 14px; flex: 1; }

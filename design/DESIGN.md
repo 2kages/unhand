@@ -410,7 +410,7 @@ The numbered steps show at the top as a small horizontal line with 5 nodes, and 
 - **Pair has two faces.** Before *Start pairing* the page says what will happen, without drawings, and fits one screen. While it waits it shows only what to do in Settings. *Copy the name, open Settings* puts {page} on the clipboard, then opens Settings.
 - **Goes on by itself:** paired → the VPN page, with the note `ob.pair.done.*` on top; the first start is ready → test; accessibility on → background; background allowed → test. It never does so when the owner went *back* to such a page: then *Continue* stands there. After the test there is *Continue* always, as the result is worth a look.
 - **Drawn before it comes:** the question about the local network, the VPN question, Android's warning about full control, Android's question about the background, the switch, the row and the ⋮ menu in Settings, and the fields on ChatGPT's and Claude's pages. Drawn with our tokens (`.drawn`, `.asks`), the button to choose filled with `ink`, hidden from VoiceOver / TalkBack where the text says the same. The words are the system's own. Gemini's page we have not seen, so it has no drawing.
-- **Android's way back.** Where the phone has it, *Open Accessibility* opens this service's own page (`ACCESSIBILITY_DETAILS_SETTINGS`), and step *Choose PhoneConnector* is left out. When the service starts during setup, it brings the app to the front.
+- **Android's way back.** *Open Accessibility* leads to the list of services: Android keeps the direct page for system apps. When the service starts during setup, it brings the app to the front.
 - **Connect asks which AI first.** A tap on a row opens the steps for that one. The choice is stored: the first request, Voice and *Add to your AI* use it. For ChatGPT, Claude and Gemini one button copies the address and opens the page; *Share* beside it is for the computer. Claude Code and Codex get a ready command: `claude mcp add --transport http --scope user phone <address>` and `codex mcp add phone --url <address>`. A command is as secret as the address: same clipboard rules, never in a log.
 - **First request.** One sentence to send. *Copy it, open ChatGPT* does both; for an AI on a computer, or another one, the button only copies. The page waits for a call in the history that is not the app's own test, and then turns into the last page: who called, its latest three calls, what is good to know, on iOS after ChatGPT a row to *Voice*, and one button to Home. In onboarding any earlier call counts; when the guide is opened again, only one made since the page appeared. It looks when the app comes to the front and whenever `calls` goes up. *Nothing happens?* stands below from the start, three lines, no timer.
 - **Resume.** Store the step reached (`setup` in `UserDefaults` / `SharedPreferences`), and open there. Facts beat the stored value: no pairing → Pair; accessibility off → Accessibility. The restart for Developer Mode closes the app, so opening on *Pair* with a stored step shows the note `ob.pair.back.*`, in place of the note about the restart.
@@ -766,20 +766,21 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `a.access.body` | Android lets an app read the screen and tap only through this service. | Android chỉ cho app đọc màn hình và bấm qua dịch vụ này. |  |
 | `a.access.s1` | Open Accessibility settings | Mở cài đặt Trợ năng |  |
 | `a.access.s2` | Choose PhoneConnector | Chọn PhoneConnector | On some phones under “Installed apps” or “Downloaded apps” |
-| `a.access.s2.body` | On some phones it’s under Installed apps. | Một số máy để trong mục Ứng dụng đã cài. |  |
+| `a.access.s2.body` | Under Downloaded apps, on some phones Installed apps. | Trong mục Ứng dụng đã tải xuống, một số máy ghi là Ứng dụng đã cài. |  |
 | `a.access.s3` | Turn it on, then choose Allow | Bật lên, rồi chọn Cho phép |  |
-| `a.access.drawn` | Use PhoneConnector | Dùng PhoneConnector | The drawn switch in step 3 |
-| `a.access.dialog` | Allow PhoneConnector to have full control of your device? | Cho phép PhoneConnector toàn quyền kiểm soát thiết bị của bạn? | Android’s own words, drawn below the switch. Check them against the emulator |
+| `a.access.drawn` | Use PhoneConnector | Sử dụng tính năng PhoneConnector | The drawn switch in step 3 |
+| `a.access.dialog` | Allow PhoneConnector to have full control of your device? | Cho phép PhoneConnector toàn quyền kiểm soát thiết bị của bạn? | Android’s own words, checked on Android 15. Its three buttons stand one below the other |
 | `a.allow` | Allow | Cho phép | Android’s own buttons |
 | `a.deny` | Deny | Từ chối |  |
+| `a.uninstall` | Uninstall | Gỡ cài đặt | Android’s third button in that question |
 | `a.access.back` | PhoneConnector opens again by itself. | PhoneConnector sẽ tự mở lại. | Below the steps |
 | `a.access.go` | Open Accessibility | Mở Trợ năng |  |
 | `a.access.on` | Accessibility is on | Trợ năng đã bật |  |
-| `a.restricted.first` | Android will first say “Restricted setting”. Close it and come back here: this page shows the way. | Lần đầu Android sẽ báo “Cài đặt bị hạn chế”. Đóng lại rồi quay về đây, trang này chỉ cách mở. | Only if the app can read from Android that it is restricted |
+| `a.restricted.first` | Android will refuse the first time and show a warning. Close it and come back here: this page shows the way. | Lần đầu Android sẽ chặn và hiện cảnh báo. Đóng lại rồi quay về đây, trang này chỉ cách mở. | Only if the app can read from Android that it is restricted |
 | `a.restricted.title` | Still off? Android may block it | Vẫn chưa bật được? Có thể Android đang chặn | Android 13 or later. Shown once the owner came back and the service is still off |
-| `a.restricted.body` | It says “Restricted setting” for apps from outside Google Play. Open App info, tap ⋮ at the top, choose Allow restricted settings, then try again. | App cài ngoài Google Play thì Android báo “Cài đặt bị hạn chế”. Mở Thông tin ứng dụng, bấm ⋮ ở góc trên, chọn “Cho phép cài đặt bị hạn chế”, rồi thử lại. |  |
+| `a.restricted.body` | Android blocks this at first for apps from outside Google Play. Open App info, tap ⋮ at the top, choose Allow restricted settings, then try again. | App cài ngoài Google Play thì lúc đầu Android chặn. Mở Thông tin ứng dụng, bấm ⋮ ở góc trên, chọn “Cho phép các chế độ cài đặt bị hạn chế”, rồi thử lại. | Don’t quote the title of Android’s warning: it differs between versions |
 | `a.restricted.go` | Open App info | Mở Thông tin ứng dụng |  |
-| `a.restricted.drawn` | Allow restricted settings | Cho phép cài đặt bị hạn chế | In the drawn ⋮ menu |
+| `a.restricted.drawn` | Allow restricted settings | Cho phép các chế độ cài đặt bị hạn chế | In the drawn ⋮ menu |
 | `a.battery.title` | Let it run in the background | Cho chạy nền khi tắt màn hình |  |
 | `a.battery.body` | Otherwise Android may cut the connection to save battery, and your AI can’t reach the phone. | Không thì Android có thể ngắt kết nối để tiết kiệm pin, và AI không gọi vào máy được. |  |
 | `a.battery.next` | Android asks once. Choose Allow. | Android hỏi một lần. Chọn Cho phép. | Above the drawn question |

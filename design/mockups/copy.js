@@ -996,8 +996,8 @@ const COPY = {
   null
  ],
  "a.access.s2.body": [
-  "On some phones it’s under Installed apps.",
-  "Một số máy để trong mục Ứng dụng đã cài.",
+  "Under Downloaded apps, on some phones Installed apps.",
+  "Trong mục Ứng dụng đã tải xuống, một số máy ghi là Ứng dụng đã cài.",
   null
  ],
  "a.access.s3": [
@@ -1007,7 +1007,7 @@ const COPY = {
  ],
  "a.access.drawn": [
   "Use PhoneConnector",
-  "Dùng PhoneConnector",
+  "Sử dụng tính năng PhoneConnector",
   null
  ],
  "a.access.dialog": [
@@ -1023,6 +1023,11 @@ const COPY = {
  "a.deny": [
   "Deny",
   "Từ chối",
+  null
+ ],
+ "a.uninstall": [
+  "Uninstall",
+  "Gỡ cài đặt",
   null
  ],
  "a.access.back": [
@@ -1041,8 +1046,8 @@ const COPY = {
   null
  ],
  "a.restricted.first": [
-  "Android will first say “Restricted setting”. Close it and come back here: this page shows the way.",
-  "Lần đầu Android sẽ báo “Cài đặt bị hạn chế”. Đóng lại rồi quay về đây, trang này chỉ cách mở.",
+  "Android will refuse the first time and show a warning. Close it and come back here: this page shows the way.",
+  "Lần đầu Android sẽ chặn và hiện cảnh báo. Đóng lại rồi quay về đây, trang này chỉ cách mở.",
   null
  ],
  "a.restricted.title": [
@@ -1051,8 +1056,8 @@ const COPY = {
   null
  ],
  "a.restricted.body": [
-  "It says “Restricted setting” for apps from outside Google Play. Open App info, tap ⋮ at the top, choose Allow restricted settings, then try again.",
-  "App cài ngoài Google Play thì Android báo “Cài đặt bị hạn chế”. Mở Thông tin ứng dụng, bấm ⋮ ở góc trên, chọn “Cho phép cài đặt bị hạn chế”, rồi thử lại.",
+  "Android blocks this at first for apps from outside Google Play. Open App info, tap ⋮ at the top, choose Allow restricted settings, then try again.",
+  "App cài ngoài Google Play thì lúc đầu Android chặn. Mở Thông tin ứng dụng, bấm ⋮ ở góc trên, chọn “Cho phép các chế độ cài đặt bị hạn chế”, rồi thử lại.",
   null
  ],
  "a.restricted.go": [
@@ -1062,7 +1067,7 @@ const COPY = {
  ],
  "a.restricted.drawn": [
   "Allow restricted settings",
-  "Cho phép cài đặt bị hạn chế",
+  "Cho phép các chế độ cài đặt bị hạn chế",
   null
  ],
  "a.battery.title": [

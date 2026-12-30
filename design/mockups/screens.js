@@ -135,6 +135,8 @@ const needs = ({ version = "27.2", old, noWifi } = {}) => frame(obBar(1, "ob-doe
 
 /** A question of the system, drawn before it comes, with the answer marked. */
 const drawnAsk = (question, no, yes) => `<div class="drawn"><div class="asks"><b>${question}</b><div><span>${no}</span><span class="yes">${yes}</span></div></div></div>`;
+/** As Android asks about full control: one answer below the other, the first is the one. */
+const drawnList = (question, answers) => `<div class="drawn"><div class="asks list"><b>${question}</b><div>${answers.map((text, i) => `<span class="${i ? "" : "yes"}">${text}</span>`).join("")}</div></div></div>`;
 const iosAsk = (key) => drawnAsk(t(key), t("ob.ask.deny"), t("ob.ask.allow"));
 const androidAsk = (key) => drawnAsk(t(key), t("a.deny"), t("a.allow"));
 const entry = (name, end = "") => `<div class="entry"><span>${name}</span>${end}</div>`;
@@ -249,7 +251,7 @@ const assistant = () => frame(bar(t("settings.voice")), `${intro(t("voice.title"
 /** `blocked`: the owner came back, and it is still off. */
 const access = (on, blocked, first) => frame(obBar(1, "ob-does"), `${intro(t(on ? "a.access.on" : "a.access.title"), t("a.access.body"), 1)}
   ${blocked ? note("wait", "info", t("a.restricted.title"), t("a.restricted.body"), drawn(entry("⋮", `<span>${t("a.restricted.drawn")}</span>`)) + fix(t("a.restricted.go"))) : first ? note("wait", "info", "", t("a.restricted.first")) : ""}
-  ${stepsCard([[on ? "passed" : "current", t("a.access.s1")], [on ? "passed" : "next", t("a.access.s2"), t("a.access.s2.body")], [on ? "passed" : "next", t("a.access.s3"), "", `<div class="drawn"><div class="entry"><span>${t("a.access.drawn")}</span><span class="switch on"></span></div></div>${androidAsk("a.access.dialog")}`]])}${on ? "" : `<p class="after">${t("a.access.back")}</p>`}`, { dock: on ? main(t("common.continue"), "ob-battery") : main(t("a.access.go"), "ob-access-on") });
+  ${stepsCard([[on ? "passed" : "current", t("a.access.s1")], [on ? "passed" : "next", t("a.access.s2"), t("a.access.s2.body")], [on ? "passed" : "next", t("a.access.s3"), "", `<div class="drawn"><div class="entry"><span>${t("a.access.drawn")}</span><span class="switch on"></span></div></div>${drawnList(t("a.access.dialog"), [t("a.allow"), t("a.deny"), t("a.uninstall")])}`]])}${on ? "" : `<p class="after">${t("a.access.back")}</p>`}`, { dock: on ? main(t("common.continue"), "ob-battery") : main(t("a.access.go"), "ob-access-on") });
 const battery = (on, prompt) => frame(obBar(2, "ob-access"), `${intro(t(on ? "a.battery.on" : "a.battery.title"), t("a.battery.body"), 2)}${on ? note("live", "check", "", t("settings.allowed")) : `<p class="lead">${t("a.battery.next")}</p>${androidAsk("a.battery.dialog").replace('"drawn"', '"drawn alone"')}`}${note("", "info", "", t("a.battery.maker"))}`,
   { dock: on ? main(t("common.continue"), "ob-test") : main(t("a.battery.go"), "ob-battery-prompt") + btn(t("a.battery.skip"), { kind: "plain", go: "ob-test" }),
     over: prompt ? alertBox(say("Let app always run in background?", "Cho phép ứng dụng luôn chạy trong nền?"), say("Allowing PhoneConnector to always run in the background may reduce battery life.", "Việc cho phép PhoneConnector luôn chạy trong nền có thể làm giảm thời lượng pin."), [[say("Deny", "Từ chối"), "", "ob-battery"], [say("Allow", "Cho phép"), "", "ob-battery-on"]]) : "" });
