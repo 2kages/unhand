@@ -79,7 +79,7 @@ const TALKS = () => [
   [say("Add milk to the shopping list", "Thêm sữa vào danh sách mua đồ"), "Claude", say("last week", "tuần trước"), 8, 0],
   [say("Set an alarm for 6:30", "Đặt báo thức 6:30"), "ChatGPT", say("last week", "tuần trước"), 5, 0],
 ];
-const count = (key, n) => (lang === 0 && n === 1 ? "1 call" : t(key, { n }));
+const count = (key, n) => (lang === 0 && n === 1 ? esc(COPY[key][2]).replace("{n}", n) : t(key, { n }));
 const talkRow = ([title, client, when, calls, failed]) => `<button class="row bare" data-go="conversation"><div><b class="two">${title}</b><p>${client} · ${when} · ${count("history.calls", calls)}${failed ? ` · <span class="bad">${t("history.failed", { n: failed })}</span>` : ""}</p></div><span class="more">${icon("chevron_right", 20)}</span></button>`;
 
 function home({ sentence = `home.live.${os}`, control = "ready", mcp = "on", copied, finish, empty, over, open } = {}) {

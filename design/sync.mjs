@@ -21,9 +21,9 @@ const contrast = tokens.contrast.map(([over, under, least]) => {
 });
 const holes = (text) => (text.match(/{\w+}/g) ?? []).sort().join();
 const keys = new Set();
-for (const { key, en, vi } of copy.flatMap((s) => s.rows)) {
+for (const { key, en, enOne = en, vi } of copy.flatMap((s) => s.rows)) {
   if (keys.has(key)) wrong.push(`${key} is there twice`);
-  if (!en || !vi || holes(en) !== holes(vi)) wrong.push(`${key}: English and Vietnamese don't match`);
+  if (!en || !vi || holes(en) !== holes(vi) || holes(en) !== holes(enOne)) wrong.push(`${key}: English and Vietnamese don't match`);
   keys.add(key);
 }
 if (wrong.length) { console.error(wrong.join("\n")); process.exit(1); }
@@ -37,7 +37,7 @@ const tables = {
   space: table(["Token", "Values"], ["space", "layout", "radius", "stroke"].map((name) =>
     [`\`${name}\``, Object.entries(tokens[name]).map(([k, v]) => `${k} **${v}**`).join(" · ")])),
   motion: table(["Token", "ms", "Curve", "Use"], Object.entries(tokens.motion).map(([name, m]) => [`\`${name}\``, m.ms || "", m.curve.join(", "), m.use])),
-  copy: copy.map((s) => `### ${s.title}\n\n${table(["Key", "English", "Vietnamese", "Note"], s.rows.map((r) => [`\`${r.key}\``, r.en, r.vi, r.note]))}`).join("\n\n"),
+  copy: copy.map((s) => `### ${s.title}\n\n${table(["Key", "English", "Vietnamese", "Note"], s.rows.map((r) => [`\`${r.key}\``, r.enOne ? `${r.en}<br>One: ${r.enOne}` : r.en, r.vi, r.note]))}`).join("\n\n"),
 };
 
 let text = read("DESIGN.md");
@@ -72,5 +72,5 @@ ${colours("dark").replace(/^/gm, "  ")}
 ${colours("dark")}
 }
 `);
-writeFileSync(at("mockups/copy.js"), `// Made by design/sync.mjs from design/copy.json. Don't edit.\nconst COPY = ${JSON.stringify(Object.fromEntries(copy.flatMap((s) => s.rows).map((r) => [r.key, [r.en, r.vi]])), null, 1)};\n`);
+writeFileSync(at("mockups/copy.js"), `// Made by design/sync.mjs from design/copy.json. Don't edit.\nconst COPY = ${JSON.stringify(Object.fromEntries(copy.flatMap((s) => s.rows).map((r) => [r.key, [r.en, r.vi, r.enOne]])), null, 1)};\n`);
 console.log(`${contrast.length} colour pairs and ${keys.size} strings are right`);

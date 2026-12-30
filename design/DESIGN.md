@@ -489,7 +489,7 @@ In the app we don't compare ourselves with Siri; that belongs on the web page.
 
 ## 15. Copy
 
-{Braces} are filled in by the app. Where one key has `.ios` and `.android`, use the one that fits.
+{Braces} are filled in by the app. `enOne` in `copy.json` is the English for exactly one; Vietnamese has one form. Where one key has `.ios` and `.android`, use the one that fits.
 Strings that say "phone" may say "iPhone" in the iOS app where the present Vietnamese does.
 
 <!-- copy -->
@@ -805,8 +805,8 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `history.title` | History | Lịch sử |  |
 | `history.deleteAll` | Delete all | Xoá hết |  |
 | `history.deleteAll.ask` | Delete all history? | Xoá hết lịch sử? |  |
-| `history.deleteAll.body` | {n} conversations and every screenshot in them will be gone for good. | {n} cuộc trò chuyện và mọi ảnh màn hình trong đó sẽ mất hẳn, không lấy lại được. |  |
-| `history.calls` | {n} calls | {n} lần gọi | One: 1 call |
+| `history.deleteAll.body` | {n} conversations and every screenshot in them will be gone for good.<br>One: {n} conversation and every screenshot in it will be gone for good. | {n} cuộc trò chuyện và mọi ảnh màn hình trong đó sẽ mất hẳn, không lấy lại được. |  |
+| `history.calls` | {n} calls<br>One: {n} call | {n} lần gọi |  |
 | `history.failed` | {n} failed | {n} lần lỗi |  |
 | `history.empty.title` | Nothing yet | Chưa có gì |  |
 | `history.onPhone` | Kept only on this phone. Screenshots take up to 500 MB; the oldest go first. | Chỉ lưu trên máy này. Ảnh giữ tối đa 500 MB, ảnh cũ xoá trước. |  |
