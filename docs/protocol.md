@@ -166,6 +166,76 @@ What the phone must do:
 connection. The relay keeps no MCP sessions; the `Mcp-Session-Id` it hands out holds only the client's name and a random
 number, for `from`.
 
+## Signing in (a trial)
+
+A second address, `https://<relay>/mcp/<id>`, without the key. It is no secret: an AI that calls it is sent to sign in
+(OAuth 2.1 as MCP asks for it), the owner says yes in the app, and the AI gets a token of its own. Nothing is typed. **The phone
+keeps everything**: who is asking, the tokens and the list of AIs. The relay stores nothing of it and only passes on; its side is
+`relay/src/signin.js`. The iPhone app does the phone's side in `ios/core/src/signin.rs`; the Android app does not yet.
+`relay/pretend.mjs` is a pretended phone that does the same, for the relay's tests.
+
+A phone takes part by calling in with one more header:
+
+```
+X-Sign-In: 1
+```
+
+The relay marks the connection with it and stores nothing. Without it `/mcp/<id>` answers `404`, as long as that phone is
+connected. The address with the key works as before, next to it.
+
+### Questions, relay → phone
+
+They carry an `id` like commands, `auth` instead of `tool`, and `left`: the milliseconds the relay waits for the answer, which
+goes back with the same `id`. That is 8 seconds, and 2 minutes for `approve`, which waits for the owner. They are never
+sent a second time; if the phone calls in anew meanwhile, the sign-in page says to try again.
+
+| `auth` | With | The phone answers |
+|---|---|---|
+| `approve` | `number`: the two digits on the sign-in page. `client`: `{ id, name, host, sure }`. `redirect`, `challenge`: to be kept with the code. | when the owner has answered: `{ "code": "…" }`, or `{ "error": true }` |
+| `token` | `code`, `verifier`, `client` (its id), `redirect` | `{ "token": "…" }`, or `{ "error": true }` |
+| `check` | `grant`: the SHA-256 of a token, as 64 hex digits | `{ "ok": true }` or `{ "ok": false }` |
+
+`client.host` is where the AI's maker takes the code: `claude.ai`, `chatgpt.com`, or `localhost` for a program on the owner's
+computer. `client.sure` is `true` when `name` is the relay's name for that host (`Claude`, `ChatGPT`, `Gemini`); otherwise
+`name` is only what the client calls itself, and the app must show it as that.
+
+What the phone must do:
+
+- **`approve`**: show the owner who asks (`client.name`, `client.host`, and whether the name is `sure`), with `number` among
+  other numbers to tap, and a way to say no. The sign-in page tells them to open the app and tap the number it shows; the
+  phone may also notify them. Whoever taps the right number has that page before them, and not a request that somebody else
+  started with the same address. The right number: make a random `code`, keep its SHA-256 with `client`, `redirect` and
+  `challenge` for 60 seconds, and answer with it. Any other number, a no, or nothing within `left`: `error`. One request at
+  a time: a newer one takes the place of the one before, which gets `error`.
+- **`token`**: the code must be known, not used and not too old; `client` and `redirect` must be the ones it was made for; and
+  the SHA-256 of `verifier`, as base64url without padding, must equal `challenge`. Then make a random token of 32 to 64
+  characters `a-z0-9`, keep its SHA-256 with `client`, and answer with it. A code that comes a second time may be stolen:
+  refuse, and take away the token it gave. A code that fails any check is spent.
+- **`check`**: whether that grant is in its list.
+- **Every command** that has `from.grant` came from an AI that signed in. Look the grant up before running it: unknown or
+  taken away, refuse with `error: true` and a `text` that says so. Its `client` is who is calling, whatever `from.client`
+  says. A command without `from.grant` came by the address with the key.
+
+The tokens do not run out and there are no refresh tokens, so the phone never has to be there for a renewal. The owner takes
+an AI's access away in the app; from the next call on, the relay answers that AI with `401` and it asks to sign in again.
+
+### The AI's side
+
+| Path | |
+|---|---|
+| `POST /mcp/<id>` | `401` with `WWW-Authenticate: Bearer resource_metadata="…"` without a token, or when the phone says no to it. While the phone is away nobody can tell: `initialize` and `tools/list` are answered, and a command fails with "not connected". |
+| `GET /.well-known/oauth-protected-resource/mcp/<id>` | which authorization server: the relay itself (RFC 9728) |
+| `GET /.well-known/oauth-authorization-server` | the same for every phone (RFC 8414). Which phone is meant is in `resource`, which MCP clients must send. |
+| `POST /register` | for clients that register themselves (RFC 7591). Nothing is stored: the `client_id` it returns holds the registration. |
+| `GET`, `POST /authorize` | the page that names the AI, shows the number and sends the owner to the app. It sends itself off at once, and the relay holds that request until the phone has answered, also while the phone is only just being opened. A `client_id` that is an `https` address is a Client ID Metadata Document, fetched each time. The code goes only to a `redirect_uri` the client registered. |
+| `POST /token` | passes the code on to the phone. `503` while the phone is away. |
+
+Tried on 30 December 2026 with a pretended phone: Claude Code 2.1.354, and Claude on claude.ai (a Max account). Both use the
+document on `claude.ai` as their client, send `resource`, and take a token that does not run out. With the phone away Claude
+keeps the connector and reports the error; after the phone took the access away, Claude shows "Reconnect". The page that
+waits for a tap was tried with Claude on claude.ai in a real browser. The iPhone app's core was tried on a Mac, without a phone
+behind it, with the MCP SDK's client against a relay on the same Mac. Not tried: ChatGPT, Gemini, the app on a real iPhone.
+
 ## Tools
 
 The same ten names on both platforms. Every tool also takes `why` (string, optional): a few words on what this step is

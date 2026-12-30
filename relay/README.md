@@ -9,6 +9,8 @@ it passes commands and answers on. One Durable Object per phone. The protocol: [
 | `src/phone.js` | one phone: its connection, and the commands it has not answered yet |
 | `src/tools.js` | the MCP tools and what the AI is told, in words for an iPhone or an Android phone |
 | `test.mjs` | tests with pretended phones |
+| `src/signin.js` | a trial: AIs sign in (OAuth) at `/mcp/<id>`; the phone decides, and nothing is stored here. See [the protocol](../docs/protocol.md#signing-in-a-trial) |
+| `pretend.mjs`, `test-signin.mjs` | a pretended phone that takes sign-ins, and the tests for it |
 
 It stores four things per phone: the SHA-256 of the phone's secret, the SHA-256 of the key in its address, its platform, and
 whether its owner switched it off. Commands, screen contents and pictures pass through its memory and are not stored.
