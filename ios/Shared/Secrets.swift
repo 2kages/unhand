@@ -15,6 +15,9 @@ struct Secrets: Codable {
     /// What the owner gives to an AI. Whoever has it can use the phone.
     var address: String { "https://\(Shared.relayHost)/mcp/\(id)\(key)" }
 
+    /// For an AI that signs in (`../../docs/protocol.md`): no key in it, the owner says yes in the app.
+    var signInAddress: String { "https://\(Shared.relayHost)/mcp/\(id)" }
+
     /// For the core.
     var account: [String: Any] {
         ["relay": "wss://\(Shared.relayHost)", "id": id, "secret": secret, "key": key, "version": Self.version]

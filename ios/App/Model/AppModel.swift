@@ -225,6 +225,13 @@ final class AppModel {
         status = await tunnel.ask("account")
     }
 
+    // MARK: AIs that sign in
+
+    /// The owner's answer to the AI that asks: the number they tapped, or nil for a no.
+    func answer(_ number: String?) async { status = await tunnel.ask("tap", with: number) ?? status }
+
+    func remove(_ grant: Status.Grant) async { status = await tunnel.ask("remove", with: grant.grant) ?? status }
+
     // MARK: setting up
 
     /// Whether a step has nothing to do on this phone.

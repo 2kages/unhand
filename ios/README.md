@@ -51,7 +51,7 @@ To use your own relay, deploy [`../relay`](../relay) and set `RELAY_HOST`.
 | `App/Demo` | every screen in every state without a phone behind it (debug builds only) |
 | `Shared` | what the app and its tunnel both need: the secrets, the bridge to the core |
 | `Tunnel` | the VPN: the core runs inside |
-| `core` | the Rust core. `relay.rs` talks to the relay, `tools.rs` does what an AI asks, `phone.rs` and `link.rs` reach the phone |
+| `core` | the Rust core. `relay.rs` talks to the relay, `signin.rs` keeps the AIs that signed in, `tools.rs` does what an AI asks, `phone.rs` and `link.rs` reach the phone |
 
 What the relay and the phone say to each other is in [`../docs/protocol.md`](../docs/protocol.md). The tools an AI sees are in
 `../relay/src/tools.js`.

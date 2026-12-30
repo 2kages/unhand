@@ -12,6 +12,7 @@ struct SettingsView: View {
         Page {
             SectionTitle(.settingsConnection)
             Card {
+                Button { open(.signIns) } label: { Row("person.badge.key", .settingsSignIns, end: .screen) }
                 Button { isChangingAddress = true } label: { Row("arrow.triangle.2.circlepath", .settingsChangeAddress) }
                 Button { isPairingAgain = true } label: { Row("iphone.and.arrow.forward", .settingsPairAgain, end: .screen) }
                 Button { isSettingUp = true } label: { Row("list.bullet.rectangle", .settingsSetup, end: .screen) }

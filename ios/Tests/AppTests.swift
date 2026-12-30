@@ -51,6 +51,36 @@ import UIKit
         #expect(tunnel.starts == 1)
     }
 
+    /// An AI asks to sign in: the owner's tap goes to the tunnel, and the question leaves the screen.
+    @Test func answersAnAiThatAsksToSignIn() async throws {
+        let (model, _) = try await model("signin-ask")
+        await settle(model) { model.status?.asking != nil }
+        #expect(model.status?.asking?.numbers == ["41", "76", "93"])
+        await model.answer("76")
+        #expect(model.status != nil && model.status?.asking == nil)
+    }
+
+    @Test func takesAnAisAccessAway() async throws {
+        let (model, _) = try await model("settings-signins")
+        await settle(model) { model.status?.grants != nil }
+        let grants = try #require(model.status?.grants)
+        #expect(grants.map(\.name) == ["Claude", "Claude Code"])
+        await model.remove(grants[0])
+        #expect(model.status?.grants?.map(\.name) == ["Claude Code"])
+    }
+
+    /// What the core says (`status` in core/src/relay.rs), also the one of an older tunnel that is still running.
+    @Test func readsTheStatusOfTheCore() throws {
+        let read = { (json: String) in try JSONDecoder().decode(Status.self, from: Data(json.utf8)) }
+        let now = try read(#"{"relay":"ready","phone":"ready","calls":3,"hellos":1,"network":"wifi","asking":{"name":"Claude","host":"claude.ai","sure":true,"numbers":["41","76","93"]},"grants":[{"grant":"0f","name":"Claude Code","host":"localhost","sure":false,"since":1798650000}]}"#)
+        #expect(now.asking == Status.Asking(name: "Claude", host: "claude.ai", sure: true, numbers: ["41", "76", "93"]))
+        #expect(now.grants == [Status.Grant(grant: "0f", name: "Claude Code", host: "localhost", sure: false, since: 1_798_650_000)])
+        let quiet = try read(#"{"relay":"ready","phone":"ready","calls":0,"hellos":0,"network":"wifi","asking":null,"grants":[]}"#)
+        #expect(quiet.asking == nil && quiet.grants == [])
+        let old = try read(#"{"relay":"ready","phone":"ready","calls":0,"network":"wifi"}"#)
+        #expect(old.asking == nil && old.grants == nil)
+    }
+
     /// Home, Siri and `run` may want one at the same moment.
     @Test func startsOneTunnel() async throws {
         let (model, tunnel) = try await model("home-ready")

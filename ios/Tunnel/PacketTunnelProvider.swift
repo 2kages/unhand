@@ -55,7 +55,9 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     /// Fails until the phone was unlocked once after a restart: the Keychain is closed before.
     private func begin() {
         guard !isRunning, let secrets = Secrets.load(), let pairing = secrets.pairing else { return }
-        let with: [String: Any] = ["pairing": pairing.base64EncodedString(), "history": Shared.history.path, "network": network, "open": Shared.isOpen]
+        let with: [String: Any] = [
+            "pairing": pairing.base64EncodedString(), "history": Shared.history.path, "signins": Shared.signIns.path, "network": network, "open": Shared.isOpen,
+        ]
         isRunning = (try? Core.call("start", secrets.account.merging(with) { $1 })) != nil
     }
 
@@ -67,7 +69,8 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     }
 
     /// The app asks for the status. Before it: "open" or "closed" to let AIs call in or not, "account" when the address is
-    /// another one, "woke" to look for the phone again, "talk" to have ChatGPT listen in the background.
+    /// another one, "woke" to look for the phone again, "talk" to have ChatGPT listen in the background, "tap" with the number
+    /// the owner tapped for an AI that asks to sign in (none: no), "remove" with the AI whose access they take away.
     override func handleAppMessage(_ message: Data, completionHandler: ((Data?) -> Void)?) {
         queue.async { [self] in
             guard let word = try? JSONDecoder().decode(Word.self, from: message) else {
@@ -81,6 +84,8 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             case let what where ["open", "closed"].contains(what): _ = try? Core.call("let_in", ["open": what == "open"])
             case "account": _ = Secrets.load().map { try? Core.call("account", $0.account) }
             case let what where ["woke", "talk"].contains(what): _ = try? Core.call(what)
+            case "tap": _ = try? Core.call("tap", word.with.map { ["number": $0] } ?? [:])
+            case "remove": _ = try? Core.call("remove", ["grant": word.with ?? ""])
             default: break
             }
             completionHandler?((try? Core.call("status")).flatMap { try? JSONSerialization.data(withJSONObject: $0) })

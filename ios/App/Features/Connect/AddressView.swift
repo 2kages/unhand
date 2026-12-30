@@ -1,8 +1,10 @@
 import SwiftUI
 
-/// What the owner gives to an AI. Whoever has it can use the phone, and that stands right below it.
+/// What the owner gives to an AI. Whoever has it can use the phone, and that stands right below it. `note`: for an address
+/// that is another kind.
 struct AddressView: View {
     let address: String
+    var note = LocalizedStringResource.homeAddressWarn
     @State private var isCopied = Demo.shows("home-copied")
 
     var body: some View {
@@ -28,7 +30,7 @@ struct AddressView: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text(.homeAddressShare))
             }
-            Text(.homeAddressWarn).type(.detail).foregroundStyle(.ink3).padding(.top, 2)
+            Text(note).type(.detail).foregroundStyle(.ink3).padding(.top, 2)
         }
         .sensoryFeedback(.success, trigger: isCopied) { $1 }
         .task(id: isCopied) {

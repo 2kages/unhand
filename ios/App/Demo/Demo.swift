@@ -34,6 +34,7 @@ enum Demo {
         case "licence": [.settings, .licences, .licence(.mobileDive)]
         case "licence-crates": [.settings, .licences, .licence(.crates)]
         case "settings", "settings-address", "pair-again": [.settings]
+        case "settings-signins", "settings-signins-none": [.settings, .signIns]
         default: []
         }
     }
@@ -235,6 +236,18 @@ final class DemoTunnel: TunnelControl {
         if ends("home-wifi", "ob-start-wifi") { set(phone: "mobile-data", network: "mobile") }
         if ends("home-pair-again", "ob-start-pair") { set(phone: "pairing-rejected") }
         if ends("service") { set(phone: "pairing-service-not-found") }
+        if name.hasPrefix("signin-ask") {
+            let isSure = name == "signin-ask"
+            status.asking = .init(name: isSure ? "Claude" : "Claude Code", host: isSure ? "claude.ai" : name.hasSuffix("local") ? "localhost" : "example.com", sure: isSure, numbers: ["41", "76", "93"])
+        }
+        if name.hasPrefix("settings-signins") { status.grants = [] }
+        if name == "settings-signins" {
+            let day = 86400.0, now = Date.now.timeIntervalSince1970
+            status.grants = [
+                .init(grant: "a", name: "Claude", host: "claude.ai", sure: true, since: now - 2 * day),
+                .init(grant: "b", name: "Claude Code", host: "localhost", sure: false, since: now - 9 * day),
+            ]
+        }
     }
 
     private func set(relay: String = "ready", phone: String = "ready", network: String = "wifi") {
@@ -243,7 +256,11 @@ final class DemoTunnel: TunnelControl {
 
     func load() async {}
     func turnOff() async throws { isOn = false }
-    func ask(_ what: String) async -> Status? { isOn ? status : nil }
+    func ask(_ what: String, with: String?) async -> Status? {
+        if what == "tap" { status.asking = nil }
+        if what == "remove" { status.grants?.removeAll { $0.grant == with } }
+        return isOn ? status : nil
+    }
 
     func turnOn() async throws {
         starts += 1

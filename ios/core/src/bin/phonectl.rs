@@ -1,5 +1,5 @@
 //! Mac test tool: the same core as the app, with the phone on the cable or the Wi-Fi.
-use phonecore::{history::History, link::Route, phone::Phone, relay::{Account, Line, Network}};
+use phonecore::{history::History, link::Route, phone::Phone, relay::{Account, Line, Network}, signin::SignIns};
 use std::{alloc::{GlobalAlloc, Layout, System}, sync::atomic::{AtomicUsize, Ordering::Relaxed}, time::Instant};
 
 /// Counts the memory the core holds: iOS ends the tunnel extension above 50 MB.
@@ -65,13 +65,21 @@ fn main() {
                 let mut parts = file.split_whitespace().map(String::from);
                 let mut next = || parts.next().expect("relay id secret key");
                 let account = Account { relay: next(), id: next(), secret: next(), key: next(), version: env!("CARGO_PKG_VERSION").into() };
-                let line = Line::start(account, Route::Usb, History(args.get(2).expect("history folder").into()), Network::Wifi, true).unwrap();
-                // "closed" and "open" do what the app's switch for MCP does, Enter what the other one does.
+                let folder = std::path::PathBuf::from(args.get(2).expect("history folder"));
+                // NO_PHONE: the line to the relay alone, without looking for a phone.
+                let route = if std::env::var_os("NO_PHONE").is_some() { Route::Loopback { pairing: Vec::new(), port: 0 } } else { Route::Usb };
+                let line = Line::start(account, route, History(folder.clone()), SignIns::open(folder.with_extension("signins.json")), Network::Wifi, true).unwrap();
+                // "closed" and "open" do what the app's switch for MCP does, Enter what the other one does. "tap 76" and "tap"
+                // answer an AI that asks to sign in, "remove <grant>" takes one's access away.
                 let own = line.clone();
                 std::thread::spawn(move || {
                     for said in std::io::stdin().lines().map_while(Result::ok) {
                         if ["open", "closed"].contains(&said.as_str()) {
                             own.let_in(said == "open");
+                        } else if let Some(number) = said.strip_prefix("tap") {
+                            own.tap(Some(number.trim()).filter(|n| !n.is_empty()));
+                        } else if let Some(grant) = said.strip_prefix("remove ") {
+                            own.remove(grant.trim());
                         } else {
                             own.close();
                             std::process::exit(0);

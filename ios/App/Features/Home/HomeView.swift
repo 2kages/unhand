@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The pages that Home leads to.
 enum Route: Hashable {
-    case guide, test, voice, history, settings, privacy, licences
+    case guide, test, voice, history, settings, signIns, privacy, licences
     case add(Assistant), conversation(Conversation), call(Call), licence(Licence)
 }
 
@@ -60,6 +60,7 @@ struct HomeView: View {
         case .conversation(let conversation): ConversationView(conversation: conversation) { path.append($0) }
         case .call(let call): CallView(call: call)
         case .settings: SettingsView(model: model) { path.append($0) }
+        case .signIns: SignInsView(model: model)
         case .privacy: PrivacyView()
         case .licences: LicencesView { path.append($0) }
         case .licence(let licence): LicenceView(licence: licence)

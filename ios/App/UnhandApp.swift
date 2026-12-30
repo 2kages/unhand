@@ -20,10 +20,16 @@ private struct RootView: View {
     let model: AppModel
 
     var body: some View {
-        if model.setup == .done || model.isSetupLater {
-            HomeView(model: model)
-        } else {
-            SetupView(model: model)
+        Group {
+            if model.setup == .done || model.isSetupLater {
+                HomeView(model: model)
+            } else {
+                SetupView(model: model)
+            }
+        }
+        // Whatever the owner is doing: the AI's page waits for two minutes.
+        .fullScreenCover(item: Binding { model.status?.asking } set: { _ in }) { asking in
+            SignInRequest(asking: asking) { await model.answer($0) }
         }
     }
 }

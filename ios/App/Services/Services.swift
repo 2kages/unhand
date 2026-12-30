@@ -62,6 +62,10 @@ protocol TunnelControl: AnyObject {
     func load() async
     func turnOn() async throws
     func turnOff() async throws
-    /// Nil: it does not answer.
-    func ask(_ what: String) async -> Status?
+    /// `with`: what goes with it, see `Word`. Nil: it does not answer.
+    func ask(_ what: String, with: String?) async -> Status?
+}
+
+extension TunnelControl {
+    func ask(_ what: String) async -> Status? { await ask(what, with: nil) }
 }

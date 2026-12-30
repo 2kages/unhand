@@ -11,4 +11,5 @@ pub mod pair;
 pub mod phone;
 pub mod relay;
 pub mod screen;
+pub mod signin;
 pub mod tools;

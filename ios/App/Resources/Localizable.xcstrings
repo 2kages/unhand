@@ -4740,6 +4740,24 @@
         }
       }
     },
+    "settings.signIns" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIs that signed in"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI đã đăng nhập"
+          }
+        }
+      },
+      "comment" : "iOS. Row in Settings, to the page with the address without a key and the list"
+    },
     "settings.pairAgain" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5043,6 +5061,286 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Phiên bản"
+          }
+        }
+      }
+    },
+    "signin.ask.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(ai)@ wants to use this iPhone"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(ai)@ muốn dùng iPhone này"
+          }
+        }
+      },
+      "comment" : "signin.*: iOS, a trial (docs/protocol.md, Signing in). Not drawn yet. Over everything, when an AI asks to sign in"
+    },
+    "signin.ask.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the number that its sign-in page shows."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bấm số đang hiện trên trang đăng nhập của nó."
+          }
+        }
+      },
+      "comment" : "Three numbers follow, one of them the page’s"
+    },
+    "signin.ask.sure" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The access goes to %(host)@."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quyền truy cập thuộc về %(host)@."
+          }
+        }
+      },
+      "comment" : "The relay knows the name for that host: Claude, ChatGPT, Gemini"
+    },
+    "signin.ask.unsure" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The access goes to %(host)@. It calls itself %(ai)@; nobody has checked that."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quyền truy cập thuộc về %(host)@. Tên %(ai)@ là tự xưng, chưa ai kiểm tra."
+          }
+        }
+      }
+    },
+    "signin.ask.local" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The access goes to a program on a computer. It calls itself %(ai)@; nobody has checked that."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quyền truy cập thuộc về một chương trình trên máy tính. Tên %(ai)@ là tự xưng, chưa ai kiểm tra."
+          }
+        }
+      },
+      "comment" : "Claude Code, Codex and the like"
+    },
+    "signin.ask.notYou" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not adding an AI right now? Tap Don’t Allow."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn không đang thêm AI nào? Bấm Không cho phép."
+          }
+        }
+      }
+    },
+    "signin.ask.deny" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don’t Allow"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không cho phép"
+          }
+        }
+      }
+    },
+    "signin.address.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address with sign-in"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Địa chỉ có đăng nhập"
+          }
+        }
+      }
+    },
+    "signin.address.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A trial. This address is no secret: an AI that gets it has to ask you here first."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản thử. Địa chỉ này không cần giữ kín: AI nhận được nó phải hỏi bạn ở đây trước."
+          }
+        }
+      },
+      "comment" : "Under the address, in place of home.address.warn"
+    },
+    "signin.list.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signed in"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã đăng nhập"
+          }
+        }
+      }
+    },
+    "signin.list.none" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No AI has signed in yet."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa có AI nào đăng nhập."
+          }
+        }
+      }
+    },
+    "signin.list.since" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(host)@ · since %(date)@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%(host)@ · từ %(date)@"
+          }
+        }
+      },
+      "comment" : "Second line of a row: claude.ai · since 30 Dec 2026"
+    },
+    "signin.list.local" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A program on a computer"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một chương trình trên máy tính"
+          }
+        }
+      },
+      "comment" : "In place of the host"
+    },
+    "signin.remove" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove access"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gỡ quyền truy cập"
+          }
+        }
+      },
+      "comment" : "A tap on a row asks first"
+    },
+    "signin.remove.ask" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove %(ai)@’s access?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gỡ quyền truy cập của %(ai)@?"
+          }
+        }
+      }
+    },
+    "signin.remove.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It has to sign in again before it can use this iPhone."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nó phải đăng nhập lại mới dùng được iPhone này."
           }
         }
       }

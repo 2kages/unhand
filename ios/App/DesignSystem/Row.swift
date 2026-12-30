@@ -2,7 +2,7 @@ import SwiftUI
 
 /// One row of a card. In a button it leads somewhere, and says so at its end.
 struct Row<Extra: View>: View {
-    enum End: String { case screen = "chevron.right", web = "arrow.up.right" }
+    enum End: String { case screen = "chevron.right", web = "arrow.up.right", remove = "minus.circle" }
     var icon: String?
     let title: String
     var isStrong = false, isSmall = false
