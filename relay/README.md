@@ -37,9 +37,10 @@ node test.mjs https://phone-connector-relay.<you>.workers.dev
 routes = [{ pattern = "phone.example.com", custom_domain = true }]
 ```
 
-**Point the app to it:** the relay is built into the app, there is no setting for it. On iOS change `host` in
-[`ios/Shared/Secrets.swift`](../ios/Shared/Secrets.swift) and build the app yourself ([`ios/README.md`](../ios/README.md)).
-For Android see [`android/README.md`](../android/README.md).
+**Point the app to it:** the relay is built into the app, there is no setting for it, so build the app yourself.
+
+- iPhone: set `RELAY_HOST` as [`ios/README.md`](../ios/README.md) describes, without `https://`.
+- Android: `./gradlew assembleDebug -Prelay=https://phone.example.com`, see [`android/README.md`](../android/README.md).
 
 Don't rename the Worker or the class `Phone` once phones use it: what is stored about them hangs on both names, and every
 phone's address would stop working until its app calls in again.
