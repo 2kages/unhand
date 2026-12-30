@@ -33,8 +33,8 @@ const brand = () => `<div class="brand"><img class="wm" src="${WORDMARK[document
 
 // ---------- the line on Home ----------
 const CONTROL = {
-  ready: () => ["live", "control.ready", ios() ? "control.ready.body.ios" : "control.ready.body.android"],
-  battery: () => ["live", "control.ready", "control.ready.body.android"],
+  ready: () => ["live", "control.ready"],
+  battery: () => ["live", "control.ready"],
   off: () => ["off", "control.off", "control.off.body"],
   starting: () => ["busy", "control.starting"],
   asking: () => ["busy", "control.starting", "control.asking"],
@@ -50,7 +50,7 @@ const CONTROL = {
   access: () => ["wait", "control.access", "control.access.body", ["a.access.go", "ob-access"]],
 };
 const MCP = {
-  on: ["live", "mcp.on", "mcp.on.body"], off: ["off", "mcp.off", "mcp.off.body"], waitControl: ["off", "mcp.waitControl"],
+  on: ["live", "mcp.on"], off: ["off", "mcp.off", "mcp.off.body"], waitControl: ["off", "mcp.waitControl"],
   waitNetwork: ["busy", "mcp.waitNetwork"], connecting: ["busy", "mcp.connecting"],
 };
 const stateText = ([kind, title, body, button]) => `<p class="state ${kind}">${t(title)}</p>${body ? `<p class="say">${t(body)}</p>` : ""}${button ? fix(t(button[0]), button[1]) : ""}`;
@@ -96,131 +96,151 @@ function home({ sentence = `home.live.${os}`, control = "ready", mcp = "on", cop
   `, { over });
 }
 
-// ---------- onboarding ----------
+// ---------- onboarding: a drawing, a title, a button ----------
 const STEPS = { ios: 5, android: 5 };
 const progress = (now) => `<div class="steps">${Array.from({ length: STEPS[os] }, (_, i) => `${i ? `<u class="${i < now ? "done" : ""}"></u>` : ""}<i class="${i + 1 < now ? "done" : i + 1 === now ? "now" : ""}"></i>`).join("")}</div>`;
 const obBar = (step, to, later) => `<div class="bar">${to ? back(to) : `<span class="gap"></span>`}${step ? progress(step) : `<div class="mid"></div>`}${later ? `<button class="pill" data-go="${later}">${t("common.later")}</button>` : `<span class="gap"></span>`}</div>`;
-/** `step`: the number of the step, above the title. */
-const intro = (title, body, step) => `<div class="intro">${step ? `<p class="step">${t("common.step", { n: step, total: STEPS[os] })}</p>` : ""}<h1 class="display">${title}</h1>${body ? `<p class="lead">${body}</p>` : ""}</div>`;
+const intro = (title, body) => `<div class="intro"><h1 class="display">${title}</h1>${body ? `<p class="lead">${body}</p>` : ""}</div>`;
 const main = (text, go, cls = "") => btn(text, { kind: `primary ${cls}`, go });
+const quiet = (text, go) => btn(text, { kind: "plain", go });
 const busyMain = () => `<button class="btn primary">${`<span class="node"><i class="busy" style="border-color:color-mix(in srgb,var(--on-ink) 30%,transparent);border-top-color:var(--on-ink)"></i></span>`}</button>`;
-/** Steps down the line: [state, title, body, drawing] */
-const stepsCard = (steps) => card(`<div style="padding:4px 16px 12px">${steps.map(([kind, title, body, more = ""], i) => {
-  const done = (k) => k === "passed";
-  const strong = steps.some((step) => step[2] || step[3]);
-  return part(i ? (done(steps[i - 1][0]) ? "live" : "plain") : "none", node(kind, ["next", "current"].includes(kind) ? i + 1 : undefined), i < steps.length - 1 ? (done(kind) ? "live" : "plain") : "none",
-    `<div class="${strong ? "head" : ""}" style="${strong ? "" : "line-height:24px"}">${title}</div>${body ? `<p class="say">${body}</p>` : ""}${more}`);
-}).join("")}</div>`);
+/** One page of the setup: the drawing takes the room that is left, the words stay few. `top`: a note when something went wrong. */
+const obPage = ({ step, back: to, later, bar: own, top = "", art = "", title, body, extra = "", dock = "", over = "" }) =>
+  `${statusBar()}${own ?? obBar(step, to, later)}<div class="scroll ob">${top}${art}${intro(title, body)}${extra}</div><div class="dock">${dock}</div><div class="foot"></div>${over}`;
+
+// What the owner is about to see outside of this app, drawn in the order in which it comes.
+/** Ours in a drawing, besides the dot: a few words that say where or when the pieces below come. */
+const at = (key) => ({ caption: t(key) });
+/** Several pieces get numbers; one piece stands alone. */
+const stage = (...items) => {
+  const pieces = items.filter((item) => !item.caption).length, many = pieces > 1;
+  let n = 0;
+  return `<div class="drawn stage n${pieces}">${items.map((item) => (item.caption ? `<p class="at">${item.caption}</p>` : many ? `<div class="piece"><i>${++n}</i><div>${item}</div></div>` : item)).join("")}</div>`;
+};
+// The system's own things look the way the system draws them (.n-*), never like ours. Only the dot that marks where to tap is ours.
+/** A question of the system: [answer, "tap" for the one to choose, "red" as the system shows it]. `list`: one below the other. */
+const sysAsk = (text, answers, { list, body, sheet, dark, glyph = "" } = {}) => `<div class="n-alert ${list ? "list" : ""} ${sheet ? "sheet" : ""} ${dark ? "dark" : ""}">${glyph}${text ? `<b>${text}</b>` : ""}${body ? `<p>${body}</p>` : ""}<div>${answers.map(([label, cls = ""]) => `<span class="${cls}">${label}</span>`).join("")}</div></div>`;
+/** iOS marks neither answer about the local network, and Don't Allow for the VPN: Allow is never drawn as the filled one. */
+const iosAsk = (key, body) => sysAsk(t(key), [[t("ob.ask.deny")], [t("ob.ask.allow"), "tap"]], { body });
+const sysRow = (name, end = "", cls = "") => `<div class="n-row ${cls}"><span>${name}</span>${end}</div>`;
+/** Off: the way the owner finds it. */
+const sysSwitch = () => `<span class="tap"><span class="n-switch"></span></span>`;
+/** Settings' search: a tap on the empty field brings iOS's edit menu, a bubble above its left end. */
+const sysSearch = () => `<div class="n-find"><div class="n-menu"><span class="tap">${t("ob.dev.paste")}</span><span>${t("ob.dev.autofill")}</span></div><div class="n-search">${icon("search", 17)}<span>${t("ob.dev.search")}</span>${icon("mic", 17)}</div></div>`;
+const sysCode = () => `<div class="n-code"><div>${"<i></i>".repeat(6)}</div><p class="at">${t(ios() ? "ob.code" : "a.restricted.unlock")}</p></div>`;
+/** Search, then the result: the way into the page Developer Mode, the same in step 1 and 2. */
+const toPage = () => [at("ob.at.settings"), sysSearch(), sysRow(page(), "", "tap")];
+const chevron = () => icon("chevron_right", 18);
+const heading = (text) => `<p class="heading">${text}</p>`;
+// The pages of the AIs are websites: drawn plainly, in their own words.
+const entry = (name, end = "", cls = "") => `<div class="entry ${cls}"><span>${name}</span>${end}</div>`;
+const value = (text) => `<span class="dimmed">${text}</span>`;
+const field = (text) => `<div class="field">${icon("language")}<span>${text}</span></div>`;
+/** Buttons to tap one after the other. */
+const chain = (...names) => `<div class="keys">${names.map((name) => `<span class="key">${name}</span>`).join(icon("chevron_right", 16))}</div>`;
+/** Closed until the owner asks: what only some people need. */
+const more = (title, body, open) => `<details class="more" ${open ? "open" : ""}><summary>${title}${icon("chevron_right", 18)}</summary><p>${body}</p></details>`;
+const waitingLine = (text) => `<div class="waiting">${node("busy")}<p>${text}</p></div>`;
 
 // Realistic step times: tap and type as measured on an iPhone 14 Plus, open and scroll estimated. The AI also thinks for seconds between steps, see CALLS.
 const demo = () => {
   const calls = [["did.open", { app: t("ob.demo.app") }, "2.0"], ["did.tapOn", { name: t("ob.demo.search") }, "1.8"], ["did.type", { text: t("ob.demo.typed") }, "5.8"], ["did.scroll", {}, "1.5"], ["did.tapOn", { name: t("ob.demo.filter") }, "1.8"]];
-  return `<div class="demo"><p class="ask">${t("ob.does.ask1").replace(/[“”]/g, "")}</p>${calls.map(([key, values, s], i) => part("live", i === 4 ? node("live") : node("dot"), i === 4 ? "none" : "live", `<p>${t(key, values)}</p><span class="stamp">${lang ? s.replace(".", ",") : s} s</span>`)).join("")}</div>`;
+  return `<div class="demo"><p class="ask">${t("ob.demo.ask")}</p>${calls.map(([key, values, s], i) => part("live", i === 4 ? node("live") : node("dot"), i === 4 ? "none" : "live", `<p>${t(key, values)}</p><span class="stamp">${lang ? s.replace(".", ",") : s} s</span>`)).join("")}</div>`;
 };
-const welcome = () => `${statusBar()}<div class="bar">${brand()}</div><div class="scroll" style="flex:1">${demo()}${intro(t("ob.welcome.title"), t("ob.welcome.body"))}</div><div class="dock" style="padding-top:4px">${main(t("ob.welcome.start"), "ob-does")}<p class="after" style="text-align:center;padding-top:8px">${t("ob.welcome.facts")}</p></div><div class="foot"></div>`;
-const does = () => frame(obBar(0, "ob-welcome"), `${intro(t("ob.does.title"), t("ob.does.body"))}
-  ${card(["ob.does.ask1", "ob.does.ask2", ios() ? "ob.does.ask3" : "ob.does.ask3.android"].map((k) => `<div class="row bare"><div class="quote">${t(k)}</div></div>`).join(""))}
-  ${section("ob.does.control.title")}
-  ${card(row("toggle_on", t("ob.does.stop"), { more: "" }) + row("lock", t("ob.does.password"), { more: "" }) + row("history", t("ob.does.history"), { more: "" }))}
-  ${ios() ? "" : section("ob.needs.ai.title") + card(row("forum", `<b>${t("ob.needs.ai")}</b>`, { sub: t("ob.needs.ai.body"), more: "" }))}
-  <p class="after">${t("ob.does.privacy")}</p>`, { dock: main(t("common.continue"), ios() ? "ob-needs" : "ob-access") });
+/** `old`: an iPhone below iOS 27. The only thing that is checked before the owner starts. */
+const welcome = (old) => obPage({ bar: `<div class="bar">${brand()}</div>`, art: stage(demo()),
+  title: t(old ? "ob.old.title" : "ob.welcome.title"), body: old ? t("ob.old.body", { version: "26.4" }) : t(`ob.welcome.body.${os}`),
+  dock: main(t("ob.welcome.start"), old ? undefined : ios() ? "ob-local" : "ob-access-first", old ? "off" : "") + quiet(t("ob.welcome.which"), "guide") });
 
-const needs = ({ version = "27.2", old, noWifi } = {}) => frame(obBar(1, "ob-does"), `${intro(t("ob.needs.title"), t("ob.needs.body"), 1)}
-  ${card([
-    [old ? "fail" : "passed", "ob.needs.ios", t(old ? "ob.needs.ios.bad" : "ob.needs.ios.ok", { version })],
-    [noWifi ? "wait" : "passed", "ob.needs.wifi", t(noWifi ? "ob.needs.wifi.bad" : "ob.needs.wifi.ok")],
-    ["", "ob.needs.dev", t("ob.needs.dev.body"), "build"], ["", "ob.needs.vpn", t("ob.needs.vpn.body"), "vpn_key"], ["", "ob.needs.ai", t("ob.needs.ai.body"), "forum"],
-  ].map(([kind, title, body, glyph]) => `<div class="row" style="align-items:flex-start;--cut:54px">${kind ? node(kind) : `<span class="node">${icon(glyph)}</span>`}<div><b>${t(title)}</b><p>${body}</p></div></div>`).join(""))}`,
-  { dock: main(t("common.continue"), old || noWifi ? undefined : "ob-pair", old || noWifi ? "off" : "") });
-
-/** A question of the system, drawn before it comes, with the answer marked. */
-const drawnAsk = (question, no, yes) => `<div class="drawn"><div class="asks"><b>${question}</b><div><span>${no}</span><span class="yes">${yes}</span></div></div></div>`;
-/** As Android asks about full control: one answer below the other, the first is the one. */
-const drawnList = (question, answers) => `<div class="drawn"><div class="asks list"><b>${question}</b><div>${answers.map((text, i) => `<span class="${i ? "" : "yes"}">${text}</span>`).join("")}</div></div></div>`;
-const iosAsk = (key) => drawnAsk(t(key), t("ob.ask.deny"), t("ob.ask.allow"));
-const androidAsk = (key) => drawnAsk(t(key), t("a.deny"), t("a.allow"));
-const entry = (name, end = "") => `<div class="entry"><span>${name}</span>${end}</div>`;
-const drawn = (...entries) => `<div class="drawn">${entries.join("")}</div>`;
-const settingsSearch = () => `<div class="drawn"><div class="field">${icon("search")}${page()}</div></div>`;
-const settingsRow = () => `<div class="drawn"><div class="entry"><span>${page()}</span><span class="switch on"></span></div><div class="entry"><span>Pair with PhoneConnector</span>${icon("chevron_right", 18)}</div></div>`;
-function pair(mode = "start", problem) {
+const inSettings = (help) => waitingLine(t("ob.pair.waiting")) + more(t("ob.pair.missing.title"), t("ob.pair.missing.body"), help);
+const pairProblem = (problem) => (problem ? note(problem === "no-wifi" ? "wait" : "fail", problem === "no-wifi" ? "wifi" : "error", "", t(`why.${problem}`)) : "");
+/** iOS step 1, first page. iOS shows Developer Mode only once an app offers to pair, and the offer brings iOS's question about the local network.
+    So the question has a page of its own, and its button starts the offer. Shown until one offer of ours has been up. */
+function local(problem, prompt) {
+  const refused = problem === "local-network", noWifi = problem === "no-wifi";
+  return obPage({ step: 1, back: "ob-welcome", top: pairProblem(problem), art: stage(iosAsk("ob.pair.ask", t("sys.localNetwork"))),
+    title: t("ob.local.title"), body: t("ob.local.body"),
+    dock: prompt ? busyMain() : refused ? main(t("common.openSettings")) + quiet(t("common.retry"), "ob-local-prompt") : main(t("common.continue"), noWifi ? undefined : "ob-local-prompt", noWifi ? "off" : ""),
+    over: prompt ? alertBox(t("ob.pair.ask"), t("sys.localNetwork"), [[t("ob.ask.deny"), "", "ob-local-refused"], [t("ob.ask.allow"), "", "ob-dev"]], { system: true }) : "" });
+}
+/** iOS step 1. Left out when the app can read that the switch is on. After the restart the app opens on step 2. */
+function devMode(mode = "start", { help, why } = {}) {
   const waiting = mode === "waiting";
-  // Before: what will happen. While it waits: only what to do in Settings.
-  const steps = stepsCard(waiting ? [
-    ["current", t("ob.pair.go1"), t("ob.pair.go1.body"), settingsSearch()],
-    ["next", t("ob.pair.go2"), t("ob.pair.go2.body")],
-    ["next", t("ob.pair.go3"), t("ob.pair.go3.body"), settingsRow()],
-  ] : [["current", t("ob.pair.s1"), t("ob.pair.s1.body"), iosAsk("ob.pair.ask")], ["next", t("ob.pair.s2"), t("ob.pair.s2.body")], ["next", t("ob.pair.s3")]]);
-  const top = problem === "back" ? note("live", "history", t("ob.pair.back.title"), t("ob.pair.back.body"))
-    : problem ? note("fail", "error", "", t(`why.${problem}`), problem === "local-network" ? fix(t("common.openSettings")) : "") : "";
-  const bottom = waiting ? note("", "help", t("ob.pair.missing.title"), t("ob.pair.missing.body"))
-    : problem === "back" ? "" : note("", "info", t("ob.pair.restart.title"), t("ob.pair.restart.body"));
-  const dock = mode === "prompt" ? busyMain()
-    : waiting ? `<div class="part" style="padding:0 4px 10px;align-items:center;gap:10px">${node("busy")}<p style="padding:0;font:var(--type-detail);color:var(--ink2);letter-spacing:0">${t("ob.pair.waiting")}</p></div>${main(t("ob.pair.go"), "ob-vpn-paired")}${btn(t("common.cancel"), { kind: "plain", go: "ob-pair-stopped" })}`
-    : main(t("ob.pair.start"), "ob-pair-prompt");
-  return frame(obBar(2, waiting ? undefined : "ob-needs"), `${waiting ? intro(t("ob.pair.go.title"), t("ob.pair.go.body"), 2) : intro(t("ob.pair.title"), t("ob.pair.body"), 2)}${top}${steps}${bottom}`, { dock, over: mode === "prompt" ? alertBox(say("Allow “PhoneConnector” to find devices on local networks?", "Cho phép “PhoneConnector” tìm các thiết bị trên mạng cục bộ?"), t("sys.localNetwork"), [[say("Don’t Allow", "Từ chối"), "", "ob-pair-local"], [say("Allow", "Cho phép"), "main", "ob-pair-waiting"]], { system: true }) : "" });
+  return obPage({ step: 1, back: "ob-welcome",
+    art: stage(...toPage(), sysRow(page(), sysSwitch()), sysAsk("", [[t("ob.dev.restart"), "tap red"], [t("ob.dev.cancel")]], { sheet: true, body: t("ob.dev.restart.ask") }),
+      at("ob.at.restart"), sysAsk(t("ob.dev.turnOn.ask"), [[t("ob.dev.cancel")], [t("ob.dev.turnOn"), "tap"]]) + sysCode(), at("ob.at.reopen")),
+    title: t("ob.dev.title"), body: waiting ? "" : t("ob.dev.body"), extra: waiting ? inSettings(help) : more(t("ob.dev.why.title"), t("ob.dev.why.body"), why),
+    dock: main(t("ob.dev.go"), waiting ? "ob-pair" : "ob-dev-waiting") + quiet(t("ob.dev.already"), "ob-pair") });
 }
-/** `paired`: just come from Settings. */
-const vpn = (problem, prompt, paired) => frame(obBar(3, "ob-pair"), `${intro(t("ob.vpn.title"), t("ob.vpn.body"), 3)}
-  ${problem ? note("fail", "error", "", t(problem)) : paired ? note("live", "check", t("ob.pair.done.title"), t("ob.pair.done.body")) : ""}
-  ${iosAsk("ob.vpn.ask").replace('"drawn"', '"drawn alone"')}
-  ${card(["ob.vpn.why1", "ob.vpn.why2", "ob.vpn.why3"].map((k, i) => row(["sync", "apps", "toggle_on"][i], t(k), { more: "" })).join(""))}`,
-  { dock: prompt ? busyMain() : main(t(problem ? "common.retry" : "ob.vpn.go"), "ob-vpn-prompt"), over: prompt ? alertBox(say("“PhoneConnector” Would Like to Add VPN Configurations", "“PhoneConnector” muốn thêm cấu hình VPN"), say("All network activity on this iPhone may be filtered or monitored when using VPN.", "Mọi hoạt động mạng trên iPhone này có thể bị lọc hoặc theo dõi khi dùng VPN."), [[say("Don’t Allow", "Từ chối"), "", "ob-vpn-refused"], [say("Allow", "Cho phép"), "main", "ob-start"]], { system: true }) : "" });
+/** iOS step 2. `on`: paired, and the owner went back. `again`: from Settings. */
+function pair(mode = "start", problem, { again, help } = {}) {
+  const waiting = mode === "waiting", on = mode === "on", local = problem === "local-network", noWifi = problem === "no-wifi";
+  return obPage({ step: 2, back: again ? "settings" : "ob-dev", bar: again ? bar(t("settings.pairAgain"), { to: "settings" }) : undefined, top: pairProblem(problem),
+    art: stage(...toPage(), sysRow("Pair with PhoneConnector", "", "tap"), sysCode()),
+    title: t(on ? "ob.pair.on" : "ob.pair.title"), body: waiting || on ? "" : t("ob.pair.body"), extra: waiting ? inSettings(help) : "",
+    dock: on ? main(t("common.continue"), "ob-vpn") : main(t("common.openSettings"), noWifi || local ? undefined : waiting ? "ob-vpn" : "ob-pair-waiting", noWifi ? "off" : "") + (local ? quiet(t("common.retry"), "ob-pair") : "") });
+}
+const vpn = (problem, { prompt, other } = {}) => obPage({ step: 3, back: "ob-pair", top: problem ? note("fail", "error", "", t(problem)) : "", art: stage(iosAsk("ob.vpn.ask", t("ob.vpn.ask.body")), sysCode()),
+  title: t("ob.vpn.title"), body: t("ob.vpn.body"), extra: more(t("ob.vpn.other.title"), t("ob.vpn.other.body"), other),
+  dock: prompt ? busyMain() : main(t(problem ? "common.retry" : "ob.vpn.go"), "ob-vpn-prompt"),
+  over: prompt ? alertBox(t("ob.vpn.ask"), t("ob.vpn.ask.body"), [[t("ob.ask.deny"), "", "ob-vpn-refused"], [t("ob.ask.allow"), "", "ob-start"]], { system: true }) : "" });
 
-/** The first start: three legs. `at`: which one is going on or broken. */
-function start(at, kind = "busy", why, button = "common.retry", go = "ob-start") {
-  const names = ["ob.start.vpn", "ob.start.image", "ob.start.phone"];
-  const legs = names.map((k, i) => [i < at ? "passed" : i === at ? kind : "next", t(k), i === at && why ? t(why) : k === "ob.start.image" ? t("ob.start.image.body") : "", i === at && why && button ? fix(t(button), go) : ""]);
-  const ready = at === 3;
-  return frame(obBar(3), `${intro(t(ready ? "ob.start.ready" : "ob.start.title"), ready || why ? "" : t("ob.start.wait"), 3)}${stepsCard(legs)}`, { dock: ready ? main(t("common.continue"), "ob-test") : "" });
+/** Getting ready: the first start and the test on one page, with nothing to tap. `at`: the leg that is going on or broken; past the last one it is ready.
+    The button is a real one, which VoiceOver and TalkBack can see: the test finds it by reading the screen. */
+const READY = () => (ios() ? ["ob.start.vpn", "ob.start.phone", "ob.start.image", "ob.start.test"] : ["ob.start.test"]);
+function ready({ at = READY().length - 1, kind = "busy", leg, why, button = "common.retry", go = "ob-test" } = {}) {
+  const legs = READY(), done = at >= legs.length, broken = !done && kind !== "busy";
+  return obPage({ step: 3, later: "home-finish",
+    top: broken ? note(kind, kind === "fail" ? "error" : "info", leg ? t(leg) : "", t(why)) : "",
+    art: `<div class="drawn stage"><div class="target ${done ? "hit" : ""}"><span class="big"></span>${t(done ? "test.pressed" : "test.target")}</div></div>`,
+    title: t(done ? `ob.start.ready.${os}` : broken ? "test.failed" : "ob.start.title"), body: done ? t("ob.start.ready.body") : "",
+    extra: done || broken ? "" : waitingLine(t(legs[at])), dock: done ? main(t("common.continue"), "ob-connect") : broken && button ? main(t(button), go) : "" });
 }
 
-// Known by name only: their logos are not ours to show. [name, steps, page, where to talk to it, what to try if nothing happens]
+// Known by name only: their logos are not ours to show. [name, is it a chat, the page or the command, what to try if nothing happens]
 const AIS = {
-  chatgpt: ["ChatGPT", 3, "chatgpt.com/plugins", "at"], claude: ["Claude", 2, "claude.ai", "plus"],
+  chatgpt: ["ChatGPT", 1, "chatgpt.com/plugins", "at"], claude: ["Claude", 1, "claude.ai", "plus"],
   claudecode: ["Claude Code", 0, `claude mcp add --transport http --scope user phone ${ADDRESS}…4f7k2m9q`, "command"], codex: ["Codex", 0, `codex mcp add phone --url ${ADDRESS}…4f7k2m9q`, "command"],
-  gemini: ["Gemini", 3, "gemini.google.com", "at"], other: ["", 2, "", "other"],
+  gemini: ["Gemini", 1, "gemini.google.com", "at"], other: ["", 1, "", "other"],
 };
-/** The list of AIs. Whatever is true of one stands right below its name. */
-const aiList = (prefix) => card(Object.entries(AIS).map(([k, [name]]) => row("", `<b>${name || t("ai.other")}</b>`, { sub: t(k === "other" ? "ai.other.body" : `ai.${k}`), go: `${prefix}-${k}` })).join(""));
-/** What to look for on the page of the AI: names only as those pages show them. Gemini's we haven't seen. */
-const PAGES = {
-  chatgpt: [drawn(entry("Add custom MCP server", icon("chevron_right", 18))), drawn(entry("Server URL", `<span class="dimmed">${HOST}…</span>`), entry("Authentication", `<span class="dimmed">No authentication</span>`)), drawn(entry("I understand", icon("check", 18)), entry("Create as a plugin"))],
-  claude: [drawn(entry("Add custom connector", icon("chevron_right", 18))), drawn(entry("Sign-in method", `<span class="dimmed">No sign-in</span>`))],
+/** The list of AIs. They are not equals: the tag at the end of each row says what is true of that one. */
+const aiList = (prefix) => `${card(Object.entries(AIS).map(([k, [name]]) => row("", `<b>${name || t("ai.other")}</b>`, { value: t(k === "other" ? "ai.other.body" : `ai.${k}`), go: `${prefix}-${k}` })).join(""), "big")}
+  <p class="after">${t("ob.connect.sees")} <u data-go="settings-privacy">${t("settings.privacy")}</u></p>`;
+/** The page of each AI, in the words that page shows. ChatGPT's and Claude's we have seen; Gemini's names come from Google's help page.
+    Marked with the dot: where the address goes, and what has to be chosen. */
+const pasted = () => `<span class="tap">${value(`${HOST.slice(0, 16)}…`)}</span>`;
+const ART = {
+  chatgpt: () => [at("guide.at"), chain("Add", "Add custom MCP server"), entry("Name", value(t("guide.anyName"))) + entry("Server URL", pasted()) + entry("Authentication", `<span class="tap">${value("No authentication")}</span>`), chain(`${icon("check", 16)}I understand`, "Create as a plugin", "Connect")],
+  claude: () => [at("guide.at"), chain("+ Add", "Add custom connector"), `<div class="tap">${field(`${HOST.slice(0, 22)}…`)}</div>` + chain("Continue"), entry("Sign-in method", `<span class="tap">${value("No sign-in")}</span>`) + chain("Add")],
+  gemini: () => [at("guide.at"), chain("Settings", "Connected Apps"), heading("Custom apps") + `<div class="tap">${field(`${HOST.slice(0, 22)}…`)}</div>` + chain("Next")],
+  other: () => [entry(t("guide.other.field"), pasted()), entry(t("guide.other.auth"), value(t("guide.other.none")))],
 };
-/** The steps for one AI, each with its own button where there is something to press. */
-function aiSteps(ai) {
-  const [name, count, site] = AIS[ai];
-  if (!count) return `${stepsCard([
-      ["next", t("guide.command"), "", `<div class="address" style="white-space:normal;overflow-wrap:anywhere;margin-top:8px">${site}</div><div class="copyrow">${btn(t("guide.command.copy"), { small: true, glyph: "content_copy" })}<button class="circle">${icon("share", 19)}</button></div><p class="warn">${t("guide.command.warn")}</p>`],
-      ["next", t("guide.command.run"), t("guide.command.run.body")],
-    ])}${note("", "info", "", t(`guide.${ai}.note`))}`;
-  const address = `<div class="address" style="margin-top:8px">${ADDRESS.slice(8, 27)}…4f7k2m9q</div>
-    <div class="copyrow">${btn(site ? t("guide.go", { ai: name }) : t("home.address.copy"), { small: true, glyph: site ? "arrow_outward" : "content_copy" })}<button class="circle">${icon("share", 19)}</button></div><p class="warn">${t("home.address.warn")}</p>`;
-  return `${stepsCard([
-      ["next", t("guide.address"), site ? t("ob.connect.computer", { site }) : "", address],
-      ...Array.from({ length: count }, (_, i) => ["next", `<span class="sentence">${t(`guide.${ai}.${i + 1}`)}</span>`, "", PAGES[ai]?.[i] ?? ""]),
-    ])}${note("wait", "info", "", t(`guide.${ai}.note`))}`;
-}
 const addTitle = (ai) => (ai === "other" ? t("guide.title") : t("guide.add", { ai: AIS[ai][0] }));
-const choose = () => frame(obBar(4, "ob-test-passed", "home-finish"), `${intro(t("ob.connect.title"), t("ob.connect.body"), 4)}${aiList("ob-connect")}`);
-const connect = (ai) => frame(obBar(4, "ob-connect", "home-finish"), `${intro(addTitle(ai), "", 4)}${aiSteps(ai)}`, { dock: main(t("ob.connect.added"), `ob-try-${ai}`) });
+const choose = () => frame(obBar(4, "ob-test-passed", "home-finish"), `${intro(t("ob.connect.title"))}${aiList("ob-connect")}`);
 const guides = () => frame(bar(t("guide.title")), aiList("guide"));
-const guide = (ai) => frame(bar(addTitle(ai), { to: "guide" }), aiSteps(ai));
+/** Add it to one AI. `copied`: the button has done its part, now the owner says when it is in. `plain`: opened from Home, where nothing follows. */
+function connect(ai, { copied, help, plain } = {}) {
+  const [name, chat, command] = AIS[ai], values = { ai: name };
+  const [first, second] = !chat ? ["guide.command.send", "guide.command.copy"] : ai === "other" ? ["home.address.copy", "guide.computer"] : ["guide.go", "guide.computer"];
+  return obPage({ step: 4, back: "ob-connect", later: "home-finish", bar: plain ? bar(t("guide.title"), { to: "guide" }) : undefined,
+    art: chat ? stage(...ART[ai]()) : `<div class="drawn stage"><div class="cmd">${command}</div></div>`,
+    title: chat ? addTitle(ai) : t("guide.command.title"), body: t("guide.secret"), extra: more(t(chat ? "guide.help" : "guide.more"), t(`guide.${ai}.note`), help),
+    dock: copied ? main(t("ob.connect.added"), `ob-try-${ai}`) + quiet(t(first, values)) : main(t(first, values), plain ? undefined : ai === "chatgpt" ? "ob-connect-chatgpt-copied" : `ob-try-${ai}`) + quiet(t(second)) });
+}
+const guide = (ai) => connect(ai, { plain: true });
 
-/** The first request: the page waits until an AI has really called. */
-function firstRequest(ai, passed) {
-  const [name, count, , help] = AIS[ai], values = { ai: name || t("ai.other") }, chat = count && ai !== "other";
-  if (passed) return frame(obBar(5), `<div style="padding:28px 0 4px"><div style="zoom:2.4;width:24px">${node("live")}</div></div>${intro(t("ob.try.done"), t("ob.try.done.body", values), 5)}
-    ${card(`<div style="padding:4px 16px 8px">${[["did.open", { app: say("Maps", "Bản đồ") }, "2.0"], ["did.tapOn", { name: say("Search", "Tìm kiếm") }, "1.8"], ["did.type", { text: say("café", "cà phê") }, "5.8"]].map(([k, v, s], i) => part(i ? "live" : "none", node("dot"), i < 2 ? "live" : "none", `<div class="kv" style="line-height:24px"><span>${t(k, v)}</span><span class="stamp" style="line-height:24px">${lang ? s.replace(".", ",") : s} s</span></div>`)).join("")}</div>`)}
-    ${card((ios() ? [["apps", "ob.done.keep.ios"], ["toggle_on", "ob.done.stop"], ["sync", "ob.done.restart.ios"]] : [["apps", "ob.done.keep.android"], ["toggle_on", "ob.done.stop"]]).map(([glyph, k]) => row(glyph, `<span class="small">${t(k)}</span>`, { more: "" })).join("") + (ios() && ai === "chatgpt" ? row("record_voice_over", t("home.talk.setup"), { go: "voice" }) : ""))}`,
-    { dock: main(t("ob.done.home"), "home-ready") });
-  return frame(obBar(5, `ob-connect-${ai}`, "home-finish"), `${intro(t(ai === "other" ? "ob.try.title.other" : "ob.try.title", values), t(help === "command" ? "ob.try.body.computer" : "ob.try.body", values), 5)}
-    ${card(`<div class="pad"><p class="quote">${t("ob.try.prompt")}</p></div>`)}
-    <div class="waiting">${node("busy")}<p>${t("ob.try.waiting")}</p></div>
-    ${section("ob.try.help")}
-    ${card([`ob.try.help.${help}`, ios() ? "ob.try.help.ios" : "ob.try.help.android", "ob.try.help.again"].map((k, i) => row([help === "command" ? "code" : "forum", "lock", "sync"][i], `<span class="small">${t(k, values)}</span>`, { more: "" })).join(""))}`,
-    { dock: main(t(chat ? "ob.try.go" : "ob.try.copy", values), "ob-try-chatgpt-done") });
+/** The first request: the page waits until an AI has really called, and then it is the end. */
+function firstRequest(ai, { passed, help } = {}) {
+  const [name, chat, , kind] = AIS[ai], values = { ai: name };
+  const calls = [["did.open", { app: t("ob.demo.app") }, "2.0"], ["did.tapOn", { name: t("ob.demo.search") }, "1.8"], ["did.type", { text: t("ob.demo.typed") }, "5.8"]];
+  if (passed) return obPage({ step: 6,
+    art: `<div class="drawn stage"><div class="won">${node("live")}<span>${name}</span></div><div class="calls">${calls.map(([k, v, s], i) => part(i ? "live" : "none", node("dot"), i < 2 ? "live" : "none", `<div class="kv" style="line-height:24px"><span>${t(k, v)}</span><span class="stamp" style="line-height:24px">${lang ? s.replace(".", ",") : s} s</span></div>`)).join("")}</div></div>`,
+    title: t("ob.try.done"), body: t(`ob.done.keep.${os}`), dock: main(t("ob.done.home"), "home-ready") });
+  return obPage({ step: 5, back: `ob-connect-${ai}`, later: "home-finish",
+    art: `<div class="drawn stage"><p class="ask">${t("ob.try.prompt")}</p>${waitingLine(t(name ? "ob.try.waiting" : "ob.try.waiting.other", values))}</div>`,
+    title: t(name ? "ob.try.title" : "ob.try.title.other", values), body: t(kind === "command" ? "ob.try.body.computer" : "ob.try.body"),
+    extra: more(t("ob.try.help"), `${t(`ob.try.help.${kind}`, values)} ${t("ob.try.help.unlocked")}`, help),
+    dock: main(t(chat && name ? "ob.try.go" : "ob.try.copy", values), "ob-try-chatgpt-done") });
 }
 
 // ---------- test ----------
@@ -235,7 +255,6 @@ function testBody(mode) {
 }
 const TITLES = { running: "test.running", passed: "test.passed", failed: "test.failed", missed: "test.failed" };
 const test = (mode) => frame(bar(t("test.title")), `<h1 style="padding:6px 0">${t(TITLES[mode])}</h1>${testBody(mode)}${btn(t("common.retry"), { kind: mode === "running" ? "off" : "", go: mode === "running" ? undefined : "test-running" })}`);
-const obTest = (mode) => frame(obBar(3, ios() ? undefined : "ob-battery", "home-finish"), `${intro(t(mode === "running" ? "ob.test.title" : TITLES[mode]), "", 3)}${testBody(mode)}`, { dock: mode === "passed" ? main(t("common.continue"), "ob-connect") : mode === "running" ? busyMain() : main(t("common.retry"), "ob-test") });
 
 // ---------- voice, done ----------
 const voiceBody = () => `${card([["siri", "record_voice_over", "battery_full", `<p class="quote" style="margin:4px 0">${t("voice.siri.say")}</p>`], ["back", "vibration", "battery_charging_full", ""], ["vocal", "mic", "mic", ""]].map(([k, glyph, cost, more]) => `<div class="row" style="align-items:flex-start">${icon(glyph)}<div><b>${t(`voice.${k}`)}</b>${more}<p>${t(`voice.${k}.body`)}</p><p style="color:var(${k === "siri" ? "--live" : "--wait"});margin-top:4px">${t(`voice.${k}.cost`)}</p></div></div>`).join(""))}
@@ -248,13 +267,25 @@ const voice = () => frame(bar(t("settings.voice")), `${intro(t("voice.title"), t
 const assistant = () => frame(bar(t("settings.voice")), `${intro(t("voice.title"), t("home.talk.body")).replace(' class="display"', "")}
   ${card(row("record_voice_over", `<b>${t("talk.assistant")}</b>`, { sub: t("talk.assistant.body") }))}${section("voice.needs")}${card([1, 2, 3].map((n) => row(["smartphone", "touch_app", "lock"][n - 1], t(`voice.needs.${n}`), { more: "" })).join(""))}`);
 // ---------- Android's own steps ----------
-/** `blocked`: the owner came back, and it is still off. */
-const access = (on, blocked, first) => frame(obBar(1, "ob-does"), `${intro(t(on ? "a.access.on" : "a.access.title"), t("a.access.body"), 1)}
-  ${blocked ? note("wait", "info", t("a.restricted.title"), t("a.restricted.body"), drawn(entry("⋮", `<span>${t("a.restricted.drawn")}</span>`)) + fix(t("a.restricted.go"))) : first ? note("wait", "info", "", t("a.restricted.first")) : ""}
-  ${stepsCard([[on ? "passed" : "current", t("a.access.s1")], [on ? "passed" : "next", t("a.access.s2"), t("a.access.s2.body")], [on ? "passed" : "next", t("a.access.s3"), "", `<div class="drawn"><div class="entry"><span>${t("a.access.drawn")}</span><span class="switch on"></span></div></div>${drawnList(t("a.access.dialog"), [t("a.allow"), t("a.deny"), t("a.uninstall")])}`]])}${on ? "" : `<p class="after">${t("a.access.back")}</p>`}`, { dock: on ? main(t("common.continue"), "ob-battery") : main(t("a.access.go"), "ob-access-on") });
-const battery = (on, prompt) => frame(obBar(2, "ob-access"), `${intro(t(on ? "a.battery.on" : "a.battery.title"), t("a.battery.body"), 2)}${on ? note("live", "check", "", t("settings.allowed")) : `<p class="lead">${t("a.battery.next")}</p>${androidAsk("a.battery.dialog").replace('"drawn"', '"drawn alone"')}`}${note("", "info", "", t("a.battery.maker"))}`,
-  { dock: on ? main(t("common.continue"), "ob-test") : main(t("a.battery.go"), "ob-battery-prompt") + btn(t("a.battery.skip"), { kind: "plain", go: "ob-test" }),
-    over: prompt ? alertBox(say("Let app always run in background?", "Cho phép ứng dụng luôn chạy trong nền?"), say("Allowing PhoneConnector to always run in the background may reduce battery life.", "Việc cho phép PhoneConnector luôn chạy trong nền có thể làm giảm thời lượng pin."), [[say("Deny", "Từ chối"), "", "ob-battery"], [say("Allow", "Cho phép"), "", "ob-battery-on"]]) : "" });
+const APP = `<i class="n-app"><svg viewBox="172 152 720 720"><path d="M324 812V420a208 208 0 1 1 208 208" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round"/><circle cx="532" cy="420" r="92" fill="#00B8A0"/></svg></i>`;
+const SHIELD = `<svg class="glyph line" width="20" height="20" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.9 8.5 7 10 4.1-1.5 7-5.4 7-10V6z"/></svg>`;
+const OPEN = `<svg class="line" width="18" height="18" viewBox="0 0 24 24"><path d="M11 5H5v14h14v-6M14 4h6v6M20 4l-9 9"/></svg>`;
+/** PhoneConnector in Android's list of services: its icon, the name, and a second line. `grey`: restricted. */
+const appRow = (second, cls = "") => `<div class="n-row app ${cls}">${APP}<span><b>PhoneConnector</b><small>${second}</small></span></div>`;
+/** Android step 1, the way Android goes: an app that came as a file may be refused at the first try, and can be allowed in App info only after that.
+    `first`: Android says the app came as a file, so the refusal is announced. `blocked`: the owner came back and it is still off. */
+const access = (on, blocked, first) => (blocked
+  ? obPage({ step: 1, back: "ob-welcome", art: stage(`<div class="n-top"><div>${icon("arrow_back", 20)}<span></span>${OPEN}<span class="tap dots">⋮</span></div><b>${t("a.restricted.page")}</b></div>`, `<div class="n-popup tap">${t("a.restricted.drawn")}</div>`, sysCode()),
+    title: t("a.restricted.title"), body: t("a.restricted.body"), dock: main(t("a.restricted.go"), "ob-access") + quiet(t("a.restricted.not"), "ob-access") })
+  : first ? obPage({ step: 1, back: "ob-welcome", art: stage(heading(t("a.access.list")) + appRow(t("a.restricted.row"), "grey tap"), sysAsk(t("a.restricted.warning"), [[t("a.restricted.ok"), "tap"]], { dark: true, glyph: SHIELD })),
+    title: t("a.restricted.first.title"), body: t("a.restricted.first"), dock: main(t("a.access.go"), "ob-access-blocked") })
+  : obPage({ step: 1, back: "ob-welcome",
+    art: stage(heading(t("a.access.list")) + appRow(t("a.access.off"), "tap"), sysRow(t("a.access.drawn"), sysSwitch(), "use"), sysAsk(t("a.access.dialog"), [[t("a.allow"), "tap"], [t("a.deny")], [t("a.uninstall")]], { list: true, glyph: APP })),
+    title: t(on ? "a.access.on" : "a.access.title"), body: on ? "" : t("a.access.body"), dock: on ? main(t("common.continue"), "ob-battery") : main(t("a.access.go"), "ob-access-on") }));
+const battery = (on, prompt) => obPage({ step: 2, back: "ob-access", art: stage(sysAsk(t("a.battery.dialog"), [[t("a.deny")], [t("a.allow"), "tap"]])),
+  title: t(on ? "a.battery.on" : "a.battery.title"), body: on ? "" : t("a.battery.body"),
+  dock: on ? main(t("common.continue"), "ob-test") : main(t("a.battery.go"), "ob-battery-prompt") + quiet(t("a.battery.skip"), "ob-test"),
+  over: prompt ? alertBox(say("Let app always run in background?", "Cho phép ứng dụng luôn chạy trong nền?"), say("Allowing PhoneConnector to always run in the background may reduce battery life.", "Việc cho phép PhoneConnector luôn chạy trong nền có thể làm giảm thời lượng pin."), [[say("Deny", "Từ chối"), "", "ob-battery"], [say("Allow", "Cho phép"), "", "ob-battery-on"]]) : "" });
 
 // ---------- history ----------
 const history = ({ swiped, ask } = {}) => frame(bar(t("history.title"), { right: `<button class="pill fail" data-go="history-delete">${t("history.deleteAll")}</button>` }), `
@@ -308,16 +339,17 @@ const toast = (key) => `<div class="wall">${statusBar().replace('class="status"'
 const BOTH = ["ios", "android"], I = ["ios"], A = ["android"];
 const SCREENS = [
   ["Onboarding", [
-    ["ob-welcome", "Welcome", BOTH, welcome], ["ob-does", "What it does", BOTH, does],
-    ["ob-needs", "1 Check", I, () => needs()], ["ob-needs-wifi", "1 Check: no Wi-Fi", I, () => needs({ noWifi: true })], ["ob-needs-old", "1 Check: iOS too old", I, () => needs({ old: true, version: "26.4" })],
-    ["ob-pair", "2 Pair", I, () => pair()], ["ob-pair-prompt", "2 Pair: Local Network", I, () => pair("prompt")], ["ob-pair-waiting", "2 Pair: waiting", I, () => pair("waiting")],
-    ["ob-pair-back", "2 Pair: after the restart", I, () => pair("start", "back")], ["ob-pair-wifi", "2 Pair: no Wi-Fi", I, () => pair("start", "no-wifi")], ["ob-pair-local", "2 Pair: Local Network refused", I, () => pair("start", "local-network")], ["ob-pair-stopped", "2 Pair: stopped or timed out", I, () => pair("start", "stopped")], ["ob-vpn-paired", "2 Paired, on to 3", I, () => vpn(null, false, true)],
-    ["ob-vpn", "3 Allow the VPN", I, () => vpn()], ["ob-vpn-prompt", "3 VPN: iOS asks", I, () => vpn(null, true)], ["ob-vpn-refused", "3 VPN: refused", I, () => vpn("why.vpn-refused")], ["ob-vpn-other", "3 VPN: another one is on", I, () => vpn("why.vpn")],
-    ["ob-start", "3 First download", I, () => start(1)], ["ob-start-download", "3 Download failed", I, () => start(1, "fail", "why.download")], ["ob-start-restart", "3 Restart needed", I, () => start(1, "fail", "why.restart-needed")], ["ob-start-service", "3 Service not found", I, () => start(2, "fail", "why.pairing-service-not-found")], ["ob-start-wifi", "3 On mobile data", I, () => start(2, "wait", "why.mobile-data", null)], ["ob-start-pair", "3 Pairing rejected", I, () => start(2, "wait", "why.pairing-rejected", "settings.pairAgain", "ob-pair")], ["ob-start-ready", "3 Ready (only when you go back)", I, () => start(3)],
-    ["ob-access", "1 Accessibility", A, () => access()], ["ob-access-blocked", "1 Accessibility: came back, still off", A, () => access(false, true)], ["ob-access-first", "1 Accessibility: known to be restricted", A, () => access(false, false, true)], ["ob-access-on", "1 Accessibility: on", A, () => access(true)], ["ob-battery", "2 Background", A, () => battery()], ["ob-battery-prompt", "2 Background: Android asks", A, () => battery(false, true)], ["ob-battery-on", "2 Background: allowed", A, () => battery(true)],
-    ["ob-test", "3 Test: running", BOTH, () => obTest("running")], ["ob-test-passed", "3 Test: passed", BOTH, () => obTest("passed")], ["ob-test-failed", "3 Test: failed", BOTH, () => obTest("failed")],
-    ["ob-connect", "4 Which AI", BOTH, choose], ...Object.keys(AIS).map((ai) => [`ob-connect-${ai}`, `4 Add it: ${AIS[ai][0] || "another AI"}`, BOTH, () => connect(ai)]),
-    ...Object.keys(AIS).map((ai) => [`ob-try-${ai}`, `5 First request: ${AIS[ai][0] || "another AI"}`, BOTH, () => firstRequest(ai)]), ["ob-try-chatgpt-done", "5 It works", BOTH, () => firstRequest("chatgpt", true)],
+    ["ob-welcome", "Welcome", BOTH, () => welcome()], ["ob-welcome-old", "Welcome: iOS too old", I, () => welcome(true)],
+    ["ob-local", "1 The local network, first", I, () => local()], ["ob-local-prompt", "1 iOS asks about the local network", I, () => local(null, true)], ["ob-local-wifi", "1 No Wi-Fi", I, () => local("no-wifi")], ["ob-local-refused", "1 Local network refused", I, () => local("local-network")],
+    ["ob-dev", "1 Developer Mode", I, () => devMode()], ["ob-dev-why", "1 Not a developer?", I, () => devMode("start", { why: true })], ["ob-dev-waiting", "1 Back from Settings, no restart yet", I, () => devMode("waiting")], ["ob-dev-waiting-help", "1 Can’t find it", I, () => devMode("waiting", { help: true })],
+    ["ob-pair", "2 Pair (after the restart)", I, () => pair()], ["ob-pair-waiting", "2 Pair: waiting", I, () => pair("waiting")], ["ob-pair-waiting-help", "2 Pair: can’t find it", I, () => pair("waiting", null, { help: true })], ["ob-pair-on", "2 Paired (only when you go back)", I, () => pair("on")],
+    ["ob-pair-wifi", "2 Pair: no Wi-Fi", I, () => pair("start", "no-wifi")], ["ob-pair-local", "2 Pair: local network turned off", I, () => pair("start", "local-network")], ["ob-pair-stopped", "2 Pair: stopped or timed out", I, () => pair("start", "stopped")],
+    ["ob-vpn", "3 Allow the VPN", I, () => vpn()], ["ob-vpn-help", "3 VPN: have another one?", I, () => vpn(null, { other: true })], ["ob-vpn-prompt", "3 VPN: iOS asks", I, () => vpn(null, { prompt: true })], ["ob-vpn-refused", "3 VPN: refused", I, () => vpn("why.vpn-refused")], ["ob-vpn-other", "3 VPN: ours didn’t start", I, () => vpn("why.vpn")],
+    ["ob-start", "3 Getting ready: reaching the iPhone", I, () => ready({ at: 1 })], ["ob-start-image", "3 Getting ready: download, only if the package is missing", I, () => ready({ at: 2 })], ["ob-start-download", "3 Download failed", I, () => ready({ at: 2, kind: "fail", why: "why.download", go: "ob-start" })], ["ob-start-restart", "3 Restart needed", I, () => ready({ at: 2, kind: "fail", why: "why.restart-needed", go: "ob-start" })], ["ob-start-service", "3 Service not found", I, () => ready({ at: 1, kind: "fail", why: "why.pairing-service-not-found", go: "ob-start" })], ["ob-start-wifi", "3 On mobile data", I, () => ready({ at: 1, kind: "wait", leg: "control.wifi", why: "why.mobile-data", button: null })], ["ob-start-pair", "3 Pairing rejected", I, () => ready({ at: 1, kind: "wait", why: "why.pairing-rejected", button: "settings.pairAgain", go: "ob-pair" })],
+    ["ob-access-first", "1 Accessibility: the app came as a file, Android will refuse once", A, () => access(false, false, true)], ["ob-access", "1 Accessibility", A, () => access()], ["ob-access-blocked", "1 Accessibility: came back, still off", A, () => access(false, true)], ["ob-access-on", "1 Accessibility: on (only when you go back)", A, () => access(true)], ["ob-battery", "2 Background", A, () => battery()], ["ob-battery-prompt", "2 Background: Android asks", A, () => battery(false, true)], ["ob-battery-on", "2 Background: allowed (only when you go back)", A, () => battery(true)],
+    ["ob-test", "3 Getting ready: it taps by itself", BOTH, () => ready()], ["ob-test-passed", "3 Ready", BOTH, () => ready({ at: 9 })], ["ob-test-failed", "3 Relay not reached", BOTH, () => ready({ kind: "fail", leg: "test.leg.relay", why: "mcp.connecting" })], ["ob-test-missed", "3 Missed the button", BOTH, () => ready({ kind: "fail", leg: "test.leg.press", why: "test.missed" })],
+    ["ob-connect", "4 Which AI", BOTH, choose], ...Object.keys(AIS).map((ai) => [`ob-connect-${ai}`, `4 Add it: ${AIS[ai][0] || "another AI"}`, BOTH, () => connect(ai)]), ["ob-connect-chatgpt-copied", "4 Add it: after the button", BOTH, () => connect("chatgpt", { copied: true })], ["ob-connect-chatgpt-help", "4 Add it: don’t see this?", BOTH, () => connect("chatgpt", { help: true })],
+    ...Object.keys(AIS).map((ai) => [`ob-try-${ai}`, `5 First request: ${AIS[ai][0] || "another AI"}`, BOTH, () => firstRequest(ai)]), ["ob-try-chatgpt-help", "5 Nothing happens?", BOTH, () => firstRequest("chatgpt", { help: true })], ["ob-try-chatgpt-done", "5 It works", BOTH, () => firstRequest("chatgpt", { passed: true })],
   ]],
   ["Home", [
     ["home-ready", "Ready", BOTH, () => home()], ["home-copied", "Address copied", BOTH, () => home({ copied: true })], ["home-paused", "Control off", BOTH, () => home({ sentence: "home.paused", control: "off", mcp: "waitControl" })], ["home-mcp-off", "MCP off", BOTH, () => home({ sentence: "home.closed", mcp: "off" })],
@@ -331,7 +363,7 @@ const SCREENS = [
   ["Add to your AI", [["guide", "Which AI", BOTH, guides], ...Object.keys(AIS).map((ai) => [`guide-${ai}`, AIS[ai][0] || "Another AI", BOTH, () => guide(ai)])]],
   ["Test", [["test-running", "Running", BOTH, () => test("running")], ["test-passed", "Passed", BOTH, () => test("passed")], ["test-failed", "Relay not reached", BOTH, () => test("failed")], ["test-missed", "Missed the button", BOTH, () => test("missed")]]],
   ["History", [["history", "All conversations", BOTH, () => history()], ["history-swipe", "Swipe to delete", BOTH, () => history({ swiped: true })], ["history-delete", "Delete all?", BOTH, () => history({ ask: true })], ["conversation", "One conversation", BOTH, conversation], ["call", "One call", BOTH, () => call()], ["call-error", "A call that failed", BOTH, () => call("error")], ["call-gone", "Screenshot deleted", BOTH, () => call("gone")]]],
-  ["Settings", [["settings", "Settings", BOTH, () => settings()], ["settings-address", "Change address?", BOTH, () => settings(true)], ["pair-again", "Pair again", I, () => pair().replace(/<div class="steps">.*?<\/div>/, `<div class="mid">${t("settings.pairAgain")}</div>`).replace('data-go="ob-needs"', 'data-go="settings"')], ["settings-privacy", "Where your data goes", BOTH, privacy], ["settings-licences", "Licences", BOTH, licences]]],
+  ["Settings", [["settings", "Settings", BOTH, () => settings()], ["settings-address", "Change address?", BOTH, () => settings(true)], ["pair-again", "Pair again", I, () => pair("start", null, { again: true })], ["settings-privacy", "Where your data goes", BOTH, privacy], ["settings-licences", "Licences", BOTH, licences]]],
 ];
 const screen = (id) => SCREENS.flatMap(([, list]) => list).find(([name]) => name === id);
 const draw = (id) => screen(id)[3]();
