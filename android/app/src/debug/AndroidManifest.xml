@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- For a relay on the same computer, which has no certificate -->
+    <application android:usesCleartextTraffic="true">
+        <!-- Only for the shell of a connected computer: see e2e.mjs -->
+        <receiver
+            android:name=".AddressReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+    </application>
+</manifest>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by design.mjs from ../design. Change it there. -->
+<resources>
+    <color name="page">#FFFAFAFA</color>
+    <color name="ink">#FF171717</color>
+</resources>

@@ -1,0 +1,11 @@
+PhoneConnector is open source. It is made with:
+
+Kotlin and kotlinx.coroutines, Copyright JetBrains s.r.o. and contributors
+AndroidX and Jetpack Compose, Copyright The Android Open Source Project
+Material Symbols, Copyright Google LLC
+OkHttp and Okio, Copyright Square, Inc.
+
+All of these are under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+
+Geist and Geist Mono are under the SIL Open Font License:
