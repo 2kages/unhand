@@ -786,7 +786,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `mcp.waitNetwork` | Waiting for a network | Đang chờ có mạng |  |
 | `mcp.connecting` | Connecting to the relay | Đang nối máy chủ trung gian | A reason from the core goes in the detail line |
 | `mcp.on` | Open | Đang bật | Not “On”: next to “MCP on” that reads wrong when it is off |
-| `mcp.on.body` | Any AI with this address can call in, also while you use other apps. | AI có địa chỉ này gọi vào được, kể cả khi bạn đang ở app khác. |  |
+| `mcp.on.body` | An AI that has this address can call in, also while you use other apps. | AI có địa chỉ này gọi vào được, kể cả khi bạn đang ở app khác. |  |
 
 ### Why it doesn’t work (Words.explain)
 

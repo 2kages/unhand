@@ -247,7 +247,7 @@
   {"key": "mcp.waitNetwork", "en": "Waiting for a network", "vi": "Đang chờ có mạng"},
   {"key": "mcp.connecting", "en": "Connecting to the relay", "vi": "Đang nối máy chủ trung gian", "note": "A reason from the core goes in the detail line"},
   {"key": "mcp.on", "en": "Open", "vi": "Đang bật", "note": "Not “On”: next to “MCP on” that reads wrong when it is off"},
-  {"key": "mcp.on.body", "en": "Any AI with this address can call in, also while you use other apps.", "vi": "AI có địa chỉ này gọi vào được, kể cả khi bạn đang ở app khác."}
+  {"key": "mcp.on.body", "en": "An AI that has this address can call in, also while you use other apps.", "vi": "AI có địa chỉ này gọi vào được, kể cả khi bạn đang ở app khác."}
 ]},
 {"id":"why","title":"Why it doesn’t work (Words.explain)","rows":[
   {"key": "why.unpaired", "en": "Open PhoneConnector and pair first.", "vi": "Mở PhoneConnector rồi ghép đôi trước.", "note": "unpaired; Siri says it too"},

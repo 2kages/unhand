@@ -1096,7 +1096,7 @@ const COPY = {
   null
  ],
  "mcp.on.body": [
-  "Any AI with this address can call in, also while you use other apps.",
+  "An AI that has this address can call in, also while you use other apps.",
   "AI có địa chỉ này gọi vào được, kể cả khi bạn đang ở app khác.",
   null
  ],
