@@ -59,9 +59,15 @@ public enum Ddi {
     static func body(_ identity: Dictionary, chip: XPCObject, nonce: Data, uuid: UUID = UUID()) throws -> Data {
         var request = TSSRequest(uuid: uuid)
         try request.addCryptex1Tags(identity, chip: chip, nonce: nonce)
-        // Proven on phones without this tag; it goes only if the manifest has it too.
-        let tags = request.tags.filter { $0.key != "Cryptex1,UniqueTagList" || identity[$0.key] != nil }
-        return try PropertyListSerialization.data(fromPropertyList: tags, format: .xml, options: 0)
+        // The app sends it. The library would send it unencrypted, and it holds the number of the phone's chip.
+        return try PropertyListSerialization.data(fromPropertyList: allowed(request.tags, identity), format: .xml, options: 0)
+    }
+
+    /// Of the tags only our own and those that the image's manifest names, which is what Apple is known to sign.
+    static func allowed(_ tags: Dictionary, _ identity: Dictionary) throws -> Dictionary {
+        guard let parts = identity["Manifest"] as? Dictionary else { throw Failure("manifest") }
+        let own = ["@HostPlatformInfo", "@VersionInfo", "@UUID", "@Cryptex1,Ticket", "Cryptex1,Nonce", "Cryptex1,ProductionMode", "Cryptex1,UDID"]
+        return tags.filter { own.contains($0.key) || identity[$0.key] != nil || parts[$0.key] != nil }
     }
 
     /// `STATUS=0&MESSAGE=SUCCESS&REQUEST_STRING=<plist>`, or another status and why.

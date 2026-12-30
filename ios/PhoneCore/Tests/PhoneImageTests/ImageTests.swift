@@ -105,6 +105,15 @@ func bare(_ error: String?) -> String? { error?.replacing("unexpected response f
         }
     }
 
+    @Test func sendsNoTagThatNobodyNamed() throws {
+        let identity = try dictionary(Data(vectors.identity.utf8))
+        var request = TSSRequest()
+        try request.addCryptex1Tags(identity, chip: chip(vectors.requests[0].chip), nonce: unhex(vectors.nonce))
+        let wanted = try dictionary(Data(vectors.requests[0].ok!.utf8)).keys.sorted()
+        let more = request.tags.merging(["ApECID": 5, "Cryptex1,New": true]) { $1 }
+        #expect(try Ddi.allowed(more, identity).keys.sorted() == wanted)
+    }
+
     @Test func asksWithANewNumberEachTime() throws {
         let numbers = try (0..<2).map { _ in
             try #require(try dictionary(Ddi.body(dictionary(Data(vectors.identity.utf8)), chip: chip(vectors.requests[0].chip), nonce: Data()))["@UUID"] as? String)
