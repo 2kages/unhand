@@ -2,4 +2,3 @@ build
 core/target
 Unhand.xcodeproj
 Config.local.xcconfig
-PhoneCore/.build*
