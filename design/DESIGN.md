@@ -1001,7 +1001,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `pics.24h` | 24 hours | 24 giờ |  |
 | `pics.7d` | 7 days | 7 ngày |  |
 | `pics.30d` | 30 days | 30 ngày |  |
-| `pic.gone` | Screenshot deleted after 24 hours | Ảnh đã tự xoá sau 24 giờ | Where the screenshot was |
+| `pic.gone` | Screenshot deleted after {keep} | Ảnh đã tự xoá sau {keep} | Where the screenshot was. {keep} as in pics.rule |
 | `step.details` | Technical details | Chi tiết kỹ thuật |  |
 
 ### What a call did (titles in History; the core writes them)
@@ -1072,7 +1072,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `settings.privacy.relay` | The relay keeps hashed keys, to check that an address is yours, and whether the phone is switched off. | Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn, và máy đang bật hay tắt. |  |
 | `settings.version` | Version | Phiên bản |  |
 | `set.phone` | This iPhone | iPhone này |  |
-| `privacy.history` | History stays on this iPhone. A screenshot is deleted once it is 24 hours old and the app is open. | Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá 24 giờ sẽ bị xoá khi app đang mở. | Where your data goes. Deleting by age runs only while the app is open |
+| `privacy.history` | History stays on this iPhone. A screenshot is deleted once it is {keep} old and the app is open. | Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá {keep} sẽ bị xoá khi app đang mở. | Where your data goes. {keep} as in pics.rule. Deleting by age runs only while the app is open |
 | `lang.note` | iPhone’s own questions and Siri stay in the iPhone’s language. | Câu hỏi của iPhone và Siri vẫn theo ngôn ngữ của iPhone. | Under the list of languages, which is chosen in the app |
 
 ### Signing in (iOS, a trial)

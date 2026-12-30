@@ -368,7 +368,7 @@
   {"key": "pics.24h", "en": "24 hours", "vi": "24 giờ"},
   {"key": "pics.7d", "en": "7 days", "vi": "7 ngày"},
   {"key": "pics.30d", "en": "30 days", "vi": "30 ngày"},
-  {"key": "pic.gone", "en": "Screenshot deleted after 24 hours", "vi": "Ảnh đã tự xoá sau 24 giờ", "note": "Where the screenshot was"},
+  {"key": "pic.gone", "en": "Screenshot deleted after {keep}", "vi": "Ảnh đã tự xoá sau {keep}", "note": "Where the screenshot was. {keep} as in pics.rule"},
   {"key": "step.details", "en": "Technical details", "vi": "Chi tiết kỹ thuật"}
 ]},
 {"id":"did","title":"What a call did (titles in History; the core writes them)","rows":[
@@ -433,7 +433,7 @@
   {"key": "settings.privacy.relay", "en": "The relay keeps hashed keys, to check that an address is yours, and whether the phone is switched off.", "vi": "Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn, và máy đang bật hay tắt."},
   {"key": "settings.version", "en": "Version", "vi": "Phiên bản"},
   {"key": "set.phone", "en": "This iPhone", "vi": "iPhone này"},
-  {"key": "privacy.history", "en": "History stays on this iPhone. A screenshot is deleted once it is 24 hours old and the app is open.", "vi": "Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá 24 giờ sẽ bị xoá khi app đang mở.", "note": "Where your data goes. Deleting by age runs only while the app is open"},
+  {"key": "privacy.history", "en": "History stays on this iPhone. A screenshot is deleted once it is {keep} old and the app is open.", "vi": "Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá {keep} sẽ bị xoá khi app đang mở.", "note": "Where your data goes. {keep} as in pics.rule. Deleting by age runs only while the app is open"},
   {"key": "lang.note", "en": "iPhone’s own questions and Siri stay in the iPhone’s language.", "vi": "Câu hỏi của iPhone và Siri vẫn theo ngôn ngữ của iPhone.", "note": "Under the list of languages, which is chosen in the app"}
 ]},
 {"id":"signin","title":"Signing in (iOS, a trial)","rows":[

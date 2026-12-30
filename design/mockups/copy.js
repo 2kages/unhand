@@ -1681,8 +1681,8 @@ const COPY = {
   null
  ],
  "pic.gone": [
-  "Screenshot deleted after 24 hours",
-  "Ảnh đã tự xoá sau 24 giờ",
+  "Screenshot deleted after {keep}",
+  "Ảnh đã tự xoá sau {keep}",
   null
  ],
  "step.details": [
@@ -1986,8 +1986,8 @@ const COPY = {
   null
  ],
  "privacy.history": [
-  "History stays on this iPhone. A screenshot is deleted once it is 24 hours old and the app is open.",
-  "Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá 24 giờ sẽ bị xoá khi app đang mở.",
+  "History stays on this iPhone. A screenshot is deleted once it is {keep} old and the app is open.",
+  "Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá {keep} sẽ bị xoá khi app đang mở.",
   null
  ],
  "lang.note": [
