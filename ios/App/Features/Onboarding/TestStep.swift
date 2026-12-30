@@ -11,7 +11,7 @@ struct TestStep: View {
     }
 
     var body: some View {
-        StepPage(flow: flow, back: .connect, later: flow.later) {
+        StepPage(flow: flow, later: flow.later) {
             Intro(title: test.isRunning ? .obTestTitle : test.hasPassed ? .testPassed : .testFailed)
             TestPanel(test: test, round: round)
         } dock: {

@@ -1,39 +1,20 @@
 import SwiftUI
 
-/// All is ready: something to ask the AI for.
+/// All is ready, and what to know from now on.
 struct LastStep: View {
     let flow: SetupFlow
-    @AppStorage("assistant") private var assistant = Assistant.chatGPT
-    @State private var isCopied = false
-    @Environment(\.openURL) private var openURL
 
     var body: some View {
         StepPage(flow: flow) {
             BigNode(mark: .live)
-            Intro(title: .obDoneTitle, text: .obDoneBody(ai: assistant.rawValue))
+            Intro(title: .obDoneTitle, text: .obDoneBody)
             Card {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text(.obDonePrompt).type(.bodyMedium).foregroundStyle(.ink)
-                    Button {
-                        UIPasteboard.general.string = String(localized: .obDonePrompt)
-                        isCopied = true
-                    } label: { Label { Text(isCopied ? .commonCopied : .commonCopy) } icon: { Image(systemName: isCopied ? "checkmark" : "doc.on.doc") } }
-                        .buttonStyle(.small)
-                }
-                .padding(.horizontal, 16).padding(.vertical, 18)
+                Row("square.grid.2x2", .obDoneKeepIos)
+                Row("switch.2", .obDoneStop)
+                Row("arrow.triangle.2.circlepath", .obDoneRestartIos)
             }
-            Note(.neutral, "info.circle", .obDoneNoteIos)
         } dock: {
-            Button {
-                flow.go(.done)
-                openURL(assistant.chat)
-            } label: { Text(.obDoneOpen(ai: assistant.rawValue)) }.buttonStyle(.primary)
-            Button { flow.go(.done) } label: { Text(.obDoneHome) }.buttonStyle(.plainInk)
-        }
-        .sensoryFeedback(.success, trigger: isCopied) { $1 }
-        .task(id: isCopied) {
-            try? await Task.sleep(for: .seconds(3))
-            isCopied = false
+            Button { flow.go(.done) } label: { Text(.obDoneHome) }.buttonStyle(.primary)
         }
     }
 }

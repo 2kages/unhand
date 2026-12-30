@@ -14,7 +14,7 @@ enum Demo {
     /// The pages that are open, from Home on.
     static var path: [Route] {
         guard let name else { return [] }
-        if name.hasPrefix("guide") { return [.guide] }
+        if name.hasPrefix("guide") { return name == "guide" ? [.guide] : [.guide, .add(assistant(in: name))] }
         if name.hasPrefix("test") { return [.test] }
         if name.hasPrefix("history") { return [.history] }
         let conversation = samples.first
@@ -38,9 +38,10 @@ enum Demo {
         }
     }
 
-    static var assistant: Assistant? {
-        guard let name else { return nil }
-        return name.hasSuffix("claude") ? .claude : name.hasSuffix("gemini") ? .gemini : .chatGPT
+    /// The names of the mockups have it in small letters: `ob-try-claudecode`.
+    private static func assistant(in name: String) -> Assistant {
+        let words = name.split(separator: "-")
+        return Assistant.allCases.first { words.contains(Substring($0.rawValue.lowercased().replacing(" ", with: ""))) } ?? .chatGPT
     }
     static var version: String? { name.map { $0 == "ob-needs-old" ? "26.4" : "27.2" } }
     /// Nothing presses the button of the test here.
@@ -59,13 +60,16 @@ enum Demo {
         case let name where name.hasPrefix("ob-pair"): .pair
         case "ob-vpn": .vpn
         case let name where name.hasPrefix("ob-vpn") || name.hasPrefix("ob-start"): .start
-        case let name where name.hasPrefix("ob-connect") || name == "home-finish": .connect
         case let name where name.hasPrefix("ob-test"): .test
+        case "ob-connect", "home-finish": .connect
+        case let name where name.hasPrefix("ob-connect-"): .add
+        case let name where name.hasPrefix("ob-try"): .try
         case "ob-voice": .voice
         case "ob-done": .last
         default: .done
         }
         if name != "ob-pair" { defaults.set(setup.rawValue, forKey: "setup") }
+        defaults.set(assistant(in: name).rawValue, forKey: "assistant")
         defaults.set(name == "home-finish", forKey: "setupLater")
         defaults.set(name == "home-paused", forKey: "paused")
 
@@ -93,7 +97,8 @@ enum Demo {
                 if name.hasSuffix("test-running") || name == "ob-test" { try? await Task.sleep(for: .seconds(3600)) }
                 return name.hasSuffix("test-failed") ? "timeout" : nil
             },
-            history: History(folder: ["home-empty", "home-finish"].contains(name) ? .temporaryDirectory.appending(path: "none") : samplesFolder),
+            history: History(folder: ["home-empty", "home-finish"].contains(name) ? .temporaryDirectory.appending(path: "none")
+                : name.hasPrefix("ob-try") ? firstFolder(isDone: name.hasSuffix("done")) : samplesFolder),
             wifi: { AsyncStream { $0.yield(name != "ob-needs-wifi") } },
             canPair: name != "ob-needs-old"
         )
@@ -110,6 +115,8 @@ enum Demo {
     // MARK: made up conversations
 
     private static let samplesFolder = URL.temporaryDirectory.appending(path: "demo-history", directoryHint: .isDirectory)
+
+    private static func firstFolder(isDone: Bool) -> URL { .temporaryDirectory.appending(path: "demo-first-\(isDone)", directoryHint: .isDirectory) }
 
     private static let samples: [Conversation] = {
         try? FileManager.default.removeItem(at: samplesFolder)
@@ -152,11 +159,19 @@ enum Demo {
             (45, "phone_screenshot", ["why": results], "Took a screenshot", screen, false, 800, "gone.png"),
         ]
         let folder = samplesFolder.appending(path: "\(Int(now - 300))-0")
-        write(steps.map { at, tool, with, did, text, isFailed, took, picture in
+        let calls = steps.map { at, tool, with, did, text, isFailed, took, picture in
             var call: [String: Any] = ["at": now - 300 + at, "client": "ChatGPT", "tool": tool, "args": with, "did": did, "text": text ?? screen, "error": isFailed, "ms": took]
             call["picture"] = picture
             return call
-        }, to: folder)
+        }
+        write(calls, to: folder)
+        // At the first request there is the test of this app, and then what the AI did.
+        let test: [String: Any] = ["at": now, "client": AddressCall.client, "tool": "phone_touch", "args": ["action": "tap"], "did": "Tapped", "text": "", "error": false, "ms": 900]
+        for isDone in [false, true] {
+            try? FileManager.default.removeItem(at: firstFolder(isDone: isDone))
+            write([test], to: firstFolder(isDone: isDone).appending(path: "\(Int(now))-0"))
+        }
+        write(Array(calls.prefix(3)), to: firstFolder(isDone: true).appending(path: "\(Int(now))-1"))
         try? picture(cafe).write(to: folder.appending(path: "1.png"))
         return (try? FileManager.default.contentsOfDirectory(at: samplesFolder, includingPropertiesForKeys: nil))?
             .sorted { $0.lastPathComponent > $1.lastPathComponent }.compactMap(Conversation.init) ?? []
@@ -242,7 +257,6 @@ enum Demo {
     static func shows(_ name: String) -> Bool { false }
     static var services: Services? { nil }
     static var path: [Route] { [] }
-    static var assistant: Assistant? { nil }
     static var version: String? { nil }
     static var isPressed: Bool { false }
     static func start(_ model: AppModel) {}

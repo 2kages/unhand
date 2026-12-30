@@ -30,6 +30,8 @@ final class AppModel {
     private(set) var setup: Setup
     /// The owner put off the rest of it.
     private(set) var isSetupLater: Bool
+    /// The AI that the owner picked last.
+    private(set) var assistant: Assistant
     /// Setting up goes on where it was left when the app was last closed.
     let resumed: Setup?
 
@@ -42,7 +44,7 @@ final class AppModel {
     @ObservationIgnored private var renewed = Date.distantPast
     private var tunnel: TunnelControl { services.tunnel }
 
-    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater" }
+    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant" }
 
     init(_ services: Services) {
         self.services = services
@@ -53,6 +55,7 @@ final class AppModel {
         let place = Setup.resumed(from: stored, isPaired: isPaired)
         (setup, resumed) = (place, stored == nil ? nil : place)
         isSetupLater = services.defaults.bool(forKey: Key.isSetupLater)
+        assistant = services.defaults.string(forKey: Key.assistant).flatMap(Assistant.init) ?? .chatGPT
     }
 
     var isPaired: Bool { secrets.pairing != nil }
@@ -200,6 +203,11 @@ final class AppModel {
         setup = step
         services.defaults.set(step.rawValue, forKey: Key.setup)
         setLater(false)
+    }
+
+    func choose(_ assistant: Assistant) {
+        self.assistant = assistant
+        services.defaults.set(assistant.rawValue, forKey: Key.assistant)
     }
 
     /// Home, with a card that leads back.

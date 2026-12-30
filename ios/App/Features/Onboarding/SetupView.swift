@@ -25,20 +25,22 @@ struct SetupView: View {
             // Until the VPN is on, whatever goes wrong is about the VPN.
             let isVpn = flow.step == .vpn || model.isAsking || (model.status == nil && model.isVpnNew) || ["vpn", "vpn-refused"].contains(model.problem)
             if isVpn { VpnStep(model: model, flow: flow) } else { StartStep(model: model, flow: flow) }
-        case .connect: ConnectStep(model: model, flow: flow)
         case .test: TestStep(model: model, flow: flow)
+        case .connect: ConnectStep(model: model, flow: flow)
+        case .add: AddStep(model: model, flow: flow)
+        case .try: TryStep(model: model, flow: flow)
         case .voice: VoiceStep(flow: flow)
         case .last, .done: LastStep(flow: flow)
         }
     }
 
     private var flow: SetupFlow {
-        SetupFlow(step: isGuide ? own : model.setup) { step in
+        SetupFlow(step: isGuide ? own : model.setup, assistant: model.assistant) { step in
             if !isGuide { return model.reach(step) }
             if step == .done { return dismiss() }
             // It never turns on what the owner has switched off.
-            let isSkipped = model.step == .paused && [.vpn, .start].contains(step)
-            own = isSkipped ? .connect : step == .vpn && !model.isVpnNew ? .start : step
+            let isSkipped = model.step == .paused && [.vpn, .start].contains(step) || !model.canTest && step == .test
+            own = isSkipped ? (own < step ? .connect : .pair) : step == .vpn && !model.isVpnNew ? .start : step
         } later: {
             model.setUpLater()
         } close: {
@@ -51,6 +53,8 @@ struct SetupView: View {
 /// Where the owner is, and where they can go from there.
 struct SetupFlow {
     let step: Setup
+    /// The AI that the owner picked.
+    let assistant: Assistant
     let go: (Setup) -> Void
     /// Home, for now.
     let later: () -> Void
@@ -59,8 +63,8 @@ struct SetupFlow {
     /// In place of the line of steps, when there is one step only.
     private(set) var title: LocalizedStringResource?
 
-    init(step: Setup, go: @escaping (Setup) -> Void, later: @escaping () -> Void, close: @escaping () -> Void) {
-        (self.step, self.go, self.later, self.close) = (step, go, later, close)
+    init(step: Setup, assistant: Assistant, go: @escaping (Setup) -> Void, later: @escaping () -> Void, close: @escaping () -> Void) {
+        (self.step, self.assistant, self.go, self.later, self.close) = (step, assistant, go, later, close)
     }
 
     func with(isGuide: Bool, title: LocalizedStringResource? = nil) -> SetupFlow {
@@ -69,7 +73,7 @@ struct SetupFlow {
         return flow
     }
 
-    func next() { go(step.next) }
+    func next() { go(step.next(with: assistant)) }
 }
 
 /// What all steps have in common: the bar with the line of steps, and the button at the bottom.
@@ -83,17 +87,19 @@ struct StepPage<Content: View, Dock: View>: View {
     @ViewBuilder let dock: Dock
 
     var body: some View {
-        Page { content }
+        Page { content.environment(\.stepNumber, flow.title == nil ? flow.step.number : nil) }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                VStack(spacing: 4) { dock }
-                    .padding(EdgeInsets(top: 28, leading: Layout.margin, bottom: 0, trailing: Layout.margin))
-                    .background {
-                        VStack(spacing: 0) {
-                            LinearGradient(colors: [.page.opacity(0), .page], startPoint: .top, endPoint: .bottom).frame(height: 24)
-                            Color.page
+                if Dock.self != EmptyView.self {
+                    VStack(spacing: 4) { dock }
+                        .padding(EdgeInsets(top: 28, leading: Layout.margin, bottom: 0, trailing: Layout.margin))
+                        .background {
+                            VStack(spacing: 0) {
+                                LinearGradient(colors: [.page.opacity(0), .page], startPoint: .top, endPoint: .bottom).frame(height: 24)
+                                Color.page
+                            }
+                            .ignoresSafeArea()
                         }
-                        .ignoresSafeArea()
-                    }
+                }
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

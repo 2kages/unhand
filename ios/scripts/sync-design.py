@@ -18,13 +18,11 @@ NUMBERS = {("common.step", "n"), ("common.step", "total"), ("home.recent.all", "
 
 def rows():
     """What the iPhone app may say: not the strings for Android."""
-    every = [row for section in json.loads((DESIGN / "copy.json").read_text()) for row in section["rows"]]
-    keys = {row["key"] for row in every}
-    for row in every:
-        key = row["key"]
-        # A note may also say how Android words it. Then that has a key of its own.
-        is_android = row.get("note", "").startswith("Android") and key + ".android" not in keys
-        if not (key.startswith("a.") or key.endswith(".android") or is_android):
+    for row in (row for section in json.loads((DESIGN / "copy.json").read_text()) for row in section["rows"]):
+        key, note = row["key"], row.get("note", "")
+        # "Android: …" says how Android does it. Without the colon it is there only.
+        is_android = note.startswith("Android") and not note.startswith("Android:")
+        if not (key.startswith("a.") or key.endswith(".android") or key == "ob.needs.ai.title" or is_android):
             yield row
 
 

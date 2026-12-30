@@ -9,6 +9,19 @@ struct History {
         folders.sorted { $0.lastPathComponent > $1.lastPathComponent }.compactMap(Conversation.init)
     }
 
+    /// What an AI has done on this phone, its latest three calls. A call that failed doesn't show that it works.
+    @concurrent func latest(since start: Date) async -> (client: String, calls: [Call])? {
+        let changed = { (folder: URL) in
+            (try? FileManager.default.attributesOfItem(atPath: folder.appending(path: "calls.jsonl").path))?[.modificationDate] as? Date ?? .distantPast
+        }
+        // One conversation may go on for days, so the latest call need not be in the newest folder.
+        for (folder, _) in folders.map({ ($0, changed($0)) }).filter({ $1 >= start }).sorted(by: { $0.1 > $1.1 }) {
+            let calls = Call.all(in: folder).filter { $0.at >= start && $0.isByAI && !$0.isFailed }
+            if let last = calls.last { return (last.client, calls.suffix(3)) }
+        }
+        return nil
+    }
+
     func deleteAll() { folders.forEach { try? FileManager.default.removeItem(at: $0) } }
 
     private var folders: [URL] {
@@ -42,9 +55,7 @@ struct Conversation: Identifiable, Hashable {
     }
 
     /// In the order they were made.
-    @concurrent func all() async -> [Call] {
-        ((try? Data(contentsOf: file)) ?? Data()).split(separator: UInt8(ascii: "\n")).compactMap { Call($0, in: folder) }
-    }
+    @concurrent func all() async -> [Call] { Call.all(in: folder) }
 
     /// If it is still going on, what comes next is written to a new folder.
     func delete() { try? FileManager.default.removeItem(at: folder) }
@@ -67,6 +78,12 @@ struct Call: Identifiable, Hashable {
 
     var id: Date { at }
     var isLook: Bool { ["phone_read", "phone_screenshot", "phone_apps"].contains(tool) }
+    /// Not the test of this app, nor Siri's greeting, which the core writes down as well.
+    var isByAI: Bool { ![AddressCall.client, "Siri"].contains(client) }
+
+    static func all(in folder: URL) -> [Call] {
+        ((try? Data(contentsOf: folder.appending(path: "calls.jsonl"))) ?? Data()).split(separator: UInt8(ascii: "\n")).compactMap { Call($0, in: folder) }
+    }
 
     init?(_ line: Data, in folder: URL) {
         guard let call = try? JSONSerialization.jsonObject(with: line) as? [String: Any],

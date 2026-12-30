@@ -15,6 +15,7 @@ struct CheckStep: View {
                 need(.obNeedsWifi, isOnWifi == false ? .obNeedsWifiBad : .obNeedsWifiOk) { Node(mark: isOnWifi.map { $0 ? .passed : .wait } ?? .busy) }
                 need(.obNeedsDev, .obNeedsDevBody) { icon("hammer") }
                 need(.obNeedsVpn, .obNeedsVpnBody) { icon("network") }
+                need(.obNeedsAi, .obNeedsAiBody) { icon("bubble.left.and.text.bubble.right") }
             }
         } dock: {
             Button { flow.next() } label: { Text(.commonContinue) }.buttonStyle(.primary).disabled(!canPair || isOnWifi != true)

@@ -62,12 +62,82 @@ import UIKit
 }
 
 struct SetupTests {
+    /// Also with what older versions stored, where the test came last and `connect` was one step.
     @Test(arguments: [
-        (nil, false, Setup.welcome), (nil, true, .done), ("test", true, .test), ("test", false, .pair), ("check", false, .check), ("done", false, .pair),
+        (nil, false, Setup.welcome), (nil, true, .done), ("test", true, .test), ("connect", true, .connect), ("voice", true, .voice), ("last", true, .last),
+        ("try", true, .try), ("test", false, .pair), ("check", false, .check), ("done", false, .pair), ("something new", true, .done),
     ])
     func resumes(_ stored: String?, _ isPaired: Bool, _ step: Setup) {
         #expect(Setup.resumed(from: stored, isPaired: isPaired) == step)
     }
+
+    private func steps(with assistant: Assistant) -> [Setup] {
+        var steps = [Setup.welcome]
+        while let last = steps.last, last != .done { steps.append(last.next(with: assistant)) }
+        return steps
+    }
+
+    @Test func goesFromThePhoneToTheAI() {
+        #expect(steps(with: .chatGPT) == [.welcome, .about, .check, .pair, .vpn, .start, .test, .connect, .add, .try, .voice, .last, .done])
+        #expect(steps(with: .chatGPT).map(\.number) == [nil, nil, 1, 2, 3, 3, 3, 4, 4, 5, nil, nil, nil])
+        for assistant in Assistant.allCases where assistant != .chatGPT { #expect(!steps(with: assistant).contains(.voice)) }
+    }
+}
+
+struct AssistantTests {
+    /// What the versions in the field have stored.
+    @Test(arguments: [("ChatGPT", .chatGPT), ("Claude", .claude), ("Gemini", .gemini), (nil, .chatGPT), ("gone", .chatGPT)] as [(String?, Assistant)])
+    @MainActor func readsTheStoredOne(_ stored: String?, _ assistant: Assistant) {
+        let services = Demo.services(for: "home-ready")
+        services.defaults.set(stored, forKey: "assistant")
+        #expect(AppModel(services).assistant == assistant)
+    }
+
+    @Test func commands() {
+        let address = "https://example.com/mcp/abc123"
+        #expect(Assistant.claudeCode.command?(address) == "claude mcp add --transport http --scope user phone https://example.com/mcp/abc123")
+        #expect(Assistant.codex.command?(address) == "codex mcp add phone --url https://example.com/mcp/abc123")
+        for assistant in [Assistant.chatGPT, .claude, .gemini, .other] { #expect(assistant.command == nil) }
+    }
+}
+
+/// What counts as the first request of an AI.
+struct FirstRequestTests {
+    private let folder = URL.temporaryDirectory.appending(path: "first-\(UUID())")
+
+    private func write(_ name: String, _ calls: [(client: String, at: Double, isFailed: Bool)]) throws {
+        let place = folder.appending(path: name)
+        try FileManager.default.createDirectory(at: place, withIntermediateDirectories: true)
+        let lines = try calls.map { call in
+            try JSONSerialization.data(withJSONObject: ["at": call.at, "client": call.client, "tool": "phone_touch", "args": ["action": "tap", "why": "Test"], "did": "Tapped", "error": call.isFailed])
+        }
+        try Data(lines.joined(separator: [10])).write(to: place.appending(path: "calls.jsonl"))
+        // The core writes a call when it was made.
+        try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSince1970: calls.map(\.at).max() ?? 0)], ofItemAtPath: place.appending(path: "calls.jsonl").path)
+    }
+
+    @Test func isNotOurOwn() async throws {
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let history = History(folder: folder)
+        #expect(await history.latest(since: .distantPast)?.client == nil)
+        try write("900-a", [(AddressCall.client, 900, false)])
+        try write("901-b", [("Siri", 901, false)])
+        try write("902-c", [("Codex", 902, true)])
+        #expect(await history.latest(since: .distantPast)?.client == nil)
+
+        // An old conversation that goes on, and a newer one that has ended.
+        try write("100-d", [("ChatGPT", 100, false), ("ChatGPT", 910, false), ("ChatGPT", 911, false), ("ChatGPT", 912, true), ("ChatGPT", 913, false)])
+        try write("500-e", [("Claude", 500, false)])
+        let all = try #require(await history.latest(since: .distantPast))
+        #expect(all.client == "ChatGPT")
+        #expect(all.calls.map(\.at.timeIntervalSince1970) == [910, 911, 913])
+        let late = try #require(await history.latest(since: Date(timeIntervalSince1970: 911)))
+        #expect(late.calls.map(\.at.timeIntervalSince1970) == [911, 913])
+        #expect(await history.latest(since: Date(timeIntervalSince1970: 914))?.client == nil)
+    }
+
+    /// iOS made this name out of the app's own before `AddressCall` gave it.
+    @Test func hasOneName() { #expect(Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String == AddressCall.client) }
 }
 
 struct CallTitleTests {

@@ -33,14 +33,22 @@ extension View {
     func pageTitle(_ title: LocalizedStringResource) -> some View { pageTitle(String(localized: title)) }
 }
 
+extension EnvironmentValues {
+    /// Of the page, if it is one of the numbered steps.
+    @Entry var stepNumber: Int?
+}
+
 /// The large words at the top of a page.
 struct Intro: View {
     let title: LocalizedStringResource
     var text: LocalizedStringResource?
     var style = TextStyle.display
+    @Environment(\.stepNumber) private var number
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            // VoiceOver has it from the line of steps in the bar.
+            if let number { Text(.commonStep(n: number, total: Setup.numbers)).type(.detail).foregroundStyle(.ink2).padding(.bottom, -4).accessibilityHidden(true) }
             Text(title).type(style).allowsTightening(true).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
             if let text { Text(text).type(.body).foregroundStyle(.ink2) }
         }

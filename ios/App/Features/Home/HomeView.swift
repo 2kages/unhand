@@ -3,7 +3,7 @@ import SwiftUI
 /// The pages that Home leads to.
 enum Route: Hashable {
     case guide, test, voice, history, settings, privacy, licences
-    case conversation(Conversation), call(Call), licence(Licence)
+    case add(Assistant), conversation(Conversation), call(Call), licence(Licence)
 }
 
 struct HomeView: View {
@@ -52,7 +52,8 @@ struct HomeView: View {
 
     @ViewBuilder private func page(_ route: Route) -> some View {
         switch route {
-        case .guide: GuideView(address: model.secrets.address)
+        case .guide: GuideView { model.choose($0); path.append(.add($0)) }
+        case .add(let assistant): AddView(assistant: assistant, address: model.secrets.address)
         case .test: TestView(model: model)
         case .voice: VoiceView()
         case .history: HistoryView(history: model.services.history, conversations: $conversations) { path.append($0) }
@@ -77,11 +78,16 @@ struct HomeView: View {
     }
 
     private var finish: some View {
-        card {
+        let step: LocalizedStringResource = switch model.setup {
+        case .test: .homeFinishTest
+        case .try: .homeFinishTry
+        default: .homeFinishConnect
+        }
+        return card {
             Card {
                 Button { model.resumeSetup() } label: {
                     Row("list.bullet.rectangle", .homeFinish, isStrong: true,
-                        detail: .homeFinishBody(step: String(localized: model.setup == .test ? .obTestTitle : .obConnectTitle)), end: .screen)
+                        detail: .homeFinishBody(step: String(localized: step)), end: .screen)
                 }
             }
         }

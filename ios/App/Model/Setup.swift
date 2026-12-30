@@ -1,21 +1,28 @@
 import Foundation
 
-/// The steps before the app is ready, in their order. `last` says that all is ready, `done` is behind it.
+/// The steps before the app is ready, in their order. First the phone, then the AI: the test needs no AI, so what fails after it
+/// is on the AI's side. `last` says that all is ready, `done` is behind it.
 enum Setup: String, CaseIterable, Comparable {
-    case welcome, about, check, pair, vpn, start, connect, test, voice, last, done
+    /// `connect` asks which AI, `add` shows how to add the address to it, `try` waits for its first command.
+    case welcome, about, check, pair, vpn, start, test, connect, add, `try`, voice, last, done
 
     static func < (a: Setup, b: Setup) -> Bool { a.index < b.index }
-    var next: Setup { self == .done ? .done : Self.allCases[index + 1] }
     private var index: Int { Self.allCases.firstIndex(of: self)! }
+
+    func next(with assistant: Assistant) -> Setup {
+        // It is about ChatGPT Voice only.
+        if self == .try, assistant != .chatGPT { return .last }
+        return self == .done ? .done : Self.allCases[index + 1]
+    }
 
     /// Which of the five numbered steps this belongs to.
     var number: Int? {
         switch self {
         case .check: 1
         case .pair: 2
-        case .vpn, .start: 3
-        case .connect: 4
-        case .test: 5
+        case .vpn, .start, .test: 3
+        case .connect, .add: 4
+        case .try: 5
         case .welcome, .about, .voice, .last, .done: nil
         }
     }

@@ -4,7 +4,7 @@ struct VoiceStep: View {
     let flow: SetupFlow
 
     var body: some View {
-        StepPage(flow: flow, back: .test, later: flow.next) {
+        StepPage(flow: flow, back: .try, later: flow.next) {
             Intro(title: .voiceTitle, text: .voiceBody)
             VoiceWays()
         } dock: {

@@ -70,8 +70,12 @@ struct StepsCard: View {
         let mark: Mark
         let title: String
         var detail: String?
+        /// It says all in one sentence, and is no title.
+        var isSentence = false
         var fix: (title: LocalizedStringResource, action: () -> Void)?
         var drawing: AnyView?
+        /// What the step needs, with buttons in it.
+        var controls: AnyView?
     }
     let steps: [Step]
     /// What the line is like where it isn't passed.
@@ -79,7 +83,7 @@ struct StepsCard: View {
     var titleStyle: TextStyle?
 
     var body: some View {
-        let isTitled = steps.contains { $0.detail != nil || $0.drawing != nil }
+        let isTitled = steps.contains { $0.detail != nil || $0.drawing != nil || $0.controls != nil }
         VStack(spacing: 0) {
             ForEach(steps.indices, id: \.self) { index in
                 let step = steps[index]
@@ -87,12 +91,13 @@ struct StepsCard: View {
                     Node(mark: step.mark)
                 } content: {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(step.title).type(titleStyle ?? (isTitled ? .headline : .body)).foregroundStyle(.ink)
+                        Text(step.title).type(titleStyle ?? (isTitled && !step.isSentence ? .headline : .body)).foregroundStyle(.ink)
                         if let detail = step.detail { Text(detail).type(.detail).foregroundStyle(.ink2) }
                         if let drawing = step.drawing { drawing.padding(.top, 8) }
+                        if let controls = step.controls { controls.padding(.top, 8) }
                         if let fix = step.fix { Button(action: fix.action) { Text(fix.title) }.buttonStyle(.small).padding(.top, 8) }
                     }
-                    .accessibilityElement(children: step.fix == nil ? .combine : .contain)
+                    .accessibilityElement(children: step.fix == nil && step.controls == nil ? .combine : .contain)
                 }
             }
         }

@@ -15,7 +15,7 @@ struct PairStep: View {
             paired
         } else {
             StepPage(flow: flow, back: isPairing || isAgain ? nil : .check) {
-                Intro(title: .obPairTitle, text: .obPairBody)
+                Intro(title: isOffered ? .obPairGoTitle : .obPairTitle, text: isOffered ? .obPairGoBody : .obPairBody)
                 if let problem = model.pairingProblem {
                     Note(kind: .fail, icon: "exclamationmark.circle", text: explain(problem)) {
                         if problem == "local-network" {
@@ -23,14 +23,14 @@ struct PairStep: View {
                                 .buttonStyle(.onNote).padding(.top, 10)
                         }
                     }
-                } else if model.resumed == .pair, !isPairing, !model.isPaired {
+                } else if isBack {
                     Note(.live, "clock.arrow.circlepath", title: .obPairBackTitle, .obPairBackBody(page: developerModePage))
                 }
-                StepsCard(steps: steps(isOffered: isOffered))
+                StepsCard(steps: isOffered ? stepsInSettings : steps)
                 if isOffered {
                     Note(.neutral, "questionmark.circle", title: .obPairMissingTitle, .obPairMissingBody)
-                } else {
-                    Note(.wait, "info.circle", title: .obPairRestartTitle, .obPairRestartBody)
+                } else if !isBack {
+                    Note(.neutral, "info.circle", title: .obPairRestartTitle, .obPairRestartBody(page: developerModePage))
                 }
             } dock: {
                 dock(isOffered: isOffered, isPairing: isPairing)
@@ -39,12 +39,25 @@ struct PairStep: View {
         }
     }
 
-    private func steps(isOffered: Bool) -> [StepsCard.Step] {
+    /// The app was closed at this step: most likely the phone has just restarted with Developer Mode on.
+    private var isBack: Bool { model.resumed == .pair && !model.isPaired && model.step != .offered && model.pairingProblem == nil }
+
+    /// What will happen.
+    private var steps: [StepsCard.Step] {
         [
-            .init(mark: isOffered ? .passed : .current(1), title: String(localized: .obPairS1), detail: String(localized: .obPairS1Body)),
-            .init(mark: isOffered ? .current(2) : .next(2), title: String(localized: .obPairS2(page: developerModePage)),
-                  detail: String(localized: .obPairS2Body(page: developerModePage)), drawing: AnyView(SettingsDrawing(part: .search))),
-            .init(mark: .next(3), title: String(localized: .obPairS3), detail: String(localized: .obPairS3Body), drawing: AnyView(SettingsDrawing(part: .page))),
+            .init(mark: .current(1), title: String(localized: .obPairS1), detail: String(localized: .obPairS1Body)),
+            .init(mark: .next(2), title: String(localized: .obPairS2(page: developerModePage)), detail: String(localized: .obPairS2Body)),
+            .init(mark: .next(3), title: String(localized: .obPairS3)),
+        ]
+    }
+
+    /// While Settings shows this app: what to do there.
+    private var stepsInSettings: [StepsCard.Step] {
+        [
+            .init(mark: .current(1), title: String(localized: .obPairGo1(page: developerModePage)), detail: String(localized: .obPairGo1Body),
+                  drawing: AnyView(SettingsDrawing(part: .search))),
+            .init(mark: .next(2), title: String(localized: .obPairGo2), detail: String(localized: .obPairGo2Body)),
+            .init(mark: .next(3), title: String(localized: .obPairGo3), detail: String(localized: .obPairGo3Body), drawing: AnyView(SettingsDrawing(part: .page))),
         ]
     }
 
@@ -55,8 +68,11 @@ struct PairStep: View {
                 Text(.obPairWaiting).type(.detail).foregroundStyle(.ink2).frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(.horizontal, 4).padding(.bottom, 6)
-            // No link leads further than to the first page of Settings.
-            Button { openURL(URL(string: "App-prefs:")!) } label: { Text(.commonOpenSettings) }.buttonStyle(.primary)
+            // No link leads further than to the first page of Settings, so the name of the page goes along, to paste into the search.
+            Button {
+                UIPasteboard.general.string = developerModePage
+                openURL(URL(string: "App-prefs:")!)
+            } label: { Text(.obPairGo) }.buttonStyle(.primary)
             Button { model.cancelPairing() } label: { Text(.commonCancel) }.buttonStyle(.plainInk)
         } else {
             Button { Task { isDone = await model.pair() } } label: { Text(isPairing ? .obPairPreparing : .obPairStart) }
@@ -82,7 +98,7 @@ struct PairAgainView: View {
 
     var body: some View {
         NavigationStack {
-            PairStep(model: model, flow: SetupFlow(step: .pair) { _ in dismiss() } later: {} close: {
+            PairStep(model: model, flow: SetupFlow(step: .pair, assistant: model.assistant) { _ in dismiss() } later: {} close: {
                 model.cancelPairing()
                 dismiss()
             }.with(isGuide: true, title: .settingsPairAgain), isAgain: true)
