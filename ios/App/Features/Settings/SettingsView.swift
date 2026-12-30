@@ -26,7 +26,7 @@ struct SettingsView: View {
             SectionTitle(.settingsAbout)
             Card {
                 Button { open(.privacy) } label: { Row("hand.raised", .settingsPrivacy, end: .screen) }
-                Button { openURL(URL(string: "https://github.com/kiennt/phoneconnector")!) } label: {
+                Button { openURL(URL(string: "https://github.com/kiennt/unhand")!) } label: {
                     Row("chevron.left.forwardslash.chevron.right", .settingsGithub, end: .web)
                 }
                 Button { open(.licences) } label: { Row("doc.text", .settingsLicences, end: .screen) }

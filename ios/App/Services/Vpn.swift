@@ -19,7 +19,7 @@ final class Vpn: TunnelControl {
         tunnel.serverAddress = String(localized: .sysVpnServer)
         tunnel.disconnectOnSleep = false
         manager.protocolConfiguration = tunnel
-        manager.localizedDescription = "PhoneConnector"
+        manager.localizedDescription = "Unhand"
         manager.isEnabled = true
         // The first time, iOS asks the owner.
         do { try await manager.saveToPreferences() } catch { throw Core.Failure(why: "vpn-refused") }

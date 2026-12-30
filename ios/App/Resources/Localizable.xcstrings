@@ -7,13 +7,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PhoneConnector"
+            "value" : "Unhand"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PhoneConnector"
+            "value" : "Unhand"
           }
         }
       },
@@ -764,13 +764,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone runs one VPN at a time, and PhoneConnector needs it."
+            "value" : "iPhone runs one VPN at a time, and Unhand needs it."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone chỉ chạy một VPN mỗi lúc, và PhoneConnector cần dùng nó."
+            "value" : "iPhone chỉ chạy một VPN mỗi lúc, và Unhand cần dùng nó."
           }
         }
       }
@@ -884,13 +884,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Allow “PhoneConnector” to find devices on local networks?"
+            "value" : "Allow “Unhand” to find devices on local networks?"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cho phép “PhoneConnector” tìm các thiết bị trên mạng cục bộ?"
+            "value" : "Cho phép “Unhand” tìm các thiết bị trên mạng cục bộ?"
           }
         }
       },
@@ -1006,13 +1006,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "That happens if %(page)@ is still off. Open PhoneConnector again after it: your place is kept."
+            "value" : "That happens if %(page)@ is still off. Open Unhand again after it: your place is kept."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chỉ khi %(page)@ đang tắt. Máy lên lại thì mở PhoneConnector, app vẫn nhớ bạn đang ở bước này."
+            "value" : "Chỉ khi %(page)@ đang tắt. Máy lên lại thì mở Unhand, app vẫn nhớ bạn đang ở bước này."
           }
         }
       }
@@ -1143,13 +1143,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone restarts. Then open PhoneConnector and do this step again."
+            "value" : "iPhone restarts. Then open Unhand and do this step again."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone khởi động lại. Sau đó mở PhoneConnector và làm lại bước này."
+            "value" : "iPhone khởi động lại. Sau đó mở Unhand và làm lại bước này."
           }
         }
       }
@@ -1160,13 +1160,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap “Pair with PhoneConnector”"
+            "value" : "Tap “Pair with Unhand”"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bấm “Pair with PhoneConnector”"
+            "value" : "Bấm “Pair with Unhand”"
           }
         }
       }
@@ -1212,13 +1212,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waiting for you to choose PhoneConnector in Settings"
+            "value" : "Waiting for you to choose Unhand in Settings"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đang chờ bạn chọn PhoneConnector trong Cài đặt"
+            "value" : "Đang chờ bạn chọn Unhand trong Cài đặt"
           }
         }
       }
@@ -1385,13 +1385,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go back to PhoneConnector"
+            "value" : "Go back to Unhand"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở lại PhoneConnector"
+            "value" : "Mở lại Unhand"
           }
         }
       }
@@ -1436,13 +1436,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“PhoneConnector” Would Like to Add VPN Configurations"
+            "value" : "“Unhand” Would Like to Add VPN Configurations"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“PhoneConnector” muốn thêm cấu hình VPN"
+            "value" : "“Unhand” muốn thêm cấu hình VPN"
           }
         }
       }
@@ -1487,13 +1487,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It stops when you close PhoneConnector."
+            "value" : "It stops when you close Unhand."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đóng PhoneConnector là VPN tắt theo."
+            "value" : "Đóng Unhand là VPN tắt theo."
           }
         }
       }
@@ -2225,13 +2225,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In a chat, type @ and choose the PhoneConnector app."
+            "value" : "In a chat, type @ and choose the Unhand app."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi chat, gõ @ rồi chọn app PhoneConnector."
+            "value" : "Khi chat, gõ @ rồi chọn app Unhand."
           }
         }
       }
@@ -2622,13 +2622,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use PhoneConnector to open Maps and find a café near me."
+            "value" : "Use Unhand to open Maps and find a café near me."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dùng PhoneConnector mở Bản đồ và tìm quán cà phê gần tôi."
+            "value" : "Dùng Unhand mở Bản đồ và tìm quán cà phê gần tôi."
           }
         }
       }
@@ -2780,13 +2780,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep iPhone unlocked, and don’t swipe PhoneConnector closed."
+            "value" : "Keep iPhone unlocked, and don’t swipe Unhand closed."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Để iPhone mở khoá, và đừng vuốt đóng PhoneConnector."
+            "value" : "Để iPhone mở khoá, và đừng vuốt đóng Unhand."
           }
         }
       }
@@ -3055,13 +3055,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Back Tap and Vocal Shortcuts belong to iOS and run even when PhoneConnector is closed. Measured on an iPhone 14 Plus, they took 10–13% of the processor, so the phone gets warm."
+            "value" : "Back Tap and Vocal Shortcuts belong to iOS and run even when Unhand is closed. Measured on an iPhone 14 Plus, they took 10–13% of the processor, so the phone gets warm."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Back Tap và Vocal Shortcuts là của iOS, chạy cả khi PhoneConnector đã đóng. Đo trên iPhone 14 Plus: tốn 10–13% CPU nên máy ấm lên."
+            "value" : "Back Tap và Vocal Shortcuts là của iOS, chạy cả khi Unhand đã đóng. Đo trên iPhone 14 Plus: tốn 10–13% CPU nên máy ấm lên."
           }
         }
       }
@@ -3089,13 +3089,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In the Shortcuts app, create a shortcut with PhoneConnector’s action “Talk to AI”. Then choose it in Back Tap or Vocal Shortcuts."
+            "value" : "In the Shortcuts app, create a shortcut with Unhand’s action “Talk to AI”. Then choose it in Back Tap or Vocal Shortcuts."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trong app Phím tắt, tạo một phím tắt với hành động “Nói chuyện với AI” của PhoneConnector. Rồi chọn nó ở Back Tap hoặc Vocal Shortcuts."
+            "value" : "Trong app Phím tắt, tạo một phím tắt với hành động “Nói chuyện với AI” của Unhand. Rồi chọn nó ở Back Tap hoặc Vocal Shortcuts."
           }
         }
       }
@@ -3208,13 +3208,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leave PhoneConnector in the background. If you swipe it closed, everything stops, including the VPN."
+            "value" : "Leave Unhand in the background. If you swipe it closed, everything stops, including the VPN."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cứ để PhoneConnector chạy nền. Vuốt đóng app là tắt hết, kể cả VPN."
+            "value" : "Cứ để Unhand chạy nền. Vuốt đóng app là tắt hết, kể cả VPN."
           }
         }
       }
@@ -3242,13 +3242,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "After a restart, open PhoneConnector once."
+            "value" : "After a restart, open Unhand once."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khởi động lại máy thì mở PhoneConnector một lần."
+            "value" : "Khởi động lại máy thì mở Unhand một lần."
           }
         }
       }
@@ -3259,13 +3259,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go to PhoneConnector"
+            "value" : "Go to Unhand"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vào PhoneConnector"
+            "value" : "Vào Unhand"
           }
         }
       }
@@ -4164,13 +4164,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open PhoneConnector and pair first."
+            "value" : "Open Unhand and pair first."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở PhoneConnector rồi ghép đôi trước."
+            "value" : "Mở Unhand rồi ghép đôi trước."
           }
         }
       },
@@ -4218,13 +4218,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PhoneConnector isn’t allowed on your local network. Open Settings › Apps › PhoneConnector, turn on Local Network, then try again."
+            "value" : "Unhand isn’t allowed on your local network. Open Settings › Apps › Unhand, turn on Local Network, then try again."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone chưa cho PhoneConnector dùng Mạng cục bộ. Mở Cài đặt › Ứng dụng › PhoneConnector, bật Mạng cục bộ rồi thử lại."
+            "value" : "iPhone chưa cho Unhand dùng Mạng cục bộ. Mở Cài đặt › Ứng dụng › Unhand, bật Mạng cục bộ rồi thử lại."
           }
         }
       },
@@ -4236,13 +4236,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PhoneConnector needs to add a VPN configuration. Tap Try again, then choose Allow. This VPN only leads the phone back to itself; your other apps’ traffic doesn’t go through it."
+            "value" : "Unhand needs to add a VPN configuration. Tap Try again, then choose Allow. This VPN only leads the phone back to itself; your other apps’ traffic doesn’t go through it."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PhoneConnector cần thêm một cấu hình VPN. Bấm Thử lại rồi chọn Cho phép. VPN này chỉ dẫn điện thoại về chính nó, mạng của các app khác không đi qua đây."
+            "value" : "Unhand cần thêm một cấu hình VPN. Bấm Thử lại rồi chọn Cho phép. VPN này chỉ dẫn điện thoại về chính nó, mạng của các app khác không đi qua đây."
           }
         }
       },

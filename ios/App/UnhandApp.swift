@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct PhoneConnectorApp: App {
+struct UnhandApp: App {
     private let model = AppModel.shared
 
     var body: some Scene {

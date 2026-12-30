@@ -1,6 +1,6 @@
 // What makes a build yours. To change it, put your values into Config.local.xcconfig next to this file, which Git ignores:
 //
-//   APP_ID = com.example.phoneconnector
+//   APP_ID = com.example.unhand
 //   RELAY_HOST = relay.example.com
 //   DEVELOPMENT_TEAM = <your team ID>
 

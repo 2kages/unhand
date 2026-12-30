@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 import UIKit
-@testable import PhoneConnector
+@testable import Unhand
 
 /// What the owner reads in every state, without a phone behind it. The states are those of the demo.
 @MainActor struct ConditionTests {
@@ -114,7 +114,7 @@ struct FirstRequestTests {
         defer { try? FileManager.default.removeItem(at: folder) }
         let history = History(folder: folder)
         #expect(await history.latest(since: .distantPast)?.client == nil)
-        try write("900-a", [(AddressCall.client, 900, false)])
+        try write("900-a", [(AddressCall.formerClient, 899, false), (AddressCall.client, 900, false)])
         try write("901-b", [("Siri", 901, false)])
         try write("902-c", [("Codex", 902, true)])
         #expect(await history.latest(since: .distantPast)?.client == nil)

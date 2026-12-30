@@ -12,7 +12,7 @@ import os
 /// adapted from Freefall, ios/Route/RouteProvider.swift, Copyright (c) 2026 Senol Dogan, MIT (licenses/Freefall-MIT.txt).
 /// cell-use and Pinky (Apache-2.0) go the same way.
 final class PacketTunnelProvider: NEPacketTunnelProvider {
-    private let queue = DispatchQueue(label: "phoneconnector")
+    private let queue = DispatchQueue(label: "unhand")
     private let paths = NWPathMonitor(prohibitedInterfaceTypes: [.other, .loopback])
     /// What the phone is connected to: "wifi", "mobile" or "none".
     private var network = "none"

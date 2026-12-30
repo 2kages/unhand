@@ -1,4 +1,4 @@
-# PhoneConnector for iPhone
+# Unhand for iPhone
 
 An app that lets ChatGPT, Claude or Gemini read the screen and tap for you, on the iPhone it is installed on. No computer. It needs
 iOS 27. Tiếng Việt: [README.vi.md](README.vi.md).

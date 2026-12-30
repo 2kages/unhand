@@ -32,6 +32,7 @@ struct Secrets: Codable {
 
     // MARK: Keychain
 
+    /// The name of the service is the app's former one: under another, an installed app would lose its pairing and its address.
     private static let place: [CFString: Any] = [
         kSecClass: kSecClassGenericPassword, kSecAttrService: "PhoneConnector", kSecAttrAccount: "secrets", kSecAttrAccessGroup: Shared.group,
     ]

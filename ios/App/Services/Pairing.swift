@@ -25,7 +25,7 @@ final class Pairing: NSObject, @MainActor NetServiceDelegate {
         // Settings looks for something to pair with on the Wi-Fi only.
         guard await Self.isOnWifi() else { throw Core.Failure(why: "no-wifi") }
         self.onOffer = onOffer
-        let offer = try await Core.ask("offer", ["name": "PhoneConnector"])
+        let offer = try await Core.ask("offer", ["name": "Unhand"])
         guard let name = offer["service"] as? String, let port = offer["port"] as? Int32, let txt = offer["txt"] as? [String: String] else { throw Core.Failure(why: "offer") }
         let service = NetService(domain: "local.", type: "_remotepairing-pairable-host._tcp.", name: name, port: port)
         service.delegate = self

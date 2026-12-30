@@ -75,7 +75,7 @@ struct PairStep: View {
             DrawnEntry(name: developerModePage) {
                 Capsule().fill(.liveFill).frame(width: 50, height: 22).overlay(alignment: .trailing) { Capsule().fill(.white).frame(width: 30, height: 18).padding(2) }
             }
-            DrawnEntry("Pair with PhoneConnector", symbol: "chevron.right")
+            DrawnEntry("Pair with Unhand", symbol: "chevron.right")
         }
     }
 

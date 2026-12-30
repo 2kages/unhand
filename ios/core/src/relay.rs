@@ -233,7 +233,7 @@ impl Line {
                     biased;
                     _ = self.turned(false) => {
                         phone.rest(); // lifts a finger that is still down
-                        Reply::failed("stopped, because the user has just turned off \"MCP on\" or \"Allow control\", or closed the PhoneConnector app.")
+                        Reply::failed("stopped, because the user has just turned off \"MCP on\" or \"Allow control\", or closed the Unhand app.")
                     }
                     reply = tools::call(&mut phone, &tool, &args) => reply,
                 }

@@ -23,7 +23,7 @@ pub type Result<T> = std::result::Result<T, String>;
 /// The app's packet tunnel sends back what goes to `PEER`, as if it came from there. `OWN` is the phone's end of it.
 const PEER: Ipv4Addr = Ipv4Addr::new(10, 7, 0, 1);
 const OWN: Ipv4Addr = Ipv4Addr::new(10, 7, 0, 2);
-const LABEL: &str = "PhoneConnector";
+const LABEL: &str = "Unhand";
 /// iOS hands out ports in order from here, so a service started at boot sits near the start.
 const FIRST_PORT: u16 = 49152;
 

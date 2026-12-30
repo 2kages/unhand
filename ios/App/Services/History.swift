@@ -79,7 +79,7 @@ struct Call: Identifiable, Hashable {
     var id: Date { at }
     var isLook: Bool { ["phone_read", "phone_screenshot", "phone_apps"].contains(tool) }
     /// Not the test of this app, nor Siri's greeting, which the core writes down as well.
-    var isByAI: Bool { ![AddressCall.client, "Siri"].contains(client) }
+    var isByAI: Bool { ![AddressCall.client, AddressCall.formerClient, "Siri"].contains(client) }
 
     static func all(in folder: URL) -> [Call] {
         ((try? Data(contentsOf: folder.appending(path: "calls.jsonl"))) ?? Data()).split(separator: UInt8(ascii: "\n")).compactMap { Call($0, in: folder) }

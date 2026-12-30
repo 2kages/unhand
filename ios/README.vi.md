@@ -1,4 +1,4 @@
-# PhoneConnector cho iPhone
+# Unhand cho iPhone
 
 App cho ChatGPT, Claude hoặc Gemini đọc màn hình và bấm thay bạn trên chính chiếc iPhone cài nó, không cần máy tính. Cần iOS 27. English: [README.md](README.md).
 
@@ -17,7 +17,7 @@ Cài bằng TestFlight: <https://testflight.apple.com/join/jqrFyWqC>
 
 App chỉ từng bước ngay lần mở đầu:
 
-1. **Ghép đôi** (cần Wi-Fi). Trong Cài đặt, gõ "Chế độ nhà phát triển" (máy tiếng Anh: "Developer Mode") vào ô tìm kiếm, mở trang đó, bấm **Pair with PhoneConnector** ở cuối trang và nhập mật mã. Làm một lần. Công tắc ở trang đó đang tắt thì bật lên: iPhone khởi động lại, rồi mở app ghép đôi lại từ đầu.
+1. **Ghép đôi** (cần Wi-Fi). Trong Cài đặt, gõ "Chế độ nhà phát triển" (máy tiếng Anh: "Developer Mode") vào ô tìm kiếm, mở trang đó, bấm **Pair with Unhand** ở cuối trang và nhập mật mã. Làm một lần. Công tắc ở trang đó đang tắt thì bật lên: iPhone khởi động lại, rồi mở app ghép đôi lại từ đầu.
 2. **Thêm VPN**. Lần đầu app tải gói điều khiển của Apple, khoảng 20 MB.
 3. **Nối với AI của bạn**: chép địa chỉ rồi thêm vào ChatGPT, Claude hoặc Gemini.
 4. **Thử**: app nhờ AI bấm một ô để xem mọi thứ đã chạy chưa.
@@ -32,7 +32,7 @@ Tắt cái nào thì ChatGPT vẫn giữ kết nối với địa chỉ (relay t
 
 **Gọi AI bằng giọng nói** (lệnh "Nói chuyện với AI"): app tự bật hai công tắc đó, kể cả khi đang đóng, iOS mở thẳng ChatGPT Voice, app gõ và gửi giúp chữ "alo" để ChatGPT lên tiếng ngay, rồi máy về màn hình chính. Nghe nó trả lời là bạn nói được: nó nghe ở nền và điều khiển máy. Các cách gọi:
 - Siri: "Siri, AI" (tiếng Anh thêm "Start AI", "Talk to AI"; tiếng Việt thêm "Bật AI", "Nói chuyện với AI"). Muốn gọi "Siri" thay cho "Hey Siri": Cài đặt › Siri › Requests.
-- Câu gọi riêng không qua Siri (Trợ năng › Vocal Shortcuts), hoặc gõ 2 lần vào lưng máy (Trợ năng › Touch › Back Tap): hai chỗ này chỉ nhận phím tắt, nên tạo trước một phím tắt trong app Phím tắt, thêm hành động "Nói chuyện với AI" của PhoneConnector. Cả hai đều của iOS và chạy cả khi PhoneConnector đã đóng: Vocal Shortcuts giữ micro mở suốt (chấm cam, tên "Accessibility Controls"), Back Tap đọc cảm biến chuyển động suốt lúc màn hình sáng. Đo trên iPhone 14 Plus: tiến trình của hai phần này tốn 10–13 % CPU, chưa kể phần micro, nên máy nóng. Siri thì không tốn thêm.
+- Câu gọi riêng không qua Siri (Trợ năng › Vocal Shortcuts), hoặc gõ 2 lần vào lưng máy (Trợ năng › Touch › Back Tap): hai chỗ này chỉ nhận phím tắt, nên tạo trước một phím tắt trong app Phím tắt, thêm hành động "Nói chuyện với AI" của Unhand. Cả hai đều của iOS và chạy cả khi Unhand đã đóng: Vocal Shortcuts giữ micro mở suốt (chấm cam, tên "Accessibility Controls"), Back Tap đọc cảm biến chuyển động suốt lúc màn hình sáng. Đo trên iPhone 14 Plus: tiến trình của hai phần này tốn 10–13 % CPU, chưa kể phần micro, nên máy nóng. Siri thì không tốn thêm.
 - Gọi bằng ba cách trên mà không mở app thì sau 15 phút không có lệnh nào, mọi thứ tự tắt.
 
 Cần có: app ChatGPT đăng nhập đúng tài khoản có plugin này, quyền của plugin là **Allow all tools** (đang nói chuyện thì không bấm đồng ý từng bước được), iPhone đang mở khoá.
@@ -62,7 +62,7 @@ Mỗi cuộc trò chuyện là một thư mục, chỉ nằm trên iPhone: `call
 
 ## Giới hạn
 - iPhone phải đang mở khoá. iOS chỉ chạy một VPN mỗi lúc.
-- Khởi động lại iPhone thì mở app một lần, vì VPN chỉ chạy cùng app. Không phải ghép đôi lại: ghép đôi chỉ mất khi xoá tên PhoneConnector ở trang Developer Mode trong Settings.
+- Khởi động lại iPhone thì mở app một lần, vì VPN chỉ chạy cùng app. Không phải ghép đôi lại: ghép đôi chỉ mất khi xoá tên Unhand ở trang Developer Mode trong Settings.
 - iOS chỉ mở phần điều khiển khi có Wi-Fi hoặc đang ở Chế độ máy bay. Mở được rồi thì chuyển sang 4G vẫn chạy tiếp, cho tới khi đóng app. Vì vậy ra đường dùng 4G thì đừng vuốt đóng app; lỡ đóng thì mở app, bật Chế độ máy bay tới khi app báo mở được rồi tắt.
 - iOS có thể tự dọn app đang ẩn để lấy bộ nhớ. Khi đó phần điều khiển vẫn chạy, và tự tắt sau 15 phút không có lệnh nào.
 - Lên App Store thì khó được duyệt: app dùng phần điều khiển dành cho lập trình viên, và Apple chỉ nhận app VPN từ tài khoản công ty.

@@ -2,9 +2,10 @@ import Foundation
 
 /// A call to this phone's own address, as an AI makes it.
 enum AddressCall {
-    /// The relay takes the client of a call from this, and so it stands in the history. The calls of older versions have the same
-    /// name, which iOS gave them.
-    static let client = "PhoneConnector"
+    /// The relay takes the client of a call from this, and so it stands in the history.
+    static let client = "Unhand"
+    /// Its name until the app was renamed. It stands in the history of whoever had the app before.
+    static let formerClient = "PhoneConnector"
 
     /// Has the button called `name` pressed. The answer: why it failed.
     static func press(_ name: String, at address: String) async -> String? {
