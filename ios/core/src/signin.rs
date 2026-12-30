@@ -278,5 +278,6 @@ mod tests {
         assert_eq!(all.who(&sha(&token)), None);
         assert!(all.shown()["grants"].as_array().unwrap().is_empty());
         assert_eq!(all.ask(&json!({ "id": "x", "auth": "something new" })).unwrap(), r#"{"error":true,"id":"x"}"#);
+        let _ = fs::remove_file(&all.file);
     }
 }

@@ -509,5 +509,6 @@ mod tests {
         // The address with the key works beside it, as before.
         assert_eq!(line.take(&mut taken, r#"{"id":"4","tool":"phone_read","args":{},"left":50000,"from":{"client":"ChatGPT","session":"c","lasting":true}}"#), None);
         assert_eq!(todo.try_recv().unwrap().from["client"], "ChatGPT");
+        let _ = std::fs::remove_file(std::env::temp_dir().join(format!("unhand-line-signed-{}.json", std::process::id())));
     }
 }
