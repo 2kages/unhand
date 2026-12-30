@@ -65,7 +65,9 @@ never to enter passwords or codes. That is an instruction to the AI, not a lock:
 **Android**: see [`android/README.md`](android/README.md).
 
 **The AI**
-- It must be able to use a custom MCP server by address. Whether yours can depends on its maker and your plan.
+- It must be able to use a custom MCP server by address. Whether yours can depends on its maker, your plan and your country.
+  ChatGPT is proven with a real phone; Claude Code, Codex CLI and Antigravity CLI with a simulated one; the Claude and Gemini apps only by
+  their makers' documentation. How to add it to each: [`docs/clients.md`](docs/clients.md).
 - It is as good, as fast and as careful as the model behind it. It makes mistakes; watch it when it matters.
 
 ## Security
