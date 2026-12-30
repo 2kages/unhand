@@ -82,7 +82,7 @@ mod tests {
         let start = SystemTime::now();
         let add = |session: &str, lasting: bool, minutes: u64, picture: Option<&[u8]>| {
             let from = json!({ "client": "ChatGPT", "session": session, "lasting": lasting });
-            let made = call("phone_read", &json!({ "why": "xem" }), "Đọc màn hình", Duration::from_millis(12), false, "a\nb");
+            let made = call("phone_read", &json!({ "why": "look" }), "Read the screen", Duration::from_millis(12), false, "a\nb");
             history.add(&from, start + Duration::from_secs(minutes * 60), made, picture).unwrap();
         };
         add("one", true, 0, Some(&[1; 100]));
@@ -99,7 +99,7 @@ mod tests {
 
         let lines: Vec<Value> = fs::read_to_string(all[0].join(CALLS)).unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect();
         assert_eq!(lines.len(), 3);
-        assert_eq!((&lines[0]["client"], &lines[0]["text"], &lines[0]["args"]["why"]), (&json!("ChatGPT"), &json!("a\nb"), &json!("xem")));
+        assert_eq!((&lines[0]["client"], &lines[0]["text"], &lines[0]["args"]["why"]), (&json!("ChatGPT"), &json!("a\nb"), &json!("look")));
         assert!(all[0].join(lines[0]["picture"].as_str().unwrap()).exists());
 
         // Too little room: the older picture goes, all lines stay.

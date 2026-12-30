@@ -90,29 +90,29 @@ impl Screen {
         let mut out = String::new();
         for (el, item) in self.items.iter().enumerate() {
             if self.over > 0 && el == 0 {
-                out.push_str("-- Hộp thoại hoặc thông báo của hệ thống, đang che app:\n");
+                out.push_str("-- System dialog or notification, covering the app:\n");
             }
             if self.over > 0 && el == self.over {
-                out.push_str("-- Phía sau, trong app:\n");
+                out.push_str("-- Behind it, in the app:\n");
             }
             let (x, y) = item.middle();
             let mut state = Vec::new();
             match (item.kind, item.value.as_str()) {
                 (_, "") => {}
-                ("Switch" | "Toggle", "1") => state.push("đang bật".to_string()),
-                ("Switch" | "Toggle", "0") => state.push("đang tắt".to_string()),
+                ("Switch" | "Toggle", "1") => state.push("on".to_string()),
+                ("Switch" | "Toggle", "0") => state.push("off".to_string()),
                 ("Button", "0" | "1") => {}
                 (_, value) if value == item.label => {}
-                (_, value) => state.push(format!("giá trị \"{}\"", short(value))),
+                (_, value) => state.push(format!("value \"{}\"", short(value))),
             }
             if item.traits & trait_bit::SELECTED != 0 {
-                state.push("đang chọn".into());
+                state.push("selected".into());
             }
             if item.editing() {
-                state.push("đang gõ vào đây".into());
+                state.push("typing here".into());
             }
             if item.traits & trait_bit::NOT_ENABLED != 0 {
-                state.push("chưa bấm được".into());
+                state.push("not enabled".into());
             }
             let state = if state.is_empty() { String::new() } else { format!(" ({})", state.join(", ")) };
             out.push_str(&format!("[{el}] \"{}\"{}{state} @{:.0},{:.0}\n", short(&item.label), word(item.kind), x * scale, y * scale));
@@ -123,18 +123,18 @@ impl Screen {
 
 fn word(kind: &str) -> &'static str {
     match kind {
-        "Button" | "ToolbarButton" | "PopUpButton" | "MenuButton" => " nút",
-        "TextField" | "TextView" | "SearchField" => " ô nhập",
-        "SecureTextField" => " ô mật khẩu",
-        "Switch" | "Toggle" => " công tắc",
-        "Link" => " liên kết",
-        "Image" => " ảnh",
-        "Icon" => " biểu tượng app",
-        "Cell" => " dòng",
-        "Slider" => " thanh kéo",
-        "Tab" => " thẻ",
-        "Alert" => " hộp thoại",
-        "Key" => " phím",
+        "Button" | "ToolbarButton" | "PopUpButton" | "MenuButton" => " button",
+        "TextField" | "TextView" | "SearchField" => " text field",
+        "SecureTextField" => " password field",
+        "Switch" | "Toggle" => " switch",
+        "Link" => " link",
+        "Image" => " image",
+        "Icon" => " app icon",
+        "Cell" => " row",
+        "Slider" => " slider",
+        "Tab" => " tab",
+        "Alert" => " dialog",
+        "Key" => " key",
         _ => "",
     }
 }

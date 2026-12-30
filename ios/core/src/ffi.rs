@@ -38,7 +38,7 @@ pub unsafe extern "C" fn phonecore_free(answer: *mut c_char) {
 fn run(a: &Value) -> Result<Value> {
     let text = |key: &str| a[key].as_str().map(String::from).ok_or_else(|| format!("{key} missing"));
     let data = |key: &str| STANDARD.decode(text(key)?).map_err(|e| e.to_string());
-    let account = || Ok::<_, String>(Account { relay: text("relay")?, id: text("id")?, secret: text("secret")?, key: text("key")? });
+    let account = || Ok::<_, String>(Account { relay: text("relay")?, id: text("id")?, secret: text("secret")?, key: text("key")?, version: text("version").unwrap_or_else(|_| env!("CARGO_PKG_VERSION").into()) });
     let network = || Ok::<_, String>(match text("network")?.as_str() {
         "wifi" => Network::Wifi,
         "mobile" => Network::Mobile,

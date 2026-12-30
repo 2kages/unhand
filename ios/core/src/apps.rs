@@ -88,8 +88,8 @@ impl Phone {
         }
         match choose(&self.apps, name) {
             Ok(app) => Ok(app.clone()),
-            Err(similar) if similar.is_empty() => Err(format!("Không có app tên \"{name}\". Các app trên máy: {}", self.app_names().join(", "))),
-            Err(similar) => Err(format!("Có nhiều app gần giống \"{name}\": {}. Hãy gọi lại với đúng tên.", similar.join(", "))),
+            Err(similar) if similar.is_empty() => Err(format!("There is no app named \"{name}\". Apps on this iPhone: {}", self.app_names().join(", "))),
+            Err(similar) => Err(format!("Several apps match \"{name}\": {}. Call again with the exact name.", similar.join(", "))),
         }
     }
 
@@ -103,7 +103,7 @@ impl Phone {
     pub async fn close(&mut self, name: &str) -> Result<bool> {
         let app = self.app(name).await?;
         if std::env::current_exe().is_ok_and(|own| own.to_string_lossy().contains(&format!("/{}/", app.folder))) {
-            return Err("Đóng app này thì bạn mất điều khiển iPhone. Người dùng muốn tắt thì nhờ họ tự vuốt đóng.".into());
+            return Err("Closing this app would end your control of the iPhone. If the user wants that, ask them to swipe it closed themselves.".into());
         }
         let Some(pid) = self.process(&app).await? else { return Ok(false) };
         self.end(pid).await?;

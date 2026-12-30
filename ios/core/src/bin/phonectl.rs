@@ -64,7 +64,7 @@ fn main() {
                 let file = std::fs::read_to_string(args.get(1).expect("account file")).unwrap();
                 let mut parts = file.split_whitespace().map(String::from);
                 let mut next = || parts.next().expect("relay id secret key");
-                let account = Account { relay: next(), id: next(), secret: next(), key: next() };
+                let account = Account { relay: next(), id: next(), secret: next(), key: next(), version: env!("CARGO_PKG_VERSION").into() };
                 let line = Line::start(account, Route::Usb, History(args.get(2).expect("history folder").into()), Network::Wifi, true).unwrap();
                 // "closed" and "open" do what the app's switch for MCP does, Enter what the other one does.
                 let own = line.clone();

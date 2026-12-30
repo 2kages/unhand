@@ -38,6 +38,8 @@ pub struct Account {
     pub secret: String,
     /// The part of the MCP address that only the owner and their AI know.
     pub key: String,
+    /// Which build of the app calls in, such as `1.0+45`.
+    pub version: String,
 }
 
 impl Account {
@@ -138,7 +140,7 @@ impl Line {
         let _ = self.open.subscribe().wait_for(|now| *now == open).await;
     }
 
-    /// Another key: the address before it ends to work.
+    /// Another key: the old address stops working.
     pub fn change(&self, account: Account) {
         *self.account.lock().unwrap() = account;
         self.kick.notify_one();
@@ -225,13 +227,13 @@ impl Line {
             }
             // The AI may have given up on it, and be doing something else by now.
             let reply = if start > end {
-                Reply::failed("không chạy, vì đã phải chờ quá lâu.")
+                Reply::failed("not run, because it had to wait too long.")
             } else {
                 tokio::select! {
                     biased;
                     _ = self.turned(false) => {
                         phone.rest(); // lifts a finger that is still down
-                        Reply::failed("dừng, vì người dùng vừa tắt MCP hoặc đóng app PhoneConnector.")
+                        Reply::failed("stopped, because the user has just turned off \"MCP on\" or \"Allow control\", or closed the PhoneConnector app.")
                     }
                     reply = tools::call(&mut phone, &tool, &args) => reply,
                 }
@@ -379,12 +381,40 @@ async fn until(moment: Option<Instant>) {
 async fn call_in(account: &Account) -> Result<Socket> {
     let mut request = format!("{}/phone/{}", account.relay, account.id).into_client_request().map_err(|e| e.to_string())?;
     let key: String = ring::digest::digest(&ring::digest::SHA256, account.key.as_bytes()).as_ref().iter().map(|b| format!("{b:02x}")).collect();
-    for (name, value) in [("Authorization", format!("Bearer {}", account.secret)), ("X-Address-Key", key)] {
+    for (name, value) in [("Authorization", format!("Bearer {}", account.secret)), ("X-Address-Key", key), ("X-Platform", "ios".into()), ("X-App-Version", account.version.clone())] {
         request.headers_mut().insert(name, value.parse().map_err(|_| "bad account")?);
     }
     match timeout(Duration::from_secs(15), connect_async(request)).await {
         Ok(Ok((socket, _))) => Ok(socket),
         Ok(Err(e)) => Err(e.to_string()),
         Err(_) => Err("no answer".into()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use tokio::{io::{AsyncReadExt, AsyncWriteExt}, net::TcpListener};
+
+    use super::*;
+
+    #[tokio::test]
+    async fn says_who_calls_in() {
+        let relay = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let account = Account { relay: format!("ws://{}", relay.local_addr().unwrap()), id: "me".into(), secret: "s".into(), key: "k".into(), version: "1.0+45".into() };
+        assert_eq!(account.address(), format!("http://{}/mcp/mek", relay.local_addr().unwrap()));
+        let heard = async {
+            let (mut stream, _) = relay.accept().await.unwrap();
+            let mut request = [0; 2048];
+            let n = stream.read(&mut request).await.unwrap();
+            stream.write_all(b"HTTP/1.1 400 Bad Request\r\nContent-Length: 0\r\n\r\n").await.unwrap();
+            String::from_utf8_lossy(&request[..n]).to_lowercase()
+        };
+        let (answer, request) = tokio::join!(call_in(&account), heard);
+        assert!(answer.is_err());
+        assert!(request.starts_with("get /phone/me "));
+        // SHA-256 of "k"
+        for line in ["authorization: bearer s", "x-address-key: 8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a", "x-platform: ios", "x-app-version: 1.0+45"] {
+            assert!(request.contains(&format!("{line}\r\n")), "{line} not in {request}");
+        }
     }
 }

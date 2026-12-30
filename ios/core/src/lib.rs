@@ -1,4 +1,4 @@
-//! Phone Connector for iOS. See `../README.md`.
+//! PhoneConnector for iOS: the part that talks to the phone and to the relay. See `../README.md`.
 
 pub mod apps;
 pub mod ddi;
