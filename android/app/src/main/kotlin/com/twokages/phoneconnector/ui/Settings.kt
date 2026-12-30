@@ -20,8 +20,6 @@ import com.twokages.phoneconnector.BuildConfig
 import com.twokages.phoneconnector.Connector
 import com.twokages.phoneconnector.R
 
-const val SOURCE = "https://github.com/kiennt/phoneconnector"
-
 /** The relay as people read it. */
 val HOST = BuildConfig.RELAY.substringAfter("://")
 
@@ -56,7 +54,7 @@ fun SettingsPage(connector: Connector, isUnlimited: Boolean, go: (Route) -> Unit
         item {
             Card {
                 Entry(stringResource(R.string.settings_privacy), R.drawable.ic_privacy_tip, isFirst = true) { go(Route.Privacy) }
-                Entry(stringResource(R.string.settings_github), R.drawable.ic_code, end = R.drawable.ic_arrow_outward) { uri.openUri(SOURCE) }
+                Entry(stringResource(R.string.settings_github), R.drawable.ic_code, end = R.drawable.ic_arrow_outward) { uri.openUri(BuildConfig.SOURCE) }
                 Entry(stringResource(R.string.settings_licences), R.drawable.ic_description) { go(Route.Licences) }
             }
         }

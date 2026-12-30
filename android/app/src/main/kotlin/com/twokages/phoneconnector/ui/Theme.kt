@@ -38,8 +38,8 @@ private fun style(size: Int, line: Int, weight: FontWeight, tracking: Double = 0
 
 /** The styles of `design/DESIGN.md`, section 4. Their size is fixed: see `MainActivity.attachBaseContext`. */
 object Type {
-    val display = style(32, 38, FontWeight.SemiBold, -0.96)
-    val title = style(26, 32, FontWeight.SemiBold, -0.65)
+    val display = style(32, 38, FontWeight.SemiBold, -0.96).copy(lineBreak = LineBreak.Heading)
+    val title = style(26, 32, FontWeight.SemiBold, -0.65).copy(lineBreak = LineBreak.Heading)
     val headline = style(17, 23, FontWeight.SemiBold, -0.17)
     val body = style(16, 23, FontWeight.Normal, -0.08)
     val strong = body.copy(fontWeight = FontWeight.Medium)

@@ -81,10 +81,8 @@ fun LazyListScope.latest(conversations: List<Conversation>?, go: (Route) -> Unit
 
 @Composable
 fun HistoryPage(connector: Connector, go: (Route) -> Unit, back: () -> Unit) {
-    val calls by connector.calls.collectAsState()
-    var conversations by remember { mutableStateOf<List<Conversation>?>(null) }
+    val conversations by connector.conversations.collectAsState()
     var isAsking by remember { mutableStateOf(false) }
-    LaunchedEffect(calls) { conversations = withContext(Dispatchers.IO) { connector.history.all() } }
     LaunchedEffect(conversations?.isEmpty()) { if (conversations?.isEmpty() == true) back() }
 
     Page(bar = {
@@ -97,10 +95,7 @@ fun HistoryPage(connector: Connector, go: (Route) -> Unit, back: () -> Unit) {
             Card {
                 all.forEachIndexed { i, it ->
                     key(it.id) {
-                        ConversationRow(it, i == 0, { go(Route.Talk(it.id)) }) {
-                            connector.history.delete(it.id)
-                            conversations = conversations.orEmpty().filter { other -> other.id != it.id }
-                        }
+                        ConversationRow(it, i == 0, { go(Route.Talk(it.id)) }) { connector.forget(it.id) }
                     }
                 }
             }
@@ -111,8 +106,7 @@ fun HistoryPage(connector: Connector, go: (Route) -> Unit, back: () -> Unit) {
         stringResource(R.string.history_deleteAll_ask), conversations.orEmpty().size.let { pluralStringResource(R.plurals.history_deleteAll_body, it, it) }, stringResource(R.string.history_deleteAll), { isAsking = false },
     ) {
         isAsking = false
-        connector.history.deleteAll()
-        conversations = emptyList()
+        connector.forget(null)
     }
 }
 

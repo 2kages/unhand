@@ -42,12 +42,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.twokages.phoneconnector.Account
 import com.twokages.phoneconnector.Connector
-import com.twokages.phoneconnector.Conversation
 import com.twokages.phoneconnector.Line
 import com.twokages.phoneconnector.R
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
 
 @Composable
 fun Home(connector: Connector, isUnlimited: Boolean, go: (Route) -> Unit) {
@@ -58,8 +55,7 @@ fun Home(connector: Connector, isUnlimited: Boolean, go: (Route) -> Unit) {
     val relay by connector.line.status.collectAsState()
     val work by connector.line.work.collectAsState()
     val calls by connector.calls.collectAsState()
-    var conversations by remember { mutableStateOf<List<Conversation>?>(null) }
-    LaunchedEffect(calls) { conversations = withContext(Dispatchers.IO) { connector.history.all() } }
+    val conversations by connector.conversations.collectAsState()
 
     val isReady = isAllowed && service != null
     val isLive = isReady && isOpen && relay == Line.Status.Ready
@@ -144,13 +140,10 @@ fun Home(connector: Connector, isUnlimited: Boolean, go: (Route) -> Unit) {
         item {
             Card {
                 Entry(stringResource(R.string.home_guide), R.drawable.ic_add_circle, isFirst = true) { go(Route.Guide) }
-                Entry(stringResource(R.string.home_test), R.drawable.ic_touch_app, isEnabled = isAllowed && isOpen) { go(Route.Test) }
+                Entry(stringResource(R.string.home_test), R.drawable.ic_touch_app, isEnabled = isReady && isOpen) { go(Route.Test) }
             }
         }
-        latest(conversations, go) { id ->
-            connector.history.delete(id)
-            conversations = conversations?.filter { it.id != id }
-        }
+        latest(conversations, go, connector::forget)
     }
 }
 

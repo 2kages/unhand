@@ -44,6 +44,12 @@ class ScreenTest {
     }
 
     @Test
+    fun `knows a switch made with Compose, which tells in a part of its own what it is`() {
+        val row = Node(Box(0, 100, 1080, 300), "View", flags = setOf(CLICKABLE, CHECKABLE), children = listOf(text("Wi-Fi", 120), Node(Box(0, 100, 1080, 300), "switch")))
+        assertEquals(listOf("""[0] "Wi-Fi" switch (off) @288,107"""), lines(window(row)))
+    }
+
+    @Test
     fun `lists nothing that is off the screen or covered`() {
         val shown = lines(
             window(text("New message", 60), kind = Window.Kind.SYSTEM, box = Box(0, 0, 1080, 300)),

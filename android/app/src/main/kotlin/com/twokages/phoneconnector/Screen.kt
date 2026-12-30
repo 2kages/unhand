@@ -155,12 +155,13 @@ private class Listing(private val width: Int, private val height: Int, private v
     }
 
     private fun kind(node: Node, check: Node?): String {
-        val role = (check ?: node).role
+        // Compose tells what kind of switch it is in a part of its own.
+        val role = check?.run { (listOf(this) + children).joinToString(" ") { it.role } } ?: node.role
         return when {
             Flag.EDITABLE in node -> if (Flag.PASSWORD in node) PASSWORD else "text field"
             check != null -> when {
-                role.contains("Radio") -> "radio button"
-                role.contains("Switch") || role.contains("Toggle") -> "switch"
+                role.contains("Radio", ignoreCase = true) -> "radio button"
+                role.contains("Switch", ignoreCase = true) || role.contains("Toggle", ignoreCase = true) -> "switch"
                 else -> "checkbox"
             }
             role.contains("SeekBar") -> "slider"

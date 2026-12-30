@@ -14,7 +14,7 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
-        buildConfigField("String", "RELAY", "\"${property("relay")}\"")
+        for (name in listOf("relay", "source")) buildConfigField("String", name.uppercase(), "\"${property(name)}\"")
     }
 
     // The key is given from outside: -Pkeystore=… and the environment variable ORG_GRADLE_PROJECT_keystorePassword

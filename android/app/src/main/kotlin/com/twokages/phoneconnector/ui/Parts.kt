@@ -20,12 +20,14 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -76,18 +78,19 @@ private val EASE = CubicBezierEasing(0.2f, 0f, 0f, 1f)
 
 /** A page that scrolls below its bar. [dock]: pinned to the bottom. */
 @Composable
-fun Page(bar: @Composable () -> Unit, dock: (@Composable ColumnScope.() -> Unit)? = null, content: LazyListScope.() -> Unit) {
+fun Page(bar: @Composable () -> Unit, dock: (@Composable ColumnScope.() -> Unit)? = null, align: Alignment.Vertical = Alignment.Top, content: LazyListScope.() -> Unit) {
     val page = colors.page
-    Column(Modifier.background(page).statusBarsPadding().navigationBarsPadding()) {
+    val end = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    Column(Modifier.background(page).statusBarsPadding()) {
         bar()
         Box(Modifier.weight(1f)) {
             LazyColumn(
-                Modifier.fillMaxWidth().fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), content = content,
+                Modifier.fillMaxWidth().fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp, align),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp + if (dock == null) end else 0.dp), content = content,
             )
             if (dock != null) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(24.dp).background(Brush.verticalGradient(listOf(page.copy(alpha = 0f), page))))
         }
-        if (dock != null) Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp), content = dock)
+        if (dock != null) Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp + end), verticalArrangement = Arrangement.spacedBy(4.dp), content = dock)
     }
 }
 

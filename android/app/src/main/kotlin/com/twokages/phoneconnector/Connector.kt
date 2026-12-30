@@ -15,9 +15,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -28,7 +31,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONException
 import org.json.JSONObject
 
-class PhoneConnectorApp : Application() {
+class Main : Application() {
     lateinit var connector: Connector
         private set
 
@@ -38,7 +41,7 @@ class PhoneConnectorApp : Application() {
     }
 }
 
-val Context.connector get() = (applicationContext as PhoneConnectorApp).connector
+val Context.connector get() = (applicationContext as Main).connector
 
 /** Ties everything together: what the owner allows, the service that reads and touches the screen, and the line to the relay. */
 class Connector(private val context: Context) {
@@ -68,6 +71,11 @@ class Connector(private val context: Context) {
     /** Goes up with every call that is done. */
     private val _calls = MutableStateFlow(0)
     val calls: StateFlow<Int> = _calls
+    private val deletions = MutableStateFlow(0)
+
+    /** The history, the latest first, kept up to date while it is shown. Null before it is read. */
+    val conversations: StateFlow<List<Conversation>?> =
+        combine(_calls, deletions) { _, _ -> history.all() }.flowOn(Dispatchers.IO).stateIn(scope, SharingStarted.WhileSubscribed(), null)
 
     @Volatile private var tools: Pair<ControlService, Tools>? = null
     val line = Line(_account.value, ::run, ::record)
@@ -102,6 +110,12 @@ class Connector(private val context: Context) {
         _isOpen.value = isOpen
     }
 
+    /** A conversation of the history, or all of them. */
+    fun forget(id: String?) {
+        if (id == null) history.deleteAll() else history.delete(id)
+        deletions.update { it + 1 }
+    }
+
     /** The address before it ends to work. */
     fun changeAddress() {
         val new = _account.value.withNewAddress()
@@ -111,7 +125,9 @@ class Connector(private val context: Context) {
     }
 
     private suspend fun run(command: Command): Reply {
-        val service = service.value ?: return Reply.failed("the accessibility service of PhoneConnector is off. Ask the user to open PhoneConnector and turn it on.")
+        val service = service.value ?: return context.getString(R.string.common_app).let {
+            Reply.failed("the accessibility service of $it is off. Ask the user to open $it and turn it on.")
+        }
         val (_, tools) = tools?.takeIf { it.first == service } ?: (service to Tools(AndroidPhone(service))).also { tools = it }
         service.barShown()
         return tools.call(command)
@@ -153,6 +169,7 @@ class Connector(private val context: Context) {
             .put("params", JSONObject().put("name", "phone_touch").put("arguments", args))
         val request = Request.Builder().url(_account.value.address)
             .header("Accept", "application/json, text/event-stream")
+            .header("User-Agent", context.getString(R.string.common_app)) // the name in the history
             .post(call.toString().toRequestBody("application/json".toMediaType())).build()
         try {
             val http = OkHttpClient.Builder().readTimeout(30, TimeUnit.SECONDS).build()

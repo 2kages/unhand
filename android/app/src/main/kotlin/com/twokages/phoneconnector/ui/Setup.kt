@@ -96,7 +96,7 @@ fun Setup(connector: Connector, isUnlimited: Boolean, isGuide: Boolean, leave: (
             }, dock = {
                 BigButton(stringResource(R.string.ob_welcome_start), Modifier.fillMaxWidth()) { show(DOES) }
                 Box(Modifier.padding(top = 4.dp)) { Footer(stringResource(R.string.ob_welcome_facts), isCentred = true) }
-            }) {
+            }, align = Alignment.Bottom) {
                 item { Demo() }
                 intro(R.string.ob_welcome_title, R.string.ob_welcome_body)
             }

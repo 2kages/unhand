@@ -44,11 +44,11 @@ class Tools(private val phone: Phone, private val clock: TimeSource = TimeSource
     }
 
     private suspend fun run(tool: String, a: JSONObject): Reply = when (tool) {
-        "phone_read" -> told(read())
+        "phone_read" -> told(look())
         "phone_screenshot" -> {
             val picture = phone.picture()
             val text = try {
-                read().told()
+                look().told()
             } catch (e: Failure) {
                 "The text on the screen could not be read (${e.message}) Coordinates count in the pixels of this picture."
             }
@@ -70,6 +70,16 @@ class Tools(private val phone: Phone, private val clock: TimeSource = TimeSource
     }
 
     private suspend fun read() = phone.read().also { last = it }
+
+    /** The screen as it is. Between two apps there is nothing to read for a moment. */
+    private suspend fun look(): Screen {
+        repeat(10) {
+            val now = read()
+            if (now.id.isNotEmpty()) return now
+            delay(150.milliseconds)
+        }
+        return read()
+    }
 
     private fun told(screen: Screen, note: String = "") = Reply(screen.told(note), on = on)
 
