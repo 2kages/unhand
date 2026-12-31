@@ -6,7 +6,7 @@ struct SettingsView: View {
     let pairAgain: () -> Void
     @State private var isKeepOpen = Demo.shows("set-keep")
     @State private var isLanguageOpen = Demo.shows("set-lang")
-    @State private var isUnlockOpen = ["set-unlock", "set-unlock-wrong", "set-unlock-on", "set-unlock-stopped"].contains(where: Demo.shows)
+    @State private var isUnlockOpen = ["set-unlock", "set-unlock-wrong", "set-unlock-on", "set-unlock-stopped", "set-unlock-help"].contains(where: Demo.shows)
     @State private var isSettingUp = false
 
     var body: some View {

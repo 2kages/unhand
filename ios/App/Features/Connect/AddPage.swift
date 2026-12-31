@@ -28,7 +28,7 @@ struct AddPage: View {
             switch given {
             case nil:
                 Button(action: first) { Text(title) }.buttonStyle(.primary)
-                if isCommand { Button(action: copy) { Text(isCopied ? .commonCopied : .guideCommandCopy) }.buttonStyle(.plainInk) }
+                if assistant.isAddedOnComputer { Button(action: copy) { Text(isCopied ? .commonCopied : .homeAddressCopy) }.buttonStyle(.plainInk) }
             case .signIn: Button(action: first) { Text(title) }.buttonStyle(.secondary)
             // With the key the phone isn't asked, so only the owner knows.
             case .key: Button(action: done) { Text(.obConnectAdded) }.buttonStyle(.primary)
@@ -91,38 +91,37 @@ struct AddPage: View {
 
     // MARK: the buttons
 
-    /// A command is for a computer, so it is sent there first, and copied second.
-    private var isCommand: Bool { model.assistant.command != nil }
+    /// Then the address is sent there first, and copied second.
+    private var isOnComputer: Bool { model.assistant.isAddedOnComputer }
 
     private var links: [Question.Link] {
         let key = Question.Link(text: .guideNoNumber, end: .guideUseKey) { isKeyOpen = true }
-        return isCommand ? [key] : [key, Question.Link(end: .guideComputerIos, action: share)]
+        return isOnComputer ? [key] : [key, Question.Link(end: .guideComputerIos, action: share)]
     }
 
     private var title: LocalizedStringResource {
-        if isCommand { return .guideCommandSend }
+        if isOnComputer { return .guideCommandSend }
         if isCopied { return .commonCopied }
         return model.assistant.page == nil ? .homeAddressCopy : .guideGoIos(ai: model.assistant.name)
     }
 
     private func first() {
-        if isCommand { return share() }
+        if isOnComputer { return share() }
         copy()
         if let page = model.assistant.pageInBrowser { UIApplication.shared.open(page) }
     }
 
     /// No secret: whoever has it still has to ask here.
     private var address: String { model.secrets.signInAddress }
-    private var text: String { model.assistant.command?(address) ?? address }
 
     private func copy() {
-        UIPasteboard.general.string = text
+        UIPasteboard.general.string = address
         (isCopied, given) = (true, .signIn)
     }
 
     /// With the page to open there.
     private func share() {
-        ShareSheet.show([model.assistant.page?.absoluteString, text].compactMap(\.self).joined(separator: "\n"))
+        ShareSheet.show([model.assistant.page?.absoluteString, address].compactMap(\.self).joined(separator: "\n"))
         given = .signIn
     }
 
@@ -131,21 +130,8 @@ struct AddPage: View {
     @ViewBuilder private var art: some View {
         switch model.assistant {
         case .chatGPT: Shots(steps: Shot.chatGPT)
-        case .other: NumberedLines(lines: [.guideOther1, .guideOther2, .guideOther3]).padding(.horizontal, 4).frame(maxHeight: .infinity)
-        // The address on its own line, and no new line after the hyphens of a flag.
-        case .claudeCode, .codex: Command(text: text.replacing("-", with: "-\u{2060}").replacing(" https", with: "\nhttps"))
+        default: NumberedLines(lines: model.assistant.lines).padding(.horizontal, 4).frame(maxHeight: .infinity)
         }
-    }
-}
-
-private struct Command: View {
-    let text: String
-
-    var body: some View {
-        Text(verbatim: text).type(.code).foregroundStyle(.ink)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 16).padding(.vertical, 18).background(.raised, in: .rect(cornerRadius: 22))
-            .frame(maxHeight: .infinity)
     }
 }
 

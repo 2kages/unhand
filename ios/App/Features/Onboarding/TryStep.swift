@@ -34,7 +34,7 @@ struct TryStep: View {
                 Button { flow.next() } label: { Text(.obDoneHome) }.buttonStyle(.primary)
             }
         } else {
-            StagePage(title: assistant.tryTitle, text: assistant.command == nil ? .obTryBody : .obTryBodyComputer,
+            StagePage(title: assistant.tryTitle, text: .obTryBody,
                       question: .init(.obTryHelp, assistant.help, .obTryHelpUnlocked)) {
                 VStack(alignment: .leading, spacing: 10) {
                     DrawnRequest(text: .obTryPrompt)

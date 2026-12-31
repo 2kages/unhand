@@ -330,24 +330,25 @@ struct DeveloperModeTests {
 
 struct AssistantTests {
     /// What the versions in the field have stored.
-    @Test(arguments: [("ChatGPT", .chatGPT), ("Claude Code", .claudeCode), ("Claude", .chatGPT), ("Gemini", .chatGPT), (nil, .chatGPT), ("gone", .chatGPT)] as [(String?, Assistant)])
+    @Test(arguments: [("ChatGPT", .chatGPT), ("Claude", .claude), ("Gemini", .gemini), ("Claude Code", .chatGPT), ("Codex", .chatGPT), (nil, .chatGPT), ("gone", .chatGPT)] as [(String?, Assistant)])
     @MainActor func readsTheStoredOne(_ stored: String?, _ assistant: Assistant) {
         let services = Demo.services(for: "ctl-ready")
         services.defaults.set(stored, forKey: "assistant")
         #expect(AppModel(services).assistant == assistant)
     }
 
-    @Test func commands() {
-        let address = "https://example.com/mcp/abc123"
-        #expect(Assistant.claudeCode.command?(address) == "claude mcp add --transport http --scope user phone https://example.com/mcp/abc123")
-        #expect(Assistant.codex.command?(address) == "codex mcp add phone --url https://example.com/mcp/abc123")
-        for assistant in [Assistant.chatGPT, .other] { #expect(assistant.command == nil) }
+    /// These, and no programs of a computer's terminal.
+    @Test func offersFour() {
+        #expect(Assistant.allCases == [.chatGPT, .claude, .gemini, .other])
+        #expect(Assistant.allCases.filter(\.isAddedOnComputer) == [.gemini])
+        for assistant in Assistant.allCases { #expect(assistant.lines.isEmpty == (assistant == .chatGPT)) }
     }
 
     /// The page that takes the address is a web page, and the app of that AI must not take its link.
     @Test func opensThePageInTheBrowser() {
         #expect(Assistant.chatGPT.pageInBrowser?.absoluteString == "https://chatgpt.com/plugins#no_universal_links")
-        #expect(Assistant.codex.pageInBrowser == nil)
+        #expect(Assistant.claude.pageInBrowser?.absoluteString == "https://claude.ai/customize/connectors#no_universal_links")
+        #expect(Assistant.other.pageInBrowser == nil)
     }
 }
 

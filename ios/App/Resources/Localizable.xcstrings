@@ -6982,17 +6982,17 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save your iPhone’s passcode, and the AIs you gave access can use it while it is locked. The passcode stays on this iPhone. No AI sees it."
+            "value" : "Your passcode stays on this iPhone."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lưu mật mã iPhone thì AI đã được cấp quyền dùng được cả khi máy khoá. Mật mã chỉ nằm trên iPhone này. AI không thấy."
+            "value" : "Chỉ lưu trên máy."
           }
         }
       },
-      "comment" : "The title of the sheet is set.unlock"
+      "comment" : "Under the field"
     },
     "unlock.risk" : {
       "extractionState" : "manual",
@@ -7000,17 +7000,17 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "While an AI works, the iPhone lies unlocked for anyone near it, until it locks again. Whoever has the address with the key can open it too."
+            "value" : "While AI works, anyone nearby can use it."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi AI đang làm, máy mở khoá cho cả người ở gần, tới lúc khoá lại. Ai có địa chỉ kèm chìa khoá cũng mở được máy."
+            "value" : "Khi AI làm, ai ở gần cũng dùng được."
           }
         }
       },
-      "comment" : "In the amber note, above the field and also while it is on"
+      "comment" : "Always in view while it is off, in the amber note"
     },
     "unlock.field" : {
       "extractionState" : "manual",
@@ -7018,13 +7018,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passcode, digits only"
+            "value" : "Passcode"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mật mã, chỉ gồm số"
+            "value" : "Mật mã"
           }
         }
       },
@@ -7042,7 +7042,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lưu mật mã"
+            "value" : "Lưu"
           }
         }
       }
@@ -7053,17 +7053,17 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only a passcode of 4 or more digits works. With letters in it, you unlock the iPhone yourself."
+            "value" : "Use 4 or more digits."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chỉ dùng được mật mã từ 4 chữ số trở lên. Mật mã có chữ cái thì bạn tự mở khoá."
+            "value" : "Cần ít nhất 4 chữ số."
           }
         }
       },
-      "comment" : "Under the field, after an attempt to save another one"
+      "comment" : "Under the field, in place of unlock.body, after an attempt to save another one"
     },
     "unlock.stopped" : {
       "extractionState" : "manual",
@@ -7071,17 +7071,17 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The saved passcode didn’t open the iPhone. Unhand doesn’t try twice, because iPhone locks you out after a few wrong ones. Save it again."
+            "value" : "Wrong passcode. Save it again."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mật mã đã lưu không mở được máy. Unhand không thử lần hai, vì sai vài lần là iPhone chặn luôn cả bạn. Hãy lưu lại."
+            "value" : "Mật mã sai. Hãy lưu lại."
           }
         }
       },
-      "comment" : "In the red note, in place of unlock.body"
+      "comment" : "In the red note, in place of unlock.risk"
     },
     "unlock.remove" : {
       "extractionState" : "manual",
@@ -7089,13 +7089,117 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn off and delete passcode"
+            "value" : "Delete passcode"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tắt và xoá mật mã"
+            "value" : "Xoá mật mã"
+          }
+        }
+      },
+      "comment" : "Turns it off"
+    },
+    "unlock.help.where" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where does it go?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mật mã đi đâu?"
+          }
+        }
+      },
+      "comment" : "unlock.help.*: behind “?”. A tap opens one answer and closes the one before"
+    },
+    "unlock.help.where.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only into this iPhone’s Keychain. No AI sees it."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vào Keychain. AI không thấy."
+          }
+        }
+      }
+    },
+    "unlock.help.who" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who can open it?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ai mở được máy?"
+          }
+        }
+      }
+    },
+    "unlock.help.who.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AIs with access, or the address with the key."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI có quyền, và người có chìa khoá."
+          }
+        }
+      }
+    },
+    "unlock.help.wrong" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What if wrong?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu sai thì sao?"
+          }
+        }
+      }
+    },
+    "unlock.help.wrong.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It tries once, then stops."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thử một lần rồi dừng."
           }
         }
       }

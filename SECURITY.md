@@ -31,12 +31,14 @@ What limits that:
   runs in the background, and from there only as touches on the keypad. The relay and the AI never get it, and it stands in no
   history, message or error.
 - It is tried once. If iOS doesn't open, the app stops until you save the passcode again, so it can't use up iOS's tries.
-- A phone that the app unlocked is locked again after a minute without a command, unless another app is in front by then.
+- A phone that the app unlocked is locked again after a minute without a command, unless another app is surely in front by
+  then: that means you took it up.
 - Starting ChatGPT by voice or Back Tap never unlocks the phone.
-- After a restart, only you can unlock it.
+- After a restart, only you can unlock it. If you delete the app and install it again, this is off.
 
-Don't type the passcode anywhere while an AI is at work on the phone: we have not tested whether a screenshot could catch it.
-*Turn off and delete passcode* in the same place ends all of this at once.
+While you type the passcode in Unhand, every command of an AI is refused, so that no screenshot can catch it. Anywhere else, don't
+type it while an AI is at work on the phone.
+*Delete passcode* in the same place ends all of this at once.
 
 The phone proves itself to the relay with a separate `secret` that is not part of the address. Knowing the address is not enough to
 pretend to be the phone.
