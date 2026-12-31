@@ -70,15 +70,11 @@ private struct StepSheet: View {
     let call: Call
 
     var body: some View {
-        SheetPage(title: call.title) {
+        let facts = [call.why, call.at.said(date: .omitted, time: .standard), say(.callSeconds(n: Call.seconds(Double(call.milliseconds) / 1000)))]
+        SheetPage(title: call.title, text: facts.compactMap(\.self).joined(separator: " · ")) {
             if call.isFailed { Note(problem: call.answer) }
             if let picture = call.picture, call.hasPicture {
                 Picture(file: picture, size: CGSize(width: 201, height: 435), corner: 26).frame(maxWidth: .infinity)
-            }
-            Card(inset: 16) {
-                Fact(.callAt, call.at.said(date: .omitted, time: .standard))
-                Fact(.callTook, say(.callSeconds(n: Call.seconds(Double(call.milliseconds) / 1000))))
-                if let why = call.why { Fact(.callWhy, why) }
             }
             if let picture = call.picture, call.hasPicture {
                 ShareLink(item: picture) { Label { Text(.callPictureShare) } icon: { Image(systemName: "square.and.arrow.up") } }.buttonStyle(.secondary)

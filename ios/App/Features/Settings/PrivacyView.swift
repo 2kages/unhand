@@ -5,12 +5,13 @@ struct PrivacyView: View {
 
     var body: some View {
         Page {
+            Intro(title: say(.settingsPrivacy))
             Card {
-                Row("bubble.left.and.text.bubble.right", .settingsPrivacyScreen(host: Shared.relayHost))
+                Row("bubble.left.and.text.bubble.right", .settingsPrivacyScreenIos(host: Shared.relayHost))
                 Row("iphone", .privacyHistory(keep: say(keep.name)))
-                Row("lock", .settingsPrivacyRelay)
+                Row("lock", .settingsPrivacyRelayIos)
             }
         }
-        .pageTitle(.settingsPrivacy)
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

@@ -5,13 +5,26 @@ struct Page<Content: View>: View {
     @ViewBuilder let content: Content
 
     var body: some View {
-        ScrollView {
+        Scroll {
             VStack(alignment: .leading, spacing: Layout.cardGap) { content }
                 .padding(EdgeInsets(top: 0, leading: Layout.margin, bottom: 24, trailing: Layout.margin))
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(Color.page)
     }
+}
+
+/// What scrolls, and lets a part of it come into view.
+struct Scroll<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        ScrollViewReader { view in ScrollView { content.environment(\.scroller, view) } }
+    }
+}
+
+extension EnvironmentValues {
+    @Entry var scroller: ScrollViewProxy?
 }
 
 /// The title of a first page, which has no bar. `trail`: one quiet button beside it.
@@ -67,6 +80,7 @@ struct Intro: View {
             Text(title).type(style).allowsTightening(true).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
             if let text { Text(text).type(.body).foregroundStyle(.ink2) }
         }
+        .fixedSize(horizontal: false, vertical: true) // rather scrolls than loses words
         .padding(.horizontal, 4).padding(.top, 2).padding(.bottom, 6)
     }
 }
@@ -78,6 +92,7 @@ struct Disclosure<Content: View>: View {
     var shared: Binding<Bool>?
     @ViewBuilder let content: Content
     @State private var own = false
+    @Environment(\.scroller) private var scroller
 
     var body: some View {
         let open = shared ?? $own, isOpen = open.wrappedValue
@@ -95,5 +110,10 @@ struct Disclosure<Content: View>: View {
         .foregroundStyle(.ink2)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 4)
+        .id(title.key)
+        .onChange(of: isOpen) {
+            guard isOpen else { return }
+            Task { withAnimation(Motion.change) { scroller?.scrollTo(title.key) } } // once it has its height
+        }
     }
 }

@@ -47,28 +47,33 @@ struct ControlView: View {
         var legs: [SelfTest.Leg] = []
         /// Nothing is in the way of the AI.
         var isGood = false
+        /// There is no button, so the sentence is what to do.
+        var isTodo = false
     }
 
     private var look: Look {
         if let check {
             let test = check.test
-            if test.isRunning || check.isShown { return Look(mark: .busy, title: .testRunning, detail: say(.controlKeep), isGood: true) }
+            if test.isRunning || check.isShown { return Look(mark: .busy, title: .testRunning, detail: say(.testHands), isGood: true) }
             if test.hasPassed { return Look(mark: .passed, title: .testPassed, detail: say(.controlKeep), stamp: .homeLastNow, isGood: true) }
             return Look(mark: .fail, title: .testFailed, legs: test.line)
         }
         let whole = model.whole
         // Until the setup is finished no AI can use it, so nothing is said about that.
         return Look(mark: whole.mark, title: whole.title, detail: isUnfinished ? nil : whole.detail,
-                     fix: whole.fix, isGood: whole.mark == .live && model.mcp.mark == .live && !isUnfinished)
+                    fix: whole.fix == .connectAgain && !model.isStuck ? nil : whole.fix,
+                    isGood: isWorking && !isUnfinished, isTodo: whole.fix == nil && whole.mark != .off && !isWorking)
     }
 
     private var title: LocalizedStringResource {
-        if let check { return check.test.isRunning || check.isShown || check.test.hasPassed ? .homeLiveIos : .homeAction }
-        return isUnfinished ? .homeFinish : model.sentence
+        if let check { return check.test.isRunning || check.isShown || check.test.hasPassed ? .homeLiveIos : .homeCannot }
+        return isUnfinished ? .homeFinishIos : model.sentence
     }
 
     /// Something else is to be done first where the phone can't be controlled.
-    private var isUnfinished: Bool { model.isSetupLater && model.whole.mark == .live }
+    private var isUnfinished: Bool { model.isSetupLater && isWorking }
+
+    private var isWorking: Bool { model.whole.mark == .live && !model.isInAirplaneMode }
 
     // MARK: the card
 
@@ -85,7 +90,11 @@ struct ControlView: View {
             }
             .padding(.top, 12)
             .accessibilityElement(children: .combine)
-            if let detail = state.detail { Text(detail).type(.detail).foregroundStyle(.ink2).padding(.top, 6) }
+            if let detail = state.detail {
+                Text(detail).type(state.isTodo ? .body : .detail).foregroundStyle(state.isTodo ? .ink : .ink2)
+                    .frame(minHeight: state.isGood ? 40 : 0, alignment: .topLeading) // the check has another sentence, and the card must not move
+                    .padding(.top, 6)
+            }
             if !state.legs.isEmpty { Legs(legs: state.legs).padding(.top, 6) }
             button(state)
         }
@@ -108,7 +117,7 @@ struct ControlView: View {
                 switch state.fix {
                 case .retry: fix(.commonRetry, isPrimary: true) { Task { await model.retry() } }
                 case .pairAgain: fix(.settingsPairAgain, isPrimary: true, pairAgain)
-                case .open: fix(.mcpTurnOn, isPrimary: true) { model.setOpen(true) }
+                case .open: fix(.mcpAllow, isPrimary: true) { model.setOpen(true) }
                 case .connectAgain: fix(.mcpAgain, isPrimary: false) { Task { await model.connectAgain() } }
                 case nil: EmptyView()
                 }
@@ -148,17 +157,12 @@ struct ControlView: View {
 
     private var finish: some View {
         let isConnect = model.setup == .add
-        let step: LocalizedStringResource = model.setup == .start ? .homeFinishTest : model.setup == .try ? .homeFinishTry : .homeFinishConnect
-        return HStack(alignment: .top, spacing: 10) {
-            Image(systemName: "list.bullet.rectangle").font(.system(size: 16, weight: .medium)).foregroundStyle(.wait).frame(width: 20, height: 23)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 12) {
-                Text(.homeFinishBody(step: say(step))).type(.headline).foregroundStyle(.ink)
-                Button { model.resumeSetup() } label: { Text(isConnect ? .homeFinishGo : .commonContinue) }.buttonStyle(.inCard(isPrimary: true))
-            }
+        return VStack(alignment: .leading, spacing: 14) {
+            Text(isConnect ? .aiNone : .homeFinishBody(step: say(model.setup == .start ? .homeFinishTest : .homeFinishTry))).type(.body).foregroundStyle(.ink)
+            Button { model.resumeSetup() } label: { Text(isConnect ? .homeFinishGo : .commonContinue) }.buttonStyle(.inCard(isPrimary: true))
         }
-        .padding(16)
-        .background(.waitSoft, in: .rect(cornerRadius: Layout.card))
+        .padding(18)
+        .modifier(CardSurface())
     }
 }
 

@@ -2,7 +2,7 @@ import SwiftUI
 
 /// One row of a card. In a button it leads somewhere, and says so at its end.
 struct Row<Extra: View>: View {
-    enum End: String { case screen = "chevron.right", choice = "chevron.up.chevron.down", chosen = "checkmark" }
+    enum End: String { case screen = "chevron.right", choice = "chevron.up.chevron.down", chosen = "checkmark", add = "plus.circle" }
     var icon: String?
     let title: String
     var isStrong = false, isSmall = false
@@ -22,7 +22,7 @@ struct Row<Extra: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             if let value { Text(value).type(.body).foregroundStyle(.ink3).lineLimit(1).layoutPriority(1) }
             if let end {
-                Image(systemName: end.rawValue).font(.system(size: end == .chosen ? 17 : 14, weight: .semibold))
+                Image(systemName: end.rawValue).font(.system(size: end == .chosen || end == .add ? 17 : 14, weight: end == .add ? .medium : .semibold))
                     .foregroundStyle(end == .chosen ? .live : .ink3).accessibilityHidden(end != .chosen)
             }
         }

@@ -13,8 +13,12 @@ struct WelcomeStep: View {
                   text: canPair ? .obWelcomeBodyIos : .obOldBody(version: Demo.version ?? UIDevice.current.systemVersion)) {
             Example(calls: calls)
         } dock: {
-            Button { flow.next() } label: { Text(.obWelcomeStart) }.buttonStyle(.primary).disabled(!canPair)
-            Button { isListOpen = true } label: { Text(.obWelcomeWhich) }.buttonStyle(.plainInk)
+            if canPair {
+                Button { flow.next() } label: { Text(.obWelcomeStartIos) }.buttonStyle(.primary)
+                Button { isListOpen = true } label: { Text(.obWelcomeWhichIos) }.buttonStyle(.plainInk)
+            } else {
+                Button { SettingsApp.open() } label: { Text(.commonOpenSettings) }.buttonStyle(.primary)
+            }
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -41,7 +45,8 @@ struct WelcomeStep: View {
                 Card(inset: 16) {
                     ForEach(Assistant.allCases) { Row(title: $0.name, isStrong: true, value: say($0.tag)) {} }
                 }
-                Text(.obConnectSees).type(.detail).foregroundStyle(.ink2)
+                Text(.whichChatgpt).type(.detail).foregroundStyle(.ink2)
+                Button { if let page = Assistant.chatGPT.pageInBrowser { UIApplication.shared.open(page) } } label: { Text(.whichCheck) }.buttonStyle(.secondary)
             }
         }
         .sheet(isPresented: $isLanguageOpen) { LanguageSheet() }
@@ -50,9 +55,9 @@ struct WelcomeStep: View {
     /// What an AI does with one request, as History shows it. The times of a tap and of typing are measured.
     private var calls: [(title: String, seconds: Double)] {
         [
-            (say(.didOpen(app: say(.obDemoApp))), 2.0), (say(.didTapOn(name: say(.obDemoSearch))), 1.8),
+            (say(.didOpen(app: say(.obDemoApp))), 2.0), (say(.didTapOnIos(name: say(.obDemoSearch))), 1.8),
             (say(.didType(text: say(.obDemoTyped))), 5.8), (say(.didScroll), 1.5),
-            (say(.didTapOn(name: say(.obDemoFilter))), 1.8),
+            (say(.didTapOnIos(name: say(.obDemoFilter))), 1.8),
         ]
     }
 }

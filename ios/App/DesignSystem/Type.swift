@@ -5,10 +5,12 @@ enum TextStyle {
     case display, title, headline, body, bodyMedium, button, smallButton, detail, detailMedium, label, code, stamp
     /// What the owner says to the AI, in a drawing.
     case request
+    /// What to do in another app; `stepNow`: that of the picture.
+    case step, stepNow
 
-    private var values: (font: String, size: CGFloat, line: CGFloat, tracking: CGFloat) {
+    @MainActor private var values: (font: String, size: CGFloat, line: CGFloat, tracking: CGFloat) {
         switch self {
-        case .display: ("Geist-SemiBold", 32, 38, -0.96)
+        case .display: Layout.isSmall ? ("Geist-SemiBold", 28, 34, -0.84) : ("Geist-SemiBold", 32, 38, -0.96)
         case .title: ("Geist-SemiBold", 26, 32, -0.65)
         case .headline: ("Geist-SemiBold", 17, 23, -0.17)
         case .body: ("Geist-Regular", 16, 23, -0.08)
@@ -21,11 +23,13 @@ enum TextStyle {
         case .code: ("GeistMono-Regular", 14, 20, 0)
         case .stamp: ("GeistMono-Regular", 12, 16, 0)
         case .request: ("Geist-Medium", 20, 28, 0)
+        case .step: ("Geist-Regular", Layout.isSmall ? 14 : 15, 24, 0)
+        case .stepNow: ("Geist-SemiBold", Layout.isSmall ? 14 : 15, 24, 0)
         }
     }
-    func font(_ zoom: CGFloat) -> Font { .custom(values.font, fixedSize: values.size * zoom) }
-    var line: CGFloat { values.line }
-    var tracking: CGFloat { values.tracking }
+    @MainActor func font(_ zoom: CGFloat) -> Font { .custom(values.font, fixedSize: values.size * zoom) }
+    @MainActor var line: CGFloat { values.line }
+    @MainActor var tracking: CGFloat { values.tracking }
 }
 
 extension View {

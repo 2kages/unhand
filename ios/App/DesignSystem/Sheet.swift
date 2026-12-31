@@ -3,13 +3,20 @@ import SwiftUI
 /// What belongs to the page below it, and leaves it in view: as high as what is in it.
 struct SheetPage<Content: View>: View {
     var title: String?
+    /// A few words below the title.
+    var text: String?
     @ViewBuilder let content: Content
     @State private var height: CGFloat = 320
 
     var body: some View {
-        ScrollView {
+        Scroll {
             VStack(alignment: .leading, spacing: 14) {
-                if let title { Text(title).type(.title).foregroundStyle(.ink).accessibilityAddTraits(.isHeader) }
+                if let title {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(title).type(.title).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
+                        if let text { Text(text).type(.detail).foregroundStyle(.ink2) }
+                    }
+                }
                 content
             }
             .padding(EdgeInsets(top: 32, leading: Layout.margin, bottom: 12, trailing: Layout.margin))

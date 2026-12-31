@@ -19,17 +19,19 @@ import UIKit
 
     @Test(arguments: [
         ("ctl-ready", Mark.live, Mark.live, "home.live.ios"),
-        ("ctl-off", .off, .off, "home.paused"),
-        ("ctl-mcp-off", .live, .off, "home.closed"),
-        ("ctl-asking", .busy, .off, "home.starting"),
-        ("ctl-loading", .busy, .off, "home.starting"),
-        ("ctl-relay", .live, .busy, "home.relay"),
-        ("ctl-offline", .live, .busy, "home.offline"),
-        ("ctl-wifi", .wait, .off, "home.action"),
-        ("ctl-pair", .wait, .off, "home.action"),
-        ("ctl-vpn", .fail, .off, "home.action"),
-        ("ctl-download", .fail, .off, "home.action"),
-        ("ctl-service", .fail, .off, "home.action"),
+        ("ctl-off", .off, .off, "home.cannot"),
+        ("ctl-mcp-off", .live, .off, "home.cannot"),
+        ("ctl-asking", .busy, .off, "home.notYet"),
+        ("ctl-loading", .busy, .off, "home.notYet"),
+        ("ctl-relay", .live, .busy, "home.notYet"),
+        ("ctl-offline", .live, .busy, "home.notYet"),
+        ("ctl-airplane", .live, .busy, "home.notYet"),
+        ("ctl-wifi", .wait, .off, "home.cannot"),
+        ("ctl-pair", .wait, .off, "home.cannot"),
+        ("ctl-restart", .wait, .off, "home.cannot"),
+        ("ctl-vpn", .fail, .off, "home.cannot"),
+        ("ctl-download", .fail, .off, "home.cannot"),
+        ("ctl-service", .fail, .off, "home.cannot"),
     ])
     func states(_ state: String, _ control: Mark, _ mcp: Mark, _ sentence: String) async throws {
         let (model, _) = try await model(state)
@@ -37,6 +39,17 @@ import UIKit
         #expect(model.control.mark == control)
         #expect(model.mcp.mark == mcp)
         #expect(model.sentence.key == sentence)
+    }
+
+    /// What is broken has its own name, and a button only if a tap helps.
+    @Test(arguments: [
+        ("vpn-refused", "fail.vpnRefused", .retry), ("vpn", "fail.vpn", .retry), ("download", "fail.download", .retry), ("restart-needed", "fail.restart", nil),
+        ("mobile-data", "control.wifi", nil), ("pairing-rejected", "control.pairAgain", .pairAgain), ("pairing-service-not-found", "control.unreachable", .retry),
+    ] as [(String, String, Condition.Fix?)])
+    func namesWhatIsBroken(_ why: String, _ title: String, _ fix: Condition.Fix?) {
+        let fault = Condition.fault(why)
+        #expect(fault.title.key == title && fault.fix == fix)
+        #expect(fault.detail?.isEmpty == false)
     }
 
     /// iOS asks about the VPN after we have said what it is for, not before.
@@ -134,6 +147,15 @@ import UIKit
         #expect(say(.homePaused) == "Điều khiển đang tắt" && say(.historySteps(n: 3)) == "3 bước")
         Language.choose(.en)
         #expect(say(.homePaused) == "Control is off")
+    }
+
+    /// The pictures of Settings are in the language of the phone, whatever the app speaks.
+    @Test(arguments: [
+        (["en-US"], true, ["vi", "en-US"], .en), (["vi-VN", "en"], true, ["en"], .vi), (["fr-FR", "en"], false, ["fr-FR"], nil),
+        (nil, false, ["vi-VN"], .vi), (nil, true, ["vi"], nil),
+    ] as [([String]?, Bool, [String], Language?)])
+    func knowsTheLanguageOfThePhone(_ global: [String]?, _ isChosenHere: Bool, _ preferred: [String], _ language: Language?) {
+        #expect(Language.ofPhone(global: global, isChosenHere: isChosenHere, preferred: preferred) == language)
     }
 
     /// What the core says (`status` in core/src/relay.rs), also the one of an older tunnel that is still running.

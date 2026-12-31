@@ -19,8 +19,16 @@ final class SelfTest {
 
     var hasPassed: Bool { !isRunning && legs.allSatisfy { $0.mark == .passed } }
 
-    /// The first part that doesn't work.
-    var broken: Leg? { isRunning ? nil : legs.first { $0.mark != .passed } }
+    /// What doesn't work, for a page of its own.
+    var fault: Condition? {
+        guard !isRunning, let broken = legs.firstIndex(where: { $0.mark != .passed }) else { return nil }
+        switch broken {
+        case 0: return .fault(model.problem ?? "vpn")
+        case 1: return Condition(mark: .fail, title: .failRelay, detail: say(.whyNetwork), fix: .retry)
+        case 2: return .fault(model.status?.phone ?? "")
+        default: return why == nil ? Condition(mark: .fail, title: .failMissed, detail: say(.whyMissed), fix: .retry) : Condition(mark: .fail, title: .testFailed, detail: why, fix: .retry)
+        }
+    }
 
     func pressed() { isPressed = true }
 
@@ -42,9 +50,9 @@ final class SelfTest {
     var legs: [Leg] {
         [
             leg(.testLegVpn, model.status == nil ? model.problem ?? say(.testVpnSilent) : "ready"),
-            leg(.testLegRelay, model.status?.relay),
+            leg(.testLegRelayIos, model.status?.relay),
             leg(.testLegPhone, model.status?.phone),
-            leg(.testLegPress, why ?? (isPressed ? "ready" : say(.testMissed))),
+            leg(.testLegPress, why ?? (isPressed ? "ready" : say(.testMissedIos))),
         ]
     }
 

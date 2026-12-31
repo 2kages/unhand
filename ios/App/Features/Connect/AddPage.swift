@@ -22,13 +22,13 @@ struct AddPage: View {
         let assistant = model.assistant
         StagePage(title: assistant.addTitle, text: assistant == .other ? .guideAsksOther : .guideAsks(ai: assistant.name),
                   waiting: given == nil ? nil : assistant.waiting,
-                  question: .init(assistant.command == nil ? .guideHelp : .guideMore, assistant.note, link: (.guideNoNumber, .guideUseKey, { isKeyOpen = true }))) {
+                  question: .init(assistant == .chatGPT ? .guideHelp : .guideMore, assistant.note, links: links)) {
             art
         } dock: {
             switch given {
             case nil:
                 Button(action: first) { Text(title) }.buttonStyle(.primary)
-                Button(action: second) { Text(isCopied && isSharedFirst ? .commonCopied : isSharedFirst ? .guideCommandCopy : .guideComputer) }.buttonStyle(.plainInk)
+                if isCommand { Button(action: copy) { Text(isCopied ? .commonCopied : .guideCommandCopy) }.buttonStyle(.plainInk) }
             case .signIn: Button(action: first) { Text(title) }.buttonStyle(.secondary)
             // With the key the phone isn't asked, so only the owner knows.
             case .key: Button(action: done) { Text(.obConnectAdded) }.buttonStyle(.primary)
@@ -36,7 +36,7 @@ struct AddPage: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .modifier(Bar(flow: flow, picker: picker))
-        .sheet(isPresented: $isKeyOpen) { KeyAddressSheet(model: model, adding: assistant) { (given, hellos) = (.key, model.status?.hellos) } }
+        .sheet(isPresented: $isKeyOpen) { KeyAddressSheet(model: model) { (given, hellos) = (.key, model.status?.hellos) } }
         .onChange(of: model.connections) { done() }
         .onChange(of: model.status?.hellos) { _, now in
             guard flow != nil, given == .key, let now else { return }
@@ -89,24 +89,27 @@ struct AddPage: View {
         }
     }
 
-    // MARK: the two buttons
+    // MARK: the buttons
 
     /// A command is for a computer, so it is sent there first, and copied second.
-    private var isSharedFirst: Bool { model.assistant.command != nil }
+    private var isCommand: Bool { model.assistant.command != nil }
+
+    private var links: [Question.Link] {
+        let key = Question.Link(text: .guideNoNumber, end: .guideUseKey) { isKeyOpen = true }
+        return isCommand ? [key] : [key, Question.Link(end: .guideComputerIos, action: share)]
+    }
 
     private var title: LocalizedStringResource {
-        if isSharedFirst { return .guideCommandSend }
+        if isCommand { return .guideCommandSend }
         if isCopied { return .commonCopied }
-        return model.assistant.page == nil ? .homeAddressCopy : .guideGo(ai: model.assistant.name)
+        return model.assistant.page == nil ? .homeAddressCopy : .guideGoIos(ai: model.assistant.name)
     }
 
     private func first() {
-        if isSharedFirst { return share() }
+        if isCommand { return share() }
         copy()
         if let page = model.assistant.pageInBrowser { UIApplication.shared.open(page) }
     }
-
-    private func second() { if isSharedFirst { copy() } else { share() } }
 
     /// No secret: whoever has it still has to ask here.
     private var address: String { model.secrets.signInAddress }
@@ -127,7 +130,7 @@ struct AddPage: View {
 
     @ViewBuilder private var art: some View {
         switch model.assistant {
-        case .chatGPT: Shots(shots: Shot.chatGPT)
+        case .chatGPT: Shots(steps: Shot.chatGPT)
         case .other: NumberedLines(lines: [.guideOther1, .guideOther2, .guideOther3]).padding(.horizontal, 4).frame(maxHeight: .infinity)
         // The address on its own line, and no new line after the hyphens of a flag.
         case .claudeCode, .codex: Command(text: text.replacing("-", with: "-\u{2060}").replacing(" https", with: "\nhttps"))

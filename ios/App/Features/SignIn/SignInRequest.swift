@@ -35,34 +35,41 @@ struct SignInRequest: View {
 
     private func question(_ signIn: SignIn) -> some View {
         let asking = signIn.asking, isWaiting = signIn.stage != .asking
-        return ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                Intro(title: say(.signinAskTitle(ai: asking.name)), text: say(.signinAskBody), style: .display)
-                HStack(spacing: 10) {
-                    ForEach(asking.numbers, id: \.self) { number in
-                        Button { tap(number) } label: { Text(verbatim: number) }.buttonStyle(NumberButtonStyle())
-                    }
+        return GeometryReader { room in
+            ScrollView {
+                VStack(alignment: .leading, spacing: Layout.isSmall ? 14 : 20) {
+                    Bridge()
+                    words(asking, isWaiting)
                 }
-                .opacity(isWaiting ? 0.35 : 1)
-                Note(asking.sure ? .neutral : .wait, asking.sure ? "info.circle" : "exclamationmark.circle", source(asking))
+                .padding(.horizontal, Layout.margin)
+                .frame(minHeight: room.size.height)
             }
-            .padding(.horizontal, Layout.margin)
-            .containerRelativeFrame(.vertical, alignment: .center) { height, _ in height }
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .scrollBounceBehavior(.basedOnSize)
         .disabled(isAnswered || isWaiting)
         .dock {
             if isWaiting {
                 WaitingLine(text: .obTryWaiting(ai: asking.name)).frame(minHeight: 82)
             } else {
-                Text(.signinAskNotYou).type(.detail).foregroundStyle(.ink3).multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.bottom, 8)
+                Text(.askNotYou).type(.bodyMedium).foregroundStyle(.ink).multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.bottom, 10)
                 Button { tap(nil) } label: { Text(.signinAskDeny) }.buttonStyle(.secondary).disabled(isAnswered)
             }
         }
     }
 
+    @ViewBuilder private func words(_ asking: Status.Asking, _ isWaiting: Bool) -> some View {
+        Intro(title: say(.signinAskTitle(ai: asking.name)), text: say(.askBody), style: .display)
+        HStack(spacing: 10) {
+            ForEach(asking.numbers, id: \.self) { number in
+                Button { tap(number) } label: { Text(verbatim: number) }.buttonStyle(NumberButtonStyle())
+            }
+        }
+        .opacity(isWaiting ? 0.35 : 1)
+        Note(asking.sure ? .neutral : .wait, asking.sure ? "info.circle" : "exclamationmark.circle", source(asking))
+    }
+
     private func end(isGood: Bool, _ title: LocalizedStringResource, _ text: LocalizedStringResource, _ button: LocalizedStringResource) -> some View {
-        StagePage(title: title, text: text) { BigMark(isGood: isGood) } dock: {
+        StagePage(title: title, text: text) { BigMark(mark: isGood ? .passed : .fail) } dock: {
             Button { model.closeSignIn() } label: { Text(button) }.buttonStyle(.primary)
         }
     }
@@ -80,6 +87,26 @@ struct SignInRequest: View {
             // Still here: the tunnel didn't hear it.
             isAnswered = false
         }
+    }
+}
+
+/// The line between the AI and this iPhone, still cut. It takes the room that is left.
+private struct Bridge: View {
+    var body: some View {
+        HStack(spacing: 0) {
+            side("bubble.left.and.text.bubble.right")
+            Path { $0.move(to: CGPoint(x: 0, y: 1)); $0.addLine(to: CGPoint(x: 64, y: 1)) }
+                .stroke(.outline, style: StrokeStyle(lineWidth: 2, dash: [4, 4])).frame(width: 64, height: 2)
+            side("iphone")
+        }
+        .frame(maxWidth: .infinity, minHeight: Layout.isSmall ? 64 : 88, maxHeight: .infinity)
+        .accessibilityHidden(true)
+    }
+
+    private let size: CGFloat = Layout.isSmall ? 62 : 72
+
+    private func side(_ symbol: String) -> some View {
+        Image(systemName: symbol).font(.system(size: 28, weight: .medium)).foregroundStyle(.ink).frame(width: size, height: size).background(.raised, in: .circle)
     }
 }
 

@@ -6,14 +6,14 @@ struct VpnStep: View {
     let flow: SetupFlow
 
     var body: some View {
-        StagePage(trouble: model.problem.map { .init(text: explain($0)) }, title: .obVpnTitle, text: .obVpnBody, question: .init(.obVpnOtherTitle, .obVpnOtherBody)) {
-            Emblem(symbol: "key")
-        } dock: {
-            if model.problem != nil {
-                Button { Task { await model.retry() } } label: { Text(.commonRetry) }.buttonStyle(.primary)
+        Group {
+            if let problem = model.problem {
+                FaultPage(fault: .fault(problem)) { Button { Task { await model.retry() } } label: { Text(.commonRetry) }.buttonStyle(.primary) }
             } else {
-                Button { flow.isGuide ? flow.next() : model.addVpn() } label: { Text(.obVpnGo) }
-                    .buttonStyle(.primary(isBusy: model.isAsking)).disabled(model.isAsking)
+                StagePage(title: .obVpnTitle, text: .obVpnBody, question: .init(.obVpnOtherTitle, .obVpnOtherBody)) { Emblem(symbol: "key") } dock: {
+                    Button { flow.isGuide ? flow.next() : model.addVpn() } label: { Text(.obVpnGo) }
+                        .buttonStyle(.primary(isBusy: model.isAsking)).disabled(model.isAsking)
+                }
             }
         }
         .stepBar(flow, back: model.isAsking ? nil : { flow.go(.pair) })

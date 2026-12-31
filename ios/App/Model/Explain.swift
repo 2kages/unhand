@@ -10,7 +10,7 @@ func explain(_ why: String) -> String {
     case "vpn-refused": .whyVpnRefused
     case "vpn", "tunnel-off": .whyVpn
     case "pairing-rejected": .whyPairingRejected
-    case "mobile-data": .whyMobileData
+    case "mobile-data": .whyMobileDataIos
     case "pairing-service-not-found": .whyPairingServiceNotFound
     case "restart-needed": .whyRestartNeeded
     case "download": .whyDownload

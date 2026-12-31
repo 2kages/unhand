@@ -71,6 +71,6 @@ struct SetupFlow {
     let later: () -> Void
     let close: () -> Void
     var isGuide = false
-    /// In place of the line of steps, when there is one step only.
-    var title: LocalizedStringResource?
+    /// One step only, so there is no line of steps.
+    var isAlone = false
 }

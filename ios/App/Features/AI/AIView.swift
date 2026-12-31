@@ -17,7 +17,7 @@ struct AIView: View {
             SectionTitle(.settingsConnection)
             Card(inset: 16) {
                 connection
-                Button { isAddressOpen = true } label: { Row("key", .aiKeyAddress, end: .screen) }
+                Button { isAddressOpen = true } label: { Row(nil, .aiKeyAddress, detail: .aiKeyToo, end: .screen) }
             }
         }
         .buttonStyle(.row)
@@ -29,7 +29,7 @@ struct AIView: View {
     private var none: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(.aiNone).type(.body).foregroundStyle(.ink2)
-            Button { open(.add) } label: { Text(.homeGuide) }.buttonStyle(.primary)
+            Button { open(.add) } label: { Text(.homeFinishGo) }.buttonStyle(.primary)
         }
         .padding(EdgeInsets(top: 6, leading: 4, bottom: 8, trailing: 4))
     }
@@ -40,7 +40,7 @@ struct AIView: View {
             ForEach(users) { user in
                 Button { shown = user } label: { Row(title: user.name, isStrong: true, value: user.lastUsed?.ago, end: .screen) {} }
             }
-            Button { open(.add) } label: { Row("plus.circle", .aiAddMore, end: .screen) }
+            Button { open(.add) } label: { Row(nil, .aiAddMore, end: .add) }
         }
         // It talks to ChatGPT only.
         if users.contains(where: { $0.name == Assistant.chatGPT.rawValue }) {
@@ -51,23 +51,22 @@ struct AIView: View {
     // MARK: the connection
 
     private var connection: some View {
-        // While the phone can't be controlled, that is what is in the way.
-        let isWaiting = model.isOpen && model.control.mark != .live
-        let mark = isWaiting ? .off : model.mcp.mark, title = isWaiting ? model.control.title : model.mcp.title
+        // The switch says whether it is on. More is said only while it connects.
+        let mcp = model.mcp, isConnecting = mcp.mark == .busy
         return VStack(alignment: .leading, spacing: 0) {
             Toggle(isOn: Binding { model.isOpen } set: { model.setOpen($0) }) {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(.homeMcp).type(.bodyMedium).foregroundStyle(.ink)
-                    Text(title).type(.detailMedium).foregroundStyle(mark.color)
-                    if !isWaiting, let detail = model.mcp.detail { Text(detail).type(.detail).foregroundStyle(.ink2) }
+                    Text(.mcpAllow).type(.bodyMedium).foregroundStyle(.ink)
+                    if isConnecting { Text(mcp.title).type(.detailMedium).foregroundStyle(.ink2) }
+                    if isConnecting || !model.isOpen, let detail = mcp.detail { Text(detail).type(.detail).foregroundStyle(.ink2) }
                 }
             }
             .tint(.liveFill)
-            if model.mcp.fix == .connectAgain {
+            if mcp.fix == .connectAgain, model.isStuck {
                 Button { Task { await model.connectAgain() } } label: { Text(.mcpAgain) }.buttonStyle(.small).padding(.top, 10)
             }
         }
-        .padding(.horizontal, 16).padding(.vertical, 13)
+        .padding(.horizontal, 16).padding(.vertical, 13).frame(minHeight: 54)
     }
 }
 
@@ -101,43 +100,40 @@ private struct UserSheet: View {
         }
         .modifier(ChangeAddress(model: model, isAsking: user.grant == nil ? $isAsking : .constant(false)) { dismiss() })
         .alert(Text(.signinRemoveAsk(ai: user.name)), isPresented: user.grant == nil ? .constant(false) : $isAsking, presenting: user.grant) { grant in
-            Button(role: .destructive) { Task { await model.remove(grant); dismiss() } } label: { Text(.signinRemove) }
+            Button(role: .destructive) { Task { await model.remove(grant); dismiss() } } label: { Text(.signinRemoveGo) }
             Button(role: .cancel) {} label: { Text(.commonCancel) }
         } message: { _ in Text(.signinRemoveBody) }
         .sensoryFeedback(.warning, trigger: isAsking) { $1 }
     }
 }
 
-/// The address that lets in without a question. `adding`: opened while adding this AI, which can't sign in.
+/// The address that lets in without a question, for an AI that can't sign in. `copied`: opened while connecting one, which goes on
+/// with it; only the AI tab offers the rest.
 struct KeyAddressSheet: View {
     let model: AppModel
-    var adding: Assistant?
-    var copied: () -> Void = {}
+    var copied: (() -> Void)?
     @State private var isCopied = Demo.shows("ai-address-copied")
     @State private var isAsking = Demo.shows("ai-change")
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        let address = model.secrets.address, command = adding?.command
-        // To look at only, with most of the key cut out.
-        let short = "\(address.prefix(through: address.lastIndex(of: "/") ?? address.startIndex))…\(address.suffix(4))"
+        let address = model.secrets.address
         SheetPage(.aiKeyAddress) {
-            Text(verbatim: command?(short) ?? String(short.trimmingPrefix("https://"))).type(.code).foregroundStyle(.ink)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            // To look at only, with most of the key cut out.
+            Text(verbatim: "\(address.prefix(through: address.lastIndex(of: "/") ?? address.startIndex).trimmingPrefix("https://"))…\(address.suffix(4))")
+                .type(.code).foregroundStyle(.ink).frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 14).padding(.vertical, 11).background(.raised, in: .rect(cornerRadius: Layout.inner))
-            (adding == nil ? Text("\(Text(.homeAddressWarn)) \(Text(.keyNoAsk))") : command == nil ? Text("\(Text(.keyHow)) \(Text(.homeAddressWarn))") : Text(.homeAddressWarn))
-                .type(.detail).foregroundStyle(.ink2)
+            Note(kind: .wait, icon: "exclamationmark.circle", text: "\(say(.homeAddressWarn)) \(say(.keyNoAsk))") {}
+            Text(.keyHow).type(.detail).foregroundStyle(.ink2)
             Button {
-                UIPasteboard.general.copySecret(command?(address) ?? address)
+                UIPasteboard.general.copySecret(address)
                 isCopied = true
-                guard adding != nil else { return }
+                guard let copied else { return }
                 copied()
                 dismiss()
-            } label: {
-                Label { Text(isCopied ? .commonCopied : command == nil ? .homeAddressCopy : .guideCommandCopy) } icon: { Image(systemName: isCopied ? "checkmark" : "doc.on.doc") }
-            }
-            .buttonStyle(.primary)
-            if adding == nil {
+            } label: { Label { Text(isCopied ? .commonCopied : .homeAddressCopy) } icon: { Image(systemName: isCopied ? "checkmark" : "doc.on.doc") } }
+                .buttonStyle(.primary)
+            if copied == nil {
                 ShareLink(item: address) { Label { Text(.homeAddressShare) } icon: { Image(systemName: "square.and.arrow.up") } }.buttonStyle(.secondary)
                 Button { isAsking = true } label: { Text(.settingsChangeAddress) }.buttonStyle(.plainBad)
             }

@@ -25,14 +25,17 @@ struct Emblem: View {
     }
 }
 
-/// The end of something: it worked, or it did not.
+/// What came of it: it worked, it did not, or something is needed first.
 struct BigMark: View {
-    let isGood: Bool
+    var mark = Mark.passed
+    /// What it is about. Nil: the check or the cross.
+    var symbol: String?
 
     var body: some View {
-        Image(systemName: isGood ? "checkmark" : "xmark").font(.system(size: 42, weight: .semibold)).foregroundStyle(isGood ? .onLive : .fail)
-            .frame(width: 108, height: 108).background(isGood ? .liveFill : .failSoft, in: .circle)
-            .frame(maxWidth: .infinity, minHeight: 128, maxHeight: .infinity)
+        let (ink, fill): (Color, Color) = mark == .passed ? (.onLive, .liveFill) : mark == .wait ? (.wait, .waitSoft) : (.fail, .failSoft)
+        Image(systemName: symbol ?? (mark == .passed ? "checkmark" : "xmark")).font(.system(size: 48, weight: .semibold)).foregroundStyle(ink)
+            .frame(width: 128, height: 128).background(fill, in: .circle)
+            .frame(maxWidth: .infinity, minHeight: 148, maxHeight: .infinity)
             .accessibilityHidden(true)
     }
 }
@@ -59,10 +62,11 @@ struct NumberedLines: View {
 
 struct NumberDisc: View {
     let number: Int, size: CGFloat
+    var isQuiet = false
 
     var body: some View {
-        Text(verbatim: "\(number)").font(.custom("Geist-SemiBold", fixedSize: size / 2)).foregroundStyle(.onInk)
-            .frame(width: size, height: size).background(.ink, in: .circle)
+        Text(verbatim: "\(number)").font(.custom("Geist-SemiBold", fixedSize: max(12, size / 2))).foregroundStyle(isQuiet ? .ink2 : .onInk)
+            .frame(width: size, height: size).background(isQuiet ? .raised : .ink, in: .circle)
     }
 }
 
@@ -92,7 +96,7 @@ struct DrawnCalls: View {
             ForEach(calls.indices, id: \.self) { index in
                 let isLast = index == calls.count - 1
                 HStack(spacing: 14 * zoom) {
-                    Text(calls[index].title).type(.body, zoom: zoom).foregroundStyle(.ink).lineLimit(2).frame(maxWidth: .infinity, alignment: .leading)
+                    Text(calls[index].title).type(.body, zoom: zoom).foregroundStyle(.ink).lineLimit(2).minimumScaleFactor(0.8).frame(maxWidth: .infinity, alignment: .leading)
                     Text(.callSeconds(n: Call.seconds(calls[index].seconds))).type(.stamp, zoom: zoom).foregroundStyle(.ink3)
                 }
                 .padding(.vertical, 8 * zoom).frame(minHeight: 43 * zoom).padding(.leading, 38 * zoom)

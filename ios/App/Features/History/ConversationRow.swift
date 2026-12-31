@@ -13,8 +13,7 @@ struct ConversationRow: View {
     }
 
     private var facts: Text {
-        let text = Text(verbatim: "\(conversation.client) · \(conversation.end.ago) · \(say(.historySteps(n: conversation.calls)))")
-        guard conversation.failed > 0 else { return text }
-        return Text("\(text) · \(Text(.historyFailed(n: conversation.failed)).foregroundStyle(.fail))")
+        let failed = conversation.failed > 0 ? say(.historyFailed(n: conversation.failed)) : nil
+        return Text(verbatim: [conversation.client, conversation.end.ago, say(.historySteps(n: conversation.calls)), failed].compactMap(\.self).joined(separator: " · "))
     }
 }

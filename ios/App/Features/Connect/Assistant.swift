@@ -22,7 +22,7 @@ enum Assistant: String, CaseIterable, Identifiable {
 
     var addTitle: LocalizedStringResource {
         switch self {
-        case .chatGPT: .guideAdd(ai: name)
+        case .chatGPT: .guideConnect(ai: name)
         case .claudeCode, .codex: .guideCommandTitle
         case .other: .guideOtherTitle
         }

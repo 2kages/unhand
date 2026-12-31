@@ -31,7 +31,7 @@ enum CallTitle {
         default: return nil
         }
         switch (value("action"), value("button")) {
-        case ("tap", _): return touched.map { .didTapOn(name: $0) } ?? .didTap
+        case ("tap", _): return touched.map { .didTapOnIos(name: $0) } ?? .didTap
         case ("double_tap", _): return .didDoubleTap
         case ("long_press", _): return .didHold
         case ("swipe", _): return .didSwipe

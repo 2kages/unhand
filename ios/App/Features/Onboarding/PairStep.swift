@@ -8,16 +8,9 @@ struct LocalStep: View {
     @State private var isOnWifi: Bool?
 
     var body: some View {
-        let isDenied = model.pairingProblem == "local-network"
-        StagePage(trouble: .pairing(model, isOnWifi: isOnWifi), title: .obLocalTitle, text: .obLocalBody) {
-            Emblem(symbol: "wifi")
-        } dock: {
-            if isDenied, !model.isOffering {
-                Button(action: SettingsApp.openOwnPage) { Text(.commonOpenSettings) }.buttonStyle(.primary)
-                Button(action: offer) { Text(.commonRetry) }.buttonStyle(.plainInk)
-            } else {
-                Button(action: offer) { Text(.commonContinue) }
-                    .buttonStyle(.primary(isBusy: model.isOffering)).disabled(model.isOffering || isOnWifi == false)
+        PairingPage(model: model, isOnWifi: isOnWifi, retry: offer) {
+            StagePage(title: .obLocalTitle, text: .obLocalBody, problem: model.pairingTrouble) { Emblem(symbol: "wifi") } dock: {
+                Button(action: offer) { Text(.commonContinue) }.buttonStyle(.primary(isBusy: model.isOffering)).disabled(model.isOffering)
             }
         }
         .stepBar(flow, back: {
@@ -43,7 +36,7 @@ struct DeveloperStep: View {
     var body: some View {
         StagePage(title: .obDevTitle(page: developerModePage), text: isAway ? nil : .obDevBody, waiting: isAway ? .obPairWaiting : nil,
                   question: isAway ? .init(.obPairMissingTitle, .obPairMissingBody) : .init(.obDevWhyTitle, .obDevWhyBody)) {
-            Shots(shots: Shot.developerMode, lines: [.shotSearch, .shotDevRestart, .shotDevTurnOn])
+            Shots(steps: Shot.developerMode)
         } dock: {
             Button {
                 Task {
@@ -53,7 +46,7 @@ struct DeveloperStep: View {
                     SettingsApp.open(copying: developerModePage)
                 }
             } label: { Text(.obDevGo) }.buttonStyle(.primary)
-            Button { flow.next() } label: { Text(.obDevAlready) }.buttonStyle(.plainInk)
+            Button { flow.next() } label: { Text(.obDevAlreadyIos) }.buttonStyle(.plainInk)
         }
         .stepBar(flow, back: {
             isLeaving = true
@@ -85,26 +78,26 @@ struct PairStep: View {
     var body: some View {
         // Only for the owner who goes back to it: once it is done, the next step comes by itself.
         let isDone = !model.isOffering && model.isPaired && !isAgain && model.status?.phone != "pairing-rejected"
-        let isWaiting = isAway && model.isOffering, isDenied = model.pairingProblem == "local-network"
-        StagePage(trouble: isDone ? nil : .pairing(model, isOnWifi: isOnWifi), title: isDone ? .obPairOn : .obPairTitle,
-                  text: isDone || isWaiting ? nil : .obPairBody(page: developerModePage), waiting: isWaiting ? .obPairWaiting : nil,
-                  question: isWaiting ? .init(.obPairMissingTitle, .obPairMissingBody) : nil) {
-            Shots(shots: Shot.pair, lines: [.shotSearch, .shotPairRow])
-        } dock: {
-            if isDone {
-                Button { flow.next() } label: { Text(.commonContinue) }.buttonStyle(.primary)
-            } else if isDenied, !model.isOffering {
-                Button(action: SettingsApp.openOwnPage) { Text(.commonOpenSettings) }.buttonStyle(.primary)
-                Button { Task { _ = await flow.offer() } } label: { Text(.commonRetry) }.buttonStyle(.plainInk)
-            } else {
-                Button {
-                    Task {
-                        guard await flow.offer() else { return }
-                        isAway = true
-                        SettingsApp.open(copying: developerModePage)
-                    }
-                } label: { Text(.commonOpenSettings) }
-                    .buttonStyle(.primary(isBusy: model.step == .offering)).disabled(model.step == .offering || isOnWifi == false)
+        let isWaiting = isAway && model.isOffering
+        PairingPage(model: model, isOnWifi: isDone ? nil : isOnWifi) { Task { _ = await flow.offer() } } step: {
+            StagePage(title: isDone ? .obPairOn : isAgain ? .settingsPairAgain : .obPairTitle,
+                      text: isDone || isWaiting ? nil : isAgain ? .obPairWhere(page: developerModePage) : .obPairBody(page: developerModePage),
+                      waiting: isWaiting ? .obPairWaiting : nil, problem: isDone ? nil : model.pairingTrouble,
+                      question: isWaiting ? .init(.obPairMissingTitle, .obPairMissingBody) : nil) {
+                if isDone { BigMark() } else { Shots(steps: Shot.pair) }
+            } dock: {
+                if isDone {
+                    Button { flow.next() } label: { Text(.commonContinue) }.buttonStyle(.primary)
+                } else {
+                    Button {
+                        Task {
+                            guard await flow.offer() else { return }
+                            isAway = true
+                            SettingsApp.open(copying: developerModePage)
+                        }
+                    } label: { Text(.commonOpenSettings) }
+                        .buttonStyle(.primary(isBusy: model.step == .offering)).disabled(model.step == .offering)
+                }
             }
         }
         .stepBar(flow, back: isAgain ? nil : { flow.go(model.isNeedless(.developer) ? .welcome : .developer) })
@@ -123,25 +116,42 @@ struct PairAgainView: View {
             PairStep(model: model, flow: SetupFlow(step: .pair, go: { _ in }, offer: { await model.offer { dismiss() } }, next: {}, later: {}, close: {
                 model.cancelPairing()
                 dismiss()
-            }, isGuide: true, title: .settingsPairAgain), isAgain: true)
+            }, isGuide: true, isAlone: true), isAgain: true)
         }
     }
 }
 
-@MainActor private extension Trouble {
-    /// Why it can't pair now.
-    static func pairing(_ model: AppModel, isOnWifi: Bool?) -> Self? {
-        if isOnWifi == false { return Self(text: explain("no-wifi"), isWait: true, icon: "wifi") }
-        // Without Wi-Fi it failed, but there is Wi-Fi now.
-        guard let problem = model.pairingProblem, problem != "no-wifi", !model.isOffering else { return nil }
-        return Self(text: explain(problem))
+/// A step that pairs, or what has to come before it: Wi-Fi, and iOS's permission for the local network.
+private struct PairingPage<Step: View>: View {
+    let model: AppModel
+    /// Nil: not known yet, or it doesn't matter.
+    let isOnWifi: Bool?
+    let retry: () -> Void
+    @ViewBuilder let step: Step
+
+    var body: some View {
+        if isOnWifi == false {
+            FaultPage(fault: Condition(mark: .wait, title: .obWifiTitle, detail: say(.obWifiBody), symbol: "wifi"), waiting: .obWifiWait) {}
+        } else if model.pairingProblem == "local-network", !model.isOffering {
+            FaultPage(fault: Condition(mark: .fail, title: .obLocalTitle, detail: explain("local-network"), symbol: "wifi")) {
+                Button(action: SettingsApp.openOwnPage) { Text(.commonOpenSettings) }.buttonStyle(.primary)
+                Button(action: retry) { Text(.commonRetry) }.buttonStyle(.plainInk)
+            }
+        } else {
+            step
+        }
     }
 }
 
-@MainActor private enum SettingsApp {
+private extension AppModel {
+    /// Why it didn't pair, for the page of the step itself. Without Wi-Fi it failed, but there is Wi-Fi now.
+    var pairingTrouble: String? { isOffering || pairingProblem == "no-wifi" ? nil : pairingProblem.map(explain) }
+}
+
+@MainActor enum SettingsApp {
     /// No link leads further than to the first page, so the name of the page goes along, to paste into the search.
-    static func open(copying page: String) {
-        UIPasteboard.general.string = page
+    static func open(copying page: String? = nil) {
+        if let page { UIPasteboard.general.string = page }
         UIApplication.shared.open(URL(string: "App-prefs:")!)
     }
 

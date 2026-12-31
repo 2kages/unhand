@@ -25,7 +25,7 @@ enum Demo {
         if name.hasPrefix("conv") || name.hasPrefix("step") { return samples.first.map { [.conversation($0)] } ?? [] }
         if name.hasPrefix("add") || name.hasPrefix("ask") { return [.add] }
         return switch name {
-        case "talk": [.talk]
+        case "talk", "talk-manual": [.talk]
         case "set-privacy": [.privacy]
         case "set-licences": [.licences]
         case "licence": [.licences, .licence(.mobileDive)]
@@ -274,7 +274,7 @@ final class DemoTunnel: TunnelControl {
     func ask(_ what: String, with: String?) async -> Status? {
         guard isOn else { return nil }
         asks += 1
-        if name == "ctl-airplane", asks > 1 { set(relay: "connecting", network: "none") }
+        if name.hasSuffix("airplane"), asks > 1 { set(relay: "connecting", network: "none") }
         if name == "ask-late", asks > 2 { status.asking = nil }
         if name == "set-ask", asks < 6 { return Status(relay: "ready", phone: "ready", calls: 12, network: "wifi") } // time to open a sheet
         if what == "remove" { status.grants?.removeAll { $0.grant == with } }

@@ -1,32 +1,29 @@
 import SwiftUI
 
-/// What went wrong, above everything.
-struct Trouble {
-    let text: String
-    var title: LocalizedStringResource?
-    /// The owner can go on once it is over.
-    var isWait = false
-    var icon = "exclamationmark.circle"
-}
-
-/// What only some people need: closed until they ask. `link`: a sentence of its own, and what a tap on its end does.
+/// What only some people need: closed until they ask. `links`: each a line of its own, and what a tap
+/// on its end does.
 struct Question {
-    typealias Link = (text: LocalizedStringResource, end: LocalizedStringResource, action: () -> Void)
+    struct Link {
+        var text: LocalizedStringResource?
+        let end: LocalizedStringResource
+        let action: () -> Void
+    }
     let title: LocalizedStringResource, answer: String
-    let link: Link?
-    init(_ title: LocalizedStringResource, _ answer: LocalizedStringResource..., link: Link? = nil) {
-        (self.title, self.answer, self.link) = (title, answer.map { say($0) }.joined(separator: " "), link)
+    let links: [Link]
+    init(_ title: LocalizedStringResource, _ answer: LocalizedStringResource..., links: [Link] = []) {
+        (self.title, self.answer, self.links) = (title, answer.map { say($0) }.joined(separator: " "), links)
     }
 }
 
-/// A page of the setup: a drawing, a title and a line, a button. The drawing takes the room that is left, and is drawn smaller where
+/// A page of the setup: a picture, a title and a line, a button. The drawing takes the room that is left, and is drawn smaller where
 /// there is little.
 struct StagePage<Art: View, Dock: View>: View {
-    var trouble: Trouble?
     let title: LocalizedStringResource
     var text: LocalizedStringResource?
     /// What the page waits for.
     var waiting: LocalizedStringResource?
+    /// Why the last try failed.
+    var problem: String?
     var question: Question?
     @ViewBuilder let art: Art
     @ViewBuilder let dock: Dock
@@ -51,8 +48,7 @@ struct StagePage<Art: View, Dock: View>: View {
     }
 
     private func whole(zoom: CGFloat, bottom: CGFloat = 0) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
-            note
+        VStack(alignment: .leading, spacing: Layout.isSmall ? 12 : 16) {
             art.environment(\.zoom, zoom)
             words
             more
@@ -64,9 +60,8 @@ struct StagePage<Art: View, Dock: View>: View {
     /// The title comes first, so that what lies below the button is the end of the drawing. A page that got too long only by its
     /// answer keeps its order.
     private var scrolling: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                note
+        Scroll {
+            VStack(alignment: .leading, spacing: Layout.isSmall ? 12 : 16) {
                 if isTooLong { words }
                 art
                 if !isTooLong { words }
@@ -79,10 +74,6 @@ struct StagePage<Art: View, Dock: View>: View {
         .onAppear { if !isOpen { isTooLong = true } }
     }
 
-    @ViewBuilder private var note: some View {
-        if let trouble { Note(kind: trouble.isWait ? .wait : .fail, icon: trouble.icon, title: trouble.title, text: trouble.text) {} }
-    }
-
     private var words: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title).type(.display).allowsTightening(true).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
@@ -92,18 +83,28 @@ struct StagePage<Art: View, Dock: View>: View {
     }
 
     @ViewBuilder private var more: some View {
+        if let problem { Note(problem: problem) }
         if let waiting { WaitingLine(text: waiting).padding(.horizontal, 6).padding(.vertical, 4) }
         if let question {
             Disclosure(title: question.title, shared: $isOpen) {
                 Text(verbatim: question.answer)
-                if let link = question.link {
-                    Button(action: link.action) {
-                        Text("\(Text(link.text)) \(Text(link.end).underline().foregroundStyle(.ink))").multilineTextAlignment(.leading)
-                    }
-                    .buttonStyle(.plain)
+                ForEach(question.links.indices, id: \.self) { index in
+                    let link = question.links[index], end = Text(link.end).underline().foregroundStyle(.ink)
+                    Button(action: link.action) { (link.text.map { Text("\(Text($0)) \(end)") } ?? end).multilineTextAlignment(.leading) }.buttonStyle(.plain)
                 }
             }
         }
+    }
+}
+
+/// Something is in the way: what it is, by its name, and what to do about it. The page of the step comes back once it is gone.
+struct FaultPage<Dock: View>: View {
+    let fault: Condition
+    var waiting: LocalizedStringResource?
+    @ViewBuilder let dock: Dock
+
+    var body: some View {
+        StagePage(title: fault.title, text: fault.detail.map { "\($0)" }, waiting: waiting) { BigMark(mark: fault.mark, symbol: fault.symbol) } dock: { dock }
     }
 }
 
@@ -125,7 +126,7 @@ extension View {
         let buttons = buttons()
         safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 4) { buttons }
-                .padding(EdgeInsets(top: 28, leading: Layout.margin, bottom: 0, trailing: Layout.margin))
+                .padding(EdgeInsets(top: Layout.isSmall ? 20 : 28, leading: Layout.margin, bottom: Layout.isSmall ? 16 : 0, trailing: Layout.margin))
                 .frame(maxWidth: .infinity)
                 .background {
                     VStack(spacing: 0) {
@@ -147,9 +148,7 @@ extension View {
                     }
                 }
                 ToolbarItem(placement: .principal) {
-                    if let title = flow.title {
-                        Text(title).type(.headline).foregroundStyle(.ink)
-                    } else if let number = flow.step.number {
+                    if !flow.isAlone, let number = flow.step.number {
                         StepsBar(now: isDone ? Setup.numbers + 1 : number)
                     } else {
                         Color.clear.frame(width: 1, height: 1).accessibilityHidden(true) // without anything in it the bar goes away

@@ -11,15 +11,16 @@ struct SettingsView: View {
     var body: some View {
         Page {
             LargeTitle(.settingsTitle)
-            SectionTitle(.historyTitle)
-            Card { Button { isKeepOpen = true } label: { Row("photo", .picsTitle, value: say(model.keep.name), end: .choice) } }
+            SectionTitle(.settingsGeneral)
+            Card {
+                Button { isLanguageOpen = true } label: { Row("globe", .settingsLanguage, value: Language.now.name, end: .choice) }
+                Button { isKeepOpen = true } label: { Row("photo", .picsTitle, value: say(model.keep.name), end: .choice) }
+            }
             SectionTitle(.setPhone)
             Card {
                 Button(action: pairAgain) { Row("iphone.and.arrow.forward", .settingsPairAgain, end: .screen) }
-                Button { isSettingUp = true } label: { Row("list.bullet.rectangle", .settingsSetup, end: .screen) }
+                Button { isSettingUp = true } label: { Row("list.bullet.rectangle", .settingsSetupIos, end: .screen) }
             }
-            SectionTitle(.settingsGeneral)
-            Card { Button { isLanguageOpen = true } label: { Row("globe", .settingsLanguage, value: Language.now.name, end: .choice) } }
             SectionTitle(.settingsAbout)
             Card {
                 Button { open(.privacy) } label: { Row("hand.raised", .settingsPrivacy, end: .screen) }
