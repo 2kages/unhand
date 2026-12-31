@@ -8,7 +8,7 @@ What the app looks like, how it behaves and what it says, on iOS, Android and th
 | `copy.json` | Every string, English and Vietnamese. The source: edit here |
 | `sync.mjs` | `node design/sync.mjs` checks contrast and writes the tables below, `mockups/tokens.css` and `mockups/copy.js` |
 | `mockups/ios/index.html` | The iPhone app: every screen and state. Open it in a browser |
-| `mockups/index.html?os=android` | The Android app. The same files hold the iPhone screens from before the redesign, for the pictures of the website |
+| `mockups/index.html?os=android` | The Android app: every screen and state |
 | `brand/` | Icon and wordmark |
 
 Contents: [1 Decision](#1-the-decision) · [2 Principles](#2-principles) · [3 Colour](#3-colour) · [4 Type](#4-type) · [5 Space, shape, material](#5-space-shape-material) · [6 Motion and haptics](#6-motion-and-haptics) · [7 Icons](#7-icons) · [8 Components](#8-components) · [9 Screens and states](#9-screens-and-states) · [10 Onboarding logic](#10-onboarding-logic) · [11 SwiftUI](#11-swiftui-notes) · [12 Compose](#12-compose-notes) · [13 Web](#13-web-notes) · [14 Voice and tone](#14-voice-and-tone) · [15 Copy](#15-copy) · [16 Proposals](#16-proposals)

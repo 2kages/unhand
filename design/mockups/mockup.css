@@ -1,3 +1,4 @@
+/* The phone and the parts every screen is made of: Android's pages, and the base of the iPhone's (ios/ios.css adds to it) and of the site's drawn phone. So .ios rules belong here too. */
 @font-face { font-family: "Geist"; src: url(fonts/Geist.woff2); font-weight: 100 900; }
 @font-face { font-family: "Geist Mono"; src: url(fonts/GeistMono.woff2); font-weight: 100 900; }
 
@@ -60,7 +61,6 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 .row.bare { --cut: 16px; }
 .row > div { flex: 1; min-width: 0; }
 .row p { font: var(--type-detail); color: var(--ink2); letter-spacing: 0; }
-.row p.quote { font: 500 16px/23px var(--sans); color: var(--ink); }
 .row b { font-weight: 500; display: block; }
 .row .more { color: var(--ink3); }
 .row .value { color: var(--ink3); white-space: nowrap; }
@@ -164,7 +164,6 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 .drawn .entry > span:has(+ .dimmed) { flex: none; max-width: 100%; }
 .drawn .asks.list div { grid-template-columns: 1fr; gap: 6px; }
 .drawn .dimmed { color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.quote { font: 500 16px/23px var(--sans); }
 .demo { display: flex; flex-direction: column; justify-content: flex-end; padding: 30px 6px 14px; flex: 1; }
 .ask { align-self: flex-start; background: var(--raised); border-radius: 20px 20px 20px 6px; padding: 11px 16px; margin-bottom: 4px; }
 .demo .part > div:last-child { padding: 13px 0 7px; }
@@ -246,7 +245,6 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 .tap { position: relative; }
 .tap::after { content: ""; position: absolute; right: -9px; bottom: -11px; width: 24px; height: 24px; border-radius: 12px; border: 2px solid var(--live-fill); background: color-mix(in srgb, var(--live-fill) 30%, transparent); z-index: 1; }
 .n-row.tap::after, .n-popup.tap::after { right: 34px; bottom: -10px; }
-.n-menu .tap::after { right: -4px; bottom: -12px; }
 .android .n-alert .tap::after { right: -4px; bottom: -14px; }
 
 /* the system's own things, the way the system draws them. Never our tokens, never our font */
@@ -254,7 +252,7 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 [data-theme="dark"] .ob-art { --n-bg: #2c2c2e; --n-ink: #fff; --n-ink2: #ebebf599; --n-fill: #7878805c; --n-tint: #0a84ff; --n-red: #ff453a; --n-on: #30d158; --n-off: #7878805c; }
 .android .ob-art { --n-font: "Google Sans Text", Roboto, system-ui, sans-serif; --n-bg: #fff; --n-ink: #1a1b20; --n-ink2: #44474e; --n-tint: #415f91; --n-on: #415f91; --n-off: #e0e2ec; --n-dialog: #ecedf4; }
 .android[data-theme="dark"] .ob-art { --n-bg: #1e2025; --n-ink: #e2e2e9; --n-ink2: #c4c6d0; --n-tint: #aac7ff; --n-on: #aac7ff; --n-off: #44474e; --n-dialog: #282a2f; }
-.n-alert, .n-row, .n-search, .n-popup { font-family: var(--n-font); color: var(--n-ink); letter-spacing: 0; }
+.n-alert, .n-row, .n-popup { font-family: var(--n-font); color: var(--n-ink); letter-spacing: 0; }
 .n-alert { background: var(--n-bg); border-radius: 24px; padding: 12px 12px 10px; box-shadow: 0 4px 18px #00000014; font-size: 12px; line-height: 16px; }
 .n-alert b { display: block; font-weight: 600; font-size: 14px; line-height: 18px; text-wrap: pretty; }
 .n-alert p { color: var(--n-ink2); margin-top: 4px; text-wrap: pretty; }
@@ -279,14 +277,6 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 .android .n-switch { width: 46px; height: 28px; border-radius: 14px; }
 .android .n-switch { box-shadow: inset 0 0 0 2px var(--n-ink2); }
 .android .n-switch::after { width: 16px; height: 16px; top: 6px; left: 6px; border-radius: 8px; background: var(--n-ink2); }
-.n-find { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
-.n-search { align-self: stretch; display: flex; align-items: center; gap: 6px; height: 40px; border-radius: 20px; background: var(--n-bg); padding: 0 12px; font-size: 15px; box-shadow: 0 2px 10px #0000000f; }
-.n-search svg { color: var(--n-ink2); }
-.n-search > span:first-of-type { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.n-menu { display: flex; font-family: var(--n-font); color: var(--n-ink); background: var(--n-bg); border-radius: 15px; line-height: 30px; padding: 0 4px; font-size: 13px; box-shadow: 0 2px 10px #00000026; }
-.n-menu span { padding: 0 11px; }
-.n-menu span + span { box-shadow: -1px 0 0 var(--n-fill); }
-.n-search > span { color: var(--n-ink2); }
 .n-popup { align-self: flex-end; background: var(--n-dialog, var(--n-bg)); border-radius: 12px; padding: 12px 16px; font-size: 14px; line-height: 20px; box-shadow: 0 2px 10px #00000026; }
 .n-code { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 4px 0 0; }
 .n-code div { display: flex; gap: 9px; }
@@ -347,7 +337,6 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 .cut { position: relative; overflow: hidden; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); }
 .cut img { display: block; width: 100%; }
 .cut .mark { position: absolute; box-sizing: content-box; margin: -5px; padding: 2px; border-radius: 12px; border: 3px solid var(--live-fill); box-shadow: 0 0 0 2px #fff; }
-.cut .missing { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: var(--ink3); font: var(--type-detail); background: var(--surface); }
 .reel figcaption { display: flex; gap: 8px; align-items: flex-start; font: var(--type-body); font-weight: 500; color: var(--ink); padding: 0 2px; }
 .reel figcaption i { flex: none; width: 22px; height: 22px; border-radius: 11px; display: grid; place-items: center; background: var(--ink); color: var(--on-ink); font: 600 12px/1 var(--sans); margin-top: 1px; }
 .dots { display: flex; justify-content: center; gap: 6px; }

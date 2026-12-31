@@ -1,4 +1,4 @@
-// What index.html and screen.html have in common: which system, which language, light or dark. The iPhone app has its own pages, in ios/.
+// What index.html and screen.html have in common: which language, light or dark, and the way over to the iPhone app, which has its own pages in ios/.
 const ask = new URLSearchParams(location.search);
 const choice = { os: "ios", mode: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light", lang: "en" };
 for (const key of Object.keys(choice)) choice[key] = ask.get(key) ?? sessionStorage.getItem(key) ?? choice[key];
@@ -7,7 +7,6 @@ const CHOICES = { os: [["ios", "iOS"], ["android", "Android"]], mode: [["light",
 
 function apply() {
   if (choice.os === "ios") { const { mode, lang } = choice; sessionStorage.removeItem("os"); location.replace(`ios/index.html?${new URLSearchParams({ mode, lang })}${location.hash}`); return; }
-  os = choice.os;
   lang = choice.lang === "vi" ? 1 : 0;
   document.documentElement.dataset.mode = document.documentElement.dataset.theme = choice.mode;
   document.documentElement.lang = choice.lang;
@@ -15,7 +14,7 @@ function apply() {
 }
 function phone(id) {
   const box = document.createElement("div");
-  box.className = `phone ${os}`;
+  box.className = "phone android";
   box.dataset.theme = choice.mode;
   box.innerHTML = draw(id);
   return box;
