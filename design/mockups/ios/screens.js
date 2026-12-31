@@ -97,7 +97,7 @@ const talkRow = ([title, client, when, n, failed], i) => `<button class="row bar
 const rule = (keep = "pics.24h") => `${t("pics.rule", { keep: t(keep) })} <u data-go="his-keep">${t("pics.change")}</u>`;
 const keepSheet = (now, back) => sheet(`<h2>${t("pics.title")}</h2><p class="lead">${t("pics.body")}</p>
   ${card(["24h", "7d", "30d"].map((k) => `<button class="row bare" data-go="${k === "7d" ? `${back}-7d` : back}"><div>${t(`pics.${k}`)}</div>${k === now ? `<span class="tick">${icon("check", 22)}</span>` : ""}</button>`).join(""))}`, back);
-function history({ empty, swiped, menu, ask, keep, kept = "24h", from = "his" } = {}) {
+function historyTab({ empty, swiped, menu, ask, keep, kept = "24h", from = "his" } = {}) {
   const list = TALKS();
   const body = empty ? `<div class="blank"><b>${t("history.empty")}</b><p>${t("home.recent.empty")}</p></div>`
     : `${card(list.map((c, i) => (swiped && i === 1 ? `<div class="undersheet"><button class="trash" data-go="his">${icon("delete", 21)}</button><div class="swiped">${talkRow(c, i)}</div></div>` : talkRow(c, i))).join(""))}
