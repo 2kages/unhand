@@ -39,6 +39,7 @@ Unhand is not connected with Vercel. We use the font under its licence and follo
 4. **Say what is true, where it matters.** What is needed, what it costs and what goes through the relay stand next to the button they concern, not in a policy.
 5. **Every problem has a next step.** A state that is not good always shows the reason in one sentence and the one button that helps.
 6. **One thing per state.** For each state we name the one thing the owner has to do or know there, and build the screen for it. At most one filled button. What isn't needed in a state is shown somewhere else or not at all, never greyed. What isn't built is not shown.
+7. **At most 20 words on a screen, and a button of at most two words on one line.** Counted in both languages (Vietnamese by syllable), with everything in view. What some people need to know stands behind "?". A warning about safety stays in view. Pages of text and lists of what happened are exempt. The iPhone's older screens are being brought there.
 
 ## 3. Colour
 
@@ -411,7 +412,7 @@ If setup was left before its end, *Finish setting up* is the heading, and a card
 
 **Plain words.** On iPhone the relay is *Unhand's server*, the MCP switch is *Let AIs connect*, Apple's package is *Apple's tools*, and an AI is always *connected*. In Vietnamese *thiết lập* is the setup, *Cài đặt* only the Settings.
 
-**Use while locked** (`set-unlock*`) lets AIs open the locked iPhone with a passcode that the owner saves. Off until then, never part of the setup, never suggested by the app. The sheet says what it means before the field: while an AI works, the phone lies open for whoever is near it. One wrong try and it stops, and the row says *Stopped*: iPhone locks its owner out after a few. Turning it off deletes the passcode. It is shown nowhere, also not to the owner. *Siri, AI* and Back Tap never open a locked phone: whoever holds it can speak to it.
+**Use while locked** (`set-unlock*`) lets AIs open the locked iPhone with a passcode that the owner saves. Off until then, never part of the setup, never suggested by the app. The sheet warns above the field, always in view: while an AI works, the phone lies open for whoever is near it. Where the passcode goes, who can open the phone and what a wrong one does stand behind "?". One wrong try and it stops, and the row says *Stopped*: iPhone locks its owner out after a few. Turning it off deletes the passcode. It is shown nowhere, also not to the owner. *Siri, AI* and Back Tap never open a locked phone: whoever holds it can speak to it.
 
 **Language** is chosen in the app, in Settings and on the first page of the setup. The app changes at once. iOS's own questions and Siri stay in the language of the iPhone, and the sheet says so.
 
@@ -1201,13 +1202,19 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `set.unlock.off` | Off | Tắt |  |
 | `set.unlock.on` | On | Bật |  |
 | `set.unlock.stopped` | Stopped | Đã dừng | After a try that failed |
-| `unlock.body` | Save your iPhone’s passcode, and the AIs you gave access can use it while it is locked. The passcode stays on this iPhone. No AI sees it. | Lưu mật mã iPhone thì AI đã được cấp quyền dùng được cả khi máy khoá. Mật mã chỉ nằm trên iPhone này. AI không thấy. | The title of the sheet is set.unlock |
-| `unlock.risk` | While an AI works, the iPhone lies unlocked for anyone near it, until it locks again. Whoever has the address with the key can open it too. | Khi AI đang làm, máy mở khoá cho cả người ở gần, tới lúc khoá lại. Ai có địa chỉ kèm chìa khoá cũng mở được máy. | In the amber note, above the field and also while it is on |
-| `unlock.field` | Passcode, digits only | Mật mã, chỉ gồm số | In the empty field |
-| `unlock.save` | Save passcode | Lưu mật mã |  |
-| `unlock.digits` | Only a passcode of 4 or more digits works. With letters in it, you unlock the iPhone yourself. | Chỉ dùng được mật mã từ 4 chữ số trở lên. Mật mã có chữ cái thì bạn tự mở khoá. | Under the field, after an attempt to save another one |
-| `unlock.stopped` | The saved passcode didn’t open the iPhone. Unhand doesn’t try twice, because iPhone locks you out after a few wrong ones. Save it again. | Mật mã đã lưu không mở được máy. Unhand không thử lần hai, vì sai vài lần là iPhone chặn luôn cả bạn. Hãy lưu lại. | In the red note, in place of unlock.body |
-| `unlock.remove` | Turn off and delete passcode | Tắt và xoá mật mã |  |
+| `unlock.body` | Your passcode stays on this iPhone. | Chỉ lưu trên máy. | Under the field |
+| `unlock.risk` | While AI works, anyone nearby can use it. | Khi AI làm, ai ở gần cũng dùng được. | Always in view while it is off, in the amber note |
+| `unlock.field` | Passcode | Mật mã | In the empty field |
+| `unlock.save` | Save passcode | Lưu |  |
+| `unlock.digits` | Use 4 or more digits. | Cần ít nhất 4 chữ số. | Under the field, in place of unlock.body, after an attempt to save another one |
+| `unlock.stopped` | Wrong passcode. Save it again. | Mật mã sai. Hãy lưu lại. | In the red note, in place of unlock.risk |
+| `unlock.remove` | Delete passcode | Xoá mật mã | Turns it off |
+| `unlock.help.where` | Where does it go? | Mật mã đi đâu? | unlock.help.*: behind “?”. A tap opens one answer and closes the one before |
+| `unlock.help.where.body` | Only into this iPhone’s Keychain. No AI sees it. | Vào Keychain. AI không thấy. |  |
+| `unlock.help.who` | Who can open it? | Ai mở được máy? |  |
+| `unlock.help.who.body` | AIs with access, or the address with the key. | AI có quyền, và người có chìa khoá. |  |
+| `unlock.help.wrong` | What if wrong? | Lưu sai thì sao? |  |
+| `unlock.help.wrong.body` | It tries once, then stops. | Thử một lần rồi dừng. |  |
 | `privacy.passcode` | The passcode you saved lies in the Keychain of this iPhone and goes to nobody. Turning off “Use while locked” deletes it. | Mật mã bạn lưu nằm trong Keychain của iPhone này, không gửi cho ai. Tắt “Dùng khi máy khoá” là xoá luôn. | Where your data goes. Only while a passcode is saved |
 | `privacy.history` | History stays on this iPhone. A screenshot is deleted once it is {keep} old and the app is open. | Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá {keep} sẽ bị xoá khi app đang mở. | Where your data goes. {keep} as in pics.rule. Deleting by age runs only while the app is open |
 | `lang.note` | iPhone’s own questions and Siri stay in the iPhone’s language. | Câu hỏi của iPhone và Siri vẫn theo ngôn ngữ của iPhone. | Under the list of languages, which is chosen in the app |

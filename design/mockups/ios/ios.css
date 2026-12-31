@@ -246,3 +246,5 @@ body.every .grid a { width: 181px; text-decoration: none; color: var(--ink2); fo
 /* The field for the passcode, on its sheet. */
 .secret { height: 52px; border-radius: var(--radius-inner); padding: 0 16px; background: var(--raised); color: var(--ink3); font: var(--type-body); line-height: 52px; }
 .lead.bad { color: var(--fail); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sheet-head .round { font: var(--type-headline); display: grid; place-items: center; }

@@ -4,8 +4,9 @@
 // One address per phone, `/mcp/<id>`, which is no secret. Who signs in for which phone is in `resource`, which MCP clients must
 // send; so there is one authorization server for all phones, at the root, and its metadata is the same for everybody.
 
-const ID = /^[a-z0-9]{10}$/;
-const ABOUT = /^\/\.well-known\/oauth-protected-resource\/mcp\/([a-z0-9]{10})$/;
+// 20 in apps from before 31 December 2026, see index.js.
+const ID = /^(?:[a-z0-9]{10}|[a-z0-9]{20})$/;
+const ABOUT = /^\/\.well-known\/oauth-protected-resource\/mcp\/([a-z0-9]{10}|[a-z0-9]{20})$/;
 const DEVICE = { ios: "iPhone", android: "Android phone" };
 // Where the code goes says who gets in, whatever name a client gives itself.
 const MAKERS = [[/^chatgpt\.com$/, "ChatGPT"], [/^claude\.(ai|com)$/, "Claude"], [/^oauth-redirect(-sandbox|-test)?\.googleusercontent\.com$/, "Gemini"]];

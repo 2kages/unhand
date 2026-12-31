@@ -6,10 +6,11 @@ import { phoneServer } from "./tools.js";
 export { Phone } from "./phone.js";
 
 // An address is the phone's id and a key only its owner's app knows: whoever has it can use the phone.
-const ADDRESS = /^\/mcp\/([a-z0-9]{10})([a-z0-9]{16})$/;
+// Apps from before 31 December 2026 have an id of 20 and a key of 32, not 10 and 16. 26 characters or 52, so none is taken for the other.
+const ADDRESS = /^\/mcp\/(?=.{26}$|.{52}$)([a-z0-9]{10}|[a-z0-9]{20})([a-z0-9]{16}|[a-z0-9]{32})$/;
 // For an AI that signs in: the id alone, which is no secret. The phone decides who gets in.
-const SIGNED = /^\/mcp\/([a-z0-9]{10})$/;
-const PHONE = /^\/phone\/([a-z0-9]{10})$/;
+const SIGNED = /^\/mcp\/([a-z0-9]{10}|[a-z0-9]{20})$/;
+const PHONE = /^\/phone\/([a-z0-9]{10}|[a-z0-9]{20})$/;
 const NAMES = [[/codex/i, "Codex"], [/antigravity/i, "Antigravity"], [/openai|chatgpt/i, "ChatGPT"], [/claude|anthropic/i, "Claude"], [/gemini|google/i, "Gemini"]];
 const known = (client) => NAMES.find(([test]) => test.test(client))?.[1] ?? client.slice(0, 40);
 
@@ -22,15 +23,18 @@ export default {
     if (own) return phone(own[1]).fetch(request);
     const page = await signIn(request, at, phone);
     if (page) return page;
-    const address = ADDRESS.exec(pathname) ?? SIGNED.exec(pathname);
-    const pass = address && (address[2] ? { platform: await phone(address[1]).platform(address[2]) } : await admit(request, at, phone(address[1])));
+    let [, id, key] = ADDRESS.exec(pathname) ?? SIGNED.exec(pathname) ?? [];
+    // An app from then that was updated calls in with the start of its id, and the start of its key. Whoever still has the long
+    // address is let in there if that is the key there; if not, the app was not updated.
+    if (key?.length === 32 && (await phone(id.slice(0, 10)).platform(key.slice(0, 16)))) [id, key] = [id.slice(0, 10), key.slice(0, 16)];
+    const pass = id && (key ? { platform: await phone(id).platform(key) } : await admit(request, at, phone(id)));
     if (pass instanceof Response) return pass;
     const { platform, grant } = pass ?? {};
     // Also the answer for /.well-known/oauth-… of an address with a key: no sign-in there, the address is the key.
     if (!platform) return new Response("Not found", { status: 404 });
     if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
     const hello = [await request.clone().json().catch(() => null)].flat().find((m) => m?.method === "initialize");
-    const server = phoneServer(platform, (tool, args, { _meta }) => phone(address[1]).call(tool, args, { ...caller(request.headers, _meta), grant }));
+    const server = phoneServer(platform, (tool, args, { _meta }) => phone(id).call(tool, args, { ...caller(request.headers, _meta), grant }));
     const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     await server.connect(transport);
     const answer = await transport.handleRequest(request);
@@ -39,7 +43,7 @@ export default {
       const name = String(hello.params?.clientInfo?.name ?? "AI").replace(/[^\w. -]/g, "").slice(0, 40);
       answer.headers.set("Mcp-Session-Id", `${name.replaceAll(" ", "_")}~${crypto.randomUUID()}`);
       // After the answer: the client neither waits for this nor hears if it fails.
-      ctx.waitUntil(phone(address[1]).hello(known(name)).catch(() => {}));
+      ctx.waitUntil(phone(id).hello(known(name)).catch(() => {}));
     }
     return answer;
   },
