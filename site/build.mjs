@@ -20,8 +20,14 @@ const conversation = vm.runInContext(`(title, client, calls) => inner("history",
   '<div class="head2"><p class="title">' + title + '</p><p class="lead">' + client + " · " + t("history.steps", { n: calls.length }) + "</p></div>" +
   card('<div class="steps-list">' + calls.map(([time, did, why], i) => part(i ? "" : "none", node("dot"), i < calls.length - 1 ? "" : "none",
     '<div class="kv"><span>' + did + '</span><span class="stamp">' + time + '</span></div><p class="say">' + why + "</p>")).join("") + "</div>"))`, app);
-/** The address of a file with a mark that changes with it, so that nobody keeps an older one. */
-const marked = (path) => `/${path}?v=${createHash("sha256").update(readFileSync(here(path))).digest("hex").slice(0, 8)}`;
+/** The address of a file, with a mark in its name that changes with it, so that nobody keeps an older one. In the name and not behind a "?": while a
+ *  deploy spreads, a server that has the old site would answer that with the old file, and caches would keep it. */
+const used = new Map();
+const marked = (path) => {
+  const name = path.replace(/\.(\w+)$/, `.${createHash("sha256").update(readFileSync(here(path))).digest("hex").slice(0, 8)}.$1`);
+  used.set(name, path);
+  return `/${name}`;
+};
 const LINE = "An illustration with made-up data, not a recording.";
 /** What the visitor asks, the phone's list of what the AI did, and the answer. Always with the line that says what it is. */
 const demo = ({ you, answer, calls, client = "ChatGPT" }) => `<figure class="demo">
@@ -119,7 +125,10 @@ if (process.argv.includes("--og")) {
   for (const [name, p] of Object.entries(visitors)) write(`/og-src/${name}.html`, include("og", { css, headline: `${p.h1} <mark>${p.mark}</mark>`, picture: `${name}-after` }));
   write("/og-src/index.html", include("og", { css, headline: pages.index.headline.replace("for Siri.", "<mark>for Siri.</mark>"), picture: "say-it-after" }));
 }
-for (const dir of ["fonts", "og", "photos", "media"]) if (existsSync(here(dir))) { rmSync(new URL(dir, DIST), { recursive: true, force: true }); cpSync(here(dir), new URL(dir, DIST), { recursive: true }); }
+for (const dir of ["fonts", "og", "photos", "media"]) rmSync(new URL(dir, DIST), { recursive: true, force: true });
+// og/ also without marks: links that were shared before point there.
+for (const dir of ["fonts", "og"]) cpSync(here(dir), new URL(dir, DIST), { recursive: true });
+for (const [name, path] of used) cpSync(here(path), new URL(name, DIST));
 cpSync(here("../design/brand/icon.svg"), new URL("icon.svg", DIST));
 cpSync(here("icon-180.png"), new URL("icon-180.png", DIST));
 writeFileSync(new URL("robots.txt", DIST), "User-agent: *\nAllow: /\n"); // noindex is in the pages: a crawler has to be let in to see it
