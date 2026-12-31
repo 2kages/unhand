@@ -1,7 +1,7 @@
 # Unhand for iPhone
 
 An app that lets ChatGPT, Claude or Gemini read the screen and tap for you, on the iPhone it is installed on. No computer. It needs
-iOS 27. Tiếng Việt: [README.vi.md](README.vi.md).
+iOS 27.
 
 To use it, install it from TestFlight: <https://testflight.apple.com/join/jqrFyWqC>. The app leads you through the setup. This page
 is for people who want to build or change it.
