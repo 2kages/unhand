@@ -1,7 +1,7 @@
 import UIKit
 
 /// Every screen in every state without a phone behind it, for pictures and tests: launch the app with `-demo <name>`. The names
-/// begin with the tab or the flow: `ctl-ready`, `his`, `conv`, `step`, `ai`, `talk`, `set`, `add`, `ask`, `ob-pair`. The model and the views are the real ones; only what they ask the phone for is made up.
+/// begin with the tab or the flow: `ctl-ready`, `his`, `conv`, `step`, `ai`, `talk`, `set`, `add`, `ob-pair`. The model and the views are the real ones; only what they ask the phone for is made up.
 /// In a release build none of it exists.
 #if DEBUG
 enum Demo {
@@ -15,7 +15,7 @@ enum Demo {
     static var tab: Tab {
         guard let name else { return .control }
         if ["his", "conv", "step"].contains(where: name.hasPrefix) { return .history }
-        if ["ai", "talk", "add", "ask"].contains(where: name.hasPrefix) { return .ai }
+        if ["ai", "talk", "add"].contains(where: name.hasPrefix) { return .ai }
         return name.hasPrefix("set") || name.hasPrefix("licence") ? .settings : .control
     }
 
@@ -23,7 +23,7 @@ enum Demo {
     static func path(_ tab: Tab) -> [Route] {
         guard let name, tab == Self.tab else { return [] }
         if name.hasPrefix("conv") || name.hasPrefix("step") { return samples.first.map { [.conversation($0)] } ?? [] }
-        if name.hasPrefix("add") || name.hasPrefix("ask") { return [.add] }
+        if name.hasPrefix("add") { return [.add] }
         return switch name {
         case "talk", "talk-manual": [.talk]
         case "set-privacy": [.privacy]
@@ -37,9 +37,8 @@ enum Demo {
     /// The step of the conversation that is open.
     static var step: Int? { ["step": 6, "step-first": 1, "step-failed": 4][name ?? ""] }
     /// The AI whose sheet is open.
-    static var user: String? { ["ai-chatgpt": "ChatGPT", "ai-leave": "ChatGPT", "ai-key": "Claude Code"][name ?? ""] }
+    static var user: String? { ["ai-chatgpt": "ChatGPT", "ai-leave": "ChatGPT"][name ?? ""] }
     static var checks: Bool { name?.hasPrefix("ctl-check") == true }
-    static var isKeyOpen: Bool { name?.contains("add") == true && name?.hasSuffix("-key") == true }
 
     /// The names have it in small letters: `ob-try-claude`.
     private static func assistant(in name: String) -> Assistant {
@@ -69,7 +68,7 @@ enum Demo {
         case let name where name.hasPrefix("ob-pair"): .pair
         case let name where name.hasPrefix("ob-vpn"): .vpn
         case let name where name.hasPrefix("ob-start") || name.hasPrefix("ob-test"): .start
-        case let name where name.hasPrefix("ob-add") || name.hasPrefix("ob-ask") || name == "ctl-finish": .add
+        case let name where name.hasPrefix("ob-add") || name == "ctl-finish": .add
         case let name where name.hasPrefix("ob-try"): .try
         case let name where name.hasPrefix("ob-away"): .away
         default: .done
@@ -110,7 +109,7 @@ enum Demo {
                 return ["ctl-check-failed", "ob-test-failed"].contains(name) ? "timeout" : nil
             },
             history: History(folder: ["his-empty", "ctl-finish", "ai-none"].contains(name) ? .temporaryDirectory.appending(path: "none")
-                : ["ob-try", "ob-add", "ob-ask"].contains(where: name.hasPrefix) ? firstFolder(isDone: name.hasSuffix("done")) : samplesFolder),
+                : ["ob-try", "ob-add"].contains(where: name.hasPrefix) ? firstFolder(isDone: name.hasSuffix("done")) : samplesFolder),
             reconnect: name.contains("wifi-") || name.contains("away") ? Reconnect(page: URL(string: "https://example.com")!, isInCall: { name.hasSuffix("call") }, hasMobileData: { name.contains("away") }) : nil,
             setNotice: { _ in },
             wifi: { AsyncStream { $0.yield(!["ob-local-wifi", "ob-pair-wifi"].contains(name)) } },
@@ -127,18 +126,6 @@ enum Demo {
         if ["ob-vpn-prompt", "ob-vpn-refused", "ob-vpn-other"].contains(name) { Task { try await Task.sleep(for: .milliseconds(300)); model.addVpn() } }
         if ["ob-pair-local", "ob-pair-stopped"].contains(name) {
             Task { _ = await model.offer {} }
-        }
-        // The owner has the address and goes to add an AI, or allows the one that asks.
-        if ["add-done", "ob-add-done", "ctl-connected"].contains(name) {
-            Task {
-                while model.status == nil { try await Task.sleep(for: .milliseconds(100)) }
-                await model.expect()
-            }
-        }
-        guard name == "ask-waiting" else { return }
-        Task {
-            while model.signIn == nil { try await Task.sleep(for: .milliseconds(100)) }
-            await model.answer(true)
         }
     }
 
@@ -269,21 +256,12 @@ final class DemoTunnel: TunnelControl {
         if ends("ctl-pair", "ob-start-pair") { set(phone: "pairing-rejected") }
         if ends("service") { set(phone: "pairing-service-not-found") }
         status.unlock = name == "set-unlock-stopped" ? "stopped" : nil
-        status.grants = []
-        if name.contains("ask") && name != "ctl-asking" {
-            let (ai, host) = name.contains("computer") ? ("DeskHelper", "localhost") : name.contains("unknown") ? ("PhoneHelper", "phonehelper.app") : ("ChatGPT", "chatgpt.com")
-            status.asking = .init(name: ai, host: host, sure: ai == "ChatGPT")
-        } else if ["ai", "talk", "set", "his", "ctl"].contains(where: name.hasPrefix), !["ai-none", "ctl-finish"].contains(name) {
-            status.grants = [.init(grant: "a", name: "ChatGPT", host: "chatgpt.com", sure: true, since: Date.now.timeIntervalSince1970 - 86400)]
-        }
+        status.hellos = name.hasPrefix("ob-try") ? 1 : 0
     }
 
     /// What the app has asked for.
     private(set) var heard: [String] = []
     private var asks = 0
-    /// The owner went to add an AI, and here it comes at once.
-    private var isComing = false
-
     private func set(relay: String = "ready", phone: String = "ready", network: String = "wifi") {
         status = Status(relay: relay, phone: phone, calls: 12, network: network)
     }
@@ -295,24 +273,9 @@ final class DemoTunnel: TunnelControl {
         asks += 1
         heard.append(what)
         if name.hasSuffix("airplane"), asks > 1 { set(relay: "connecting", network: "none") }
-        if name == "ask-late", asks > 2 { status.asking = nil }
-        if name == "set-ask", asks < 6 { return Status(relay: "ready", phone: "ready", calls: 12, network: "wifi") } // time to open a sheet
+        if name == "ob-add-hello", asks > 8 { status.hellos = 1 } // time to take the address
         if what == "apps" { status.apps = with?.split(separator: ",").map(String.init).filter { name.contains("find-claude") ? $0.contains("claude") : $0.contains("openai") } }
-        if what == "remove" { status.grants?.removeAll { $0.grant == with } }
-        if what == "expect" { isComing = true } else if isComing {
-            isComing = false
-            letIn(.init(name: "ChatGPT", host: "chatgpt.com", sure: true))
-        }
-        guard ["allow", "deny"].contains(what), let asking = status.asking else { return status }
-        status.asking = nil
-        if what == "allow", name != "ask-waiting" { letIn(asking) }
-        var answer = status
-        answer.allowed = what == "allow"
-        return answer
-    }
-
-    private func letIn(_ ai: Status.Asking) {
-        status.grants?.insert(.init(grant: "b", name: ai.name, host: ai.host, sure: ai.sure, since: Date.now.timeIntervalSince1970), at: 0)
+        return status
     }
 
     func turnOn() async throws {
@@ -335,7 +298,6 @@ enum Demo {
     static var step: Int? { nil }
     static var user: String? { nil }
     static var checks: Bool { false }
-    static var isKeyOpen: Bool { false }
     static var version: String? { nil }
     static var isPressed: Bool { false }
     static var stays: Bool { false }

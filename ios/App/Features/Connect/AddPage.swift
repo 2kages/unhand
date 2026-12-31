@@ -1,22 +1,18 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// How to add this phone to one AI. The page gives the address where that AI signs in, and waits: from then on the phone lets it
-/// in by itself (`AppModel.expect`).
+/// How to add this phone to one AI: the page gives the address, and the AI that has it is in.
 struct AddPage: View {
     let model: AppModel
     /// As a step of the setup.
     var flow: SetupFlow?
     /// The AI is in.
     let done: () -> Void
-    /// The owner has the address now, and which one.
-    @State private var given: Given? = Demo.isAway ? .signIn : nil
+    /// The owner has the address now.
+    @State private var isGiven = Demo.isAway
     @State private var isCopied = false
-    @State private var isKeyOpen = Demo.isKeyOpen
-    /// How many AIs had connected when the owner got the address with the key.
+    /// How many AIs had connected when the owner got the address.
     @State private var hellos: Int?
-
-    private enum Given { case signIn, key }
 
     var body: some View {
         let assistant = model.assistant
@@ -31,10 +27,9 @@ struct AddPage: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .modifier(Bar(flow: flow))
-        .sheet(isPresented: $isKeyOpen) { KeyAddressSheet(model: model) { (given, hellos) = (.key, model.status?.hellos) } }
-        .onChange(of: model.connections) { done() }
+        // The setup goes on by itself.
         .onChange(of: model.status?.hellos) { _, now in
-            guard flow != nil, given == .key, let now else { return }
+            guard flow != nil, isGiven, let now else { return }
             if let hellos, now > hellos { done() } else { hellos = now } // the first count, or a new tunnel that starts at 0
         }
         .task(id: isCopied) {
@@ -63,7 +58,7 @@ struct AddPage: View {
         ForEach(Assistant.allCases) { assistant in
             Toggle(isOn: Binding { assistant == model.assistant } set: { _ in
                 model.choose(assistant)
-                (given, isCopied) = (nil, false)
+                (isGiven, isCopied) = (false, false)
             }) {
                 Text(verbatim: assistant.name)
                 Text(verbatim: say(assistant.tag))
@@ -74,54 +69,36 @@ struct AddPage: View {
     // MARK: the buttons
 
     @ViewBuilder private var dock: some View {
-        let assistant = model.assistant
-        let questions = [assistant.question, Question(.guideNotIn, link: .init(text: .guideUseKey) { isKeyOpen = true })]
-        // The way that the main button doesn't take.
-        let more = assistant.isAddedOnComputer ? Question.Link(text: .homeAddressCopyIos) { copy {} } : Question.Link(text: .guideComputerIos, action: share)
-        if given == .key {
-            // The phone isn't asked then, so only the owner knows.
+        let questions = [model.assistant.question, Question(.guideSecretTitle, .guideSecretBody)]
+        if isGiven {
+            // An AI may say nothing until it is used. Then only the owner knows.
             Button(action: done) { Text(.commonDone) }.buttonStyle(.primary)
-        } else if given == nil {
-            Button(action: first) { label }.buttonStyle(.primary).help(questions, more: more)
+                .help(questions, more: .init(text: .guideComputerIos, action: share))
+            Button(action: copy) { label }.buttonStyle(.plainInk)
         } else {
-            Button(action: first) { label }.buttonStyle(.secondary).help(questions, more: more)
+            Button(action: copy) { label }.buttonStyle(.primary)
+                .help(questions, more: .init(text: .guideComputerIos, action: share))
         }
     }
 
-    @ViewBuilder private var label: some View {
+    private var label: some View {
         let assistant = model.assistant
-        if assistant.isAddedOnComputer {
-            Label { Text(.homeAddressShareIos) } icon: { Image(systemName: "square.and.arrow.up") }
-        } else {
-            CopyLabel(text: assistant.page != nil ? .guideOpenIos(ai: assistant.pageName) : isCopied ? .commonCopied : .homeAddressCopyIos)
-        }
+        return CopyLabel(text: assistant.page != nil ? .guideOpenIos(ai: assistant.pageName) : isCopied ? .commonCopied : .homeAddressCopyIos)
     }
 
-    private func first() {
-        if model.assistant.isAddedOnComputer { return share() }
-        copy { if let page = model.assistant.pageToOpen { UIApplication.shared.open(page) } }
-    }
+    private func give() { (isGiven, hellos) = (true, model.status?.hellos) }
 
-    /// No secret: whoever has it still has to ask here, unless the owner is just adding an AI.
-    private var address: String { model.secrets.signInAddress }
-
-    /// `next`: what leads out of this app. The phone has to know before that an AI will come.
-    private func copy(next: @escaping () -> Void) {
-        UIPasteboard.general.string = address
-        (isCopied, given) = (true, .signIn)
-        Task {
-            await model.expect()
-            next()
-        }
+    private func copy() {
+        UIPasteboard.general.copySecret(model.secrets.address)
+        isCopied = true
+        give()
+        if let page = model.assistant.pageToOpen { UIApplication.shared.open(page) }
     }
 
     /// With the page to open there.
     private func share() {
-        given = .signIn
-        Task {
-            await model.expect()
-            ShareSheet.show([model.assistant.page?.absoluteString, address].compactMap(\.self).joined(separator: "\n"))
-        }
+        ShareSheet.show([model.assistant.page?.absoluteString, model.secrets.address].compactMap(\.self).joined(separator: "\n"))
+        give()
     }
 }
 

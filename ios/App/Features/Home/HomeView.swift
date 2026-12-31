@@ -29,7 +29,7 @@ struct HomeView: View {
     }
 
     var body: some View {
-        let users = conversations.map { User.all(grants: model.status?.grants ?? [], history: $0, cut: model.cut) }
+        let users = conversations.map { User.all($0, cut: model.cut) }
         TabView(selection: $tab) {
             SwiftUI.Tab(value: Tab.control) {
                 ControlView(model: model, last: conversations?.first, open: open) { isPairingAgain = true }

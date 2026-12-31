@@ -67,7 +67,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     private func begin() {
         guard !isRunning, let secrets = Secrets.load(), let pairing = secrets.pairing else { return }
         var with: [String: Any] = [
-            "pairing": pairing.base64EncodedString(), "history": Shared.history.path, "signins": Shared.signIns.path, "network": network, "open": Shared.isOpen,
+            "pairing": pairing.base64EncodedString(), "history": Shared.history.path, "network": network, "open": Shared.isOpen,
         ]
         with["passcode"] = secrets.passcode
         isRunning = (try? Core.call("start", secrets.account.merging(with) { $1 })) != nil
@@ -80,9 +80,8 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         }
     }
 
-    /// The app asks for the status, and gets what the core said to its word with it. Before it: "open" or "closed" to let AIs call in or not, "account" when the address is
-    /// another one, "passcode" when that is, "private" to run nothing for a few seconds because the owner types it, "woke" to look for the phone again, "talk" to have ChatGPT listen in the background, "expect" when the owner goes to
-    /// add an AI, with its name if the relay knows it, "allow" or "deny" for one that asks to sign in, "remove" with the AI whose access they take away, "apps" with the ids of apps to look for on this phone.
+    /// The app says a word, if it has one, and gets the status: "open" or "closed" to let AIs call in or not, "account" when the address is
+    /// another one, "passcode" when that is, "private" to run nothing for a few seconds because the owner types it, "woke" to look for the phone again, "talk" to have ChatGPT listen in the background, "apps" with the ids of apps to look for on this phone.
     override func handleAppMessage(_ message: Data, completionHandler: ((Data?) -> Void)?) {
         queue.async { [self] in
             guard let word = try? JSONDecoder().decode(Word.self, from: message) else {
@@ -92,19 +91,15 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             isShown = word.isShown
             follow(word.app)
             begin()
-            var said: [String: Any] = [:]
             switch word.what {
             case let what where ["open", "closed"].contains(what): _ = try? Core.call("let_in", ["open": what == "open"])
             case "account": _ = Secrets.load().map { try? Core.call("account", $0.account) }
             case "passcode": _ = Secrets.load().map { try? Core.call("passcode", $0.passcode.map { ["passcode": $0] } ?? [:]) }
             case let what where ["woke", "talk", "private"].contains(what): _ = try? Core.call(what)
-            case let what where ["allow", "deny"].contains(what): said = (try? Core.call("answer", ["yes": what == "allow"])) ?? [:]
-            case "expect": _ = try? Core.call("expect", ["name": word.with ?? ""])
             case "apps": _ = try? Core.call("apps", ["ids": word.with ?? ""])
-            case "remove": _ = try? Core.call("remove", ["grant": word.with ?? ""])
             default: break
             }
-            completionHandler?((try? Core.call("status")).flatMap { try? JSONSerialization.data(withJSONObject: $0.merging(said) { status, _ in status }) })
+            completionHandler?((try? Core.call("status")).flatMap { try? JSONSerialization.data(withJSONObject: $0) })
         }
     }
 

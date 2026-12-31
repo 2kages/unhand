@@ -340,7 +340,7 @@ A short remark that belongs to what is above it. Radius `inner`, padding 14, ico
 ### 8.10 Sheets and alerts
 
 - Alerts are the system's (`.alert`, `AlertDialog`): Change address, Delete all.
-- iPhone: a small thing that belongs to the screen below it is a sheet (a step of a conversation, one AI, the address with the key, the language, how long screenshots stay). A page inside a tab has a back arrow and keeps the tabs. A flow with its main button at the bottom has no tabs.
+- iPhone: a small thing that belongs to the screen below it is a sheet (a step of a conversation, one AI, *Your address*, the language, how long screenshots stay). A page inside a tab has a back arrow and keeps the tabs. A flow with its main button at the bottom has no tabs.
 - *Setup guide*: full-screen cover with a close button. *Where your data goes*: a page.
 - No custom toasts on iOS. On Android a `Toast` only when the app is not in front (Talk to AI).
 
@@ -348,15 +348,9 @@ A short remark that belongs to what is above it. Radius `inner`, padding 14, ico
 
 Over every app while an AI works, top centre, below the status bar: capsule 44 high in `ink` (`onInk` text, `detail` 500), live node, "ChatGPT is using this phone", and at the right a separate capsule in `failFill` with "Stop". The whole bar stops, not only the red part. It turns *Allow control* off, stays 30 s after the last command, and has `shadow.floating`. After the app's own test it goes away at once: no AI is there to stop.
 
-### 8.12 The question of an AI (iPhone)
+### 8.12 How an AI gets in
 
-The owner who takes the address on the page *Connect ChatGPT* has said yes already. For 15 minutes after that button this AI is let in without a question; the app only says that it is connected. That holds for one sign-in, and only for the AI that was chosen, by the name that the relay has checked. With *Another AI* there is no such name, and the first one that signs in is let in.
-
-An AI that signs in when nobody expects one has to ask, over whatever the app is showing: "ChatGPT wants to use this iPhone", *Allow* or *Don't Allow*. The address is no secret, so somebody else may have it. There is no number and no code to type in either case.
-
-- The host shows only for a name that nobody has checked, in `wait` below the question: then the name is only what the AI calls itself.
-- *Don't Allow* is always there.
-- Two endings: it has connected · nobody answered for two minutes. The second one says that a new try starts from the page of the AI.
+By the address, on both phones: the key is in it, and whoever has it can use the phone. There is no sign-in and no question. The page *Connect {ai}* says so behind "?" (*Is the address secret?*), and the sheet *Your address* in the AI tab shows it openly. The address is copied for ten minutes only. To keep an AI out the owner changes the address, which keeps out all of them.
 
 ## 9. Screens and states
 
@@ -370,7 +364,7 @@ Four tabs. Every state, with what the owner needs there, is in the mockups (name
 |---|---|---|
 | **Control** (`ctl-*`) | One sentence; one card with *Allow control*, its state and *Check the connection*; the last request | The one thing used every day. Nothing else is on it |
 | **History** (`his`, `conv`, `step`) | Conversations, their steps, the screenshots | Looked at often, and it grows |
-| **AI** (`ai-*`, `add-*`, `talk`) | The AIs that can get in, *Connect another AI*, *Talk to AI*, *Let AIs connect* (the MCP switch), the address with the key | Everything about the other end. Rare, but it must be easy to find when an AI can't get in |
+| **AI** (`ai-*`, `add-*`, `talk`) | The AIs that can get in, *Connect another AI*, *Talk to AI*, *Let AIs connect* (the MCP switch), *Your address* | Everything about the other end. Rare, but it must be easy to find when an AI can't get in |
 | **Settings** (`set-*`) | Language, appearance, how long screenshots stay · *Pair again*, *Use while locked*, *Setup guide* · about | What is left |
 
 The first page of a tab has a large title and no bar.
@@ -410,7 +404,7 @@ If setup was left before its end, *Finish setting up* is the heading, and a card
 
 **History.** The list; a conversation; a step as a sheet with the screenshot large and what was sent and returned closed under *Technical details*. **Screenshots are deleted after 24 hours,** or after any time from 1 hour to 90 days that the owner chooses. The rule and *Change* stand where the pictures are (`pics.rule`), and in Settings. Only the pictures go, the steps stay. Deleting runs while Unhand runs, also in the background, but not once the app is closed; the rule says so. *Delete all* is in the … menu and asks first.
 
-**AI.** Each AI that can get in is a row, a tap opens its sheet. One that signed in: where the access goes, since when, last used, *What it did*, *Remove access*. One that has the address with the key can't be cut off alone, and the sheet says why. Connecting one is step 4 of the setup (section 10), on the same page. *Talk to AI* shows only once an AI can get in: one main button, Siri, and Back Tap, whose three steps open as a sheet (*Show me how*).
+**AI.** Each AI that can get in is a row, a tap opens its sheet: last used, *View history*, *Change address*. One AI can't be cut off alone, because all of them have the same address, and the sheet says so. Connecting one is step 4 of the setup (section 10), on the same page. *Talk to AI* shows only once an AI can get in: one main button, Siri, and Back Tap, whose three steps open as a sheet (*Show me how*).
 
 **Plain words.** On iPhone the relay is *Unhand's server*, the MCP switch is *Let AIs connect*, Apple's package is *Apple's tools*, and an AI is always *connected*. In Vietnamese *thiết lập* is the setup, *Cài đặt* only the Settings.
 
@@ -420,7 +414,7 @@ If setup was left before its end, *Finish setting up* is the heading, and a card
 
 **Language** is chosen in the app, in Settings and on the first page of the setup. The app changes at once. iOS's own questions and Siri stay in the language of the iPhone, and the sheet says so.
 
-**Not built, so not shown:** "ChatGPT is using this iPhone" (the core doesn't tell the app that a command runs), *Set it up for me* for Back Tap (`setup.*`; run only in parts, on one iPhone in English), a notification that brings the owner to the question of an AI.
+**Not built, so not shown:** "ChatGPT is using this iPhone" (the core doesn't tell the app that a command runs), *Set it up for me* for Back Tap (`setup.*`; run only in parts, on one iPhone in English).
 
 ### Android: Home (`home-*`)
 
@@ -498,8 +492,7 @@ Welcome → **1 Developer Mode** (first the local network) → **2 Pair** → **
 | 3 `ob-vpn` | a sign of ours | `ob.vpn.title`, `.body` | *Add VPN* · "?": *iPhone warns me?*, *Have another VPN?* | allowed → getting ready. Left out if the configuration exists |
 | 3 `ob-start`, `ob-test` | the button for the AI to press | title `ob.start.title`, one line that changes: `ob.start.vpn` → `.phone` → `.image` (only if the package is missing) → `.test` | none while it works · *Later* at the top | |
 | 3 `ob-test-passed` | the button, pressed | `ob.start.ready.*` | none | by itself → 4 |
-| 4 `ob-add` | the page of the AI, which is chosen in the title. ChatGPT, one at a time: *Add custom MCP server* · name and address · *Create as a plugin* · *Continue to Unhand*. An AI without pictures: lines | `guide.connect`, the sentence of the picture | *Open chatgpt.com*, which copies the address first · "?": *Can't find "Add custom"?*, *Not connecting?* | the AI signs in and is let in (8.12) → 5 |
-| 4 `ob-ask` | the line between the AI and the iPhone | `ask.*` | *Allow*, *Don't Allow* | only when more than 15 minutes have gone by, or for an AI that was not chosen: *Allow* → 5 |
+| 4 `ob-add` | the page of the AI, which is chosen in the title: ChatGPT, Claude, *Another AI*. ChatGPT, one at a time: *Add custom MCP server* · name and address · *No authentication* · *Create as a plugin*. An AI without pictures: lines | `guide.connect`, the sentence of the picture | *Open chatgpt.com*, which copies the address first; after that *Done*, with the first button below it · "?": *Can't find "Add custom"?*, *Is the address secret?*, *On computer* | the AI says hello, or *Done* → 5 |
 | 5 `ob-try` | one page: it is connected, and the sentence to send | `add.done`, `ob.try.prompt.ios`; behind "?" *Nothing happens?* | *Open ChatGPT*, which copies the sentence first | a real call arrives → the end |
 | End `ob-try-done` | who called and its latest three calls | `ob.try.done`, `ob.done.keep.ios` | *Done* → Control; *Continue* if the next page comes | |
 | Optional `ob-away` | Wi-Fi and mobile data, and the line between them holds | `ob.away.title`, `.body` | *Add shortcut*, *Later* at the top · "?": *What does it do?*, *Not now?* | only on an iPhone with mobile data whose shortcut hasn't run yet, in a build that has the shortcut |
@@ -516,8 +509,8 @@ Welcome → **1 Developer Mode** (first the local network) → **2 Pair** → **
 - **When something goes wrong,** the page itself says it: a sign, a title that names the fault (`fail.*`), one sentence, the button that helps. Android keeps its page and puts a note on top.
 - **Not shown unless needed:** iOS below 27 (on Welcome, `ob-welcome-old`, *Set it up* off), no Wi-Fi, a refused question, a VPN that didn't start. There is no page that checks things. The app can't see another VPN; it only knows that ours didn't start, and then says what helps most often (`why.vpn`).
 - **Starting the VPN.** `Model.run()` turns the tunnel on by itself once there is a pairing. During onboarding hold that back until *Add the VPN* is tapped, so that iOS's question comes after our page about it.
-- **The address needs no secret here.** Step 4 gives the address without the key (`/mcp/<id>`): an AI that uses it has to sign in, and the phone lets it in or asks (8.12). So the page warns about nothing, and there is no *I've added it*: the phone lets the AI in, so it knows. The address with the key stays as the way for an AI that can't sign in, under *Don't see this?* and in the AI tab.
-- **ChatGPT signs in.** Run on 2026-12-31 in a browser on a computer, with a Plus account, our relay and a pretended phone ([`docs/protocol.md`](../docs/protocol.md)). *Authentication* stays on *OAuth*. After *Create as a plugin* it shows one more button, *Continue to* and the name that the owner gave, which leads to our page, and that lets it in (8.12): the fourth step. Not run on a real iPhone.
+- **The address is a secret** (8.12). The setup goes on by itself when the AI says hello; an AI may stay quiet until it is used, so *Done* is there too. Step 5 says *{ai} is connected* only if one has said hello.
+- **ChatGPT takes the address with *No authentication*.** The form starts with *OAuth*, so that is a picture of its own. Used so on a real iPhone. Which button installs the plugin after *Create as a plugin* was not written down.
 - **Not seen on a device yet:** the questions about the local network and the VPN, the search result in Settings, the row *Pair with* on iOS 27. The passcode page may not allow a screenshot; the line under the picture before it names the passcode.
 
 ### Android
@@ -547,10 +540,10 @@ Welcome → **1 Accessibility** → **2 Background** → **3 Getting ready** (th
 - **The phone first, then the AI.** The test needs no AI. With it done, whatever fails later is on the AI's side.
 - **Goes on by itself** only forward and only once. When the owner went *back* to such a page, *Continue* stands there as its only button (`ob-pair-on`, `ob-access-on`, `ob-battery-on`).
 - **Which AI.** Android: a tap on a row opens the page for that one. iPhone: chosen in the bar of the page, the last one is already there. The choice is stored: the first request, Voice and *Add to your AI* use it. They are not equals, and the tag at the end of each row says so (`ai.*`). Below the list: the chosen AI sees the screen, with a link to *Where your data goes*.
-- **Add it.** One button copies the address and opens the page of the AI; the picture starts on that page. The iPhone app names ChatGPT, Claude, Gemini and *Another AI*. Claude Code and Codex are for people who read [`docs/clients.md`](../docs/clients.md), not for the app. Only ChatGPT has pictures, the others have three short lines: where to go, paste the address, come back here. What the page asks for by itself is not told. Google takes the address on a computer only, so there the main button sends it to one. Gemini has not been run yet. *Use my computer* shares the address. Claude Code and Codex get a ready command: `claude mcp add --transport http --scope user phone <address>` and `codex mcp add phone --url <address>`; *Send to my computer* shares it. A command is as secret as the address: same clipboard rules, never in a log. What an account can't do stands behind *Don't see this?*.
-- **An AI says hello** (the address with the key; Android). A relay that knows `hello` tells the phone when an AI connects to its address ([`docs/protocol.md`](../docs/protocol.md), "Hello, relay → phone"; the app asks for it). One that arrives while the page of an AI is open moves the setup on to step 5; an earlier one doesn't count, because clients say hello again whenever they reconnect. It means *connected*, not *works*: step 5 keeps its back arrow, and *It works* still waits for a real call. It can be missed (an older relay, the phone offline at that second, an AI that says hello only when first used), so *I've added it* stays the main button. No sentence is built on the name in it: it is only what the client says about itself.
+- **Add it.** One button copies the address and opens the page of the AI; the picture starts on that page. The iPhone app names ChatGPT, Claude and *Another AI*. Claude Code and Codex are for people who read [`docs/clients.md`](../docs/clients.md), not for the app. Only ChatGPT has pictures, the others have three short lines: where to go, paste the address, come back here. What the page asks for by itself is not told. Google takes the address on a computer only, so there the main button sends it to one. Gemini has not been run yet. *Use my computer* shares the address. Claude Code and Codex get a ready command: `claude mcp add --transport http --scope user phone <address>` and `codex mcp add phone --url <address>`; *Send to my computer* shares it. A command is as secret as the address: same clipboard rules, never in a log. What an account can't do stands behind *Don't see this?*.
+- **An AI says hello.** A relay that knows `hello` tells the phone when an AI connects to its address ([`docs/protocol.md`](../docs/protocol.md), "Hello, relay → phone"; the app asks for it). One that arrives while the page of an AI is open moves the setup on to step 5; an earlier one doesn't count, because clients say hello again whenever they reconnect. It means *connected*, not *works*: step 5 keeps its back arrow, and *It works* still waits for a real call. It can be missed (an older relay, the phone offline at that second, an AI that says hello only when first used), so the button to go on by hand stays: *I've added it* on Android, *Done* on the iPhone. No sentence is built on the name in it: it is only what the client says about itself.
 - **First request.** One sentence to send. The page waits for a call in the history that is not the app's own test, and then is the end. In onboarding any earlier call counts; when the guide is opened again, only one made since the page appeared. It looks when the app comes to the front and whenever `calls` goes up.
-- **Resume.** Store the step reached (`setup` in `UserDefaults` / `SharedPreferences`), and open there. Facts beat the stored value: no pairing → Pair; accessibility off → Accessibility.
+- **Resume.** Store the step reached (`setup` in `UserDefaults` / `SharedPreferences`), and open there. Facts beat the stored value: no pairing → Pair; accessibility off → Accessibility. iPhone: the Keychain outlives a deleted app, so a pairing with nothing stored beside it is dropped, and the setup starts at Welcome. The address stays.
 - **Who sees it.** A new install. If there is a pairing but no stored step (an update of the present app), treat it as done.
 - **Leaving.** *Getting ready* and every page after it have *Later*, also when the start fails, so that a blocked download is no dead end. It leads to Home, where *Finish setting up* names the next step (`home.finish.*`). Before that the app can do nothing yet, so there is no way past.
 - **Small screens.** iOS 27 runs down to 375 × 667 pt (iPhone SE), and 320 × 568 with Display Zoom. The picture gets smaller first, title and button keep their place. Only an opened question may make the page scroll.
@@ -790,7 +783,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `ob.connect.sees` | The AI you choose sees this phone’s screen. | AI bạn chọn sẽ thấy màn hình máy này. | Below the list, with the row settings.privacy |
 | `ai.chatgpt` | Not every account | Tuỳ tài khoản | ai.*: the short tag at the end of each row. The names are not translated |
 | `ai.claude` | Not tried yet | Chưa thử |  |
-| `ai.claude.ios` | Free: one connector | Gói Free: 1 connector | The iPhone offers ChatGPT, Claude, Gemini and Another AI, no more |
+| `ai.claude.ios` | Free: one connector | Gói Free: 1 connector | The iPhone offers ChatGPT, Claude and Another AI, no more |
 | `ai.claudecode` | On a computer | Trên máy tính |  |
 | `ai.codex` | On a computer | Trên máy tính |  |
 | `ai.gemini` | USA only, not tried | Chỉ ở Mỹ, chưa thử |  |
@@ -813,17 +806,17 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `shot.gpt.url.ios` | Name it Unhand, paste into Server URL | Đặt tên Unhand, dán vào Server URL | iPhone. Android keeps shot.gpt.url |
 | `shot.gpt.auth` | Change OAuth to No authentication | Đổi OAuth thành No authentication |  |
 | `shot.gpt.create` | Tick the box, tap Create as a plugin | Đánh dấu ô, bấm Create as a plugin |  |
+| `shot.gpt.create.ios` | Tick the box, create it, then install it | Đánh dấu ô, tạo rồi cài plugin | iPhone. Android keeps shot.gpt.create |
 | `guide.claude.1` | Tap + Add, then Add custom connector | Bấm + Add, rồi Add custom connector | guide.<ai>.1–3: the lines for an AI whose page nobody has shot. Its own words stay in English |
 | `guide.claude.1.ios` | Tap Add custom connector | Bấm Add custom connector | iPhone: three short lines, then guide.other.2 and .3. What the page asks for by itself is not told |
 | `guide.claude.2` | Paste the address, tap Continue | Dán địa chỉ, bấm Continue |  |
 | `guide.claude.3` | Choose No sign-in, tap Add | Chọn No sign-in, bấm Add |  |
 | `guide.gemini.1` | Open Settings, then Connected Apps | Mở Settings, rồi Connected Apps |  |
-| `guide.gemini.1.ios` | On a computer: Settings › Connected Apps | Máy tính: Settings › Connected Apps | iPhone, as guide.claude.1.ios |
 | `guide.gemini.2` | Under Custom apps, paste the address | Ở mục Custom apps, dán địa chỉ |  |
 | `guide.gemini.3` | Tap Next | Bấm Next |  |
 | `guide.other.1` | Find “Custom MCP server” | Tìm “Custom MCP server” | Its page may use other words |
 | `guide.other.2` | Paste the address | Dán địa chỉ |  |
-| `guide.other.3` | Then come back here | Rồi quay lại đây | With the address that signs in: the phone lets the AI in by itself |
+| `guide.other.3` | Choose no sign-in | Tắt đăng nhập | Its page may use other words |
 | `guide.at` | On the page that opens | Ở trang vừa mở ra | Ours, in the drawing of an AI’s page |
 | `guide.chatgpt.install` | Then install the plugin | Rồi cài plugin đó | Ours, under the drawing of ChatGPT’s page: one more tap after Create as a plugin (docs/clients.md, step 4). Nobody wrote down what its button says, so no button is drawn |
 | `ob.connect.added` | I’ve added it | Tôi thêm xong rồi | Main button once the address or the command was copied or shared. It stays with a relay that says hello: a hello can be missed |
@@ -838,21 +831,19 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `guide.codex.note` | It asks before each change. Your address is saved as plain text on that computer. | Codex hỏi trước mỗi thay đổi. Địa chỉ được lưu dạng chữ thường trên máy tính đó. |  |
 | `guide.claude.note.ios` | Free: one connector. Team: an owner adds it. | Free: 1 connector. Team: chủ nhóm thêm. | Tried on the web, see docs/clients.md |
 | `guide.gemini.note` | Look under Personal Intelligence. Google offers this only in the USA, in English, from age 18. We haven’t tried it. | Tìm trong Personal Intelligence. Google chỉ mở ở Mỹ, bằng tiếng Anh, từ 18 tuổi. Chúng tôi chưa thử. |  |
-| `guide.gemini.note.ios` | USA only, in English, from age 18. Not tried yet. | Chỉ ở Mỹ, bằng tiếng Anh, từ 18 tuổi. Chưa thử. | iPhone, behind “?” |
 | `guide.other.note` | It has to take a remote MCP server (Streamable HTTP) without a sign-in. Many AI apps don’t. | AI đó phải nhận MCP server từ xa (Streamable HTTP) không cần đăng nhập. Nhiều app chưa nhận. |  |
 | `guide.other.field` | Custom MCP server | MCP server riêng | guide.other.*: the drawing for another AI. Its page may use other words |
 | `guide.other.auth` | Sign-in | Đăng nhập |  |
 | `guide.other.none` | None | Không |  |
 | `add.done` | {ai} is connected | Đã kết nối {ai} |  |
 | `guide.other.title` | Connect another AI | Kết nối AI khác |  |
-| `guide.other.note.ios` | It must take MCP servers with OAuth. | Phải nhận MCP server có OAuth. | *.note.ios: the notes for the address that signs in. Android has no sign-in yet and keeps the notes without .ios |
-| `guide.notIn` | Not connecting? | Không kết nối được? |  |
-| `guide.useKey` | Use the key | Dùng chìa khoá |  |
-| `shot.gpt.go` | Tap Continue to Unhand, then come back | Bấm Continue to Unhand, rồi quay lại | The fourth step. The button carries the name that the owner gave the plugin |
+| `guide.other.note.ios` | It must take MCP servers without a sign-in. | Phải nhận MCP server không cần đăng nhập. |  |
 | `guide.connect` | Connect {ai} | Kết nối {ai} | The title of the page. One verb everywhere: connect |
 | `guide.open.ios` | Open {ai} | Mở {ai} | iPhone. Copies the address or the request first; the copy sign on the button says so |
 | `guide.noAdd.title` | Can’t find “Add custom”? | Không thấy “Add custom”? | Behind “?” on Connect ChatGPT |
 | `guide.noAdd.body` | This account can’t add it yet. | Tài khoản này chưa thêm được. |  |
+| `guide.secret.title` | Is the address secret? | Địa chỉ có cần giữ kín? | Behind “?” on Connect {ai}, iPhone |
+| `guide.secret.body` | Yes. Anyone with it can use your phone. | Có. Ai có nó cũng dùng được máy bạn. |  |
 
 ### Test (both). The step Getting ready and its own page
 
@@ -1208,41 +1199,20 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `look.system` | System | Theo máy | iPhone. As the phone is set |
 | `lang.note` | iPhone’s own questions and Siri stay in the iPhone’s language. | Câu hỏi của iPhone và Siri vẫn theo ngôn ngữ của iPhone. | Under the list of languages, which is chosen in the app |
 
-### Signing in (iOS, a trial)
-
-| Key | English | Vietnamese | Note |
-| --- | --- | --- | --- |
-| `signin.ask.title` | {ai} wants to use this iPhone | {ai} muốn dùng iPhone này | signin.*: iOS, a trial (docs/protocol.md, Signing in). Not drawn yet. Over everything, when an AI asks to sign in |
-| `signin.ask.unsure` | From {host}. Name not checked. | Từ {host}, chưa kiểm tra tên. |  |
-| `signin.ask.local` | On a computer. Name not checked. | Trên máy tính, chưa kiểm tra tên. | Claude Code, Codex and the like |
-| `signin.ask.deny` | Don’t Allow | Từ chối |  |
-| `signin.list.local` | A program on a computer | Một chương trình trên máy tính | In place of the host |
-| `signin.remove` | Remove access | Gỡ quyền | A tap on a row asks first |
-| `signin.remove.ask` | Remove {ai}’s access? | Gỡ quyền truy cập của {ai}? |  |
-| `signin.remove.body` | It has to sign in again before it can use this iPhone. | Nó phải đăng nhập lại mới dùng được iPhone này. |  |
-| `signin.remove.go` | Remove | Gỡ |  |
-
-### The AI tab (iOS): the AIs that can get in, and the question when one signs in
+### The AI tab (iOS): the AIs that can get in
 
 | Key | English | Vietnamese | Note |
 | --- | --- | --- | --- |
 | `ai.none` | No AI has used this iPhone yet. | Chưa có AI nào dùng iPhone này. |  |
 | `ai.addMore` | Connect another AI | Kết nối AI khác |  |
 | `ai.can` | Have access | Đã được cấp quyền | ai.*, key.*: the sheet of one AI in the AI tab |
-| `ai.goes` | Access goes to | Cấp quyền cho |  |
-| `ai.since` | Signed in | Đăng nhập từ |  |
 | `ai.lastUsed` | Last used | Dùng lần cuối |  |
-| `ai.how` | Got in with | Vào bằng |  |
-| `ai.keyAddress` | Address with the key | Địa chỉ kèm chìa khoá |  |
+| `ai.keyAddress` | Your address | Địa chỉ của bạn | The key is in it |
 | `ai.history` | View history | Xem lịch sử |  |
 | `ai.key.cut` | To cut it off, change the address. Every AI that has the address then needs the new one. | Muốn chặn thì đổi địa chỉ. Khi đó mọi AI đang giữ địa chỉ cũ đều phải thêm địa chỉ mới. |  |
 | `key.how` | Choose No authentication. | Chọn No authentication. |  |
-| `ask.late` | The question ran out | Hết thời gian trả lời |  |
-| `ask.late.body` | Start again in {ai}. | Bắt đầu lại từ {ai}. |  |
-| `ask.ok` | OK | OK |  |
-| `ask.body` | Are you adding it? | Bạn đang thêm nó? | Only when an AI signs in that nobody expected. Buttons: ob.ask.allow, signin.ask.deny |
-| `ai.key.too` | Anyone who has it gets in too | Ai có địa chỉ này cũng vào được | Under the row of the address with the key |
-| `key.warn` | Anyone with it can use your phone. | Ai có nó cũng dùng được máy bạn. | iPhone, on the sheet Address with the key. Android keeps home.address.warn |
+| `ai.key.too` | Anyone who has it gets in too | Ai có địa chỉ này cũng vào được | Under the row of the address |
+| `key.warn` | Anyone with it can use your phone. | Ai có nó cũng dùng được máy bạn. | iPhone, on the sheet of the address. Android keeps home.address.warn |
 
 ### Talk to AI
 

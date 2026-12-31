@@ -22,7 +22,7 @@ struct AIView: View {
         }
         .buttonStyle(.row)
         .sheet(item: $shown) { UserSheet(model: model, user: $0, seeHistory: seeHistory) }
-        .sheet(isPresented: $isAddressOpen) { KeyAddressSheet(model: model) }
+        .sheet(isPresented: $isAddressOpen) { AddressSheet(model: model) }
         .task(id: users) { if let name = Demo.user { shown = users?.first { $0.name == name } } }
     }
 
@@ -38,7 +38,7 @@ struct AIView: View {
         SectionTitle(.aiCan)
         Card(inset: 16) {
             ForEach(users) { user in
-                Button { shown = user } label: { Row(title: user.name, isStrong: true, value: user.lastUsed?.ago, end: .screen) {} }
+                Button { shown = user } label: { Row(title: user.name, isStrong: true, value: user.lastUsed.ago, end: .screen) {} }
             }
             Button { open(.add) } label: { Row(nil, .aiAddMore, end: .add) }
         }
@@ -70,7 +70,7 @@ struct AIView: View {
     }
 }
 
-/// One AI: how it gets in, and the one way to take that away.
+/// One AI, and the one way to keep it out.
 private struct UserSheet: View {
     let model: AppModel
     let user: User
@@ -81,40 +81,25 @@ private struct UserSheet: View {
     var body: some View {
         SheetPage(title: user.name) {
             Card(inset: 16) {
-                if let grant = user.grant {
-                    Fact(.aiGoes, grant.host == "localhost" ? say(.signinListLocal) : grant.host)
-                    Fact(.aiSince, Date(timeIntervalSince1970: grant.since).said(date: .abbreviated, time: .omitted))
-                } else {
-                    Fact(.aiHow, say(.aiKeyAddress))
-                }
-                if let used = user.lastUsed { Fact(.aiLastUsed, used.ago) }
+                Fact(.aiLastUsed, user.lastUsed.ago)
             }
-            if user.grant == nil { Text(.aiKeyCut).type(.detail).foregroundStyle(.ink2) }
-            if user.lastUsed != nil {
-                Button {
-                    dismiss()
-                    seeHistory()
-                } label: { Label { Text(.aiHistory) } icon: { Image(systemName: "clock.arrow.circlepath") } }.buttonStyle(.secondary)
-            }
-            Button { isAsking = true } label: { Text(user.grant == nil ? .settingsChangeAddress : .signinRemove) }.buttonStyle(.plainBad)
+            Text(.aiKeyCut).type(.detail).foregroundStyle(.ink2)
+            Button {
+                dismiss()
+                seeHistory()
+            } label: { Label { Text(.aiHistory) } icon: { Image(systemName: "clock.arrow.circlepath") } }.buttonStyle(.secondary)
+            Button { isAsking = true } label: { Text(.settingsChangeAddress) }.buttonStyle(.plainBad)
         }
-        .modifier(ChangeAddress(model: model, isAsking: user.grant == nil ? $isAsking : .constant(false)) { dismiss() })
-        .alert(Text(.signinRemoveAsk(ai: user.name)), isPresented: user.grant == nil ? .constant(false) : $isAsking, presenting: user.grant) { grant in
-            Button(role: .destructive) { Task { await model.remove(grant); dismiss() } } label: { Text(.signinRemoveGo) }
-            Button(role: .cancel) {} label: { Text(.commonCancel) }
-        } message: { _ in Text(.signinRemoveBody) }
+        .modifier(ChangeAddress(model: model, isAsking: $isAsking) { dismiss() })
         .sensoryFeedback(.warning, trigger: isAsking) { $1 }
     }
 }
 
-/// The address that lets in without a question, for an AI that can't sign in. `copied`: opened while connecting one, which goes on
-/// with it; only the AI tab offers the rest.
-struct KeyAddressSheet: View {
+/// The address that lets an AI in.
+private struct AddressSheet: View {
     let model: AppModel
-    var copied: (() -> Void)?
     @State private var isCopied = Demo.shows("ai-address-copied")
     @State private var isAsking = Demo.shows("ai-change")
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         let address = model.secrets.address
@@ -128,15 +113,10 @@ struct KeyAddressSheet: View {
             Button {
                 UIPasteboard.general.copySecret(address)
                 isCopied = true
-                guard let copied else { return }
-                copied()
-                dismiss()
             } label: { Label { Text(isCopied ? .commonCopied : .homeAddressCopyIos) } icon: { Image(systemName: isCopied ? "checkmark" : "doc.on.doc") } }
                 .buttonStyle(.primary)
-            if copied == nil {
-                ShareLink(item: address) { Label { Text(.homeAddressShareIos) } icon: { Image(systemName: "square.and.arrow.up") } }.buttonStyle(.secondary)
-                Button { isAsking = true } label: { Text(.settingsChangeAddress) }.buttonStyle(.plainBad)
-            }
+            ShareLink(item: address) { Label { Text(.homeAddressShareIos) } icon: { Image(systemName: "square.and.arrow.up") } }.buttonStyle(.secondary)
+            Button { isAsking = true } label: { Text(.settingsChangeAddress) }.buttonStyle(.plainBad)
         }
         .modifier(ChangeAddress(model: model, isAsking: $isAsking) {})
         .sensoryFeedback(.success, trigger: isCopied) { $1 }

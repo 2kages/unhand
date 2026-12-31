@@ -34,11 +34,14 @@ struct TryStep: View {
         } else {
             StagePage(title: assistant.tryTitle, text: .obTryBodyIos) {
                 VStack(alignment: .leading, spacing: 14) {
-                    HStack(spacing: 12) {
-                        Node(mark: .passed)
-                        Text(.addDone(ai: connected)).type(.headline).foregroundStyle(.ink)
+                    // Only if one has called in, as the owner may say "Done" before.
+                    if model.status?.hellos ?? 0 > 0 {
+                        HStack(spacing: 12) {
+                            Node(mark: .passed)
+                            Text(.addDone(ai: assistant.name)).type(.headline).foregroundStyle(.ink)
+                        }
+                        .padding(.horizontal, 4)
                     }
-                    .padding(.horizontal, 4)
                     DrawnRequest(text: .obTryPromptIos)
                 }
                 .modifier(StagePanel())
@@ -52,12 +55,6 @@ struct TryStep: View {
                     .help([.init(.obTryHelp, assistant.help, .obTryHelpUnlocked)])
             }
         }
-    }
-
-    /// Under the name that it gave when it signed in, if the owner didn't pick one of those we know.
-    private var connected: String {
-        guard model.assistant == .other else { return model.assistant.name }
-        return model.status?.grants?.max { $0.since < $1.since }?.name ?? model.assistant.name
     }
 
     private func look() async {

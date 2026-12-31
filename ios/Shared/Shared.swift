@@ -34,9 +34,6 @@ enum Shared {
     /// Without a signature, as in the simulator, there is no shared folder.
     private static let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) ?? .cachesDirectory
 
-    /// The AIs that signed in (`core/src/signin.rs`). It holds no token, only what tells one when it comes.
-    static let signIns = container.appending(path: "signins.json")
-
     /// What every conversation did (`core/src/history.rs`). Kept out of backups, as it holds pictures of the screen.
     static let history: URL = {
         var folder = container.appending(path: "history", directoryHint: .isDirectory)
@@ -52,7 +49,7 @@ enum Shared {
 struct Word: Codable {
     /// See `handleAppMessage` in the tunnel.
     let what: String
-    /// What goes with it: the AI for "remove" and "expect", the ids for "apps".
+    /// What goes with it: the ids for "apps".
     var with: String?
     /// The process of the app.
     let app: pid_t

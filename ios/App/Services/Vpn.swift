@@ -63,29 +63,9 @@ struct Status: Codable, Equatable {
     let network: String
     /// How many times an AI has connected to the address since the tunnel started. That isn't a command yet.
     var hellos: Int?
-    /// The AI that asks to sign in and waits for the owner's answer, and those that signed in, the newest first (`core/src/signin.rs`).
-    var asking: Asking?
-    var grants: [Grant]?
-    /// Only in the answer to "allow" and "deny": whether the AI is let in.
-    var allowed: Bool?
-
     /// Which of the apps that this one asked about are on the phone. Nil: not looked.
     var apps: [String]?
 
-    /// Who an AI is. `host`: where its maker takes the access, or "localhost" for a program on a computer. `sure`: `name` is the
-    /// relay's name for that host. Else it is only what the AI calls itself.
-    struct Asking: Codable, Equatable {
-        let name: String, host: String, sure: Bool
-    }
-
-    struct Grant: Codable, Hashable, Identifiable {
-        /// What the core knows it by.
-        let grant: String
-        let name: String, host: String, sure: Bool
-        /// Seconds since 1970.
-        let since: Double
-        var id: String { grant }
-    }
     /// Whether AIs may open the locked phone: "ready", "off", or "stopped" after a try that failed.
     var unlock: String?
 }
