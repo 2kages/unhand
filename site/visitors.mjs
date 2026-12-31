@@ -17,6 +17,7 @@ export const asked = {
   meanwhile: ["What do I do while it works?", "Whatever you like. It goes step by step, a few seconds for each, and tells you when it’s done. That is the idea: the tapping is no longer your job."],
   cost: ["What does it cost?", `Nothing. ${site.name} is free, and it works with the AI plan you have.`],
   pictures: ["Are the pictures real?", "They show everyday moments, not real customers. The photos are made with AI, and the phone screens are drawings with made-up data."],
+  film: ["Are the pictures real?", "They show everyday moments, not real customers. The photos and the people in the film are made with AI, the voices by a computer, and all names and messages are made up. What happens on the phone in the film is real work by an AI, sped up. It ran in Apple’s iPhone simulator, not on a real iPhone."],
 };
 
 export default {
@@ -93,7 +94,7 @@ export default {
     pic: ["An older woman sits in her armchair with a cup of tea. Her phone stands on the side table and shows a bell and a switch that is being tapped; no finger is near.", "You ask: “Why doesn’t it ring?”", "Mom’s phone changes it by itself.", "She keeps her tea. She can switch it off any time."] },
   steps: [["Set it up together.", "On a visit, on her Wi-Fi, with her yes."], ["You ask from your desk.", "“Why doesn’t Mom’s phone ring?”"], ["It looks and tells you.", "You tell it to change the setting. Her phone keeps a list of every step."]],
   know: ["Try it side by side first.", "On your visit, ask one question and watch it work together. From home, you ask in the same way."],
-  faq: [["What does she have to do each time?", "Nothing, on most days. If she saves her number passcode in the app, your AI can help while her phone is locked, too. After a restart, she unlocks it and opens the app once, on Wi-Fi."], ["Could a stranger do this to my mom?", "Her iPhone asks her before it lets an AI in, and she has to tap the right number. Give her one simple rule: never install this, and never tap a number, because a caller asks for it."], ["Do I see her screen myself?", "You don’t have to. Your AI looks at it and tells you in plain words what is there. There is no live picture."]],
+  faq: [["What does she have to do each time?", "Nothing, on most days. If she saves her number passcode in the app, your AI can help while her phone is locked, too. After a restart, she unlocks it and opens the app once, on Wi-Fi."], ["Could a stranger do this to my mom?", "Her iPhone lets in the AI that is picked in the app, and asks her about any other. Give her one simple rule: never install this, never pick an AI in it, and never tap “Allow”, because a caller asks for it."], ["Do I see her screen myself?", "You don’t have to. Your AI looks at it and tells you in plain words what is there. There is no live picture."]],
   close: ["Fix the phone. Then just talk.", "Your next call can be about dinner."] },
 
 "unanswered": { title: "Still haven’t answered that text?", who: "Read a text and never answer", h1: "Still haven’t answered that text?", mark: "Say it. ChatGPT types it.",

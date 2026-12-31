@@ -16,7 +16,7 @@ python3 -m http.server 8080 -d site/dist             # look at it
 | `pages/` | the main page, *Good to know*, 404 |
 | `parts/` | what pages share. `{{ … }}` is JavaScript, see `build.mjs` |
 | `notes.json` | what a visitor has to know: benefit first, then what it takes, in plain words. All of them stand on *Good to know* |
-| `config.mjs` | the product's name, addresses, the main page's title, videos, and the switches below |
+| `config.mjs` | the product's name, addresses, the main page's title, the films, and the switches below |
 | `site.css` | the site's own look. The styles of the drawn phone come from `design/mockups/`, only what it uses |
 | `photos/` | `<page>-before`, `-room` and `-after`, 1248 × 832, WebP. Made with AI, and the page says so under each |
 | `og/` | pictures for link previews. `site/og.sh` makes them again after a headline or a photo changed |
@@ -28,6 +28,7 @@ There are no footnotes: a sentence has to be true as it stands. The build stops 
 
 - *Good to know* leaves out a note of `notes.json`, or a page has no link to it;
 - a drawn demo stands without the line "An illustration with made-up data, not a recording." below it;
+- a film stands without the line that says how it was made, or its page doesn't say so at the question "Are the pictures real?";
 - a photo is missing, stands without its line "Photo made with AI", or its page lacks the question "Are the pictures real?".
 
 ## Add a page
@@ -41,12 +42,17 @@ Then `sh site/og.sh`.
 2. `design/brand/`: the icon and both wordmarks, under the same file names.
 3. `sh site/og.sh`.
 
-## Put a video on a page
+## Put a film on a page
 
-1. Put three files in `site/media/`: `say-it.mp4` (H.264), `say-it.webm` (VP9 or AV1) and `say-it.jpg`, the poster, in the same shape.
-2. In `config.mjs`, add to `pages`: `"say-it": { video: { file: "say-it", ratio: "16/9" } }`, or `"9/16"` for a tall one.
+1. Put three files in `site/media/`: `say-it.mp4` (H.264, at most 4 MB), `say-it.webm` (VP9 and Opus, 3 MB) and `say-it.jpg`, the poster (150 KB), in
+   the same shape.
+2. Add it to `films` in `config.mjs`. It takes the place of the drawn phone on the page of that name. The main page shows the one that `pages.index` names.
 
-It takes the place of the drawn phone in the first screen. Never put a staged recording there.
+What the AI does on the phone in a film has to be a real run, and something that the app can do. Everything else in it may be staged, and the line below
+the film says how it was made. If that line isn't true for a film, change it for that one or leave the film out. The visitor starts it: no autoplay.
+
+**The films are not in git:** they would weigh many times what the rest does, and each new cut would stay in the history. They are uploaded with the site.
+Without them the build puts the drawn phone there and says so; `node site/build.mjs --live`, for a deploy, stops instead.
 
 ## At launch
 

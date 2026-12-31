@@ -1,4 +1,4 @@
-// Everything that changes at launch, or when a video is ready, is here. The words of the 13 pages for visitors are in visitors.mjs.
+// Everything that changes at launch, or when a film is ready, is here. The words of the 13 pages for visitors are in visitors.mjs.
 // A new name: change `name`, `url`, `repo` and `testflight` here and the wordmark in design/brand/, then run og.sh.
 const name = "Unhand", repo = "https://github.com/2kages/unhand";
 export const site = {
@@ -11,13 +11,21 @@ export const site = {
   apk: false, // true: an Android APK is on GitHub Releases, and the pages say so
 };
 
-// The main page. For any page a video can take the place of the drawn demo, with the files media/<name>.mp4, .webm and .jpg (the poster):
-//   "say-it": { video: { file: "say-it", ratio: "16/9" } }   or "9/16"
+// The films, each on the page of its name, in the place of the drawn phone: media/<name>.mp4, .webm and .jpg (the poster). They are not in git, see README.md.
+// shows: for those who can't see it. apps: which app in it is a copy, for the line below the film; the rest of that line is in build.mjs.
+const messages = "Messages is a demo app that looks like the real one.";
+export const films = {
+  "sore-thumbs": { ratio: "9/16", shows: "A woman who is cooking asks for three messages to be answered. The AI asks before it sends, then types and sends them on the phone by itself.", apps: messages },
+  "moms-phone": { ratio: "9/16", shows: "An older woman says that the text on her phone is too small. The AI makes it bigger in Settings by itself and opens Messages.", apps: `Settings is the real app. ${messages}` },
+  "same-ai": { ratio: "9/16", shows: "A man asks for an address from a message to be saved. The AI finds it and types it into the contact by itself.", apps: `Contacts is the real app. ${messages}` },
+};
+
 export const pages = {
   index: {
     title: `${name}: the ultimate replacement for Siri`,
     description: "The AI you already use can now use your iPhone: it reads the screen, taps, types and opens apps for you. Free.",
     headline: "The ultimate replacement for Siri.",
     picture: "index",
+    film: "sore-thumbs",
   },
 };

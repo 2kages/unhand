@@ -57,6 +57,6 @@
   </div>
 </div></section>
 
-{{ include("questions", { questions: [...p.faq, asked.safe, ...(p.dev ? [] : [asked.works]), asked.cost, asked.pictures] }) }}
+{{ include("questions", { questions: [...p.faq, asked.safe, ...(p.dev ? [] : [asked.works]), asked.cost, hasFilm(name) ? asked.film : asked.pictures] }) }}
 
 {{ include("close", { close: p.close }) }}

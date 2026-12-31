@@ -638,6 +638,7 @@ The website has a look of its own, because it does another job: the app has to b
 - **The order of a page:** the problem in the visitor's words → what they say themselves, quoted word for word → what they tried → what the app does → what is good to know (the good first, then what is needed) → questions, which start with what the visitor gets.
 - **Photos** show the same person before, trying, and after. A hand never touches the phone in the last one. Labels hang over the edge of a photo and never cover a face, a hand or a phone. Under each stands *Photo made with AI*; a group of cards shares one line, *All photos made with AI*.
 - **A drawn phone** shows the app's own History, made from the mockups, and says below it that it is an illustration. Never colour it.
+- **A film** (`site/README.md`) takes the place of the drawn phone, upright, never wider than the text. The visitor starts it. The line below it says how it was made: people and voices, what ran where, and which app is a copy.
 - **No footnotes.** A sentence is true as it stands, or it goes. Everything that can hold somebody up is on *Good to know* (`/details/`), linked from every page. Friendly words, but no limit left out.
 - **The main page** leads to all thirteen pages: a card with a photo for each kind of visitor.
 - **No JavaScript, nothing that moves by itself,** no purple, no glow.

@@ -18,5 +18,5 @@
   "way": "It is encrypted from your phone to our server, and from our server to your AI. It is not end-to-end encrypted: our server passes it on, and stores and logs none of it. You can also run your own server; the code is in the repository, and you then build the app yourself.",
   "injection": "A web page or a message can contain text that tries to give your AI orders. {{ site.name }} marks everything on the screen as something to read, not to obey. That helps, and nobody can promise that it always works.",
   "siri": "What we say about Siri comes from Apple: <a href=\"https://support.apple.com/en-us/127893\">requirements, regions and usage limits of Siri AI</a>, read in December 2026.",
-  "drawn": "The photos are made with AI: they show a situation, not a real customer. The phone screens on this site are drawings of the app with sample data, not recordings."
+  "drawn": "The photos are made with AI: they show a situation, not a real customer. The drawn phones and the screens in the photos show sample data and are not recordings. In the films, the people are made with AI and the voices by a computer. What happens on the phone there is a real run by an AI, sped up, in Apple’s iPhone simulator, not on a real iPhone. The line below each film says which app is a demo app."
 }

@@ -88,6 +88,6 @@
   <p class="fine">{{ text("siri") }}</p>
 </div></section>
 
-{{ include("questions", { questions: [asked.meanwhile, asked.safe, asked.sees, asked.works, asked.cost, asked.pictures] }) }}
+{{ include("questions", { questions: [asked.meanwhile, asked.safe, asked.sees, asked.works, asked.cost, hasFilm("index") ? asked.film : asked.pictures] }) }}
 
 {{ include("close", { close: ["Keep Siri for timers.", "And for two words: “Siri, AI.”"] }) }}

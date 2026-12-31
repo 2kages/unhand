@@ -1,8 +1,10 @@
 // node site/build.mjs: makes site/dist/ from visitors.mjs, pages/, parts/, notes.json and site.css. The phone in the pages is the app's own mockup (design/mockups/ios/).
+// --live, for a deploy: stops if a film is missing. Without it the drawn phone stands there, as the films are not in git.
 // In a template, {{ … }} is JavaScript: it sees config.mjs and the functions handed to `context` below. No script reaches the visitor.
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import vm from "node:vm";
-import { pages, site } from "./config.mjs";
+import { films, pages, site } from "./config.mjs";
 import visitors, { asked } from "./visitors.mjs";
 
 const here = (path) => new URL(path, import.meta.url);
@@ -26,14 +28,23 @@ const demo = ({ you, answer, calls, client = "ChatGPT" }) => `<figure class="dem
     <p class="bubble">“${answer}”</p>
   </figure>
   <p class="fine under-demo">${LINE}</p>`;
-/** The video of this page takes the place of the drawing once there is one. Never a staged recording. */
+/** The film of this page, once there is one, takes the place of the drawing. Always with the line that says how it was made. */
+const MADE = "The people are made with AI, the voices by a computer. What happens on the phone is a real run by an AI (Claude), sped up, in Apple’s iPhone simulator, not on a real iPhone.";
+const absent = new Set();
 const film = (name, instead) => {
-  const video = pages[name]?.video;
-  if (!video) return instead;
-  const [w, h] = video.ratio.split("/").map((n) => n * 120);
-  for (const end of ["mp4", "webm", "jpg"]) if (!existsSync(here(`media/${video.file}.${end}`))) throw new Error(`site/media/${video.file}.${end} is missing`);
-  return `<video class="film" width="${w}" height="${h}" controls playsinline preload="none" poster="/media/${video.file}.jpg"><source src="/media/${video.file}.webm" type="video/webm"><source src="/media/${video.file}.mp4" type="video/mp4"></video>`;
+  const file = pages[name]?.film ?? name, about = films[file];
+  if (!about) return instead;
+  if (!about.shows || !about.apps) throw new Error(`config.mjs: the film ${file} needs \`shows\` and \`apps\``);
+  const missing = ["mp4", "webm", "jpg"].filter((end) => !existsSync(here(`media/${file}.${end}`)));
+  if (missing.length && process.argv.includes("--live")) throw new Error(`site/media/${file}: ${missing.join(", ")} missing`);
+  if (missing.length) return absent.add(file), instead;
+  // The mark changes with the file, so that nobody keeps an older cut.
+  const at = (end) => `/media/${file}.${end}?v=${createHash("sha256").update(readFileSync(here(`media/${file}.${end}`))).digest("hex").slice(0, 8)}`;
+  const [w, h] = about.ratio.split("/").map(Number);
+  return `<video class="film" style="--shape:${w / h}" width="${w * 120}" height="${h * 120}" controls playsinline preload="metadata" poster="${at("jpg")}" aria-label="${plain(about.shows)}"><source src="${at("webm")}" type='video/webm; codecs="vp9, opus"'><source src="${at("mp4")}" type="video/mp4"></video>
+  <p class="fine under-demo">${MADE} ${about.apps}</p>`;
 };
+const hasFilm = (name) => film(name, "") !== "";
 const photo = (file, alt, eager) => {
   if (!existsSync(here(`photos/${file}.webp`))) throw new Error(`site/photos/${file}.webp is missing`);
   return `<img src="/photos/${file}.webp" alt="${plain(alt)}" width="1248" height="832" ${eager ? "" : `loading="lazy" `}decoding="async">`;
@@ -42,7 +53,7 @@ const photo = (file, alt, eager) => {
 // ---------- templates ----------
 const wordmark = read("../design/brand/wordmark-light.svg").replaceAll("#171717", "currentColor");
 const notes = JSON.parse(read("notes.json"));
-const context = vm.createContext({ site, visitors, asked, wordmark, demo, film, photo });
+const context = vm.createContext({ site, visitors, asked, wordmark, demo, film, hasFilm, photo });
 const fill = (text) => text.replace(/\{\{([\s\S]+?)\}\}/g, (_, code) => vm.runInContext(`(${code})`, context));
 const include = (file, values = {}) => fill(Object.assign(context, values) && read(`parts/${file}.html`));
 let told;
@@ -71,6 +82,8 @@ const css = squeeze(`${phoneCss(demo({ you: "", answer: "", calls: [["", "", ""]
 /** Every landing page says what it is and links to the page that holds all the limits. */
 const check = (path, html) => {
   if (html.includes('class="demo"') && !html.includes(`</figure>\n  <p class="fine under-demo">${LINE}</p>`)) throw new Error(`${path}: the drawn demo has to say what it is: “${LINE}”`);
+  if (html.split("<video").length !== html.split(`</video>\n  <p class="fine under-demo">${MADE} `).length) throw new Error(`${path}: a film has to say how it was made: “${MADE}”`);
+  if (html.includes("<video") && !html.includes(asked.film[1])) throw new Error(`${path}: a film, but the question “${asked.film[0]}” says nothing about it`);
   if (path !== "/details/" && !html.includes('href="/details/"')) throw new Error(`${path} has no link to /details/`);
   // The cards of the main page share one line.
   const cards = html.match(/<ul class="everyone">[\s\S]*?<\/ul>/)?.[0] ?? "";
@@ -117,5 +130,8 @@ ${site.launched ? "" : "  X-Robots-Tag: noindex\n"}/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /photos/*
   Cache-Control: public, max-age=604800
+/media/*
+  Cache-Control: public, max-age=604800
 `);
+if (absent.size) console.log(`Drawn phones instead of the films that are not in site/media/: ${[...absent].join(", ")}`);
 console.log(`site/dist: ${Object.keys(visitors).length} pages for visitors, the main page, the details, 404. Styles ${(css.length / 1024).toFixed(0)} KB`);
