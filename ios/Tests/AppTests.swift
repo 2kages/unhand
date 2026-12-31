@@ -194,9 +194,9 @@ import UIKit
             UserDefaults.standard.set(before, forKey: "AppleLanguages")
         }
         Language.choose(.vi)
-        #expect(say(.homePaused) == "Điều khiển đang tắt" && say(.historySteps(n: 3)) == "3 bước")
+        #expect(say(.homeControl) == "Cho phép điều khiển" && say(.historySteps(n: 3)) == "3 bước")
         Language.choose(.en)
-        #expect(say(.homePaused) == "Control is off")
+        #expect(say(.homeControl) == "Allow control")
     }
 
     /// Light until the owner chooses, also on a phone that is dark.
@@ -380,6 +380,11 @@ struct AssistantTests {
         #expect(Assistant.other.pageToOpen == nil)
         #expect(Assistant.allCases.map(\.chat?.absoluteString) == ["https://chatgpt.com/#native", "https://claude.ai/new", "https://gemini.google.com/chat", nil])
     }
+
+    @Test func saysWhatItOpens() { #expect(Assistant.allCases.map(\.pageName) == ["chatgpt.com", "Claude", "Gemini", Assistant.other.name]) }
+
+    /// A phone with only the app of Gemini begins with ChatGPT all the same.
+    @Test func doesNotBeginWithGemini() { #expect(Assistant.allCases.map(\.app) == ["com.openai.chat", "com.anthropic.claude", nil, nil]) }
 
     /// Looks for the apps of the AIs once, and begins with the one that is there, unless the owner has chosen.
     @MainActor @Test func beginsWithTheAppThatIsThere() async throws {

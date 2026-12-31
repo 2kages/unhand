@@ -18,13 +18,12 @@ enum Assistant: String, CaseIterable, Identifiable {
         }
     }
 
-    /// The id of its app for iPhone.
+    /// The id of its app for iPhone, if the setup may begin with it. Google takes the address only on a computer, so not with Gemini.
     var app: String? {
         switch self {
         case .chatGPT: "com.openai.chat"
         case .claude: "com.anthropic.claude"
-        case .gemini: "com.google.gemini"
-        case .other: nil
+        case .gemini, .other: nil
         }
     }
 
@@ -41,6 +40,9 @@ enum Assistant: String, CaseIterable, Identifiable {
         case .other: nil
         }
     }
+
+    /// What the button says that it opens: for ChatGPT that is the website, see `pageToOpen`.
+    var pageName: String { self == .chatGPT ? "chatgpt.com" : name }
 
     /// Google takes the address only on a computer.
     var isAddedOnComputer: Bool { self == .gemini }

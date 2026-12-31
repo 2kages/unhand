@@ -93,7 +93,7 @@ struct AddPage: View {
         if assistant.isAddedOnComputer {
             Label { Text(.homeAddressShareIos) } icon: { Image(systemName: "square.and.arrow.up") }
         } else {
-            CopyLabel(text: assistant.page != nil ? .guideOpenIos(ai: assistant.name) : isCopied ? .commonCopied : .homeAddressCopyIos)
+            CopyLabel(text: assistant.page != nil ? .guideOpenIos(ai: assistant.pageName) : isCopied ? .commonCopied : .homeAddressCopyIos)
         }
     }
 
