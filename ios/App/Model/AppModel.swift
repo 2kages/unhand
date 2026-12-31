@@ -62,7 +62,7 @@ final class AppModel {
     @ObservationIgnored private var lost: Date?
     private var tunnel: TunnelControl { services.tunnel }
 
-    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered", keep = "keepPictures", cut = "cut" }
+    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered", keep = "keepPictures", cut = "cut", unlocks = "unlocks" }
 
     init(_ services: Services) {
         self.services = services
@@ -77,6 +77,11 @@ final class AppModel {
         assistant = services.defaults.string(forKey: Key.assistant).flatMap(Assistant.init) ?? .chatGPT
         keep = Keep(rawValue: services.defaults.integer(forKey: Key.keep)) ?? .day
         cut = services.defaults.dictionary(forKey: Key.cut) as? [String: Date] ?? [:]
+        // The Keychain outlives a deleted app. In a new one nobody has agreed to this yet.
+        if secrets.passcode != nil, !services.defaults.bool(forKey: Key.unlocks) {
+            secrets.passcode = nil
+            try? services.save(secrets)
+        }
     }
 
     var isPaired: Bool { secrets.pairing != nil }
@@ -268,6 +273,7 @@ final class AppModel {
     /// What AIs may open the locked phone with; nil: they may not. Said anew, it may be tried again after it failed.
     func setPasscode(_ passcode: String?) async {
         secrets.passcode = passcode
+        services.defaults.set(passcode != nil, forKey: Key.unlocks)
         await attempt { try services.save(secrets) }
         // The core does it as well, but runs only while the AI can use the phone.
         try? FileManager.default.removeItem(at: Shared.history.deletingLastPathComponent().appending(path: "unlocking"))
@@ -280,6 +286,12 @@ final class AppModel {
     }
 
     enum Unlocking { case off, on, stopped }
+
+    /// For a few seconds no AI sees the screen or does anything, as the owner types the passcode. The answer: whether that is sure.
+    func holdBack() async -> Bool {
+        guard tunnel.isOn else { return true }
+        return await tunnel.ask("private") != nil
+    }
 
     // MARK: AIs that sign in
 

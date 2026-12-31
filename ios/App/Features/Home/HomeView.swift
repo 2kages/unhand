@@ -77,7 +77,7 @@ struct HomeView: View {
         case .conversation(let conversation): ConversationView(model: model, conversation: conversation)
         case .add: AddPage(model: model) { path.wrappedValue.removeAll() }
         case .talk: TalkView(model: model)
-        case .privacy: PrivacyView(keep: model.keep)
+        case .privacy: PrivacyView(keep: model.keep, hasPasscode: model.secrets.passcode != nil)
         case .licences: LicencesView { path.wrappedValue.append($0) }
         case .licence(let licence): LicenceView(licence: licence)
         }

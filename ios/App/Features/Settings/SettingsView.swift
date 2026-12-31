@@ -6,7 +6,7 @@ struct SettingsView: View {
     let pairAgain: () -> Void
     @State private var isKeepOpen = Demo.shows("set-keep")
     @State private var isLanguageOpen = Demo.shows("set-lang")
-    @State private var isUnlockOpen = Demo.shows("set-unlock")
+    @State private var isUnlockOpen = ["set-unlock", "set-unlock-wrong", "set-unlock-on", "set-unlock-stopped"].contains(where: Demo.shows)
     @State private var isSettingUp = false
 
     var body: some View {
@@ -19,8 +19,8 @@ struct SettingsView: View {
             }
             SectionTitle(.setPhone)
             Card {
-                Button { isUnlockOpen = true } label: { Row("lock.open", .setUnlock, value: say(unlocking), end: .choice) }
                 Button(action: pairAgain) { Row("iphone.and.arrow.forward", .settingsPairAgain, end: .screen) }
+                Button { isUnlockOpen = true } label: { Row("lock.open", .setUnlock, value: say(unlocking), end: .choice) }
                 Button { isSettingUp = true } label: { Row("list.bullet.rectangle", .settingsSetupIos, end: .screen) }
             }
             SectionTitle(.settingsAbout)

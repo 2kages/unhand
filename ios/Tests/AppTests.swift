@@ -52,6 +52,38 @@ import UIKit
         #expect(fault.detail?.isEmpty == false)
     }
 
+    /// AIs may open the locked phone only after the owner has saved the passcode in this very app.
+    @Test func unlocksOnlyForThoseWhoAgreed() async throws {
+        var services = Demo.services(for: "set"), saved: [Secrets] = []
+        services.save = { saved.append($0) }
+        #expect(AppModel(services).unlocking == .off && saved.isEmpty)
+
+        // The app was deleted and is there again: its Keychain is, what it remembered isn't.
+        services.secrets.passcode = "1234"
+        let new = AppModel(services)
+        #expect(new.unlocking == .off && new.isPaired)
+        #expect(saved.count == 1 && saved.first?.passcode == nil && saved.first?.pairing != nil)
+
+        await new.setPasscode("123456")
+        #expect(new.unlocking == .on && saved.last?.passcode == "123456")
+        services.secrets = new.secrets
+        #expect(AppModel(services).unlocking == .on, "the next start")
+        await new.setPasscode(nil)
+        #expect(new.unlocking == .off && saved.last?.passcode == nil)
+        services.secrets = new.secrets
+        #expect(AppModel(services).unlocking == .off)
+    }
+
+    @Test func stopsUntilThePasscodeIsSavedAgain() async throws {
+        let (model, tunnel) = try await model("set-unlock-stopped")
+        await settle(model) { model.unlocking == .stopped }
+        #expect(model.unlocking == .stopped)
+        tunnel.status.unlock = "ready"
+        await model.setPasscode("123456")
+        #expect(model.unlocking == .on && tunnel.heard.last == "passcode")
+        #expect(await model.holdBack() && tunnel.heard.last == "private")
+    }
+
     /// iOS asks about the VPN after we have said what it is for, not before.
     @Test func vpnWaitsForTheOwner() async throws {
         let (model, tunnel) = try await model("ob-vpn")
@@ -401,6 +433,7 @@ struct AppTests {
         let secrets = try JSONDecoder().decode(Secrets.self, from: Data(#"{"id":"a","secret":"b","key":"c","pairing":"AQ=="}"#.utf8))
         #expect(secrets.pairing == Data([1]))
         #expect(secrets.address == "https://\(Shared.relayHost)/mcp/ac")
+        #expect(secrets.passcode == nil, "who updates has not agreed to unlocking")
     }
 
     @Test func fontsAreThere() {

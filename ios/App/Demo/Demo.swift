@@ -80,6 +80,10 @@ enum Demo {
         var secrets = Secrets.sample
         let isPaired = setup > .pair || name == "ob-pair-on"
         secrets.pairing = isPaired ? Data([1]) : nil
+        if ["set-unlocks", "set-unlock-on", "set-unlock-stopped"].contains(name) {
+            secrets.passcode = "0000"
+            defaults.set(true, forKey: "unlocks")
+        }
         let tunnel = DemoTunnel(name)
         return Services(
             secrets: secrets, save: { _ in }, defaults: defaults,
@@ -252,6 +256,7 @@ final class DemoTunnel: TunnelControl {
         if ends("ctl-wifi", "ob-start-wifi", "airplane") { set(phone: "mobile-data", network: "mobile") }
         if ends("ctl-pair", "ob-start-pair") { set(phone: "pairing-rejected") }
         if ends("service") { set(phone: "pairing-service-not-found") }
+        status.unlock = name == "set-unlock-stopped" ? "stopped" : nil
         status.grants = []
         if name.contains("ask") && name != "ctl-asking" || ["add-done", "ob-add-done", "ctl-connected"].contains(name) {
             let (ai, host) = name.contains("claudecode") ? ("Claude Code", "localhost") : name.contains("unknown") ? ("PhoneHelper", "phonehelper.app") : ("ChatGPT", "chatgpt.com")
@@ -261,6 +266,8 @@ final class DemoTunnel: TunnelControl {
         }
     }
 
+    /// What the app has asked for.
+    private(set) var heard: [String] = []
     /// The one on the AI's page.
     static let number = "47"
     private var asks = 0
@@ -274,6 +281,7 @@ final class DemoTunnel: TunnelControl {
     func ask(_ what: String, with: String?) async -> Status? {
         guard isOn else { return nil }
         asks += 1
+        heard.append(what)
         if name.hasSuffix("airplane"), asks > 1 { set(relay: "connecting", network: "none") }
         if name == "ask-late", asks > 2 { status.asking = nil }
         if name == "set-ask", asks < 6 { return Status(relay: "ready", phone: "ready", calls: 12, network: "wifi") } // time to open a sheet

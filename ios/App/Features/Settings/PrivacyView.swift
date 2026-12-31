@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct PrivacyView: View {
-    let keep: Keep
+    let keep: Keep, hasPasscode: Bool
 
     var body: some View {
         Page {
@@ -9,6 +9,7 @@ struct PrivacyView: View {
             Card {
                 Row("bubble.left.and.text.bubble.right", .settingsPrivacyScreenIos(host: Shared.relayHost))
                 Row("iphone", .privacyHistory(keep: say(keep.name)))
+                if hasPasscode { Row("lock.open", .privacyPasscode) }
                 Row("lock", .settingsPrivacyRelayIos)
             }
         }

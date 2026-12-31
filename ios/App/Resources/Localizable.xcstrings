@@ -6906,6 +6906,218 @@
         }
       }
     },
+    "set.unlock" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use while locked"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dùng khi máy khoá"
+          }
+        }
+      },
+      "comment" : "iPhone. Settings › This iPhone, below Pair again. Off until the owner saves the passcode. unlock.*: its sheet"
+    },
+    "set.unlock.off" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tắt"
+          }
+        }
+      }
+    },
+    "set.unlock.on" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bật"
+          }
+        }
+      }
+    },
+    "set.unlock.stopped" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopped"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã dừng"
+          }
+        }
+      },
+      "comment" : "After a try that failed"
+    },
+    "unlock.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save your iPhone’s passcode, and the AIs you gave access can use it while it is locked. The passcode stays on this iPhone. No AI sees it."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu mật mã iPhone thì AI đã được cấp quyền dùng được cả khi máy khoá. Mật mã chỉ nằm trên iPhone này. AI không thấy."
+          }
+        }
+      },
+      "comment" : "The title of the sheet is set.unlock"
+    },
+    "unlock.risk" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "While an AI works, the iPhone lies unlocked for anyone near it, until it locks again. Whoever has the address with the key can open it too."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi AI đang làm, máy mở khoá cho cả người ở gần, tới lúc khoá lại. Ai có địa chỉ kèm chìa khoá cũng mở được máy."
+          }
+        }
+      },
+      "comment" : "In the amber note, above the field and also while it is on"
+    },
+    "unlock.field" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passcode, digits only"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mật mã, chỉ gồm số"
+          }
+        }
+      },
+      "comment" : "In the empty field"
+    },
+    "unlock.save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save passcode"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu mật mã"
+          }
+        }
+      }
+    },
+    "unlock.digits" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only a passcode of 4 or more digits works. With letters in it, you unlock the iPhone yourself."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ dùng được mật mã từ 4 chữ số trở lên. Mật mã có chữ cái thì bạn tự mở khoá."
+          }
+        }
+      },
+      "comment" : "Under the field, after an attempt to save another one"
+    },
+    "unlock.stopped" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The saved passcode didn’t open the iPhone. Unhand doesn’t try twice, because iPhone locks you out after a few wrong ones. Save it again."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mật mã đã lưu không mở được máy. Unhand không thử lần hai, vì sai vài lần là iPhone chặn luôn cả bạn. Hãy lưu lại."
+          }
+        }
+      },
+      "comment" : "In the red note, in place of unlock.body"
+    },
+    "unlock.remove" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn off and delete passcode"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tắt và xoá mật mã"
+          }
+        }
+      }
+    },
+    "privacy.passcode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The passcode you saved lies in the Keychain of this iPhone and goes to nobody. Turning off “Use while locked” deletes it."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mật mã bạn lưu nằm trong Keychain của iPhone này, không gửi cho ai. Tắt “Dùng khi máy khoá” là xoá luôn."
+          }
+        }
+      },
+      "comment" : "Where your data goes. Only while a passcode is saved"
+    },
     "privacy.history" : {
       "extractionState" : "manual",
       "localizations" : {
