@@ -1,4 +1,4 @@
-// The first start (setup, five steps) and the moment an AI connects (it asks, the owner answers on the phone). iPhone.
+// The first start (setup, five steps) and the moment an AI connects (the one being added comes in by itself, any other one asks). iPhone.
 // One page: one picture, a short title, at most one sentence, one button; 20 words at most. Everything else is behind "?",
 // and what iPhone itself leads through is not told. Made of the parts in screens.js.
 
@@ -86,7 +86,7 @@ const LINES = { claude: "guide.claude.1.ios", gemini: "guide.gemini.1.ios", othe
 const stepsBar = (now) => `<div class="steps">${[1, 2, 3, 4, 5].map((n) => `${n > 1 ? `<u class="${n <= now ? "done" : ""}"></u>` : ""}<i class="${n < now ? "done" : n === now ? "now" : ""}"></i>`).join("")}</div>`;
 /**
  * One page. Its title is the choice of the AI (the last one used is already there), the button does what the app can do, and the page
- * goes on by itself: the AI asks to get in, the owner answers on this phone (`asking`), and it is connected.
+ * goes on by itself: for 15 minutes after the button the next AI that signs in is let in without a question.
  * `setup`: the same page as step 4 of the setup. `key`: the way without a question, for an AI that cannot sign in.
  */
 function add(which = "chatgpt", { menu, help, setup, key, mode } = {}) {
@@ -101,7 +101,7 @@ function add(which = "chatgpt", { menu, help, setup, key, mode } = {}) {
   const give = t(far ? "home.address.share.ios" : other ? "home.address.copy.ios" : "guide.open.ios", which === "chatgpt" ? { ai: "chatgpt.com" } : values), glyph = far ? "share" : "content_copy";
   const over = menu ? `<div class="over clear end" data-go="${id(which)}"><div class="menu" data-stay>${Object.entries(AIS).map(([k, [n, , note]]) => `<button data-go="${id(k)}"><b>${n || t("ai.other")}</b><span>${k === which ? icon("check", 20) : t(note)}</span></button>`).join("")}</div></div>`
     : key ? keySheet(`${id(which)}-waiting`, `${id(which)}-help`)
-    : help ? helpSheet(id(which), [...(chat ? [[t("guide.noAdd.title"), t("guide.noAdd.body")]] : [[t("guide.more"), t(`guide.${which}.note.ios`)]]), [t("guide.noNumber"), `<u data-go="${id(which)}-key">${t("guide.useKey")}</u>`]], btn(t(far ? "home.address.copy.ios" : "guide.computer.ios"))) : "";
+    : help ? helpSheet(id(which), [...(chat ? [[t("guide.noAdd.title"), t("guide.noAdd.body")]] : [[t("guide.more"), t(`guide.${which}.note.ios`)]]), [t("guide.notIn"), `<u data-go="${id(which)}-key">${t("guide.useKey")}</u>`]], btn(t(far ? "home.address.copy.ios" : "guide.computer.ios"))) : "";
   return flow(top, `${art}<div class="intro">${title}${words}</div>`, act(wait ? btn(give, { glyph }) : main(give, `${id(which)}-waiting`, glyph), `${id(which)}-help`), { over });
 }
 
@@ -130,23 +130,20 @@ const leaveWifi = ({ back, help } = {}) => ob({ step: 6, later: back ? undefined
 // ---------- the moment an AI connects ----------
 /** The line, cut: the AI on one side, this iPhone on the other, and nothing between them until the owner answers. */
 const bridge = () => `<div class="ob-art fill bridge"><span>${icon("forum", 30)}</span><i></i><span>${icon("smartphone", 30)}</span></div>`;
-// The AI's sign-in page (the relay's) shows one number and sends the owner here. The phone shows that number among two others:
-// who taps the right one has that page before them, and not a request that somebody else started with the same address.
+// Only an AI that nobody expected asks: somebody else may have the address too. There is nothing to type and no number to compare.
 // [name, where the access goes, whether the relay knows that name for that host]
 const ASKERS = { chatgpt: ["ChatGPT", "chatgpt.com", true], computer: ["DeskHelper", "localhost", false], unknown: ["PhoneHelper", "phonehelper.app", false] };
 /**
- * Over everything, whatever the owner is doing: the AI's page waits two minutes. One thing to do: tap the number, or say no.
- * `result`: "wrong" another number was tapped, "late" nobody answered in time. `from`: the page below, to which the answer leads.
+ * Over everything, whatever the owner is doing: the AI's page waits two minutes. `late`: nobody answered in time.
+ * `from`: the page below, to which the answer leads.
  */
-function asking(who = "chatgpt", { result, from = "add" } = {}) {
+function asking(who = "chatgpt", { late, from = "add" } = {}) {
   const [name, host, sure] = ASKERS[who], values = { ai: name, host };
-  const [yes, no] = { add: ["add-done", "add-waiting"], setup: ["ob-add-done", "ob-add-waiting"], control: ["ctl-connected", "ctl-ready"] }[from];
-  const self = from === "add" ? (who === "chatgpt" ? "ask" : `ask-${who}`) : `${from === "setup" ? "ob" : "ctl"}-ask`;
-  if (result) return flow("", `${bigMark("fail")}${intro(t(`ask.${result}`), t(`ask.${result}.body`, values))}`, main(t("ask.ok"), no));
+  const [yes, no] = { add: ["add-done", "add"], setup: ["ob-add-done", "ob-add"], control: ["ctl-connected", "ctl-ready"] }[from];
+  if (late) return flow("", `${bigMark("fail")}${intro(t("ask.late"), t("ask.late.body", values))}`, main(t("ask.ok"), no));
   // A name that the relay has checked needs no address. Any other one does, in amber: it is the only thing that tells a stranger.
   const warn = sure ? "" : trouble("wait", "error", host === "localhost" ? t("signin.ask.local") : t("signin.ask.unsure", values));
-  return flow("", `${bridge()}<div class="asking">${intro(t("signin.ask.title", values), t("ask.body"))}
-    <div class="numbers">${["31", "47", "76"].map((n) => `<button data-go="${n === "47" ? yes : `${self}-wrong`}">${n}</button>`).join("")}</div>${warn}</div>`, btn(t("signin.ask.deny"), { go: no }));
+  return flow("", `${bridge()}<div class="asking">${intro(t("signin.ask.title", values), t("ask.body"))}${warn}</div>`, main(t("ob.ask.allow"), yes) + btn(t("signin.ask.deny"), { go: no }));
 }
 /** It is in: the same page whether the Add page was open or not. */
 const connected = (who, go) => flow("", `${bigMark()}${intro(t("add.done", { ai: ASKERS[who][0] }))}`, main(t("common.done"), go));
