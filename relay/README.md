@@ -8,7 +8,7 @@ it passes commands and answers on. One Durable Object per phone. The protocol: [
 | `src/index.js` | the addresses, and who is calling |
 | `src/phone.js` | one phone: its connection, and the commands it has not answered yet |
 | `src/tools.js` | the MCP tools and what the AI is told, in words for an iPhone or an Android phone |
-| `src/signin.js` | AIs sign in (OAuth) at `/mcp/<id>`; the phone decides, and nothing is stored here. See [the protocol](../docs/protocol.md#signing-in) |
+| `src/signin.js` | AIs sign in (OAuth) at `/mcp/<id>`, only for iPhone builds up to 261231.1532; the phone decides, and nothing is stored here. See [the protocol](../docs/protocol.md#signing-in) |
 | `test.mjs` | tests with pretended phones |
 | `test-signin.mjs` | tests of signing in, with the pretended phone of `pretend.mjs`. That one also stands in for a phone when you try a real AI |
 

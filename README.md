@@ -5,12 +5,11 @@ Let an AI you already use, such as ChatGPT, read your phone's screen and operate
 
 - **It works on the phone itself.** No computer has to stay connected, no jailbreak, no root.
 - **You bring the AI.** Unhand has no model and no account of its own. It gives your AI an MCP address with ten tools.
-- **You let each AI in** (iPhone): choose it in the app, and it connects without a question or a number to type.
-  At any other time your iPhone asks first. An AI that can't sign in, and every AI on Android, gets an address with a key in it instead.
-- **Works with** ChatGPT, proven on a real iPhone with the key. Signing in is proven with a pretended phone only, not yet on a real
-  iPhone: with ChatGPT and Claude on the web, Claude Code and Codex CLI. Antigravity CLI is proven with the key and a pretended
-  phone. The Gemini app is limited: USA and English only, not tried, and it asks before every action that changes something.
-  Details and steps, for each way: [`docs/clients.md`](docs/clients.md).
+- **The address is the key.** Whoever has it can use your phone while Unhand is switched on, and the phone doesn't ask. A new address in the app
+  shuts every AI out.
+- **Works with** ChatGPT, proven on a real iPhone, and with Claude Code, Codex CLI and Antigravity CLI, proven with a pretended phone. The Claude
+  app takes such an address too, by its documentation; we have not tried it that way. Any other AI that can use an MCP server without a sign-in may work.
+  Details and steps: [`docs/clients.md`](docs/clients.md).
 - **It is yours to read and run**: both apps, and the relay between the phone and the AI, which you can host yourself.
 
 | Part | State |
@@ -23,7 +22,7 @@ Let an AI you already use, such as ChatGPT, read your phone's screen and operate
 
 ```
 Your AI, such as ChatGPT or Claude Code
-   │   MCP over HTTPS; the AI signs in, or its address has the key
+   │   MCP over HTTPS; the key is in the address
    ▼
 relay   (relay/, Cloudflare Worker)     passes commands on, stores none of them
    ▲
@@ -76,16 +75,10 @@ never to enter passwords or codes. That is an instruction to the AI, not a lock:
 
 ## Security
 
-An AI gets in one of two ways, and can then see and operate the phone while both switches in the app are on:
+**The MCP address is the key to your phone.** There is no other password, and the phone doesn't ask. Whoever has it can see and operate the
+phone while both switches in the app are on.
 
-- **It signs in** (iPhone). Its address is no secret. For 15 minutes after you take the address in the app,
-  the AI you chose there is let in without a question, once. At any other time, and for any other AI, your iPhone asks you. If you chose
-  "Another AI", the first one that signs in is let in. You can take each one's access away in the app.
-- **By the address with the key** (iPhone and Android). **That address is the key to your phone**: there is no other password, and
-  whoever has it gets in. Give it only to your own AI. If it got out, change it in the app: the old one stops at once.
-
-Also:
-
+- Give it only to your own AI. If it got out, change it in the app: the old one stops, and every AI that had it is out until you give it the new one.
 - What the AI sees of your screen goes to the company behind that AI, and passes through the relay on the way. The relay stores and
   logs none of it, but whoever runs a relay could change that. If this matters to you,
   [run your own](relay/README.md#run-your-own).

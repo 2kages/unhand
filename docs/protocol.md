@@ -85,7 +85,7 @@ All messages are text frames. Except for `ping` and `pong` they are JSON.
 |---|---|
 | `id` | names this command; the reply carries the same one |
 | `tool`, `args` | see [Tools](#tools). The relay has checked `args` against the tool's schema. Arguments that were left out are absent. |
-| `from.client` | who calls, for the history: `ChatGPT`, `Claude`, `Gemini`, or the name the client gives itself |
+| `from.client` | who calls, for the history: the relay's name for a client it knows, such as `ChatGPT` or `Claude`, or the name the client gives itself |
 | `from.session` | which conversation, as far as the client says so |
 | `from.lasting` | `true`: `session` names the conversation itself and stays the same for days (ChatGPT does this). `false`: it names only a connection, or just the client; the iPhone app starts a new conversation in its history after a pause of 30 minutes. |
 | `left` | milliseconds until the relay gives up on this command. A phone that gets to it later must **not** run it: the AI has been told that it failed, and may be doing something else. |
@@ -116,7 +116,7 @@ An AI has connected to the phone's address: an MCP client sent `initialize`. The
 AI". Only a phone that called in with `X-Hello: 1` gets it. Not known yet: whether ChatGPT says hello when it is added, or only when
 it is first used.
 
-- `client` is `ChatGPT`, `Claude`, `Gemini`, `Codex`, `Antigravity`, or the name the client gives itself, up to 40 characters. It is only
+- `client` is the relay's name for a client it knows, such as `ChatGPT`, `Claude`, `Codex` or `Antigravity`, or the name the client gives itself, up to 40 characters. It is only
   what the client says.
 - There is no `id` and no `tool`, and nothing to answer.
 - It can come many times, as clients say hello again whenever they reconnect.
@@ -176,11 +176,13 @@ number, for `from`.
 
 ## Signing in
 
+**Only iPhone builds up to 261231.1532 use this**, and the relay keeps it for them. Newer iPhone builds and the Android app send no `X-Sign-In`, so
+they have only the address with the key.
+
 A second address, `https://<relay>/mcp/<id>`, without the key. It is no secret: an AI that calls it is sent to sign in
 (OAuth 2.1 as MCP asks for it), the phone lets it in or asks its owner, and the AI gets a token of its own. Nothing is typed. **The phone
 keeps everything**: who is asking, the tokens and the list of AIs. The relay stores nothing of it and only passes on; its side is
-`relay/src/signin.js`. The iPhone app does the phone's side in `ios/core/src/signin.rs`; the Android app does not yet.
-`relay/pretend.mjs` is a pretended phone that does the same, for the relay's tests.
+`relay/src/signin.js`. `relay/pretend.mjs` is a pretended phone that does the phone's side, for the relay's tests.
 
 A phone takes part by calling in with these headers:
 
@@ -210,9 +212,9 @@ sent a second time; if the phone calls in anew meanwhile, the sign-in page says 
 | `check` | `grant`: the SHA-256 of a token, as 64 hex digits | `{ "ok": true }` or `{ "ok": false }` |
 
 `client.host` is where the AI's maker takes the code: `claude.ai`, `chatgpt.com`, or `localhost` for a program on the owner's
-computer. `client.sure` is `true` when `name` is the relay's name for that host (`Claude`, `ChatGPT`, `Gemini`); otherwise
-`name` is only what the client calls itself, and the app must show it as that. The iPhone app relies on these three names to know the AI
-it expects, so a relay must not change them, nor give one to a host that isn't that maker's alone.
+computer. `client.sure` is `true` when `name` is the relay's name for that host (`MAKERS` in `relay/src/signin.js`, such as `Claude` and `ChatGPT`); otherwise
+`name` is only what the client calls itself, and the app must show it as that. Those iPhone builds rely on these names to know the AI
+they expect, so a relay must not change them, nor give one to a host that isn't that maker's alone.
 
 What the phone must do:
 
@@ -253,7 +255,7 @@ an AI's access away in the app; from the next call on, the relay answers that AI
 | `GET`, `POST /authorize` | the page that names the AI and sends the owner to the app, with a number only for a phone that didn't send `X-Sign-In-Number: 0`. It sends itself off at once, and the relay holds that request until the phone has answered, also while the phone is only just being opened. A `client_id` that is an `https` address is a Client ID Metadata Document, fetched each time. The code goes only to a `redirect_uri` the client registered. |
 | `POST /token` | passes the code on to the phone. `503` while the phone is away. |
 
-What real clients do, seen on 30 and 31 December 2026 ([`clients.md`](clients.md#what-is-proven) says what was tried with which AI):
+What real clients do, seen on 30 and 31 December 2026 with a pretended phone, on the web only for claude.ai and ChatGPT:
 
 - **Claude Code and claude.ai** use the document on `claude.ai` as their client, send `resource`, and take a token that does not run
   out. With the phone away Claude keeps the connector and reports the error; after the phone took the access away, it shows

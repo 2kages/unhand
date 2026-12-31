@@ -9,34 +9,26 @@ Fixes go into the newest version only.
 
 ## What protects your phone
 
-**An AI gets in one of two ways.** With the address that holds the phone's `id` and a random `key` of 16 characters (32 in older
-apps), far too many to guess: whoever has that address is in. Or, in newer iPhone apps, it signs in at an address with the `id` alone,
-which is no secret, and the phone lets it in or asks you (see below). Whoever is in can read the screen and operate the phone, as long as
+**The address is the key.** An MCP address holds the phone's `id` and a random `key` of 16 characters (32 in older apps), far too many to
+guess. There is no sign-in, and the phone doesn't ask: whoever has the address can read the screen and operate the phone, as long as
 
 - the app is running and both of its switches are on, and
 - the phone is unlocked, or its owner has saved the passcode in the app (iPhone only, see below).
 
-So treat the address with the key like a password. It stands in the settings of your AI, and that company has it too.
+So treat the address like a password. It stands in the settings of your AI, and that company has it too. The phone can't tell two AIs with
+the same address apart for certain: the name in the history is what the AI says of itself.
 
-**Signing in, on the iPhone.** For 15 minutes after you take the address in the app, the AI you chose there is let in without
-a question, and only once. At any other time, and for any other AI, the phone asks you, and nobody gets in unless you tap *Allow*. What this
-does not stop:
+iPhone builds up to 261231.1532 can also let an AI in by signing in. Newer ones can't, so please update.
 
-- The phone sees that it is ChatGPT, Claude or Gemini, but not whose account it is. Somebody who knows the address and signs in with the
-  same AI within those 15 minutes, before you do, gets in.
-- If you chose *Another AI*, there is no name to check, so whoever signs in first within the 15 minutes gets in.
-
-Then the phone asks about your own AI, because only one was let in without a question. If that happens, look at the list of AIs in the app.
-If one is there that you didn't add, tap it, then *Remove access*. It is refused from its next command on.
-
-**Make a new address** when the old one may be known to others: in the app, *Change address*. The old one stops working as
-soon as the phone has told the relay, which takes a moment while it is connected. Then give the new one to your AI.
+**Make a new address** when the old one may be known to others. On the iPhone: **AI** › **Your address** › **Change address**; on Android: **Settings** ›
+**Change address**. The old one stops working as soon as the phone has told the relay, which takes a moment while it is connected. **It shuts out every
+AI that had it.** One AI can't be shut out alone, so give the new address to each one that you want to keep.
 
 **Stop everything** at once: switch it off in the app, or close the app. Commands that are waiting fail, and a finger that is still
 down is lifted.
 
 **A saved passcode (iPhone, off by default)** lets the app unlock the phone for an AI. It takes away what the lock screen protects
-you from: from then on every AI that has access, and everyone who has the address with the key, can open the locked phone and use it.
+you from: from then on everyone who has the address can open the locked phone and use it.
 What limits that:
 
 - The passcode lies in the Keychain of this iPhone, readable only by Unhand, and in no backup. It goes to the part of the app that
