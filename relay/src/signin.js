@@ -4,10 +4,11 @@
 // One address per phone, `/mcp/<id>`, which is no secret. Who signs in for which phone is in `resource`, which MCP clients must
 // send; so there is one authorization server for all phones, at the root, and its metadata is the same for everybody.
 
+import { DEVICES } from "./tools.js";
+
 // 20 in apps from before 31 December 2026, see index.js.
 const ID = /^(?:[a-z0-9]{10}|[a-z0-9]{20})$/;
 const ABOUT = /^\/\.well-known\/oauth-protected-resource\/mcp\/([a-z0-9]{10}|[a-z0-9]{20})$/;
-const DEVICE = { ios: "iPhone", android: "Android phone" };
 // Where the code goes says who gets in, whatever name a client gives itself.
 const MAKERS = [[/^chatgpt\.com$/, "ChatGPT"], [/^claude\.(ai|com)$/, "Claude"], [/^oauth-redirect(-sandbox|-test)?\.googleusercontent\.com$/, "Gemini"]];
 const WAIT_MS = 120_000; // for the owner to open the app and answer
@@ -15,7 +16,7 @@ const NEVER = ["javascript:", "data:", "vbscript:", "file:", "blob:", "about:", 
 const OPEN = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS" };
 
 const json = (body, status = 200, more) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...OPEN, ...more } });
-const sha = async (text) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+export const sha = async (text) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const url = (text) => { try { return new URL(text); } catch { return null; } };
 const local = (at) => at.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(at.hostname);
 const pack = (value) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(value)))).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
@@ -98,7 +99,7 @@ async function wish(of, origin, phone) {
 function page({ wish, wrong, fields, number }) {
   const nonce = crypto.randomUUID();
   const hidden = (all) => [...all].map(([name, value]) => `<input type="hidden" name="${safe(name)}" value="${safe(value)}">`).join("");
-  const device = wish && DEVICE[wish.platform];
+  const device = wish && DEVICES[wish.platform].name;
   const head = wish && `<h1>${safe(wish.client.name)} wants to use your ${device}</h1>
 <p class="where">${wish.client.host === "localhost" ? "A program on this computer gets the access. It calls itself that name; nobody has checked it."
     : wish.client.sure ? `The access goes to <b>${safe(wish.client.host)}</b>.`
@@ -137,8 +138,8 @@ async function authorize(request, { origin, searchParams }, phone) {
   if (!sent) return fields.set("number", number), page({ wish: asked, fields, number });
   if (!/^[1-9]\d$/.test(number)) return page({ wrong: "This page was not sent as it was made." });
   const reply = await phone(asked.device).ask({ auth: "approve", number, client: asked.client, redirect: asked.redirect, challenge: asked.challenge }, WAIT_MS, true);
-  if (!reply) return page({ wish: asked, fields, wrong: `Your ${DEVICE[asked.platform]} did not answer. Open the Unhand app on it, then try again.` });
-  if (!reply.code) return page({ wish: asked, fields, wrong: `It was not allowed on your ${DEVICE[asked.platform]}.` });
+  if (!reply) return page({ wish: asked, fields, wrong: `Your ${DEVICES[asked.platform].name} did not answer. Open the Unhand app on it, then try again.` });
+  if (!reply.code) return page({ wish: asked, fields, wrong: `It was not allowed on your ${DEVICES[asked.platform].name}.` });
   const back = new URL(asked.redirect);
   // The phone's id goes in front, so that `/token` knows whom to ask.
   back.searchParams.set("code", `${asked.device}.${reply.code}`);

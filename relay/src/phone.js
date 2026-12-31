@@ -1,4 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
+import { sha } from "./signin.js";
 import { DEVICES } from "./tools.js";
 
 const COMMAND_MS = 50_000; // AIs give up on a tool after about a minute
@@ -6,8 +7,6 @@ const GRACE_MS = 8_000; // a phone that changes from Wi-Fi to 4G is back within 
 const ASK_MS = 8_000; // for the phone to answer a question about a sign-in
 const OFF = 4001; // how the phone hangs up when its owner switched it off, as in ios/core/src/relay.rs
 
-const sha = async (text) =>
-  [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const ERRORS = {
   off: (name) => `The user has closed the Unhand app on the ${name}, or has switched it off there. Ask them to open that app, turn on both switches, "Allow control" and "MCP on", and then try again.`,
   away: (name) => `The ${name} is not connected. Ask the user to unlock it, open the Unhand app and look at the status there.`,
