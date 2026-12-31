@@ -39,7 +39,7 @@ const SCREENS = [
     ["ob-start-pair", "3 Pairing rejected", () => ready({ at: 1, kind: "wait", title: "control.pairAgain", why: "why.pairing-rejected", button: "settings.pairAgain", go: "ob-pair" }), { need: "Pair again.", act: "Pair again." }],
     ["ob-test-failed", "3 Unhand’s server not reached", () => ready({ kind: "fail", title: "fail.relay", why: "why.network" }), { need: "Know which part is broken.", act: "Try again." }],
     ["ob-test-missed", "3 Missed the button", () => ready({ kind: "fail", title: "fail.missed", why: "why.missed" }), { need: "Know that the tap went wrong.", act: "Try again." }],
-    ["ob-add", "4 Add it to your AI", () => add("chatgpt", { setup: true }), { need: "Give the address to the AI.", act: "Copy address, open ChatGPT." }],
+    ["ob-add", "4 Add it to your AI", () => add("chatgpt", { setup: true }), { need: "Give the address to the AI.", act: "Open chatgpt.com. The address is copied." }],
     ["ob-add-waiting", "4 After the button", () => add("chatgpt", { setup: true, mode: "waiting" }), { need: "Do the steps in ChatGPT.", act: "None here: the phone asks by itself when ChatGPT wants in.", auto: ["ob-ask", 2600] }],
     ["ob-ask", "4 ChatGPT asks to get in", () => asking("chatgpt", { from: "setup" }), { need: "Let in the AI I am adding, and nobody else.", act: "Tap the number that ChatGPT’s page shows." }],
     ["ob-ask-wrong", "", () => asking("chatgpt", { from: "setup", result: "wrong" }), {}],
@@ -51,7 +51,7 @@ const SCREENS = [
     ...["claude", "gemini", "other"].flatMap((k) => [[`ob-add-${k}`, "", () => add(k, { setup: true }), {}], [`ob-add-${k}-menu`, "", () => add(k, { setup: true, menu: true }), {}], [`ob-add-${k}-waiting`, "", () => add(k, { setup: true, mode: "waiting" }), {}], [`ob-add-${k}-help`, "", () => add(k, { setup: true, help: true }), {}], [`ob-add-${k}-key`, "", () => add(k, { setup: true, key: true }), {}]]),
   ]],
   ["Connecting an AI", [
-    ["add", "Add to your AI: ChatGPT", () => add(), { need: "Give the address to ChatGPT.", act: "Copy address, open ChatGPT." }],
+    ["add", "Add to your AI: ChatGPT", () => add(), { need: "Give the address to ChatGPT.", act: "Open chatgpt.com. The address is copied." }],
     ["add-menu", "Choosing another AI", () => add("chatgpt", { menu: true }), { need: "Pick the AI.", act: "Choose one." }],
     ["add-waiting", "After the button: waiting", () => add("chatgpt", { mode: "waiting" }), { need: "Do the steps in ChatGPT.", act: "None here: the phone asks by itself.", auto: ["ask", 2600] }],
     ["ask", "ChatGPT asks to get in", () => asking(), { need: "Let in the AI I am adding, and nobody else.", act: "Tap the number that ChatGPT’s page shows." }],
