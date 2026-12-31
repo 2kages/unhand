@@ -2,10 +2,11 @@
 //!
 //! Opening the screen reader only when a command needs it (`ax`) follows iphone-control (MIT).
 
-use std::{collections::{HashMap, HashSet}, sync::Arc, time::Duration};
+use std::{collections::{HashMap, HashSet}, io::ErrorKind, sync::Arc, time::Duration};
 
 use ictl_ax::{Element, ObjectRef, Session, tree::trait_bit};
 use idevice::{RsdService, core_device::{AppServiceClient, CoreDeviceServiceClient, ImageFormat, IndigoHidClient, ScreenCaptureServiceClient, UniversalHidServiceClient}};
+use tokio::time::timeout;
 
 use crate::{
     apps::App,
@@ -25,6 +26,8 @@ pub struct Phone {
     /// How long to look for a way in.
     pub search: Duration,
     link: Option<Link>,
+    /// Why there is no new connection, while the one there is doesn't answer.
+    lost: Option<String>,
     ax: Option<Session<Stream>>,
     /// Whether a screen reader was left alone without a word: at first by a process before this one, maybe.
     astray: bool,
@@ -50,14 +53,14 @@ pub struct Phone {
 
 impl Phone {
     pub fn new(route: Route) -> Self {
-        Self { route, search: Duration::from_secs(20), link: None, ax: None, astray: true, touch: None, keys: None, springboard: 0, web: HashMap::new(), apps: Vec::new(), pixels: 0.0, last: None, did: String::new(), opener: None, opened: false, left: None }
+        Self { route, search: Duration::from_secs(20), link: None, lost: None, ax: None, astray: true, touch: None, keys: None, springboard: 0, web: HashMap::new(), apps: Vec::new(), pixels: 0.0, last: None, did: String::new(), opener: None, opened: false, left: None }
     }
 
     /// Lets go of the connection; the next use opens a new one.
     pub fn drop_link(&mut self) {
         self.rest();
         self.astray |= self.ax.take().is_some();
-        (self.link, self.springboard) = (None, 0);
+        (self.link, self.lost, self.springboard) = (None, None, 0);
         self.web.clear();
     }
 
@@ -78,20 +81,52 @@ impl Phone {
         }
     }
 
-    /// Whether the connection still works. On mobile data iOS opens no new one, so one that works is worth keeping.
+    /// Whether the connection answers now. One that has ended is let go.
     async fn alive(&mut self) -> bool {
         let Some(link) = &mut self.link else { return false };
-        link::within("connection", 3, link.handle.connect(link.entry)).await.is_ok()
+        match timeout(Duration::from_secs(3), link.handle.connect(link.entry)).await {
+            Ok(Ok(_)) => return true,
+            Ok(Err(why)) if why.kind() != ErrorKind::TimedOut => self.drop_link(),
+            _ => {}
+        }
+        false
+    }
+
+    /// Sees to it that the connection works. One that is only silent is not given up before there is a new one: while the phone
+    /// goes from one network to another it can be so for some seconds, and on mobile data iOS opens no new one.
+    async fn renew(&mut self) -> Result<()> {
+        if self.alive().await {
+            self.lost = None;
+            return Ok(());
+        }
+        match link::connect(&self.route, self.search).await {
+            Ok(link) => {
+                self.drop_link();
+                #[allow(irrefutable_let_patterns)] // there is another route on the Mac
+                if let Route::Loopback { port, .. } = &mut self.route {
+                    *port = link.port;
+                }
+                self.link = Some(link);
+                Ok(())
+            }
+            Err(why) => {
+                self.lost = self.link.is_some().then(|| why.clone());
+                Err(why)
+            }
+        }
+    }
+
+    /// Whether the connection is silent, and may answer again.
+    pub fn is_silent(&self) -> bool {
+        self.lost.is_some()
     }
 
     pub async fn link(&mut self) -> Result<&mut Link> {
+        if let Some(why) = &self.lost {
+            return Err(why.clone());
+        }
         if self.link.is_none() {
-            let link = link::connect(&self.route, self.search).await?;
-            #[allow(irrefutable_let_patterns)] // there is another route on the Mac
-            if let Route::Loopback { port, .. } = &mut self.route {
-                *port = link.port;
-            }
-            self.link = Some(link);
+            self.renew().await?;
         }
         Ok(self.link.as_mut().expect("just opened"))
     }
@@ -99,9 +134,7 @@ impl Phone {
     /// Opens the way to the phone and looks whether everything needed is there.
     pub async fn check(&mut self) -> Result<()> {
         let needed = [ictl_ax::SERVICE, "com.apple.coredevice.hid.universalhidservice", "com.apple.coredevice.appservice"];
-        if !self.alive().await {
-            self.drop_link();
-        }
+        self.renew().await?;
         for again in [false, true] {
             // A connection opened before the developer image was mounted doesn't show what it brought.
             if again {
@@ -194,8 +227,8 @@ impl Phone {
             if tries == 2 {
                 if self.end_reader().await.is_ok() {
                     tokio::time::sleep(Duration::from_secs(1)).await;
-                } else if !self.alive().await {
-                    self.drop_link();
+                } else {
+                    let _ = self.renew().await; // the next look says why
                 }
             }
         }
@@ -272,5 +305,56 @@ impl Phone {
         let png = link::within("screenshot", 20, camera.take_screenshot(None, ImageFormat::Png)).await?;
         drop(camera);
         image::shrink(&png)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::net::Ipv4Addr;
+
+    use idevice::{rsd::RsdHandshake, tcp::{adapter::Adapter, packets::{Ipv4Packet, ProtocolNumber, TcpFlags, TcpPacket}}};
+    use tokio::io::{AsyncReadExt, AsyncWriteExt, DuplexStream};
+
+    use super::*;
+
+    const OWN: Ipv4Addr = Ipv4Addr::new(10, 7, 0, 2);
+    const PEER: Ipv4Addr = Ipv4Addr::new(10, 7, 0, 1);
+
+    /// Lets in everybody who wants to connect.
+    async fn answer(phone: &mut DuplexStream) {
+        loop {
+            let mut head = [0; 20];
+            phone.read_exact(&mut head).await.unwrap();
+            let mut rest = vec![0; usize::from(u16::from_be_bytes([head[2], head[3]])) - 20];
+            phone.read_exact(&mut rest).await.unwrap();
+            let asked = TcpPacket::parse(&rest).unwrap();
+            if asked.flags.syn {
+                let (to, seq) = (asked.source_port, asked.sequence_number.wrapping_add(1));
+                let yes = TcpPacket::create(PEER.into(), OWN.into(), asked.destination_port, to, 5000, seq, TcpFlags::from_byte(0x12), 60000, &[], &[]);
+                phone.write_all(&Ipv4Packet::create(PEER, OWN, ProtocolNumber::Tcp, 64, &yes)).await.unwrap();
+            }
+        }
+    }
+
+    /// The phone leaves its Wi-Fi: the connection is silent for a while, and no new one can be had.
+    #[tokio::test(start_paused = true)]
+    async fn keeps_a_silent_connection() {
+        let (own, mut other) = tokio::io::duplex(1 << 16);
+        let mut phone = Phone::new(Route::Loopback { pairing: Vec::new(), port: 0 });
+        let handle = Adapter::new(Box::new(own), OWN.into(), PEER.into()).to_async_handle();
+        let rsd = RsdHandshake { services: HashMap::new(), protocol_version: 0, properties: HashMap::new(), uuid: String::new() };
+        phone.link = Some(Link { handle, rsd, entry: 80, port: 0 });
+
+        assert_eq!(phone.renew().await, Err(link::NOT_PAIRED.into()), "as the new one failed");
+        assert!(phone.link.is_some() && phone.is_silent());
+        assert_eq!(phone.link().await.err(), Some(link::NOT_PAIRED.into()), "a command hears at once why it can't run");
+
+        let found = tokio::select! { found = phone.renew() => found, () = answer(&mut other) => unreachable!() };
+        assert_eq!(found, Ok(()), "it answers again");
+        assert!(phone.link().await.is_ok() && !phone.is_silent());
+
+        drop(other);
+        assert!(phone.renew().await.is_err());
+        assert!(phone.link.is_none() && !phone.is_silent(), "it has ended, so there is nothing to wait for");
     }
 }

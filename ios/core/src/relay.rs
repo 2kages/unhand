@@ -271,13 +271,16 @@ impl Line {
                 on = network;
                 again = match &found {
                     Ok(()) => None,
-                    Err(why) if why == ON_MOBILE && network == Network::Mobile => None, // until the phone is on another one
+                    // Until the phone is on another one, or else the connection from before answers again.
+                    Err(why) if why == ON_MOBILE && network == Network::Mobile && !phone.is_silent() => None,
                     Err(_) => {
                         tries += 1;
                         Some(Instant::now() + pause(network, tries))
                     }
                 };
-                self.state.lock().unwrap().phone = Some(found);
+                // It mostly answers again after some seconds. Until then there is nothing for the owner to do.
+                let is_moving = phone.is_silent() && network != Network::Wifi && tries < 4;
+                self.state.lock().unwrap().phone = if is_moving { None } else { Some(found) };
                 continue;
             };
             self.state.lock().unwrap().busy = true;
