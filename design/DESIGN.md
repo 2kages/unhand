@@ -806,7 +806,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `ob.connect.sees` | The AI you choose sees this phone’s screen. | AI bạn chọn sẽ thấy màn hình máy này. | Below the list, with the row settings.privacy |
 | `ai.chatgpt` | Not every account | Tuỳ tài khoản | ai.*: the short tag at the end of each row. The names are not translated |
 | `ai.claude` | Not tried yet | Chưa thử |  |
-| `ai.claude.ios` | Free: one connector | Gói Free: 1 connector | The iPhone offers ChatGPT, Claude, Gemini and Another AI, no more (the owner, 2026-12-31) |
+| `ai.claude.ios` | Free: one connector | Gói Free: 1 connector | The iPhone offers ChatGPT, Claude, Gemini and Another AI, no more |
 | `ai.claudecode` | On a computer | Trên máy tính |  |
 | `ai.codex` | On a computer | Trên máy tính |  |
 | `ai.gemini` | USA only, not tried | Chỉ ở Mỹ, chưa thử |  |
@@ -1229,7 +1229,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `set.unlock.on` | On | Bật |  |
 | `set.unlock.stopped` | Stopped | Đã dừng | After a try that failed |
 | `unlock.body` | Your passcode stays on this iPhone. | Chỉ lưu trên máy. | Under the field |
-| `unlock.risk` | Locks again when AI is done. | AI làm xong, máy tự khoá lại. | Always in view while it is off, in a neutral note with a lock. the owner, 2026-12-31: the warning before it sounded unsafe. What it said stands in unlock.help.who.body |
+| `unlock.risk` | Locks again when AI is done. | AI làm xong, máy tự khoá lại. | Always in view while it is off, in a neutral note with a lock. The warning before it sounded unsafe. What it said stands in unlock.help.who.body |
 | `unlock.field` | Passcode | Mật mã | In the empty field |
 | `unlock.save` | Save passcode | Lưu |  |
 | `unlock.digits` | Use 4 or more digits. | Cần ít nhất 4 chữ số. | Under the field, in place of unlock.body, after an attempt to save another one |
