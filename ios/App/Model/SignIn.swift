@@ -1,20 +1,18 @@
 import Foundation
 
-/// An AI that asks to sign in, from its question to the end of it (`../docs/protocol.md`). The tunnel holds the question; this
-/// follows it and says how it ended.
+/// An AI that signs in, from its question to the end of it (`../docs/protocol.md`). The one that the owner went to add comes in
+/// without a question. The tunnel holds the question; this follows it and says how it ended.
 struct SignIn: Equatable {
     enum Stage: Equatable {
         case asking
-        /// The owner tapped a number. The AI is in once it has fetched its access, some seconds after the right one.
+        /// The owner allowed it. The AI is in once it has fetched its access, some seconds later.
         case waiting(since: Date)
-        case connected, wrong, late
+        case connected, late
     }
     private(set) var asking: Status.Asking
     private(set) var stage = Stage.asking
     /// Who was in before.
     private let before: Set<String>
-    /// Whether it was the right number. Nil: a tunnel that doesn't say.
-    private var isRight: Bool?
 
     /// Nil: nobody asks.
     init?(_ status: Status?) {
@@ -23,25 +21,27 @@ struct SignIn: Equatable {
         before = Set((status.grants ?? []).map(\.grant))
     }
 
-    /// `status`: what the tunnel says after the tap. Nil: it didn't hear it, and the question stays.
-    mutating func tapped(_ status: Status?) {
-        guard let status, status.asking != asking else { return }
-        isRight = status.right
-        stage = isRight == false ? .wrong : .waiting(since: .now)
+    /// It is in already.
+    init(arrived ai: Status.Grant) {
+        (asking, stage, before) = (.init(name: ai.name, host: ai.host, sure: ai.sure), .connected, [])
+    }
+
+    /// `status`: what the tunnel says to the owner's yes. Nil: it didn't hear it, and the question stays.
+    mutating func allowed(_ status: Status?) {
+        guard let status, let isIn = status.allowed else { return }
+        stage = isIn ? .waiting(since: .now) : .late
         follow(status)
     }
 
-    /// `patience`: how long to wait for the AI without knowing whether the number was right.
-    mutating func follow(_ status: Status?, patience: TimeInterval = 15) {
+    mutating func follow(_ status: Status?) {
         guard let status else { return }
         if stage != .asking, status.grants?.contains(where: { !before.contains($0.grant) }) == true { stage = .connected }
         // A newer question takes the place of an older one.
-        if let next = status.asking, next != asking, let new = SignIn(status) { self = new }
+        if let next = status.asking, next != asking || stage != .asking, let new = SignIn(status) { self = new }
         switch stage {
         case .asking where status.asking == nil: stage = .late
-        // The code that the AI got for the right number is good for a minute.
-        case .waiting(let since) where isRight == true && since.timeIntervalSinceNow < -60: stage = .late
-        case .waiting(let since) where isRight == nil && since.timeIntervalSinceNow < -patience: stage = .wrong
+        // The code that the AI got is good for a minute.
+        case .waiting(let since) where since.timeIntervalSinceNow < -60: stage = .late
         default: break
         }
     }

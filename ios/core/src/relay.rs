@@ -159,13 +159,18 @@ impl Line {
         self.look.notify_one();
     }
 
-    /// The owner's answer to the AI that asks to sign in: the number they tapped, or none for a no. Whether that let the AI
-    /// in: not after a no or another number, and not when nobody asks any more.
-    pub fn tap(&self, number: Option<&str>) -> bool {
-        let Some(answer) = self.sign_ins.lock().unwrap().tap(number) else { return false };
-        let right = serde_json::from_str::<Value>(&answer).is_ok_and(|a| a["code"].is_string());
+    /// The owner went to add this AI, which then needs no answer. See [`SignIns::expect`].
+    pub fn expect(&self, name: &str) {
+        self.sign_ins.lock().unwrap().expect(name);
+    }
+
+    /// The owner's answer to the AI that asks to sign in. Whether that let the AI in: not after a no, and not when nobody asks
+    /// any more.
+    pub fn answer(&self, yes: bool) -> bool {
+        let Some(answer) = self.sign_ins.lock().unwrap().answer(yes) else { return false };
+        let is_in = serde_json::from_str::<Value>(&answer).is_ok_and(|a| a["code"].is_string());
         let _ = self.answers.send((String::new(), answer));
-        right
+        is_in
     }
 
     /// The owner takes away the access of an AI that signed in. Its next command is refused.
@@ -470,7 +475,7 @@ async fn until(moment: Option<Instant>) {
 async fn call_in(account: &Account) -> Result<Socket> {
     let mut request = format!("{}/phone/{}", account.relay, account.id).into_client_request().map_err(|e| e.to_string())?;
     let key: String = ring::digest::digest(&ring::digest::SHA256, account.key.as_bytes()).as_ref().iter().map(|b| format!("{b:02x}")).collect();
-    for (name, value) in [("Authorization", format!("Bearer {}", account.secret)), ("X-Address-Key", key), ("X-Platform", "ios".into()), ("X-App-Version", account.version.clone()), ("X-Hello", "1".into()), ("X-Sign-In", "1".into())] {
+    for (name, value) in [("Authorization", format!("Bearer {}", account.secret)), ("X-Address-Key", key), ("X-Platform", "ios".into()), ("X-App-Version", account.version.clone()), ("X-Hello", "1".into()), ("X-Sign-In", "1".into()), ("X-Sign-In-Number", "0".into())] {
         request.headers_mut().insert(name, value.parse().map_err(|_| "bad account")?);
     }
     match timeout(Duration::from_secs(15), connect_async(request)).await {
@@ -543,26 +548,24 @@ mod tests {
         assert!(taken.is_empty() && todo.try_recv().is_err(), "a hello is not a command");
     }
 
-    /// An AI signs in by the owner's tap, and its commands run under the name it signed in with, until the owner takes that away.
+    /// An AI signs in by the owner's yes, and its commands run under the name it signed in with, until the owner takes that away.
     #[test]
     fn runs_what_a_signed_in_ai_asks_until_the_owner_says_no() {
         let (line, mut todo, mut done) = line("signed");
         let mut taken = Taken::new();
         let verifier = "a-verifier-of-at-least-forty-three-characters";
         let challenge = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(ring::digest::digest(&ring::digest::SHA256, verifier.as_bytes()));
-        let approve = json!({ "id": "a", "auth": "approve", "number": "76", "left": 120_000, "redirect": "https://claude.ai/back", "challenge": challenge,
+        let approve = json!({ "id": "a", "auth": "approve", "left": 120_000, "redirect": "https://claude.ai/back", "challenge": challenge,
             "client": { "id": "https://claude.ai/client", "name": "Claude", "host": "claude.ai", "sure": true } });
         assert_eq!(line.take(&mut taken, &approve.to_string()), None);
         assert_eq!(line.status()["asking"]["name"], "Claude");
-        assert!(line.tap(Some("76")), "the number of the page lets the AI in");
+        assert!(line.answer(true));
         let answer: Value = serde_json::from_str(&done.try_recv().unwrap().1).unwrap();
         assert!(line.status()["asking"].is_null());
-        assert!(!line.tap(Some("76")), "nobody asks any more");
-        for wrong in [Some("41"), None] {
-            assert_eq!(line.take(&mut taken, &approve.to_string()), None);
-            assert!(!line.tap(wrong), "another number, or a no");
-            assert!(done.try_recv().unwrap().1.contains(r#""error":true"#), "the relay still hears the no");
-        }
+        assert!(!line.answer(true), "nobody asks any more");
+        assert_eq!(line.take(&mut taken, &approve.to_string()), None);
+        assert!(!line.answer(false));
+        assert!(done.try_recv().unwrap().1.contains(r#""error":true"#), "the relay still hears the no");
         let trade = json!({ "id": "t", "auth": "token", "code": answer["code"], "verifier": verifier, "client": "https://claude.ai/client", "redirect": "https://claude.ai/back" });
         let answer: Value = serde_json::from_str(&line.take(&mut taken, &trade.to_string()).unwrap()).unwrap();
         let grant: String = ring::digest::digest(&ring::digest::SHA256, answer["token"].as_str().unwrap().as_bytes()).as_ref().iter().map(|b| format!("{b:02x}")).collect();

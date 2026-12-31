@@ -739,6 +739,24 @@
       },
       "comment" : "Only when the owner goes back to this page"
     },
+    "ob.ask.allow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cho phép"
+          }
+        }
+      },
+      "comment" : "iOS’s buttons. Allow is the marked one"
+    },
     "ob.pair.missing.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1339,17 +1357,17 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap its number here"
+            "value" : "Then come back here"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bấm số nó hiện"
+            "value" : "Rồi quay lại đây"
           }
         }
       },
-      "comment" : "With the address that signs in"
+      "comment" : "With the address that signs in: the phone lets the AI in by itself"
     },
     "guide.more" : {
       "extractionState" : "manual",
@@ -1457,19 +1475,19 @@
       },
       "comment" : "*.note.ios: the notes for the address that signs in. Android has no sign-in yet and keeps the notes without .ios"
     },
-    "guide.noNumber" : {
+    "guide.notIn" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No number shows?"
+            "value" : "Not connecting?"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Không hiện số?"
+            "value" : "Không kết nối được?"
           }
         }
       }
@@ -5381,7 +5399,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Không cho phép"
+            "value" : "Từ chối"
           }
         }
       }
@@ -5661,41 +5679,6 @@
         }
       }
     },
-    "ask.wrong" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "That wasn’t the number"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Không phải số đó"
-          }
-        }
-      },
-      "comment" : "ask.*: the endings of the question when an AI signs in"
-    },
-    "ask.wrong.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start again in %(ai)@."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bắt đầu lại từ %(ai)@."
-          }
-        }
-      }
-    },
     "ask.late" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5753,17 +5736,17 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap the number it shows."
+            "value" : "Are you adding it?"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bấm số nó hiện."
+            "value" : "Bạn đang thêm nó?"
           }
         }
       },
-      "comment" : "The question of an AI that signs in"
+      "comment" : "Only when an AI signs in that nobody expected. Buttons: ob.ask.allow, signin.ask.deny"
     },
     "ai.key.too" : {
       "extractionState" : "manual",

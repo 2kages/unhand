@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// An AI asks to sign in (`../docs/protocol.md`). Its page shows a number, and the owner taps the same one here: whoever does
-/// has that page before them, and not a request that somebody else started with the same address. Then: how it ended.
+/// An AI signs in (`../docs/protocol.md`). The one that the owner went to add is in at once, and this only says so. Any other one
+/// has to ask: somebody else may have the address too. Then: how it ended.
 struct SignInRequest: View {
     let model: AppModel
     /// What was shown last, while the page goes away.
@@ -18,7 +18,6 @@ struct SignInRequest: View {
                 // The next page of the setup says so, above the first request.
                 case .connected where model.isSettingUp: Color.clear.onAppear { model.closeSignIn() }
                 case .connected: end(isGood: true, .addDone(ai: ai), nil, .commonDone)
-                case .wrong: end(isGood: false, .askWrong, .askWrongBody(ai: ai), .askOk)
                 case .late: end(isGood: false, .askLate, .askLateBody(ai: ai), .askOk)
                 }
             }
@@ -29,7 +28,7 @@ struct SignInRequest: View {
             switch now {
             case .asking: .warning
             case .connected: .success
-            case .wrong, .late: .error
+            case .late: .error
             default: nil
             }
         }
@@ -41,7 +40,7 @@ struct SignInRequest: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Layout.isSmall ? 14 : 20) {
                     Bridge(from: "bubble.left.and.text.bubble.right", to: "iphone")
-                    words(asking, isWaiting)
+                    words(asking)
                 }
                 .padding(.horizontal, Layout.margin)
                 .frame(minHeight: room.size.height)
@@ -53,19 +52,17 @@ struct SignInRequest: View {
             if isWaiting {
                 WaitingLine(text: .obTryWaiting(ai: asking.name)).frame(minHeight: 82)
             } else {
-                Button { tap(nil) } label: { Text(.signinAskDeny) }.buttonStyle(.secondary).disabled(isAnswered)
+                VStack(spacing: 10) {
+                    Button { answer(true) } label: { Text(.obAskAllow) }.buttonStyle(.primary)
+                    Button { answer(false) } label: { Text(.signinAskDeny) }.buttonStyle(.secondary)
+                }
+                .disabled(isAnswered)
             }
         }
     }
 
-    @ViewBuilder private func words(_ asking: Status.Asking, _ isWaiting: Bool) -> some View {
+    @ViewBuilder private func words(_ asking: Status.Asking) -> some View {
         Intro(title: say(.signinAskTitle(ai: asking.name)), text: say(.askBody), style: .display)
-        HStack(spacing: 10) {
-            ForEach(asking.numbers, id: \.self) { number in
-                Button { tap(number) } label: { Text(verbatim: number) }.buttonStyle(NumberButtonStyle())
-            }
-        }
-        .opacity(isWaiting ? 0.35 : 1)
         // A name that the relay has checked needs no address. Of any other one it is the only thing that tells a stranger.
         if !asking.sure { Note(.wait, "exclamationmark.circle", asking.host == "localhost" ? .signinAskLocal : .signinAskUnsure(host: asking.host)) }
     }
@@ -76,27 +73,13 @@ struct SignInRequest: View {
         }
     }
 
-    private func tap(_ number: String?) {
+    private func answer(_ isYes: Bool) {
         Task {
             isAnswered = true
-            await model.answer(number)
+            await model.answer(isYes)
             // Still here: the tunnel didn't hear it.
             isAnswered = false
         }
-    }
-}
-
-private struct NumberButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .type(.display).monospacedDigit().foregroundStyle(.ink)
-            .frame(maxWidth: .infinity, minHeight: 96)
-            .background(.surface, in: .rect(cornerRadius: Layout.card))
-            .overlay { RoundedRectangle(cornerRadius: Layout.card).strokeBorder(Color.hairline) }
-            .contentShape(.rect(cornerRadius: Layout.card))
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .opacity(configuration.isPressed ? 0.88 : 1)
-            .animation(Motion.tap, value: configuration.isPressed)
     }
 }
 

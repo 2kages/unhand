@@ -591,8 +591,8 @@ const COPY = {
   null
  ],
  "guide.other.3": [
-  "Tap its number here",
-  "Bấm số nó hiện",
+  "Then come back here",
+  "Rồi quay lại đây",
   null
  ],
  "guide.at": [
@@ -705,9 +705,9 @@ const COPY = {
   "Phải nhận MCP server có OAuth.",
   null
  ],
- "guide.noNumber": [
-  "No number shows?",
-  "Không hiện số?",
+ "guide.notIn": [
+  "Not connecting?",
+  "Không kết nối được?",
   null
  ],
  "guide.useKey": [
@@ -2227,7 +2227,7 @@ const COPY = {
  ],
  "signin.ask.deny": [
   "Don’t Allow",
-  "Không cho phép",
+  "Từ chối",
   null
  ],
  "signin.list.local": [
@@ -2310,16 +2310,6 @@ const COPY = {
   "Chọn No authentication.",
   null
  ],
- "ask.wrong": [
-  "That wasn’t the number",
-  "Không phải số đó",
-  null
- ],
- "ask.wrong.body": [
-  "Start again in {ai}.",
-  "Bắt đầu lại từ {ai}.",
-  null
- ],
  "ask.late": [
   "The question ran out",
   "Hết thời gian trả lời",
@@ -2336,8 +2326,8 @@ const COPY = {
   null
  ],
  "ask.body": [
-  "Tap the number it shows.",
-  "Bấm số nó hiện.",
+  "Are you adding it?",
+  "Bạn đang thêm nó?",
   null
  ],
  "ai.key.too": [

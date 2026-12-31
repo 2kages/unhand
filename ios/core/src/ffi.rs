@@ -68,8 +68,10 @@ fn run(a: &Value) -> Result<Value> {
         "talk" => line()?.siri(),
         // Which of these apps are on the phone: `ids`, with commas between them.
         "apps" => line()?.find_apps(text("ids")?.split(',').map(String::from).collect()),
-        // The owner's answer to an AI that asks to sign in: the `number` they tapped, or none for a no. `right`: it let the AI in.
-        "tap" => return Ok(json!({ "right": line()?.tap(a["number"].as_str()) })),
+        // The owner goes to add an AI, which then signs in without a question. `name`: the relay's name for it, if it has one.
+        "expect" => line()?.expect(&text("name").unwrap_or_default()),
+        // The owner's answer to an AI that asks to sign in. `allowed`: it let the AI in.
+        "answer" => return Ok(json!({ "allowed": line()?.answer(a["yes"] == true) })),
         "remove" => line()?.remove(&text("grant")?),
         "network" => line()?.moved(Some(network()?)),
         // In the app: pair the phone with itself.

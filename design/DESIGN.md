@@ -350,11 +350,13 @@ Over every app while an AI works, top centre, below the status bar: capsule 44 h
 
 ### 8.12 The question of an AI (iPhone)
 
-When an AI signs in, the phone asks, over whatever the app is showing: "ChatGPT wants to use this iPhone", and three numbers to choose from. The owner taps the number that the sign-in page shows: whoever knows it has that page in front of them.
+The owner who takes the address on the page *Connect ChatGPT* has said yes already. For 15 minutes after that button this AI is let in without a question; the app only says that it is connected. That holds for one sign-in, and only for the AI that was chosen, by the name that the relay has checked. With *Another AI* there is no such name, and the first one that signs in is let in.
 
-- The host shows only for a name that nobody has checked, in `wait` below the numbers: then the name is only what the AI calls itself.
+An AI that signs in when nobody expects one has to ask, over whatever the app is showing: "ChatGPT wants to use this iPhone", *Allow* or *Don't Allow*. The address is no secret, so somebody else may have it. There is no number and no code to type in either case.
+
+- The host shows only for a name that nobody has checked, in `wait` below the question: then the name is only what the AI calls itself.
 - *Don't Allow* is always there.
-- Three endings: it has connected · that wasn't the number · nobody answered for two minutes. The last two say that the AI was not let in and that a new try starts from its page.
+- Two endings: it has connected · nobody answered for two minutes. The second one says that a new try starts from the page of the AI.
 
 ## 9. Screens and states
 
@@ -496,8 +498,8 @@ Welcome → **1 Developer Mode** (first the local network) → **2 Pair** → **
 | 3 `ob-vpn` | a sign of ours | `ob.vpn.title`, `.body` | *Add VPN* · "?": *iPhone warns me?*, *Have another VPN?* | allowed → getting ready. Left out if the configuration exists |
 | 3 `ob-start`, `ob-test` | the button for the AI to press | title `ob.start.title`, one line that changes: `ob.start.vpn` → `.phone` → `.image` (only if the package is missing) → `.test` | none while it works · *Later* at the top | |
 | 3 `ob-test-passed` | the button, pressed | `ob.start.ready.*` | none | by itself → 4 |
-| 4 `ob-add` | the page of the AI, which is chosen in the title. ChatGPT, one at a time: *Add custom MCP server* · name and address · *Create as a plugin* · *Continue to Unhand*. An AI without pictures: lines | `guide.connect`, the sentence of the picture | *Open chatgpt.com*, which copies the address first · "?": *Can't find "Add custom"?*, *No number shows?* | an AI signs in → the question (8.12) |
-| 4 `ob-ask` | the three numbers | `ask.*` | a number, or *Don't Allow* | the right number → 5 |
+| 4 `ob-add` | the page of the AI, which is chosen in the title. ChatGPT, one at a time: *Add custom MCP server* · name and address · *Create as a plugin* · *Continue to Unhand*. An AI without pictures: lines | `guide.connect`, the sentence of the picture | *Open chatgpt.com*, which copies the address first · "?": *Can't find "Add custom"?*, *Not connecting?* | the AI signs in and is let in (8.12) → 5 |
+| 4 `ob-ask` | the line between the AI and the iPhone | `ask.*` | *Allow*, *Don't Allow* | only when more than 15 minutes have gone by, or for an AI that was not chosen: *Allow* → 5 |
 | 5 `ob-try` | one page: it is connected, and the sentence to send | `add.done`, `ob.try.prompt.ios`; behind "?" *Nothing happens?* | *Open ChatGPT*, which copies the sentence first | a real call arrives → the end |
 | End `ob-try-done` | who called and its latest three calls | `ob.try.done`, `ob.done.keep.ios` | *Done* → Control; *Continue* if the next page comes | |
 | Optional `ob-away` | Wi-Fi and mobile data, and the line between them holds | `ob.away.title`, `.body` | *Add shortcut*, *Later* at the top · "?": *What does it do?*, *Not now?* | only on an iPhone with mobile data whose shortcut hasn't run yet, in a build that has the shortcut |
@@ -514,7 +516,7 @@ Welcome → **1 Developer Mode** (first the local network) → **2 Pair** → **
 - **When something goes wrong,** the page itself says it: a sign, a title that names the fault (`fail.*`), one sentence, the button that helps. Android keeps its page and puts a note on top.
 - **Not shown unless needed:** iOS below 27 (on Welcome, `ob-welcome-old`, *Set it up* off), no Wi-Fi, a refused question, a VPN that didn't start. There is no page that checks things. The app can't see another VPN; it only knows that ours didn't start, and then says what helps most often (`why.vpn`).
 - **Starting the VPN.** `Model.run()` turns the tunnel on by itself once there is a pairing. During onboarding hold that back until *Add the VPN* is tapped, so that iOS's question comes after our page about it.
-- **The address needs no secret here.** Step 4 gives the address without the key (`/mcp/<id>`): an AI that uses it has to sign in, and the phone asks (8.12). So the page warns about nothing, and there is no *I've added it*: the phone lets the AI in, so it knows. The address with the key stays as the way for an AI that can't sign in, under *Don't see this?* and in the AI tab.
+- **The address needs no secret here.** Step 4 gives the address without the key (`/mcp/<id>`): an AI that uses it has to sign in, and the phone lets it in or asks (8.12). So the page warns about nothing, and there is no *I've added it*: the phone lets the AI in, so it knows. The address with the key stays as the way for an AI that can't sign in, under *Don't see this?* and in the AI tab.
 - **ChatGPT signs in.** Run on 2026-12-31 in a browser on a computer, with a Plus account, our relay and a pretended phone ([`docs/protocol.md`](../docs/protocol.md)). *Authentication* stays on *OAuth*. After *Create as a plugin* it shows one more button, *Continue to* and the name that the owner gave, which leads to the page with the number: the fourth step. Not run on a real iPhone.
 - **Not seen on a device yet:** the questions about the local network and the VPN, the search result in Settings, the row *Pair with* on iOS 27. The passcode page may not allow a screenshot; the line under the picture before it names the passcode.
 
@@ -820,7 +822,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `guide.gemini.3` | Tap Next | Bấm Next |  |
 | `guide.other.1` | Find “Custom MCP server” | Tìm “Custom MCP server” | Its page may use other words |
 | `guide.other.2` | Paste the address | Dán địa chỉ |  |
-| `guide.other.3` | Tap its number here | Bấm số nó hiện | With the address that signs in |
+| `guide.other.3` | Then come back here | Rồi quay lại đây | With the address that signs in: the phone lets the AI in by itself |
 | `guide.at` | On the page that opens | Ở trang vừa mở ra | Ours, in the drawing of an AI’s page |
 | `guide.chatgpt.install` | Then install the plugin | Rồi cài plugin đó | Ours, under the drawing of ChatGPT’s page: one more tap after Create as a plugin (docs/clients.md, step 4). Nobody wrote down what its button says, so no button is drawn |
 | `ob.connect.added` | I’ve added it | Tôi thêm xong rồi | Main button once the address or the command was copied or shared. It stays with a relay that says hello: a hello can be missed |
@@ -843,7 +845,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `add.done` | {ai} is connected | Đã kết nối {ai} |  |
 | `guide.other.title` | Connect another AI | Kết nối AI khác |  |
 | `guide.other.note.ios` | It must take MCP servers with OAuth. | Phải nhận MCP server có OAuth. | *.note.ios: the notes for the address that signs in. Android has no sign-in yet and keeps the notes without .ios |
-| `guide.noNumber` | No number shows? | Không hiện số? |  |
+| `guide.notIn` | Not connecting? | Không kết nối được? |  |
 | `guide.useKey` | Use the key | Dùng chìa khoá |  |
 | `shot.gpt.go` | Tap Continue to Unhand, then come back | Bấm Continue to Unhand, rồi quay lại | The fourth step. The button carries the name that the owner gave the plugin |
 | `guide.connect` | Connect {ai} | Kết nối {ai} | The title of the page. One verb everywhere: connect |
@@ -1212,7 +1214,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `signin.ask.title` | {ai} wants to use this iPhone | {ai} muốn dùng iPhone này | signin.*: iOS, a trial (docs/protocol.md, Signing in). Not drawn yet. Over everything, when an AI asks to sign in |
 | `signin.ask.unsure` | From {host}. Name not checked. | Từ {host}, chưa kiểm tra tên. |  |
 | `signin.ask.local` | On a computer. Name not checked. | Trên máy tính, chưa kiểm tra tên. | Claude Code, Codex and the like |
-| `signin.ask.deny` | Don’t Allow | Không cho phép |  |
+| `signin.ask.deny` | Don’t Allow | Từ chối |  |
 | `signin.list.local` | A program on a computer | Một chương trình trên máy tính | In place of the host |
 | `signin.remove` | Remove access | Gỡ quyền | A tap on a row asks first |
 | `signin.remove.ask` | Remove {ai}’s access? | Gỡ quyền truy cập của {ai}? |  |
@@ -1234,12 +1236,10 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `ai.history` | View history | Xem lịch sử |  |
 | `ai.key.cut` | To cut it off, change the address. Every AI that has the address then needs the new one. | Muốn chặn thì đổi địa chỉ. Khi đó mọi AI đang giữ địa chỉ cũ đều phải thêm địa chỉ mới. |  |
 | `key.how` | Choose No authentication. | Chọn No authentication. |  |
-| `ask.wrong` | That wasn’t the number | Không phải số đó | ask.*: the endings of the question when an AI signs in |
-| `ask.wrong.body` | Start again in {ai}. | Bắt đầu lại từ {ai}. |  |
 | `ask.late` | The question ran out | Hết thời gian trả lời |  |
 | `ask.late.body` | Start again in {ai}. | Bắt đầu lại từ {ai}. |  |
 | `ask.ok` | OK | OK |  |
-| `ask.body` | Tap the number it shows. | Bấm số nó hiện. | The question of an AI that signs in |
+| `ask.body` | Are you adding it? | Bạn đang thêm nó? | Only when an AI signs in that nobody expected. Buttons: ob.ask.allow, signin.ask.deny |
 | `ai.key.too` | Anyone who has it gets in too | Ai có địa chỉ này cũng vào được | Under the row of the address with the key |
 | `key.warn` | Anyone with it can use your phone. | Ai có nó cũng dùng được máy bạn. | iPhone, on the sheet Address with the key. Android keeps home.address.warn |
 

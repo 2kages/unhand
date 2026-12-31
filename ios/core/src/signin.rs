@@ -12,16 +12,15 @@ use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
 use ring::{digest::{SHA256, digest}, rand::{SecureRandom, SystemRandom}};
 use serde_json::{Map, Value, json};
 
-/// From the owner's tap until the AI has fetched its token.
+/// From the owner's yes until the AI has fetched its token.
 const CODE: Duration = Duration::from_secs(60);
+/// How long an AI is let in without a question after the owner went to add one.
+const EXPECTED: Duration = Duration::from_secs(15 * 60);
 
 /// The AI that waits for the owner's answer. The clock on the wall, as in `relay.rs`: others stand still while the phone sleeps.
 struct Asking {
     /// Of the relay's question.
     id: String,
-    /// The number on the AI's sign-in page, and the ones the owner chooses from.
-    number: String,
-    numbers: Vec<String>,
     client: Value,
     redirect: String,
     challenge: String,
@@ -41,6 +40,8 @@ pub struct SignIns {
     /// Where the list is kept.
     file: PathBuf,
     asking: Option<Asking>,
+    /// The AI that needs no answer, and until when. Without a name: whichever comes first.
+    expected: Option<(String, SystemTime)>,
     /// SHA-256 of a code → what it was made for.
     codes: HashMap<String, Code>,
     /// SHA-256 of a token → `{ client, since }`. This is the list the owner sees, and takes from.
@@ -51,11 +52,22 @@ impl SignIns {
     /// `file`: where the list of AIs is kept. Without it nobody has signed in yet.
     pub fn open(file: PathBuf) -> Self {
         let grants = fs::read(&file).ok().and_then(|kept| serde_json::from_slice(&kept).ok()).unwrap_or_default();
-        Self { file, asking: None, codes: HashMap::new(), grants }
+        Self { file, asking: None, expected: None, codes: HashMap::new(), grants }
     }
 
-    /// A question of the relay (`auth`), and what goes back at once. To `approve` the owner answers later, with [`Self::tap`];
-    /// what goes back then is the no for the AI that asked before, as a newer request takes the place of an older one.
+    /// The owner has just taken the address to add this AI, so it is let in without a question. `name`: the relay's name for it, or
+    /// nothing for an AI that the relay doesn't know. Then the first one that comes is let in.
+    pub fn expect(&mut self, name: &str) {
+        self.expected = Some((name.into(), SystemTime::now() + EXPECTED));
+    }
+
+    fn is_expected(&self, client: &Value) -> bool {
+        self.expected.as_ref().is_some_and(|(name, until)| SystemTime::now() < *until && (name.is_empty() || client["sure"] == true && client["name"] == name.as_str()))
+    }
+
+    /// A question of the relay (`auth`), and what goes back at once. To `approve` that is a code if an AI is expected. Else the
+    /// owner answers later, with [`Self::answer`]; what goes back then is the no for the AI that asked before, as a newer request
+    /// takes the place of an older one.
     pub fn ask(&mut self, message: &Value) -> Option<String> {
         let id = message["id"].as_str()?;
         let text = |key: &str| message[key].as_str().unwrap_or_default().to_string();
@@ -63,9 +75,12 @@ impl SignIns {
         self.codes.retain(|_, code| code.until > now);
         let reply = match message["auth"].as_str()? {
             "check" => json!({ "id": id, "ok": self.grants.contains_key(&text("grant")) }),
-            "approve" if text("number").len() == 2 => {
-                let (number, left) = (text("number"), Duration::from_millis(message["left"].as_u64().unwrap_or(0)));
-                let asking = Asking { id: id.into(), numbers: among(&number), number, client: message["client"].clone(), redirect: text("redirect"), challenge: text("challenge"), until: now + left };
+            "approve" => {
+                let left = Duration::from_millis(message["left"].as_u64().unwrap_or(0));
+                let asking = Asking { id: id.into(), client: message["client"].clone(), redirect: text("redirect"), challenge: text("challenge"), until: now + left };
+                if self.is_expected(&asking.client) {
+                    return Some(self.let_in(asking));
+                }
                 return self.asking.replace(asking).map(|before| no(&before.id));
             }
             "token" => match self.token(&text("code"), &text("verifier"), &text("client"), &text("redirect")) {
@@ -77,18 +92,16 @@ impl SignIns {
         Some(reply.to_string())
     }
 
-    /// The owner's answer to the AI that asks: the number they tapped, or none for a no. Only the number on that AI's page
-    /// lets it in: whoever taps it has the page before them, and not a request that somebody else started with the same
-    /// address. What goes back to the relay; nothing if nobody asks.
-    pub fn tap(&mut self, number: Option<&str>) -> Option<String> {
+    /// The owner's answer to the AI that asks. What goes back to the relay; nothing if nobody asks.
+    pub fn answer(&mut self, yes: bool) -> Option<String> {
         let asking = self.asking.take()?;
-        let now = SystemTime::now();
-        if number != Some(asking.number.as_str()) || now > asking.until {
-            return Some(no(&asking.id));
-        }
+        Some(if yes && SystemTime::now() <= asking.until { self.let_in(asking) } else { no(&asking.id) })
+    }
+
+    fn let_in(&mut self, asking: Asking) -> String {
         let code = random(40);
-        self.codes.insert(sha(&code), Code { client: asking.client, redirect: asking.redirect, challenge: asking.challenge, until: now + CODE, grant: None });
-        Some(json!({ "id": asking.id, "code": code }).to_string())
+        self.codes.insert(sha(&code), Code { client: asking.client, redirect: asking.redirect, challenge: asking.challenge, until: SystemTime::now() + CODE, grant: None });
+        json!({ "id": asking.id, "code": code }).to_string()
     }
 
     /// The AI trades its code for a token. Nothing: the code is not good, and it is spent.
@@ -112,6 +125,11 @@ impl SignIns {
         entry.grant = Some(grant.clone());
         let since = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_secs();
         self.grants.insert(grant, json!({ "client": entry.client, "since": since }));
+        // The one that was expected is in, and only one was. A try that got no further than its code doesn't count.
+        if self.expected.is_some() {
+            self.expected = None;
+            self.codes.retain(|_, code| code.grant.is_some());
+        }
         self.save();
         Some(token)
     }
@@ -128,14 +146,14 @@ impl SignIns {
         }
     }
 
-    /// For the app's screen: the AI that asks, with the numbers to choose from, and those that signed in, the newest first.
+    /// For the app's screen: the AI that asks, and those that signed in, the newest first.
     pub fn shown(&mut self) -> Value {
         // The relay has given up on it by then.
         if self.asking.as_ref().is_some_and(|asking| asking.until < SystemTime::now()) {
             self.asking = None;
         }
         let word = |client: &Value, key: &str| client[key].as_str().unwrap_or_default().to_string();
-        let asking = self.asking.as_ref().map(|a| json!({ "name": word(&a.client, "name"), "host": word(&a.client, "host"), "sure": a.client["sure"] == true, "numbers": a.numbers }));
+        let asking = self.asking.as_ref().map(|a| json!({ "name": word(&a.client, "name"), "host": word(&a.client, "host"), "sure": a.client["sure"] == true }));
         let mut grants: Vec<_> = self.grants.iter().map(|(grant, kept)| {
             let client = &kept["client"];
             (kept["since"].as_u64().unwrap_or(0), json!({ "grant": grant, "name": word(client, "name"), "host": word(client, "host"), "sure": client["sure"] == true, "since": kept["since"].as_u64().unwrap_or(0) }))
@@ -178,19 +196,6 @@ fn random(length: usize) -> String {
     (0..length).map(|_| b"abcdefghijklmnopqrstuvwxyz0123456789"[below(36) as usize] as char).collect()
 }
 
-/// The number on the AI's page among two others, in order.
-fn among(number: &str) -> Vec<String> {
-    let mut all = vec![number.to_string()];
-    while all.len() < 3 {
-        let other = (10 + below(90)).to_string();
-        if !all.contains(&other) {
-            all.push(other);
-        }
-    }
-    all.sort();
-    all
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -203,9 +208,9 @@ mod tests {
         file
     }
 
-    fn approve(id: &str, number: &str) -> Value {
+    fn approve(id: &str) -> Value {
         let challenge = URL_SAFE_NO_PAD.encode(digest(&SHA256, VERIFIER.as_bytes()));
-        json!({ "id": id, "auth": "approve", "number": number, "left": 120_000, "redirect": "https://claude.ai/back", "challenge": challenge,
+        json!({ "id": id, "auth": "approve", "left": 120_000, "redirect": "https://claude.ai/back", "challenge": challenge,
             "client": { "id": "https://claude.ai/client", "name": "Claude", "host": "claude.ai", "sure": true } })
     }
 
@@ -214,21 +219,19 @@ mod tests {
         serde_json::from_str(&all.ask(&question).unwrap()).unwrap()
     }
 
-    /// The owner taps the number of the page: a code, as the relay's answer to the AI.
+    /// The owner says yes: a code, as the relay's answer to the AI.
     fn let_in(all: &mut SignIns) -> String {
-        assert_eq!(all.ask(&approve("a", "76")), None, "the answer waits for the owner");
+        assert_eq!(all.ask(&approve("a")), None, "the answer waits for the owner");
         let shown = all.shown();
         assert_eq!((shown["asking"]["name"].as_str(), shown["asking"]["host"].as_str(), shown["asking"]["sure"].as_bool()), (Some("Claude"), Some("claude.ai"), Some(true)));
-        let numbers: Vec<_> = shown["asking"]["numbers"].as_array().unwrap().iter().map(|n| n.as_str().unwrap()).collect();
-        assert!(numbers.len() == 3 && numbers.contains(&"76") && numbers.is_sorted() && numbers[0] != numbers[1] && numbers[1] != numbers[2], "{numbers:?}");
-        let answer: Value = serde_json::from_str(&all.tap(Some("76")).unwrap()).unwrap();
+        let answer: Value = serde_json::from_str(&all.answer(true).unwrap()).unwrap();
         assert_eq!(answer["id"], "a");
         assert!(all.shown()["asking"].is_null());
         answer["code"].as_str().unwrap().to_string()
     }
 
     #[test]
-    fn the_right_number_lets_an_ai_in_and_the_owner_takes_it_away() {
+    fn the_owner_lets_an_ai_in_and_takes_it_away() {
         let file = file("in");
         let mut all = SignIns::open(file.clone());
         let code = let_in(&mut all);
@@ -249,20 +252,51 @@ mod tests {
         let _ = fs::remove_file(file);
     }
 
+    /// The owner went to add an AI: it comes in without a question, also at a second try, and only one does.
+    #[test]
+    fn lets_the_expected_one_in_without_a_question() {
+        let mut all = SignIns::open(file("expected"));
+        all.expect("Claude");
+        let code = |all: &mut SignIns| serde_json::from_str::<Value>(&all.ask(&approve("a")).unwrap()).unwrap()["code"].as_str().unwrap().to_string();
+        let lost = code(&mut all);
+        let again = code(&mut all);
+        assert!(all.shown()["asking"].is_null());
+        assert!(trade(&mut all, &again, VERIFIER)["token"].is_string());
+        assert_eq!(trade(&mut all, &lost, VERIFIER)["error"], true, "one came in, and no other with it");
+        assert_eq!(all.ask(&approve("b")), None, "the next one has to ask");
+        assert_eq!(all.shown()["asking"]["name"], "Claude");
+        all.answer(false);
+        // Another AI, one that only calls itself so, and one that comes too late.
+        all.expect("ChatGPT");
+        assert_eq!(all.ask(&approve("c")), None);
+        all.answer(false);
+        all.expect("Claude");
+        let mut unsure = approve("d");
+        unsure["client"]["sure"] = false.into();
+        assert_eq!(all.ask(&unsure), None);
+        all.answer(false);
+        all.expected = Some(("Claude".into(), SystemTime::now() - Duration::from_secs(1)));
+        assert_eq!(all.ask(&approve("e")), None);
+        all.answer(false);
+        // The owner adds one that the relay has no name for.
+        all.expect("");
+        unsure["id"] = "f".into();
+        assert!(all.ask(&unsure).unwrap().contains("code"));
+        let _ = fs::remove_file(&all.file);
+    }
+
     #[test]
     fn nothing_else_lets_anybody_in() {
         let mut all = SignIns::open(file("out"));
-        for wrong in [Some("77"), None] {
-            assert_eq!(all.ask(&approve("a", "76")), None);
-            assert_eq!(all.tap(wrong).unwrap(), r#"{"error":true,"id":"a"}"#);
-            assert_eq!(all.tap(Some("76")), None, "nobody asks any more");
-        }
+        assert_eq!(all.ask(&approve("a")), None);
+        assert_eq!(all.answer(false).unwrap(), r#"{"error":true,"id":"a"}"#);
+        assert_eq!(all.answer(true), None, "nobody asks any more");
         // A newer request takes the place of the one before.
-        assert_eq!(all.ask(&approve("a", "76")), None);
-        assert_eq!(all.ask(&approve("b", "41")).unwrap(), r#"{"error":true,"id":"a"}"#);
-        assert_eq!(all.tap(Some("76")).unwrap(), r#"{"error":true,"id":"b"}"#);
+        assert_eq!(all.ask(&approve("a")), None);
+        assert_eq!(all.ask(&approve("b")).unwrap(), r#"{"error":true,"id":"a"}"#);
+        assert_eq!(all.answer(false).unwrap(), r#"{"error":true,"id":"b"}"#);
         // Too late for the relay: gone from the screen.
-        let mut late = approve("a", "76");
+        let mut late = approve("a");
         late["left"] = 0.into();
         assert_eq!(all.ask(&late), None);
         std::thread::sleep(Duration::from_millis(5));

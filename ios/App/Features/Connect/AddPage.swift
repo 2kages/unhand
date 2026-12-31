@@ -1,8 +1,8 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// How to add this phone to one AI. The page gives the address where that AI signs in, and waits: the AI asks to get in, and the
-/// owner answers on this phone (`SignInRequest`).
+/// How to add this phone to one AI. The page gives the address where that AI signs in, and waits: from then on the phone lets it
+/// in by itself (`AppModel.expect`).
 struct AddPage: View {
     let model: AppModel
     /// As a step of the setup.
@@ -75,9 +75,9 @@ struct AddPage: View {
 
     @ViewBuilder private var dock: some View {
         let assistant = model.assistant
-        let questions = [assistant.question, Question(.guideNoNumber, link: .init(text: .guideUseKey) { isKeyOpen = true })]
+        let questions = [assistant.question, Question(.guideNotIn, link: .init(text: .guideUseKey) { isKeyOpen = true })]
         // The way that the main button doesn't take.
-        let more = assistant.isAddedOnComputer ? Question.Link(text: .homeAddressCopyIos, action: copy) : Question.Link(text: .guideComputerIos, action: share)
+        let more = assistant.isAddedOnComputer ? Question.Link(text: .homeAddressCopyIos) { copy {} } : Question.Link(text: .guideComputerIos, action: share)
         if given == .key {
             // The phone isn't asked then, so only the owner knows.
             Button(action: done) { Text(.commonDone) }.buttonStyle(.primary)
@@ -99,22 +99,29 @@ struct AddPage: View {
 
     private func first() {
         if model.assistant.isAddedOnComputer { return share() }
-        copy()
-        if let page = model.assistant.pageToOpen { UIApplication.shared.open(page) }
+        copy { if let page = model.assistant.pageToOpen { UIApplication.shared.open(page) } }
     }
 
-    /// No secret: whoever has it still has to ask here.
+    /// No secret: whoever has it still has to ask here, unless the owner is just adding an AI.
     private var address: String { model.secrets.signInAddress }
 
-    private func copy() {
+    /// `next`: what leads out of this app. The phone has to know before that an AI will come.
+    private func copy(next: @escaping () -> Void) {
         UIPasteboard.general.string = address
         (isCopied, given) = (true, .signIn)
+        Task {
+            await model.expect()
+            next()
+        }
     }
 
     /// With the page to open there.
     private func share() {
-        ShareSheet.show([model.assistant.page?.absoluteString, address].compactMap(\.self).joined(separator: "\n"))
         given = .signIn
+        Task {
+            await model.expect()
+            ShareSheet.show([model.assistant.page?.absoluteString, address].compactMap(\.self).joined(separator: "\n"))
+        }
     }
 }
 

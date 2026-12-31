@@ -128,12 +128,17 @@ enum Demo {
         if ["ob-pair-local", "ob-pair-stopped"].contains(name) {
             Task { _ = await model.offer {} }
         }
-        // The owner taps a number, the right one or another.
-        let isRight = ["add-done", "ob-add-done", "ctl-connected"].contains(name)
-        guard isRight || name.hasSuffix("-wrong") || name == "ask-waiting" else { return }
+        // The owner has the address and goes to add an AI, or allows the one that asks.
+        if ["add-done", "ob-add-done", "ctl-connected"].contains(name) {
+            Task {
+                while model.status == nil { try await Task.sleep(for: .milliseconds(100)) }
+                await model.expect()
+            }
+        }
+        guard name == "ask-waiting" else { return }
         Task {
             while model.signIn == nil { try await Task.sleep(for: .milliseconds(100)) }
-            await model.answer(name.hasSuffix("-wrong") ? "31" : DemoTunnel.number)
+            await model.answer(true)
         }
     }
 
@@ -265,9 +270,9 @@ final class DemoTunnel: TunnelControl {
         if ends("service") { set(phone: "pairing-service-not-found") }
         status.unlock = name == "set-unlock-stopped" ? "stopped" : nil
         status.grants = []
-        if name.contains("ask") && name != "ctl-asking" || ["add-done", "ob-add-done", "ctl-connected"].contains(name) {
+        if name.contains("ask") && name != "ctl-asking" {
             let (ai, host) = name.contains("computer") ? ("DeskHelper", "localhost") : name.contains("unknown") ? ("PhoneHelper", "phonehelper.app") : ("ChatGPT", "chatgpt.com")
-            status.asking = .init(name: ai, host: host, sure: ai == "ChatGPT", numbers: ["31", Self.number, "76"])
+            status.asking = .init(name: ai, host: host, sure: ai == "ChatGPT")
         } else if ["ai", "talk", "set", "his", "ctl"].contains(where: name.hasPrefix), !["ai-none", "ctl-finish"].contains(name) {
             status.grants = [.init(grant: "a", name: "ChatGPT", host: "chatgpt.com", sure: true, since: Date.now.timeIntervalSince1970 - 86400)]
         }
@@ -275,9 +280,9 @@ final class DemoTunnel: TunnelControl {
 
     /// What the app has asked for.
     private(set) var heard: [String] = []
-    /// The one on the AI's page.
-    static let number = "47"
     private var asks = 0
+    /// The owner went to add an AI, and here it comes at once.
+    private var isComing = false
 
     private func set(relay: String = "ready", phone: String = "ready", network: String = "wifi") {
         status = Status(relay: relay, phone: phone, calls: 12, network: network)
@@ -294,13 +299,20 @@ final class DemoTunnel: TunnelControl {
         if name == "set-ask", asks < 6 { return Status(relay: "ready", phone: "ready", calls: 12, network: "wifi") } // time to open a sheet
         if what == "apps" { status.apps = with?.split(separator: ",").map(String.init).filter { name.contains("find-claude") ? $0.contains("claude") : $0.contains("openai") } }
         if what == "remove" { status.grants?.removeAll { $0.grant == with } }
-        guard what == "tap", let asking = status.asking else { return status }
+        if what == "expect" { isComing = true } else if isComing {
+            isComing = false
+            letIn(.init(name: "ChatGPT", host: "chatgpt.com", sure: true))
+        }
+        guard ["allow", "deny"].contains(what), let asking = status.asking else { return status }
         status.asking = nil
-        let isRight = with == Self.number
-        if isRight, name != "ask-waiting" { status.grants?.insert(.init(grant: "b", name: asking.name, host: asking.host, sure: asking.sure, since: Date.now.timeIntervalSince1970), at: 0) }
+        if what == "allow", name != "ask-waiting" { letIn(asking) }
         var answer = status
-        answer.right = isRight
+        answer.allowed = what == "allow"
         return answer
+    }
+
+    private func letIn(_ ai: Status.Asking) {
+        status.grants?.insert(.init(grant: "b", name: ai.name, host: ai.host, sure: ai.sure, since: Date.now.timeIntervalSince1970), at: 0)
     }
 
     func turnOn() async throws {

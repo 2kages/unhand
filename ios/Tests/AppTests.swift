@@ -114,22 +114,39 @@ import UIKit
         #expect(tunnel.starts == 1)
     }
 
-    /// An AI asks to sign in. The core says at once whether it was the right number.
-    @Test(arguments: [("47", SignIn.Stage.connected), ("31", .wrong)])
-    func answersAnAiThatAsksToSignIn(_ number: String, _ end: SignIn.Stage) async throws {
+    /// The owner went to add an AI: it is in without a question, also if iOS ended the app meanwhile.
+    @Test(arguments: [false, true])
+    func letsTheExpectedAiIn(_ isEnded: Bool) async throws {
+        let services = Demo.services(for: "ob-add"), first = AppModel(services)
+        await settle(first) { first.status?.grants != nil }
+        #expect(first.setup == .add)
+        await first.expect()
+        #expect(first.signIn == nil)
+        let model = isEnded ? AppModel(services) : first
+        await settle(model) { model.signIn != nil }
+        #expect(model.signIn?.stage == .connected && model.signIn?.asking.name == "ChatGPT")
+        model.closeSignIn()
+        #expect(model.connections == 1 && model.setup == .try)
+        // Only once.
+        await settle(model) { model.signIn != nil }
+        #expect(model.signIn == nil)
+    }
+
+    /// One that nobody expected asks.
+    @Test func allowsAnAi() async throws {
         let (model, _) = try await model("ask")
         await settle(model) { model.signIn != nil }
-        #expect(model.signIn?.asking.numbers == ["31", "47", "76"])
-        await model.answer(number)
-        #expect(model.signIn?.stage == end)
+        #expect(model.signIn?.stage == .asking)
+        await model.answer(true)
+        #expect(model.signIn?.stage == .connected)
         model.closeSignIn()
-        #expect(model.signIn == nil && model.connections == (end == .connected ? 1 : 0))
+        #expect(model.signIn == nil && model.connections == 1)
     }
 
     @Test func refusesAnAi() async throws {
         let (model, _) = try await model("ask")
         await settle(model) { model.signIn != nil }
-        await model.answer(nil)
+        await model.answer(false)
         #expect(model.signIn == nil && model.status?.asking == nil)
     }
 
@@ -144,9 +161,9 @@ import UIKit
     @Test func connectingAnAiIsAStepOfTheSetup() async throws {
         let (model, tunnel) = try await model("ctl-finish")
         #expect(model.setup == .add && model.isSetupLater)
-        tunnel.status.asking = Status.Asking(name: "ChatGPT", host: "chatgpt.com", sure: true, numbers: ["31", "47", "76"])
+        tunnel.status.asking = Status.Asking(name: "ChatGPT", host: "chatgpt.com", sure: true)
         await settle(model) { model.signIn != nil }
-        await model.answer("47")
+        await model.answer(true)
         model.closeSignIn()
         #expect(model.setup == .try && model.isSetupLater)
         model.finishIfUsed()
@@ -291,14 +308,14 @@ import UIKit
     /// What the core says (`status` in core/src/relay.rs), also the one of an older tunnel that is still running.
     @Test func readsTheStatusOfTheCore() throws {
         let read = { (json: String) in try JSONDecoder().decode(Status.self, from: Data(json.utf8)) }
-        let now = try read(#"{"relay":"ready","phone":"ready","calls":3,"hellos":1,"network":"wifi","asking":{"name":"Claude","host":"claude.ai","sure":true,"numbers":["41","76","93"]},"grants":[{"grant":"0f","name":"Claude Code","host":"localhost","sure":false,"since":1798650000}]}"#)
-        #expect(now.asking == Status.Asking(name: "Claude", host: "claude.ai", sure: true, numbers: ["41", "76", "93"]))
+        let now = try read(#"{"relay":"ready","phone":"ready","calls":3,"hellos":1,"network":"wifi","asking":{"name":"Claude","host":"claude.ai","sure":true},"grants":[{"grant":"0f","name":"Claude Code","host":"localhost","sure":false,"since":1798650000}]}"#)
+        #expect(now.asking == Status.Asking(name: "Claude", host: "claude.ai", sure: true))
         #expect(now.grants == [Status.Grant(grant: "0f", name: "Claude Code", host: "localhost", sure: false, since: 1_798_650_000)])
         let quiet = try read(#"{"relay":"ready","phone":"ready","calls":0,"hellos":0,"network":"wifi","asking":null,"grants":[]}"#)
         #expect(quiet.asking == nil && quiet.grants == [])
         let old = try read(#"{"relay":"ready","phone":"ready","calls":0,"network":"wifi"}"#)
-        #expect(old.asking == nil && old.grants == nil && old.right == nil)
-        #expect(try read(#"{"relay":"ready","phone":"ready","calls":0,"network":"wifi","right":false}"#).right == false)
+        #expect(old.asking == nil && old.grants == nil && old.allowed == nil)
+        #expect(try read(#"{"relay":"ready","phone":"ready","calls":0,"network":"wifi","allowed":false}"#).allowed == false)
     }
 
     /// Home, Siri and `run` may want one at the same moment.

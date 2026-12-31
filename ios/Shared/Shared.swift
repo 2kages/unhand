@@ -52,7 +52,7 @@ enum Shared {
 struct Word: Codable {
     /// See `handleAppMessage` in the tunnel.
     let what: String
-    /// What goes with it: the number for "tap", the AI for "remove".
+    /// What goes with it: the AI for "remove" and "expect", the ids for "apps".
     var with: String?
     /// The process of the app.
     let app: pid_t

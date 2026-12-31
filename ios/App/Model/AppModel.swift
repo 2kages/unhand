@@ -69,7 +69,7 @@ final class AppModel {
     @ObservationIgnored private var hasAskedForApps = false
     private var tunnel: TunnelControl { services.tunnel }
 
-    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered", shortcut = "shortcut", cut = "cut", unlocks = "unlocks", apps = "apps" }
+    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered", shortcut = "shortcut", before = "beforeAdding", cut = "cut", unlocks = "unlocks", apps = "apps" }
 
     init(_ services: Services) {
         self.services = services
@@ -122,7 +122,8 @@ final class AppModel {
                 tunnel.isShown = true
                 // While setting up, the VPN waits until the owner has read what it is for.
                 if step == .on, problem == nil, setup > .vpn { await attempt(look) }
-                if let next = SignIn(status), signIn == nil { signIn = next } else { signIn?.follow(status, patience: services.patience) }
+                if let next = SignIn(status), signIn == nil { signIn = next } else { signIn?.follow(status) }
+                welcome()
                 watchRelay()
                 reconnectByItself()
                 if cleaned.timeIntervalSinceNow < -600 { await clean() }
@@ -365,17 +366,33 @@ final class AppModel {
 
     // MARK: AIs that sign in
 
-    /// The owner's answer to the AI that asks: the number they tapped, or nil for a no.
-    func answer(_ number: String?) async {
-        let answer = await tunnel.ask("tap", with: number)
+    /// The owner has the address now and goes to add the AI they chose. It signs in without a question.
+    func expect() async {
+        guard let answer = await tunnel.ask("expect", with: assistant == .other ? nil : assistant.rawValue) else { return }
+        status = answer
+        // Kept, as iOS may end the app while another one is in front.
+        services.defaults.set((answer.grants ?? []).map(\.grant), forKey: Key.before)
+    }
+
+    /// Whether the one that was expected is in.
+    private func welcome() {
+        guard signIn == nil, let before = services.defaults.stringArray(forKey: Key.before),
+              let new = status?.grants?.first(where: { !before.contains($0.grant) }) else { return }
+        signIn = SignIn(arrived: new)
+    }
+
+    /// The owner's answer to an AI that nobody expected.
+    func answer(_ isYes: Bool) async {
+        let answer = await tunnel.ask(isYes ? "allow" : "deny")
         status = answer ?? status
-        if number != nil { signIn?.tapped(answer) } else if answer != nil { signIn = nil }
+        if isYes { signIn?.allowed(answer) } else if answer != nil { signIn = nil }
     }
 
     /// The owner has seen how it ended.
     func closeSignIn() {
         if signIn?.stage == .connected {
             connections += 1
+            services.defaults.removeObject(forKey: Key.before)
             // Also when it was added outside of the setup.
             if setup == .add { store(.try) }
         }
