@@ -187,6 +187,11 @@ u[data-go] { text-underline-offset: 3px; color: var(--ink); font-weight: 500; }
 .numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .numbers button { min-height: 96px; border-radius: 26px; background: var(--surface); border: 1px solid var(--hairline); font: 600 34px/40px var(--sans); letter-spacing: 0; font-variant-numeric: tabular-nums; text-align: center; cursor: pointer; }
 .sheet .value { color: var(--ink3); }
+/* iOS's wheel: the chosen time in the middle, the others fading away. */
+.wheel { display: grid; grid-auto-rows: 34px; height: 214px; align-content: center; overflow: hidden; font-size: 21px; line-height: 34px; text-align: center; color: var(--ink2); }
+.wheel .on { background: var(--raised); border-radius: 17px; color: var(--ink); }
+.wheel .far2 { opacity: .55; scale: 1 .92; }
+.wheel .far3 { opacity: .25; scale: 1 .8; }
 
 /* the line between the AI and this iPhone, still cut */
 .bridge { flex-direction: row; align-items: center; gap: 0; }

@@ -7,7 +7,8 @@ const KEYED = `${HOST}/mcp/…2m9q`; // the address with the key, the way the ap
 const PAGE = () => (lang ? "Chế độ nhà phát triển" : "Developer Mode"); // iOS's own name for that page
 const SHOTS = "../shots/"; // real screenshots
 const esc = (s) => String(s).replace(/[&<]/g, (c) => ({ "&": "&amp;", "<": "&lt;" })[c]);
-const t = (key, values = {}) => esc(COPY[key]?.[lang] ?? `?${key}?`).replaceAll(" › ", "\u00a0› ").replace(/{(\w+)}/g, (_, k) => values[k] ?? { ai: "ChatGPT", keep: COPY["pics.24h"][lang], page: PAGE(), version: "26.4", host: HOST }[k] ?? `{${k}}`);
+/** English has a row of its own for one ("1 hour"), the third of copy.js. */
+const t = (key, values = {}) => esc((!lang && values.n === 1 && COPY[key]?.[2]) || (COPY[key]?.[lang] ?? `?${key}?`)).replaceAll(" › ", "\u00a0› ").replace(/{(\w+)}/g, (_, k) => values[k] ?? { ai: "ChatGPT", keep: time(USUAL[0]), page: PAGE(), version: "26.4", host: HOST }[k] ?? `{${k}}`);
 const say = (en, vi) => esc(lang ? vi : en); // sample data and other apps' words, not our copy
 // Besides Material Symbols (icons.js): a few plain ones of our own, 24 x 24.
 const OWN = {
@@ -80,6 +81,8 @@ function control({ on = true, kind = "live", state = "control.ready", body, stam
   return root("control", t(h1), `${top}${card(hero, "hero")}
     ${last ? `${section("home.last.title")}${card(talkRow(TALKS()[0], 0))}` : ""}`, { badge, over });
 }
+/** On mobile data: the shortcut turns Airplane Mode on for a moment, and that would end a call. */
+const callAlert = () => alertBox(t("reconnect.call"), t("reconnect.go.body"), [[t("common.cancel"), "", "ctl-wifi-go"], [t("reconnect.go"), "bad", "ctl-ready"]]);
 const finishCard = () => card(`<p>${t("ai.none")}</p>${btn(t("home.finish.go"), { kind: "primary", go: "ob-add" })}`, "todo");
 
 // ---------- 2 · History: conversations, their steps, and the screenshots in them ----------
@@ -93,17 +96,27 @@ const TALKS = () => [
 ];
 const talkRow = ([title, client, when, n, failed], i) => `<button class="row bare" data-go="${i ? "conv-gone" : "conv"}"><div><b class="two">${title}</b><p>${client} · ${when} · ${t("history.steps", { n })}${failed ? ` · ${t("history.failed", { n: failed })}` : ""}</p></div><span class="more">${icon("chevron_right", 20)}</span></button>`;
 /** Where the screenshots are, the rule about them stands, with the way to change it. */
-const rule = (keep = "pics.24h") => `${t("pics.rule", { keep: t(keep) })} <u data-go="his-keep">${t("pics.change")}</u>`;
-const keepSheet = (now, back) => sheet(`<h2>${t("pics.title")}</h2><p class="lead">${t("pics.body")}</p>
-  ${card(["24h", "7d", "30d"].map((k) => `<button class="row bare" data-go="${k === "7d" ? `${back}-7d` : back}"><div>${t(`pics.${k}`)}</div>${k === now ? `<span class="tick">${icon("check", 22)}</span>` : ""}</button>`).join(""))}`, back);
-function historyTab({ empty, swiped, menu, ask, keep, kept = "24h", from = "his" } = {}) {
+const rule = (keep = USUAL[0]) => `${t("pics.rule", { keep: time(keep) })} <u data-go="his-keep${kept(keep)}">${t("pics.change")}</u>`;
+// How long screenshots stay, in hours: one of the usual three, or any time on the wheel, from 1 hour to 47 and from 2 days to 90.
+const USUAL = [24, 7 * 24, 30 * 24], OWN_TIME = 3, WHEEL = [...Array(47).keys()].map((i) => i + 1).concat([...Array(89).keys()].map((i) => (i + 2) * 24));
+const time = (hours) => (hours < 48 ? t("pics.hours", { n: hours }) : t("pics.days", { n: hours / 24 }));
+/** The end of the id of a state in which that time is chosen. */
+const kept = (hours) => ({ [USUAL[1]]: "-7d", [OWN_TIME]: "-3h" })[hours] ?? "";
+const TICK = () => `<span class="tick">${icon("check", 22)}</span>`;
+const keepList = (now, back) => card(USUAL.map((k) => `<button class="row bare" data-go="${back}${kept(k)}"><div>${time(k)}</div>${k === now ? TICK() : ""}</button>`).join("")
+  + `<button class="row bare" data-go="${back}-keep-custom"><div>${t("pics.custom")}</div>${USUAL.includes(now) ? "" : `<span class="value">${time(now)}</span>${TICK()}`}</button>`);
+/** In place of the list. iOS's own wheel; it starts at the time that is chosen now. */
+const keepWheel = (back, at = OWN_TIME) => `<div class="wheel">${[-3, -2, -1, 0, 1, 2, 3].map((d) => { const hours = WHEEL[WHEEL.indexOf(at) + d]; return `<span class="${d ? `far${Math.abs(d)}` : "on"}">${hours ? time(hours) : ""}</span>`; }).join("")}</div>${main(t("common.done"), `${back}${kept(at)}`)}`;
+const keepSheet = (now, back, custom) => sheet(`<h2>${t("pics.title")}</h2><p class="lead">${t("pics.body")}</p>
+  ${custom ? keepWheel(back) : keepList(now, back)}`, `${back}${kept(now)}`);
+function historyTab({ empty, swiped, menu, ask, keep, now = USUAL[0] } = {}) {
   const list = TALKS();
   const body = empty ? `<div class="blank"><b>${t("history.empty")}</b><p>${t("home.recent.empty")}</p></div>`
     : `${card(list.map((c, i) => (swiped && i === 1 ? `<div class="undersheet"><button class="trash" data-go="his">${icon("delete", 21)}</button><div class="swiped">${talkRow(c, i)}</div></div>` : talkRow(c, i))).join(""))}
-      <p class="after">${t("history.onPhone.ios")} ${rule(`pics.${kept}`)}</p>`;
+      <p class="after">${t("history.onPhone.ios")} ${rule(now)}</p>`;
   const over = ask ? alertBox(t("history.deleteAll.ask"), t("history.deleteAll.body", { n: list.length }), [[t("common.cancel"), "", "his"], [t("history.deleteAll"), "bad", "his-empty"]])
-    : menu ? `<div class="over clear" data-go="his"><div class="menu" data-stay><button data-go="his-keep">${t("pics.title")}<span>${t("pics.24h")}</span></button><button class="bad" data-go="his-delete">${t("history.deleteAll")}${icon("delete", 20)}</button></div></div>`
-    : keep ? keepSheet(kept, from) : "";
+    : menu ? `<div class="over clear" data-go="his"><div class="menu" data-stay><button data-go="his-keep">${t("pics.title")}<span>${time(now)}</span></button><button class="bad" data-go="his-delete">${t("history.deleteAll")}${icon("delete", 20)}</button></div></div>`
+    : keep ? keepSheet(now, "his", keep === "custom") : "";
   return root("history", t("history.title"), body, { trail: empty ? "" : `<button class="round" data-go="his-menu">${icon("more", 22)}</button>`, over });
 }
 /** What the AI saw: sample data, a neutral map app. In the app this is the real screenshot. */
@@ -227,14 +240,14 @@ const unlockSheet = (is, help) => help ? helpSheet("set-unlock", ["where", "who"
   ${is === "stopped" ? "" : `<p class="lead small ${is === "wrong" ? "bad" : ""}">${t(is === "wrong" ? "unlock.digits" : "unlock.body")}</p>`}
   ${is === "on" ? "" : is === "off" ? btn(t("unlock.save"), { kind: "primary off" }) : main(t("unlock.save"), "set-unlocks")}
   ${is === "on" || is === "stopped" ? `<button class="btn plain bad" data-go="set">${t("unlock.remove")}</button>` : ""}`, is === "on" ? "set-unlocks" : "set");
-function settings({ keep, kept = "24h", langs, unlock, unlocks = "off", help } = {}) {
+function settings({ keep, now = USUAL[0], langs, unlock, unlocks = "off", help } = {}) {
   return root("settings", t("settings.title"), `
     ${section("settings.general")}
-    ${card(row("language", t("settings.language"), { value: t("settings.language.value"), more: "updown", go: "set-lang" }) + row("image", t("pics.title"), { value: t(`pics.${kept}`), more: "updown", go: "set-keep" }))}
+    ${card(row("language", t("settings.language"), { value: t("settings.language.value"), more: "updown", go: "set-lang" }) + row("image", t("pics.title"), { value: time(now), more: "updown", go: `set-keep${kept(now)}` }))}
     ${section("set.phone")}
     ${card(row("phonelink_setup", t("settings.pairAgain"), { go: "set-pair" }) + row("lock_open", t("set.unlock"), { value: t(`set.unlock.${unlocks}`), more: "updown", go: `set-unlock${{ on: "-on", stopped: "-stopped" }[unlocks] ?? ""}` }) + row("checklist", t("settings.setup.ios"), { go: "ob-welcome" }))}
     ${section("settings.about")}
     ${card(row("privacy_tip", t("settings.privacy"), { go: "set-privacy" }) + row("description", t("settings.licences"), {}))}
-    <p class="after centre">${t("settings.version")} 1.0</p>`, { over: keep ? keepSheet(kept, "set") : langs ? languageSheet("set") : unlock ? unlockSheet(unlock, help) : "" });
+    <p class="after centre">${t("settings.version")} 1.0</p>`, { over: keep ? keepSheet(now, "set", keep === "custom") : langs ? languageSheet("set") : unlock ? unlockSheet(unlock, help) : "" });
 }
 const privacy = () => inner("settings", bar("", { to: "set" }), `<div class="head2"><h1>${t("settings.privacy")}</h1></div>` + card(row("forum", t("settings.privacy.screen.ios"), { more: "" }) + row("smartphone", t("privacy.history"), { more: "" }) + row("lock", t("settings.privacy.relay.ios"), { more: "" })));
