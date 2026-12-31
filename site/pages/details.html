@@ -1,0 +1,59 @@
+<section class="hero"><div class="wrap">
+  <p class="chip">Good to know</p>
+  <h1>Easy to start. <mark>Easy to stop.</mark></h1>
+  <p class="lede">What you get, what you need, and how you stay in charge. All of it on one page.</p>
+  {{ include("cta") }}
+</div></section>
+
+<section class="turn"><div class="wrap">
+  <p class="eyebrow">What you get</p>
+  <h2>You ask. <mark>Your phone does the tapping.</mark></h2>
+  {{ include("wide", { file: "messy-hands-after", pic: visitors["messy-hands"].turn.pic }) }}
+  <ul class="checks across">{{ note("screen", "voice", "speed") }}</ul>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  {{ include("photo", { file: "one-thing-after", pic: [visitors["one-thing"].turn.pic[0], "Your ChatGPT.", "Your iPhone."], side: "good" }) }}
+  <div>
+    <p class="eyebrow">What you need</p>
+    <h2>The phone and the AI you already have.</h2>
+    <ul class="checks">
+      {{ note("ios", "clients", "pair", "wifi", "vpn", "testflight", "android") }}
+    </ul>
+  </div>
+</div></section>
+
+<section class="turn"><div class="wrap know calm">
+  <div>
+    <p class="eyebrow">You stay in charge</p>
+    <h2>Your phone. Your rules.</h2>
+    <ul class="checks">
+      <li><b>One switch, and it stops.</b> Turn it off in the app whenever you like.</li>
+      {{ note("asks", "unlocked") }}
+      <li><b>You can look back at every step.</b> Your phone keeps a list of what your AI did and why, with pictures for a day, a week or a month. You choose.</li>
+      <li><b>It doesn’t type your passwords.</b> When an app asks for one, that part stays with you.</li>
+    </ul>
+  </div>
+  <div>
+    <p class="eyebrow">Your privacy</p>
+    <h2>You know who sees what.</h2>
+    <ul class="checks">
+      {{ note("sees", "relay", "address") }}
+      <li><b>You can check it yourself.</b> All of our code is <a href="{{ site.repo }}">open for everyone to read</a>.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap narrow">
+  <p class="eyebrow">For the curious</p>
+  <h2>How it works inside.</h2>
+  <div class="asked">
+    <details><summary>How can it tap on an iPhone?</summary><ul>{{ note("services") }}</ul></details>
+    <details><summary>{{ asked.works[0] }}</summary><ul>{{ asked.works[1].map((x) => `<li>${x}</li>`).join("") }}</ul></details>
+    <details><summary>How is my screen protected on its way?</summary><ul>{{ note("way", "injection") }}</ul></details>
+    <details><summary>Where do the facts about Siri come from?</summary><ul>{{ note("siri") }}</ul></details>
+    <details><summary>Are the pictures real?</summary><ul>{{ note("drawn") }}</ul></details>
+  </div>
+</div></section>
+
+{{ include("close", { close: ["Try it with one small thing.", "It’s free, and one switch turns it off."] }) }}

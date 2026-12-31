@@ -1,0 +1,12 @@
+<p class="eyebrow">Good to know</p>
+    <h2>All you need to start.</h2>
+    <ul class="checks">
+      {{ p?.know ? `<li><b>${p.know[0]}</b> ${p.know[1]}</li>` : "" }}
+      <li><b>{{ name === "moms-phone" ? "Their iPhone" : "Your iPhone" }} with iOS 27.</b> It doesn’t have to be the newest one. The free beta comes through TestFlight, Apple’s own app for trying new apps early.</li>
+      {{ p?.dev ? `<li><b>The agent you already use.</b> Claude Code, Codex CLI, Antigravity CLI or ChatGPT. <a href="${site.clients}">How to add each one</a></li>`
+        : `<li><b>Your ChatGPT.</b> Keep your account and your plan. If you see “Add custom MCP server” on chatgpt.com, you’re ready to go. OpenAI doesn’t offer it on every account yet.</li>` }}
+      {{ p?.voice ? `<li><b>For voice, set up ChatGPT once.</b> Choose English for now, and set ${site.name} to “Allow all tools”, because while you talk it can’t ask you about each step.</li>` : "" }}
+      <li><b>One setup, on Wi-Fi.</b> The app shows you each step. If you use a VPN, you switch between the two, because an iPhone runs one at a time.</li>
+      <li><b>An AI you trust.</b> It sees the screen while it works, and so does the company that makes it. Keep private apps closed.</li>
+    </ul>
+    <p class="fine"><a href="/details/">More that’s good to know</a></p>

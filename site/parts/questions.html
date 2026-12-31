@@ -1,0 +1,7 @@
+<section class="band"><div class="wrap narrow">
+  <p class="eyebrow">Before you install</p>
+  <h2>Good questions.</h2>
+  <div class="asked">
+    {{ questions.map(([q, a]) => `<details><summary>${q}</summary>${Array.isArray(a) ? `<ul>${a.map((x) => `<li>${x}</li>`).join("")}</ul>` : `<p>${a}</p>`}</details>`).join("\n    ") }}
+  </div>
+</div></section>

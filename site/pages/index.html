@@ -1,0 +1,94 @@
+<section class="hero"><div class="wrap">
+  <p class="chip">For iPhone · works with ChatGPT</p>
+  <h1>The ultimate replacement <mark>for Siri.</mark></h1>
+  <p class="lede">The AI you already use can now use your iPhone.</p>
+  {{ include("cta") }}
+  {{ film("index", demo({ you: "Find a café near me that’s open now.", answer: "Corner Café. It’s open until ten.", calls: [
+    ["9:36:02", "Opened Maps", "Look for cafés on a map"],
+    ["9:36:14", "Typed “café”", "Look for cafés nearby"],
+    ["9:36:33", "Tapped “Open now”", "Only those that are open"],
+    ["9:36:41", "Took a screenshot", "See the results"]] })) }}
+</div></section>
+
+<section class="band"><div class="wrap split">
+  {{ include("photo", { file: "say-it-before", pic: visitors["say-it"].before.pic, side: "" }) }}
+  <div>
+    <p class="eyebrow">Until now</p>
+    <h2>Your AI knows how. You do the taps.</h2>
+    <p class="lede">{{ site.name }} gives your AI hands: it reads the screen, taps, types and opens apps on your iPhone.</p>
+    <ul class="dots-list">
+      <li>With the AI you already use.</li>
+      <li>In the apps you already have.</li>
+      <li>While you do something better.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="turn" id="you"><div class="wrap">
+  <p class="eyebrow">Made for your day</p>
+  <h2>Which one <mark>is you?</mark></h2>
+  <p class="lede">Pick your moment, and see what your iPhone can do for you.</p>
+  <ul class="everyone">
+    {{ Object.entries(visitors).map(([name, p]) => `<li><a href="/${name}/">${photo(`${name}-after`, p.turn.pic[0])}<span class="who">You ${p.who[0].toLowerCase()}${p.who.slice(1)}</span><b>${p.h1}</b><span>${p.mark}</span></a></li>`).join("\n    ") }}
+  </ul>
+  <p class="ai">All photos made with AI</p>
+</div></section>
+
+<section class="quote"><div class="wrap narrow">
+  <p class="eyebrow">Start by voice</p>
+  <h2 class="shout">“Siri, AI.”</h2>
+  <p class="kind"><b>The last thing you’ll ever ask Siri.</b> ChatGPT Voice picks up, stays in the background, and does the job while you talk.</p>
+  <a href="/say-it/">How starting by voice works</a>
+</div></section>
+
+<section class="turn" id="how"><div class="wrap">
+  <p class="eyebrow">How it works</p>
+  <h2>Set it up once. <mark>Then just ask.</mark></h2>
+  <p class="lede">No Mac. No cable. No jailbreak.</p>
+  {{ include("wide", { file: "say-it-after", pic: visitors["say-it"].turn.pic }) }}
+  <ol class="three">
+    <li><b>1</b><h3>Your iPhone.</h3><p>Install the app and pair once. The phone pairs with itself.</p></li>
+    <li><b>2</b><h3>Your AI.</h3><p>Copy one address into it, once.</p></li>
+    <li><b>3</b><h3>Your words.</h3><p>Ask. It opens the app, taps and types, and tells you.</p></li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap know">
+  <div>
+    <p class="eyebrow">You are in control</p>
+    <h2>Off is off.</h2>
+    <ul class="checks">
+      <li><b>One switch turns it off.</b> Turn it off in the app, and no AI can use your phone.</li>
+      <li><b>No AI gets in without you.</b> When you connect one, your iPhone asks first.</li>
+      <li><b>You have the last word.</b> It is told to ask before it orders, pays, sends, posts or deletes.</li>
+      <li><b>You can look back at every step.</b> Your phone keeps a list, with pictures for a day, a week or a month. You choose.</li>
+    </ul>
+  </div>
+  <div>
+    {{ include("needs", { name: "index", p: null }) }}
+  </div>
+</div></section>
+
+<section class="turn"><div class="wrap">
+  <p class="eyebrow">Next to Siri</p>
+  <h2>Siri for the quick things. <mark>Your AI for the rest.</mark></h2>
+  <div class="versus" role="table" aria-label="Siri and {{ site.name }}">
+    <div class="names" role="row"><span role="columnheader"></span><span role="columnheader">Siri</span><span role="columnheader">{{ site.name }}</span></div>
+    {{ [
+      ["Who does the thinking", "Apple’s Siri AI", "The AI you choose"],
+      ["Reaching into other apps", "What each app’s developer opens up", "Whatever is on the screen"],
+      ["iPhones", "iPhone 15 Pro or later, for Siri AI", "iPhones on iOS 27, tested on an iPhone 14 Plus"],
+      ["In the EU", "Siri AI is not on iPhone", "No region limit from us"],
+      ["Limits", "Daily, set by Apple", "Those of your own AI plan"],
+      ["Best at", "Timers, lights and quick questions", "Jobs with many steps, a few seconds for each"],
+      ["Locked phone", "Answers some requests", "Works too, once you save your number passcode. After a restart, you unlock it first."],
+      ["Setup", "None", "Once, and the app shows you how"],
+      ["Source code", "Closed", "Open, MIT"],
+    ].map((row) => `<div role="row">${row.map((cell, i) => `<span role="${i ? "cell" : "rowheader"}">${cell}</span>`).join("")}</div>`).join("") }}
+  </div>
+  <p class="fine">{{ text("siri") }}</p>
+</div></section>
+
+{{ include("questions", { questions: [asked.meanwhile, asked.safe, asked.sees, asked.works, asked.cost, asked.pictures] }) }}
+
+{{ include("close", { close: ["Keep Siri for timers.", "And for two words: “Siri, AI.”"] }) }}

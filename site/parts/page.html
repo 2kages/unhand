@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ meta.title }}</title>
+{{ site.launched && meta.description ? "" : `<meta name="robots" content="noindex">` }}
+{{ meta.description ? `<meta name="description" content="${meta.description}">
+<link rel="canonical" href="${site.url}${path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${site.name}">
+<meta property="og:url" content="${site.url}${path}">
+<meta property="og:title" content="${meta.headline}">
+<meta property="og:description" content="${meta.description}">
+<meta property="og:image" content="${site.url}/og/${meta.picture}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${meta.headline}">
+<meta name="twitter:card" content="summary_large_image">` : "" }}
+<meta name="theme-color" content="#FFF8EA">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>{{ css }}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/" aria-label="{{ site.name }}, main page">{{ wordmark }}</a>
+  <nav aria-label="Page"><a href="/#you">Who it’s for</a><a href="{{ path === "/details/" || path === "/404.html" ? "/#how" : "#how" }}">How it works</a><a href="{{ site.repo }}">GitHub</a></nav>
+  <a class="press small" href="{{ site.testflight }}">Get the beta</a>
+</div></header>
+<main id="main" tabindex="-1">
+{{ body }}
+</main>
+<footer class="foot-of-page"><div class="wrap">
+  <a class="logo" href="/" aria-label="{{ site.name }}, main page">{{ wordmark }}</a>
+  <nav aria-label="More"><a href="/details/">Good to know</a><a href="{{ site.repo }}">Source code</a><a href="{{ site.clients }}">Which AI works</a><a href="{{ site.repo }}/blob/main/SECURITY.md">Security</a><a href="{{ site.repo }}/blob/main/LICENSE">MIT licence</a><a href="{{ site.repo }}/blob/main/NOTICE.md">Notices</a></nav>
+  <p>Not affiliated with Apple, Google, OpenAI or Anthropic. iPhone, iOS, Siri, Safari and TestFlight are trademarks of Apple Inc.</p>
+</div></footer>
+{{ meta.description && path !== "/details/" ? `<div class="stick"><p><b>Free beta for iPhone</b><span>Open source, no account</span></p><a class="press" href="${site.testflight}">Get it</a></div>` : "" }}
+</body>
+</html>

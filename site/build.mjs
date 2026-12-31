@@ -1,0 +1,121 @@
+// node site/build.mjs: makes site/dist/ from visitors.mjs, pages/, parts/, notes.json and site.css. The phone in the pages is the app's own mockup (design/mockups/ios/).
+// In a template, {{ … }} is JavaScript: it sees config.mjs and the functions handed to `context` below. No script reaches the visitor.
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import vm from "node:vm";
+import { pages, site } from "./config.mjs";
+import visitors, { asked } from "./visitors.mjs";
+
+const here = (path) => new URL(path, import.meta.url);
+const read = (path) => readFileSync(here(path), "utf8");
+const DIST = here("dist/");
+const plain = (html) => html.replace(/<[^>]+>/g, "").replaceAll('"', "&quot;");
+
+// ---------- the drawn phone ----------
+const app = vm.createContext({});
+for (const file of ["copy", "icons", "ios/screens"]) vm.runInContext(read(`../design/mockups/${file}.js`), app);
+/** The app's History with one conversation in it. calls: [time, what it did, why]. */
+const conversation = vm.runInContext(`(title, client, calls) => inner("history", bar("", { to: "his", right: '<button class="round">' + icon("share", 21) + "</button>" }),
+  '<div class="head2"><p class="title">' + title + '</p><p class="lead">' + client + " · " + t("history.steps", { n: calls.length }) + "</p></div>" +
+  card('<div class="steps-list">' + calls.map(([time, did, why], i) => part(i ? "" : "none", node("dot"), i < calls.length - 1 ? "" : "none",
+    '<div class="kv"><span>' + did + '</span><span class="stamp">' + time + '</span></div><p class="say">' + why + "</p>")).join("") + "</div>"))`, app);
+const LINE = "An illustration with made-up data, not a recording.";
+/** What the visitor asks, the phone's list of what the AI did, and the answer. Always with the line that says what it is. */
+const demo = ({ you, answer, calls, client = "ChatGPT" }) => `<figure class="demo">
+    <p class="bubble you">“${you}”</p>
+    <div class="glass"><div class="device" role="img" aria-label="The app’s list of what the AI did: ${plain(calls.map(([, did]) => did).join(", "))}."><div inert><i class="keys"></i><i class="rim"></i><div class="screen"><div class="phone ios">${conversation(you, client, calls)}</div></div></div></div></div>
+    <p class="bubble">“${answer}”</p>
+  </figure>
+  <p class="fine under-demo">${LINE}</p>`;
+/** The video of this page takes the place of the drawing once there is one. Never a staged recording. */
+const film = (name, instead) => {
+  const video = pages[name]?.video;
+  if (!video) return instead;
+  const [w, h] = video.ratio.split("/").map((n) => n * 120);
+  for (const end of ["mp4", "webm", "jpg"]) if (!existsSync(here(`media/${video.file}.${end}`))) throw new Error(`site/media/${video.file}.${end} is missing`);
+  return `<video class="film" width="${w}" height="${h}" controls playsinline preload="none" poster="/media/${video.file}.jpg"><source src="/media/${video.file}.webm" type="video/webm"><source src="/media/${video.file}.mp4" type="video/mp4"></video>`;
+};
+const photo = (file, alt, eager) => {
+  if (!existsSync(here(`photos/${file}.webp`))) throw new Error(`site/photos/${file}.webp is missing`);
+  return `<img src="/photos/${file}.webp" alt="${plain(alt)}" width="1248" height="832" ${eager ? "" : `loading="lazy" `}decoding="async">`;
+};
+
+// ---------- templates ----------
+const wordmark = read("../design/brand/wordmark-light.svg").replaceAll("#171717", "currentColor");
+const notes = JSON.parse(read("notes.json"));
+const context = vm.createContext({ site, pages, visitors, asked, wordmark, demo, film, photo, year: new Date().getFullYear() });
+const fill = (text) => text.replace(/\{\{([\s\S]+?)\}\}/g, (_, code) => vm.runInContext(`(${code})`, context));
+const include = (file, values = {}) => fill(Object.assign(context, values) && read(`parts/${file}.html`));
+let told;
+const note = (...keys) => keys.map((key) => { if (!notes[key]) throw new Error(`notes.json has no ${key}`); told.add(key); return `<li>${fill(notes[key])}</li>`; }).join("\n");
+Object.assign(context, { include, note, text: (key) => fill(notes[key]) });
+
+// ---------- styles ----------
+/** Of the mockups' styles only what the drawn phone uses, and only inside of it. */
+const phoneCss = (html) => {
+  const has = new Set([...html.matchAll(/class="([^"]*)"/g)].flatMap(([, all]) => all.split(/\s+/)));
+  const source = ["tokens.css", "mockup.css", "ios/ios.css"].map((file) => read(`../design/mockups/${file}`)).join("\n").replace(/\/\*[\s\S]*?\*\//g, "").replace(/@(media|keyframes)[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, "");
+  return [...source.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selectors, body]) => {
+    const kept = selectors.trim().split(/,(?![^(]*\))/).map((s) => s.trim()).filter((s) => {
+      if (/^(:root|\[data-theme="light"\])$/.test(s)) return true;
+      if (/#|@|data-theme|:has|:hover|\bbody\b|\bhtml\b/.test(s)) return false;
+      const classes = [...s.replace(/:not\([^)]*\)/g, "").matchAll(/\.([\w-]+)/g)].map(([, c]) => c);
+      return classes.length ? classes.every((c) => has.has(c)) : /^(\*|button|svg)$/.test(s);
+    }).map((s) => (/^(:root|\[data-theme="light"\])$/.test(s) ? ".screen" : `.screen ${s}`));
+    return kept.length ? `${[...new Set(kept)].join(",")}{${body}}` : "";
+  }).join("\n");
+};
+const squeeze = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/ ?([{};,]) ?/g, "$1").trim();
+const css = squeeze(`${phoneCss(demo({ you: "", answer: "", calls: [["", "", ""], ["", "", ""], ["", "", ""]] }))}\n${read("site.css")}`);
+
+// ---------- pages ----------
+/** Every landing page says what it is and links to the page that holds all the limits. */
+const check = (path, html) => {
+  if (html.includes('class="demo"') && !html.includes(`</figure>\n  <p class="fine under-demo">${LINE}</p>`)) throw new Error(`${path}: the drawn demo has to say what it is: “${LINE}”`);
+  if (path !== "/details/" && !html.includes('href="/details/"')) throw new Error(`${path} has no link to /details/`);
+  // The cards of the main page share one line.
+  const cards = html.match(/<ul class="everyone">[\s\S]*?<\/ul>/)?.[0] ?? "";
+  if (path === "/") for (const name of Object.keys(visitors)) if (!cards.includes(`href="/${name}/"`)) throw new Error(`the main page leaves out /${name}/`);
+  if (cards && !html.includes(">All photos made with AI<")) throw new Error(`${path}: the cards need their line “All photos made with AI”`);
+  const photos = html.replace(cards, "").split('src="/photos/').length - 1;
+  if (photos !== html.split(">Photo made with AI<").length - 1) throw new Error(`${path}: every photo needs its line “Photo made with AI”`);
+  if ((photos || cards) && !html.includes("<summary>Are the pictures real?</summary>")) throw new Error(`${path}: photos, but no question “Are the pictures real?”`);
+  const hole = html.match(/undefined|\{\{|\bNaN\b/);
+  if (hole) throw new Error(`${path}: “${html.slice(hole.index - 60, hole.index + 40)}”`);
+  return html;
+};
+const write = (path, html) => { const at = new URL(path.replace(/^\//, "").replace(/(^|\/)$/, "$1index.html"), DIST); mkdirSync(new URL(".", at), { recursive: true }); writeFileSync(at, html); };
+/** meta: title, description, headline and picture of the link preview. */
+const page = (path, meta, body) => write(path, check(path, include("page", { css, path, meta, body })));
+
+told = new Set();
+mkdirSync(DIST, { recursive: true });
+page("/", pages.index, include("../pages/index"));
+for (const [name, p] of Object.entries(visitors)) {
+  const headline = plain(`${p.h1} ${p.mark}`);
+  page(`/${name}/`, { title: `${p.title ?? headline} · ${site.name}`, description: plain(p.lead), headline, picture: name }, include("visitor", { name, p, ai: p.dev ? "your agent" : "ChatGPT" }));
+}
+page("/details/", { title: `Good to know · ${site.name}`, description: `What you get with ${site.name}, what you need, and how you stay in charge.`, headline: "Good to know", picture: "index" }, include("../pages/details"));
+page("/404.html", { title: `Not found · ${site.name}` }, include("../pages/404"));
+const missing = Object.keys(notes).filter((key) => !told.has(key));
+if (missing.length) throw new Error(`pages/details.html leaves out: ${missing.join(", ")}`);
+
+// The pictures of link previews, 1200 × 630, for og.sh.
+rmSync(new URL("og-src/", DIST), { recursive: true, force: true });
+if (process.argv.includes("--og")) {
+  for (const [name, p] of Object.entries(visitors)) write(`/og-src/${name}.html`, include("og", { css, headline: `${p.h1} <mark>${p.mark}</mark>`, picture: `${name}-after` }));
+  write("/og-src/index.html", include("og", { css, headline: pages.index.headline.replace("for Siri.", "<mark>for Siri.</mark>"), picture: "say-it-after" }));
+}
+for (const dir of ["fonts", "og", "photos", "media"]) if (existsSync(here(dir))) { rmSync(new URL(dir, DIST), { recursive: true, force: true }); cpSync(here(dir), new URL(dir, DIST), { recursive: true }); }
+cpSync(here("../design/brand/icon.svg"), new URL("icon.svg", DIST));
+cpSync(here("icon-180.png"), new URL("icon-180.png", DIST));
+writeFileSync(new URL("robots.txt", DIST), "User-agent: *\nAllow: /\n"); // noindex is in the pages: a crawler has to be let in to see it
+writeFileSync(new URL("_headers", DIST), `/*
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+${site.launched ? "" : "  X-Robots-Tag: noindex\n"}/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/photos/*
+  Cache-Control: public, max-age=604800
+`);
+console.log(`site/dist: ${Object.keys(visitors).length} pages for visitors, the main page, the details, 404. Styles ${(css.length / 1024).toFixed(0)} KB`);

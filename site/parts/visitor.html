@@ -1,0 +1,62 @@
+<section class="hero"><div class="wrap">
+  <p class="chip">For iPhone · works with {{ p.dev ? "Claude Code, Codex and ChatGPT" : "ChatGPT" }}</p>
+  <h1>{{ p.h1 }} <mark>{{ p.mark }}</mark></h1>
+  <p class="lede">{{ p.lead }}</p>
+  {{ include("cta") }}
+  {{ film(name, demo({ you: p.you, answer: p.answer, calls: p.calls, client: p.dev ? "Claude Code" : "ChatGPT" })) }}
+</div></section>
+
+<section class="band"><div class="wrap split">
+  {{ include("photo", { file: `${name}-before`, pic: p.before.pic, side: p.before.left ? "left" : "" }) }}
+  <div>
+    <p class="eyebrow">{{ p.before.label }}</p>
+    <h2>{{ p.before.h2 }}</h2>
+    {{ p.before.text.map((t) => `<p class="lede">${t}</p>`).join("") }}
+    <ul class="dots-list">{{ p.before.lines.map((t) => `<li>${t}</li>`).join("") }}</ul>
+  </div>
+</div></section>
+
+<section class="quote"><div class="wrap narrow">
+  <p class="eyebrow">In their words</p>
+  <blockquote>“{{ p.quote[0] }}”</blockquote>
+  <a href="{{ p.quote[2] }}">{{ p.quote[1] }}</a>
+  <p class="kind"><b>{{ p.kind[0] }}</b> {{ p.kind[1] }}</p>
+</div></section>
+
+<section class="band"><div class="wrap split flip">
+  {{ include("photo", { file: `${name}-room`, pic: p.tried.pic, side: "" }) }}
+  <div>
+    <p class="eyebrow">What you already tried</p>
+    <h2>{{ p.tried.h2 }}</h2>
+    <p class="lede">{{ p.tried.lead }}</p>
+    <ol class="tried">{{ p.tried.list.map(([a, b]) => `<li><b>${a}</b> ${b}</li>`).join("") }}</ol>
+  </div>
+</div></section>
+
+<section class="turn" id="how"><div class="wrap">
+  <p class="eyebrow">What {{ site.name }} does</p>
+  <h2>{{ p.turn.h2 }} <mark>{{ p.turn.mark }}</mark></h2>
+  <p class="lede">{{ p.turn.lead }}</p>
+  {{ include("wide", { file: `${name}-after`, pic: p.turn.pic }) }}
+  <ol class="three">{{ p.steps.map(([h, t], i) => `<li><b>${i + 1}</b><h3>${h}</h3><p>${t}</p></li>`).join("") }}</ol>
+</div></section>
+
+<section class="band"><div class="wrap know">
+  <div>
+    <p class="eyebrow">You are in control</p>
+    <h2>{{ name === "moms-phone" ? "Her phone. Her rules." : "Your phone. Your rules." }}</h2>
+    <ul class="checks">
+      <li><b>One switch turns it off.</b> Turn it off in the app, and {{ ai }} can’t use {{ name === "moms-phone" ? "the" : "your" }} phone.</li>
+      <li><b>No AI gets in without {{ name === "moms-phone" ? "her" : "you" }}.</b> When you connect one, {{ name === "moms-phone" ? "her" : "your" }} iPhone asks first.</li>
+      <li><b>You have the last word.</b> It is told to ask before it orders, pays, sends, posts or deletes.</li>
+      <li><b>You see every step.</b> The phone keeps a list of what it did, with pictures for a day, a week or a month. You choose.</li>
+    </ul>
+  </div>
+  <div>
+    {{ include("needs") }}
+  </div>
+</div></section>
+
+{{ include("questions", { questions: [...p.faq, asked.safe, ...(p.dev ? [] : [asked.works]), asked.cost, asked.pictures] }) }}
+
+{{ include("close", { close: p.close }) }}
