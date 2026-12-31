@@ -535,6 +535,11 @@ const COPY = {
   "Chưa thử",
   null
  ],
+ "ai.claude.ios": [
+  "Free: one connector",
+  "Gói Free: 1 connector",
+  null
+ ],
  "ai.claudecode": [
   "On a computer",
   "Trên máy tính",
@@ -690,6 +695,11 @@ const COPY = {
   "Chọn No sign-in, bấm Add",
   null
  ],
+ "guide.claude.3.ios": [
+  "Leave OAuth, tap Add",
+  "Để nguyên OAuth, bấm Add",
+  null
+ ],
  "guide.gemini.1": [
   "Open Settings, then Connected Apps",
   "Mở Settings, rồi Connected Apps",
@@ -783,6 +793,11 @@ const COPY = {
  "guide.codex.note": [
   "It asks before each change. Your address is saved as plain text on that computer.",
   "Codex hỏi trước mỗi thay đổi. Địa chỉ được lưu dạng chữ thường trên máy tính đó.",
+  null
+ ],
+ "guide.claude.note.ios": [
+  "Free takes one connector. On Team and Enterprise, an owner has to add it.",
+  "Gói Free thêm được một connector. Gói Team và Enterprise phải do chủ nhóm thêm.",
   null
  ],
  "guide.gemini.note": [
@@ -2346,8 +2361,8 @@ const COPY = {
   null
  ],
  "unlock.risk": [
-  "While AI works, anyone nearby can use it.",
-  "Khi AI làm, ai ở gần cũng dùng được.",
+  "Locks again when AI is done.",
+  "AI làm xong, máy tự khoá lại.",
   null
  ],
  "unlock.field": [
@@ -2391,8 +2406,8 @@ const COPY = {
   null
  ],
  "unlock.help.who.body": [
-  "AIs with access, or the address with the key.",
-  "AI có quyền, và người có chìa khoá.",
+  "Any AI with access. The screen is open meanwhile.",
+  "AI có quyền. Lúc đó màn hình mở.",
   null
  ],
  "unlock.help.wrong": [

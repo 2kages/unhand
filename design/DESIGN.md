@@ -412,7 +412,7 @@ If setup was left before its end, *Finish setting up* is the heading, and a card
 
 **Plain words.** On iPhone the relay is *Unhand's server*, the MCP switch is *Let AIs connect*, Apple's package is *Apple's tools*, and an AI is always *connected*. In Vietnamese *thiết lập* is the setup, *Cài đặt* only the Settings.
 
-**Use while locked** (`set-unlock*`) lets AIs open the locked iPhone with a passcode that the owner saves. Off until then, never part of the setup, never suggested by the app. The sheet warns above the field, always in view: while an AI works, the phone lies open for whoever is near it. Where the passcode goes, who can open the phone and what a wrong one does stand behind "?". One wrong try and it stops, and the row says *Stopped*: iPhone locks its owner out after a few. Turning it off deletes the passcode. It is shown nowhere, also not to the owner. *Siri, AI* and Back Tap never open a locked phone: whoever holds it can speak to it.
+**Use while locked** (`set-unlock*`) lets AIs open the locked iPhone with a passcode that the owner saves. Off until then, never part of the setup, never suggested by the app. Above the field stands that the iPhone locks again when the AI is done; under it, that the passcode stays on this iPhone. Behind "?": where the passcode goes, who can open the phone and that the screen is open meanwhile, and what a wrong one does. One wrong try and it stops, and the row says *Stopped*: iPhone locks its owner out after a few. Turning it off deletes the passcode. It is shown nowhere, also not to the owner. *Siri, AI* and Back Tap never open a locked phone: whoever holds it can speak to it. No command of an AI runs while the sheet is open, or it could read the digits. A passcode counts only in the installation in which it was saved.
 
 **Language** is chosen in the app, in Settings and on the first page of the setup. The app changes at once. iOS's own questions and Siri stay in the language of the iPhone, and the sheet says so.
 
@@ -542,7 +542,7 @@ Welcome → **1 Accessibility** → **2 Background** → **3 Getting ready** (th
 - **The phone first, then the AI.** The test needs no AI. With it done, whatever fails later is on the AI's side.
 - **Goes on by itself** only forward and only once. When the owner went *back* to such a page, *Continue* stands there as its only button (`ob-pair-on`, `ob-access-on`, `ob-battery-on`).
 - **Which AI.** Android: a tap on a row opens the page for that one. iPhone: chosen in the bar of the page, the last one is already there. The choice is stored: the first request, Voice and *Add to your AI* use it. They are not equals, and the tag at the end of each row says so (`ai.*`). Below the list: the chosen AI sees the screen, with a link to *Where your data goes*.
-- **Add it.** One button copies the address and opens the page of the AI; the picture starts on that page. The iPhone app names only AIs that somebody has run: ChatGPT, Claude Code, Codex, and *Another AI*. Codex has not been run with the sign-in yet. *Use my computer* shares the address. Claude Code and Codex get a ready command: `claude mcp add --transport http --scope user phone <address>` and `codex mcp add phone --url <address>`; *Send to my computer* shares it. A command is as secret as the address: same clipboard rules, never in a log. What an account can't do stands behind *Don't see this?*.
+- **Add it.** One button copies the address and opens the page of the AI; the picture starts on that page. The iPhone app names ChatGPT, Claude, Gemini and *Another AI*. Claude Code and Codex are for people who read [`docs/clients.md`](../docs/clients.md), not for the app. Only ChatGPT has pictures, the others have lines. Google takes the address on a computer only, so there the main button sends it to one. Gemini has not been run yet. *Use my computer* shares the address. Claude Code and Codex get a ready command: `claude mcp add --transport http --scope user phone <address>` and `codex mcp add phone --url <address>`; *Send to my computer* shares it. A command is as secret as the address: same clipboard rules, never in a log. What an account can't do stands behind *Don't see this?*.
 - **An AI says hello** (the address with the key; Android). A relay that knows `hello` tells the phone when an AI connects to its address (`relay/README.md`, "Protocol note: hello"; the app asks for it). One that arrives while the page of an AI is open moves the setup on to step 5; an earlier one doesn't count, because clients say hello again whenever they reconnect. It means *connected*, not *works*: step 5 keeps its back arrow, and *It works* still waits for a real call. It can be missed (an older relay, the phone offline at that second, an AI that says hello only when first used), so *I've added it* stays the main button. No sentence is built on the name in it: it is only what the client says about itself.
 - **First request.** One sentence to send. The page waits for a call in the history that is not the app's own test, and then is the end. In onboarding any earlier call counts; when the guide is opened again, only one made since the page appeared. It looks when the app comes to the front and whenever `calls` goes up.
 - **Resume.** Store the step reached (`setup` in `UserDefaults` / `SharedPreferences`), and open there. Facts beat the stored value: no pairing → Pair; accessibility off → Accessibility.
@@ -806,6 +806,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `ob.connect.sees` | The AI you choose sees this phone’s screen. | AI bạn chọn sẽ thấy màn hình máy này. | Below the list, with the row settings.privacy |
 | `ai.chatgpt` | Not every account | Tuỳ tài khoản | ai.*: the short tag at the end of each row. The names are not translated |
 | `ai.claude` | Not tried yet | Chưa thử |  |
+| `ai.claude.ios` | Free: one connector | Gói Free: 1 connector | The iPhone offers ChatGPT, Claude, Gemini and Another AI, no more (the owner, 2026-12-31) |
 | `ai.claudecode` | On a computer | Trên máy tính |  |
 | `ai.codex` | On a computer | Trên máy tính |  |
 | `ai.gemini` | USA only, not tried | Chỉ ở Mỹ, chưa thử |  |
@@ -837,6 +838,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `guide.claude.1` | Tap + Add, then Add custom connector | Bấm + Add, rồi Add custom connector | guide.<ai>.1–3: the lines for an AI whose page nobody has shot. Its own words stay in English |
 | `guide.claude.2` | Paste the address, tap Continue | Dán địa chỉ, bấm Continue |  |
 | `guide.claude.3` | Choose No sign-in, tap Add | Chọn No sign-in, bấm Add |  |
+| `guide.claude.3.ios` | Leave OAuth, tap Add | Để nguyên OAuth, bấm Add | iPhone: the address signs in. Then guide.other.3 |
 | `guide.gemini.1` | Open Settings, then Connected Apps | Mở Settings, rồi Connected Apps |  |
 | `guide.gemini.2` | Under Custom apps, paste the address | Ở mục Custom apps, dán địa chỉ |  |
 | `guide.gemini.3` | Tap Next | Bấm Next |  |
@@ -856,6 +858,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `guide.claude.note` | Free takes one connector. On Team and Enterprise, an owner has to add it. We haven’t tried Claude ourselves. | Gói Free thêm được một connector. Gói Team và Enterprise phải do chủ nhóm thêm. Chúng tôi chưa tự thử với Claude. |  |
 | `guide.claudecode.note` | It asks before each new tool. Your address is saved as plain text on that computer. | Claude Code hỏi trước mỗi công cụ mới. Địa chỉ được lưu dạng chữ thường trên máy tính đó. |  |
 | `guide.codex.note` | It asks before each change. Your address is saved as plain text on that computer. | Codex hỏi trước mỗi thay đổi. Địa chỉ được lưu dạng chữ thường trên máy tính đó. |  |
+| `guide.claude.note.ios` | Free takes one connector. On Team and Enterprise, an owner has to add it. | Gói Free thêm được một connector. Gói Team và Enterprise phải do chủ nhóm thêm. | Tried on the web, see docs/clients.md |
 | `guide.gemini.note` | Look under Personal Intelligence. Google offers this only in the USA, in English, from age 18. We haven’t tried it. | Tìm trong Personal Intelligence. Google chỉ mở ở Mỹ, bằng tiếng Anh, từ 18 tuổi. Chúng tôi chưa thử. |  |
 | `guide.other.note` | It has to take a remote MCP server (Streamable HTTP) without a sign-in. Many AI apps don’t. | AI đó phải nhận MCP server từ xa (Streamable HTTP) không cần đăng nhập. Nhiều app chưa nhận. |  |
 | `guide.other.field` | Custom MCP server | MCP server riêng | guide.other.*: the drawing for another AI. Its page may use other words |
@@ -1223,7 +1226,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `set.unlock.on` | On | Bật |  |
 | `set.unlock.stopped` | Stopped | Đã dừng | After a try that failed |
 | `unlock.body` | Your passcode stays on this iPhone. | Chỉ lưu trên máy. | Under the field |
-| `unlock.risk` | While AI works, anyone nearby can use it. | Khi AI làm, ai ở gần cũng dùng được. | Always in view while it is off, in the amber note |
+| `unlock.risk` | Locks again when AI is done. | AI làm xong, máy tự khoá lại. | Always in view while it is off, in a neutral note with a lock. the owner, 2026-12-31: the warning before it sounded unsafe. What it said stands in unlock.help.who.body |
 | `unlock.field` | Passcode | Mật mã | In the empty field |
 | `unlock.save` | Save passcode | Lưu |  |
 | `unlock.digits` | Use 4 or more digits. | Cần ít nhất 4 chữ số. | Under the field, in place of unlock.body, after an attempt to save another one |
@@ -1232,7 +1235,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `unlock.help.where` | Where does it go? | Mật mã đi đâu? | unlock.help.*: behind “?”. A tap opens one answer and closes the one before |
 | `unlock.help.where.body` | Only into this iPhone’s Keychain. No AI sees it. | Vào Keychain. AI không thấy. |  |
 | `unlock.help.who` | Who can open it? | Ai mở được máy? |  |
-| `unlock.help.who.body` | AIs with access, or the address with the key. | AI có quyền, và người có chìa khoá. |  |
+| `unlock.help.who.body` | Any AI with access. The screen is open meanwhile. | AI có quyền. Lúc đó màn hình mở. |  |
 | `unlock.help.wrong` | What if wrong? | Lưu sai thì sao? |  |
 | `unlock.help.wrong.body` | It tries once, then stops. | Thử một lần rồi dừng. |  |
 | `privacy.passcode` | The passcode you saved lies in the Keychain of this iPhone and goes to nobody. Turning off “Use while locked” deletes it. | Mật mã bạn lưu nằm trong Keychain của iPhone này, không gửi cho ai. Tắt “Dùng khi máy khoá” là xoá luôn. | Where your data goes. Only while a passcode is saved |
