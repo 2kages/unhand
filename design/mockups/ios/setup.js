@@ -21,7 +21,7 @@ const BACK = ["ios", "", "shot.back"]; // nothing brings the owner back to the a
 const SEARCH = ["ios", "settings-search-paste", "shot.search.ios", { en: [8, 48.8, 21.5, 52.8], vi: [8, 48.6, 18, 52.6] }, 29];
 
 // ---------- welcome ----------
-// Step times: tap and type as measured on an iPhone 14 Plus, open and scroll estimated. An illustration, not a recording.
+// The step times are an illustration, not a recording: likely, not measured.
 const DEMO = () => [["did.open", { app: t("ob.demo.app") }, "2.0"], ["did.tapOn.ios", { name: t("ob.demo.search") }, "1.8"], ["did.type", { text: t("ob.demo.typed") }, "5.8"], ["did.scroll", {}, "1.5"], ["did.tapOn.ios", { name: t("ob.demo.filter") }, "1.8"]];
 const seconds = (s) => `${lang ? s.replace(".", ",") : s} s`;
 const demo = () => `<div class="drawn ob-art fill n1"><div class="demo"><p class="ask">${t("ob.demo.ask")}</p>${DEMO().map(([key, values, s], i, all) => part("live", i === all.length - 1 ? node("live") : node("dot"), i === all.length - 1 ? "none" : "live", `<p>${t(key, values)}</p><span class="stamp">${seconds(s)}</span>`)).join("")}</div></div>`;

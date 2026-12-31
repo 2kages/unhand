@@ -643,7 +643,7 @@ For people who read changelogs. Plain, exact, a little dry. Never excited.
 - Say what happens, then what to do. "iPhone runs one VPN at a time: if you use another one, turn it off first."
 - Short words, short sentences, "you" and "your AI". Contractions are fine.
 - No "magic", "seamless", "supercharge", "powerful", no exclamation marks, no emoji, no apologies.
-- Numbers instead of adjectives: "about 20 MB", "10–13% of the processor on an iPhone 14 Plus".
+- Numbers instead of adjectives: "about 20 MB". A measured number only if there is a record of the measurement; without one, say it in words.
 - Never promise what an AI will do: it *can*, or it *tries*.
 - The switches are called **Allow control** and **MCP on** everywhere, also in the relay's messages to the AI.
 - Names of buttons on other people's pages stay as those pages show them.
