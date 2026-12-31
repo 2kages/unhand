@@ -5,6 +5,8 @@ import { DEVICES } from "./tools.js";
 const COMMAND_MS = 50_000; // AIs give up on a tool after about a minute
 const GRACE_MS = 8_000; // a phone that changes from Wi-Fi to 4G is back within seconds
 const ASK_MS = 8_000; // for the phone to answer a question about a sign-in
+/** What an app says of itself when it calls in: the connection is marked so, and nothing has to be stored. */
+const MARKS = { hello: ["X-Hello", "1"], signin: ["X-Sign-In", "1"], numberless: ["X-Sign-In-Number", "0"] };
 const OFF = 4001; // how the phone hangs up when its owner switched it off, as in ios/core/src/relay.rs
 
 const ERRORS = {
@@ -31,11 +33,12 @@ export class Phone extends DurableObject {
 
   /** For an AI that signs in (see signin.js): the kind of phone, and whether it is `here` and takes sign-ins. Nothing for a
    *  phone that never called in, or whose app is too old for it. While a phone is away nobody knows what its app can do: then
-   *  it counts as one that takes them, and `call` waits for a connection that says so. */
+   *  it counts as one that takes them, and `call` waits for a connection that says so. `number`: whether the owner has to
+   *  tap the number of the sign-in page. Older apps want that, so also a phone that is away may. */
   async signIn() {
     const phone = await this.ctx.storage.get("phone");
     const here = !!this.socket("signin");
-    return phone && (here || !this.socket()) ? { platform: phone.platform ?? "ios", here } : null;
+    return phone && (here || !this.socket()) ? { platform: phone.platform ?? "ios", here, number: !this.socket("numberless") } : null;
   }
 
   /** Asks the phone about a sign-in: only it knows whom its owner let in and the tokens it gave out. Its reply; null
@@ -59,7 +62,8 @@ export class Phone extends DurableObject {
   /** The phone calls in. `Authorization`: its own secret, fixed by its first call. `X-Address-Key`: the SHA-256 of the
    *  key in its address; a new one ends the old address at once. `X-Platform`: a key of DEVICES; the first iPhone builds don't send it.
    *  `X-Hello: 1`: this app understands `hello`; the connection is marked, so nothing has to be stored.
-   *  `X-Sign-In: 1`: this app lets AIs sign in at `/mcp/<id>`, and checks the `from.grant` of every command; marked likewise. */
+   *  `X-Sign-In: 1`: this app lets AIs sign in at `/mcp/<id>`, and checks the `from.grant` of every command; marked likewise.
+   *  `X-Sign-In-Number: 0`: for that it needs no number from the sign-in page; marked likewise. */
   async fetch(request) {
     const secret = /^Bearer ([a-z0-9]{32,})$/.exec(request.headers.get("Authorization") ?? "")?.[1];
     const key = /^[0-9a-f]{64}$/.exec(request.headers.get("X-Address-Key") ?? "")?.[0];
@@ -72,7 +76,7 @@ export class Phone extends DurableObject {
     await this.ctx.storage.delete("off");
     for (const old of this.ctx.getWebSockets()) old.close(4000, "replaced");
     const [client, server] = Object.values(new WebSocketPair());
-    const tags = ["hello", "signin"].filter((tag) => request.headers.get({ hello: "X-Hello", signin: "X-Sign-In" }[tag]) === "1");
+    const tags = Object.keys(MARKS).filter((tag) => request.headers.get(MARKS[tag][0]) === MARKS[tag][1]);
     this.ctx.acceptWebSocket(server, tags);
     // Lost on the way with the connection before this one. The phone never runs the same id twice.
     for (const command of this.waiting.values()) if (!command.tag || tags.includes(command.tag)) command.send(server);

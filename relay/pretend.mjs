@@ -7,33 +7,54 @@ import { pathToFileURL } from "node:url";
 
 const sha = (text, how = "hex") => createHash("sha256").update(text).digest(how);
 const random = (length) => Array.from({ length }, () => "abcdefghijklmnopqrstuvwxyz0123456789"[randomInt(36)]).join("");
-const CODE_MS = 60_000; // from the owner's tap until the AI has fetched its token
+const CODE_MS = 60_000; // from the owner's yes until the AI has fetched its token
+const EXPECTED_MS = 15 * 60_000; // for the AI that the owner goes to add
 
 export class SignIns {
-  /** The AI that waits for the owner's answer: `{ client, number }`. The app shows it when it is opened. One at a time. */
+  /** The AI that waits for the owner's answer: `{ client }`, and `number` for an older app. The app shows it when it is opened. One at a time. */
   asking = null;
+  /** The AI that the owner goes to add, `{ name, until }`: it is let in without a question. */
+  expected = null;
   /** SHA-256 of a code → who asked, until when it is good, and the grant it was traded for. */
   codes = new Map();
   /** SHA-256 of a token → who has it. This is the list the owner sees, and takes from. */
   grants = new Map();
 
-  /** The owner taps a number: the app shows the one from the sign-in page among others. The right one lets that AI in;
-   *  any other, or nothing in time, lets nobody in. */
-  tap(number) {
-    const { client, redirect, challenge, until, done } = this.asking ?? {};
-    if (!done) return;
-    if (number !== this.asking.number || Date.now() > until) return done({ error: true });
-    const made = random(40);
-    this.codes.set(sha(made), { client, redirect, challenge, until: Date.now() + CODE_MS });
-    done({ code: made });
+  /** The owner has chosen an AI and takes the address to add it: that one is let in without a question, once. Not in an older app.
+   *  `name`: the relay's own for its maker, so nobody else can call itself that. Without it, for "Another AI", the first one that comes. */
+  expect(name) {
+    this.expected = { name, until: Date.now() + EXPECTED_MS };
   }
 
-  /** The reply to a question of the relay (`auth`), without its `id`. For `approve` it comes when the owner has tapped. */
+  expects({ name, sure }) {
+    return this.expected?.until > Date.now() && (!this.expected.name || (sure && name === this.expected.name));
+  }
+
+  /** The owner allows the AI that asks, or doesn't. A no, or nothing in time, lets nobody in. */
+  decide(yes) {
+    const { until, done } = this.asking ?? {};
+    done?.(yes && Date.now() <= until ? { code: this.code(this.asking) } : { error: true });
+  }
+
+  /** The same in an older app: it shows the number of the sign-in page among others, and only a tap on that one is a yes. */
+  tap(number) {
+    this.decide(number === this.asking?.number);
+  }
+
+  code({ client, redirect, challenge }) {
+    const made = random(40);
+    this.codes.set(sha(made), { client, redirect, challenge, until: Date.now() + CODE_MS });
+    return made;
+  }
+
+  /** The reply to a question of the relay (`auth`), without its `id`. For `approve` it comes when the owner has
+   *  answered, or at once if they have just gone to add an AI. */
   answer({ auth, number, client, redirect, challenge, code, verifier, grant, left }) {
     const now = Date.now();
     for (const [key, entry] of this.codes) if (entry.until < now) this.codes.delete(key);
     if (auth === "check") return { ok: this.grants.has(grant) };
     if (auth === "approve") {
+      if (this.expects(client)) return { code: this.code({ client, redirect, challenge }) };
       // A newer request takes the place of the one before.
       this.asking?.done({ error: true });
       return new Promise((answer) => {
@@ -50,6 +71,7 @@ export class SignIns {
       if (entry.client.id !== client || entry.redirect !== redirect || sha(String(verifier), "base64url") !== entry.challenge) return this.codes.delete(sha(String(code))), { error: true };
       const token = random(40);
       entry.grant = sha(token);
+      this.expected = null; // the one that was expected is in
       this.grants.set(entry.grant, { client: entry.client, since: now });
       return { token };
     }
@@ -62,9 +84,9 @@ export class SignIns {
   }
 }
 
-/** Calls in as a phone. `run(command, who)`: the reply to a command of an AI that may use the phone. */
-export async function pretend({ base, id, secret, key, platform, signIns = new SignIns(), signIn = true, run }) {
-  const headers = { Authorization: `Bearer ${secret}`, "X-Address-Key": sha(key), ...(platform && { "X-Platform": platform }), ...(signIn && { "X-Sign-In": "1" }) };
+/** Calls in as a phone. `number`: as an older app, whose owner taps the number of the sign-in page. `run(command, who)`: the reply to a command of an AI that may use the phone. */
+export async function pretend({ base, id, secret, key, platform, signIns = new SignIns(), signIn = true, number = false, run }) {
+  const headers = { Authorization: `Bearer ${secret}`, "X-Address-Key": sha(key), ...(platform && { "X-Platform": platform }), ...(signIn && { "X-Sign-In": "1", ...(!number && { "X-Sign-In-Number": "0" }) }) };
   const socket = new WebSocket(`${base.replace("http", "ws")}/phone/${id}`, { headers });
   const asked = [];
   socket.addEventListener("message", ({ data }) => {
@@ -87,15 +109,15 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const signIns = new SignIns();
   const number = randomInt(1000, 9999);
   const keys = createInterface({ input: process.stdin });
-  signIns.asks = ({ client, number }) => {
-    console.log(`\n${client.name} (${client.host}${client.sure ? "" : ", not checked"}) wants to use this phone. Its page shows ${number}.\nEnter: tap ${number}. Any other number: tap that one. n: say no.`);
-  };
-  keys.on("line", (line) => signIns.tap(line.trim() || signIns.asking?.number));
+  signIns.asks = ({ client }) => console.log(`\n${client.name} (${client.host}${client.sure ? "" : ", not checked"}) wants to use this phone. Enter: allow. n: don't.`);
+  const expect = () => { signIns.expect(); console.log("The next AI that signs in within 15 minutes is let in without a question. After that: Enter for another one."); };
+  keys.on("line", (line) => (signIns.asking ? signIns.decide(line.trim() !== "n") : expect()));
   const { socket } = await pretend({ base, id, secret: sha(`pretended ${id}`).slice(0, 40), key: random(id.length === 20 ? 32 : 16), signIns, run: ({ tool, args }, who) => {
     console.log(`${new Date().toISOString().slice(11, 19)}  ${who.name} (${who.host}${who.sure ? "" : ", not checked"})  ${tool} ${JSON.stringify(args)}`);
     return { error: false, image: null, text: `App: Settings · screen 585x1266\n[0] Text "Pretended phone"\n[1] Text "Lucky number ${number}"\n[2] Button "General"\n(${tool} was called by ${who.name})` };
   } });
   console.log(`a pretended phone is connected. The address for the AI:\n  ${base}/mcp/${id}`);
+  expect();
   setInterval(() => socket.send("ping"), 20_000);
   socket.addEventListener("close", ({ code }) => { console.log(`the relay hung up (${code})`); process.exit(1); });
 }

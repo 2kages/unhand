@@ -17,7 +17,8 @@ const post = (body, token) => ({ method: "POST", headers: { "Content-Type": "app
 const list = { jsonrpc: "2.0", id: 1, method: "tools/list" };
 const read = { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "phone_read", arguments: {} } };
 const run = ({ tool }, who) => ({ text: `${tool} for ${who.name} at ${who.host}, sure: ${who.sure}`, image: null, error: false });
-const phone = (more) => pretend({ base: BASE, id, secret, key, run, ...more });
+/** An app whose owner taps the number of the page, as long as nothing else is said. */
+const phone = (more) => pretend({ base: BASE, id, secret, key, run, number: true, ...more });
 
 /** What an AI app keeps of a sign-in. */
 class Kept {
@@ -90,6 +91,7 @@ await add(kept);
 const page = await fetch(kept.sent);
 const shown = await page.clone().text();
 assert.ok(page.status === 200 && /Test client wants to use your iPhone/.test(shown) && /program on this computer/.test(shown) && /Open the <b>Unhand<\/b> app on your iPhone and tap this number/.test(shown));
+assert.ok(!/Allow/.test(shown));
 assert.ok(page.headers.get("X-Frame-Options") === "DENY" && /<script nonce="([\w-]+)">/.exec(shown)?.[1] && page.headers.get("Content-Security-Policy").includes(`script-src 'nonce-${/<script nonce="([\w-]+)">/.exec(shown)[1]}'`));
 const no = await answer(page.clone(), device, () => "n");
 assert.ok(no.status === 200 && /It was not allowed on your iPhone/.test(await no.clone().text()) && device.signIns.codes.size === 0);
@@ -178,7 +180,6 @@ step("a token is good for its own phone only; of two pages that wait, the phone 
 // The phone is away: the AI keeps its connection, as with the other address, and nothing new can be allowed.
 const fifth = new Kept();
 await add(fifth);
-const opened = sends(await (await fetch(fifth.sent)).text());
 device.socket.close();
 await wait(300);
 assert.equal((await fourth.client.listTools()).tools.length, 10);
@@ -188,7 +189,10 @@ assert.equal(await status(`/mcp/${id}`, post(list)), 401);
 assert.equal(await status("/token", { method: "POST", body: new URLSearchParams({ grant_type: "authorization_code", code: `${id}.${"c".repeat(40)}` }) }), 503);
 step("without the phone: the AI stays connected and hears that it is away; no code is traded");
 
-// The page says "open the app": it waits for a phone that is not there yet.
+// The page says "open the app": it waits for a phone that is not there yet. Nobody knows which app that will be, so there is a number.
+const unknown = await (await fetch(fifth.sent)).text();
+const opened = sends(unknown);
+assert.ok(opened.number && /No numbers in the app\? Then tap <b>Allow<\/b> there, if it asks/.test(unknown));
 const patient = fetch(`${BASE}/authorize`, { method: "POST", body: opened.fields, redirect: "manual" });
 await wait(1500);
 const woken = await phone();
@@ -218,4 +222,66 @@ assert.match((await signedIn.client.callTool({ name: "phone_read", arguments: {}
 assert.equal(await status(`/mcp/${longId}${"k".repeat(32)}`, post(list)), 200);
 longer.socket.close();
 step("signing in works with a longer id, too");
+
+// A newer app: no number, and no question for the AI that its owner has just gone to add.
+const newer_app = await phone({ number: false });
+const sixth = new Kept();
+await add(sixth);
+const plain = await (await fetch(sixth.sent)).text(), words_only = plain.replace(/<style>.*?<\/style>/s, "");
+assert.ok(/Test client wants to use your iPhone/.test(plain) && /Connecting to your iPhone…/.test(plain) && /Open the <b>Unhand<\/b> app on it and tap <b>Allow<\/b>, if it asks/.test(plain) && !/number/i.test(words_only));
+/** The page sends itself off; the answer comes when the phone has one. */
+const send = (html) => fetch(`${BASE}/authorize`, { method: "POST", body: sends(html).fields, redirect: "manual" });
+const until_asked = async (of) => { while (!of.signIns.asking) await wait(50); };
+const refused = send(plain);
+await until_asked(newer_app);
+assert.ok(!("number" in newer_app.asked.findLast((m) => m.auth === "approve")));
+newer_app.signIns.decide(false);
+assert.match(await (await refused).text(), /It was not allowed on your iPhone/);
+const allowed = send(plain);
+await until_asked(newer_app);
+newer_app.signIns.decide(true);
+assert.equal((await allowed).status, 302);
+step("an app that needs no number: the page shows none, and the owner allows it or doesn't");
+
+/** Signs in as far as the page's answer; nobody touches the phone. */
+const come = async (kept) => { const transport = await add(kept); return { transport, answer: send(await (await fetch(kept.sent)).text()) }; };
+newer_app.signIns.expect();
+const seventh = new Kept(), coming = await come(seventh), straight = await coming.answer;
+assert.ok(straight.status === 302 && !newer_app.signIns.asking);
+await coming.transport.finishAuth(new URL(straight.headers.get("Location")).searchParams.get("code"));
+assert.equal(await status(`/mcp/${id}`, post(list, seventh.kept.access_token)), 200);
+const uninvited = await come(new Kept());
+await until_asked(newer_app);
+newer_app.signIns.decide(false);
+assert.equal((await uninvited.answer).status, 200);
+// The owner chose Claude. One that only calls itself that has to ask; Claude itself doesn't.
+newer_app.signIns.expect("Claude");
+const false_name = `r.${b64(JSON.stringify({ n: "Claude", r: ["https://example.com/cb"] }))}`;
+const posing = send(await (await fetch(BASE + ask({ client_id: false_name, redirect_uri: "https://example.com/cb" }))).text());
+await until_asked(newer_app);
+assert.ok(newer_app.signIns.asking.client.name === "Claude" && !newer_app.signIns.asking.client.sure);
+newer_app.signIns.decide(false);
+assert.equal((await posing).status, 200);
+const true_name = `r.${b64(JSON.stringify({ n: "Whatever", r: ["https://claude.ai/api/mcp/auth_callback"] }))}`;
+const chosen = await send(await (await fetch(BASE + ask({ client_id: true_name, redirect_uri: "https://claude.ai/api/mcp/auth_callback" }))).text());
+assert.ok(chosen.status === 302 && !newer_app.signIns.asking && newer_app.asked.findLast((m) => m.auth === "approve").client.name === "Claude");
+step("the AI that the owner has just chosen comes in without a question, once; any other has to ask, also one that takes its name");
+
+// The page was made for one app, and another one is there when it is sent.
+newer_app.socket.close();
+await wait(300);
+const back_again = await phone();
+const renewed = await send(plain);
+assert.ok(renewed.status === 200 && !back_again.asked.some((m) => m.auth));
+const now_numbered = await answer(renewed, back_again);
+assert.equal(now_numbered.status, 302);
+back_again.socket.close();
+await wait(300);
+const last = await phone({ number: false });
+const from_before = fetch(`${BASE}/authorize`, { method: "POST", body: opened.fields, redirect: "manual" });
+await until_asked(last);
+last.signIns.decide(true);
+assert.equal((await from_before).status, 302);
+last.socket.close();
+step("a page without a number never reaches an app that wants one, and one with a number is good for both");
 process.exit(0);
