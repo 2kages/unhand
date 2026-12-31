@@ -36,6 +36,12 @@ There are no footnotes: a sentence has to be true as it stands. The build stops 
 Add an entry to `visitors.mjs` and three photos to `photos/`. For a photo: `magick in.jpg -resize 1248x -strip -quality 74 photos/<page>-before.webp`.
 Then `sh site/og.sh`.
 
+The film and the three photos of a page show the same person.
+
+**A phone is about 15 cm tall:** as long as a hand, about one and a half mugs, at most three quarters of a 13-inch laptop screen's height, smaller than a
+cooking pot's width. Measure it in pixels against an object at the same distance before a photo is used. The screen need not be readable; never enlarge
+the phone.
+
 ## Change the name
 
 1. `name`, `repo`, `url` and `testflight` in `config.mjs`, and the name in `visitors.mjs`.
