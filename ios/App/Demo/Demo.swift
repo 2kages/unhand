@@ -89,7 +89,7 @@ enum Demo {
         let tunnel = DemoTunnel(name)
         return Services(
             secrets: secrets, save: { _ in }, defaults: defaults,
-            isOpen: !["ctl-mcp-off", "ai-off"].contains(name), setOpen: { _ in }, tunnel: tunnel,
+            isOpen: !["ctl-mcp-off", "ai-off"].contains(name), setOpen: { _ in }, keep: .day, setKeep: { _ in }, tunnel: tunnel,
             pair: { onOffer in
                 let problems = ["ob-local-wifi": "no-wifi", "ob-local-refused": "local-network", "ob-pair-local": "local-network", "ob-pair-stopped": "stopped"]
                 if let why = problems[name] { throw Core.Failure(why: why) }

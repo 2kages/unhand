@@ -1661,8 +1661,8 @@ const COPY = {
   null
  ],
  "pics.rule": [
-  "Screenshots older than {keep} are deleted when this app is open.",
-  "Ảnh màn hình quá {keep} tự xoá khi app này đang mở.",
+  "Screenshots older than {keep} are deleted while Unhand runs.",
+  "Ảnh màn hình quá {keep} tự xoá khi Unhand đang chạy.",
   null
  ],
  "pics.change": [
@@ -1680,19 +1680,19 @@ const COPY = {
   "Các bước vẫn còn, chỉ ảnh bị xoá.",
   null
  ],
- "pics.24h": [
-  "24 hours",
-  "24 giờ",
-  null
+ "pics.hours": [
+  "{n} hours",
+  "{n} giờ",
+  "{n} hour"
  ],
- "pics.7d": [
-  "7 days",
-  "7 ngày",
-  null
+ "pics.days": [
+  "{n} days",
+  "{n} ngày",
+  "{n} day"
  ],
- "pics.30d": [
-  "30 days",
-  "30 ngày",
+ "pics.custom": [
+  "Custom",
+  "Tuỳ chọn",
   null
  ],
  "pic.gone": [
@@ -2111,8 +2111,8 @@ const COPY = {
   null
  ],
  "privacy.history": [
-  "History stays on this iPhone. A screenshot is deleted once it is {keep} old and the app is open.",
-  "Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá {keep} sẽ bị xoá khi app đang mở.",
+  "History stays on this iPhone. Screenshots older than {keep} are deleted while Unhand runs.",
+  "Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá {keep} tự xoá khi Unhand đang chạy.",
   null
  ],
  "look.title": [

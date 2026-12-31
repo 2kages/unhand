@@ -23,11 +23,18 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     private var isShown = false
     private lazy var clock = DispatchSource.makeTimerSource(queue: queue)
     private static let patience = 15.0 * 60
+    /// When the old screenshots were last deleted.
+    private var cleaned = Date.distantPast
 
     override func startTunnel(options: [String: NSObject]?, completionHandler: @escaping (Error?) -> Void) {
         if let app = options?["app"] as? pid_t { queue.async { self.follow(app) } }
         clock.setEventHandler { [weak self] in
-            guard let self, !isShown, (try? Core.call("idle")["seconds"] as? Double) ?? .infinity > Self.patience else { return }
+            guard let self else { return }
+            if cleaned.timeIntervalSinceNow < -600 {
+                cleaned = .now
+                Shared.keep?.clean(Shared.history)
+            }
+            guard !isShown, (try? Core.call("idle")["seconds"] as? Double) ?? .infinity > Self.patience else { return }
             leave("nobody uses it")
         }
         clock.schedule(deadline: .now() + 60, repeating: 60, leeway: .seconds(20))

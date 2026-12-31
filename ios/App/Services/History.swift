@@ -22,16 +22,7 @@ struct History {
         return nil
     }
 
-    /// Deletes the screenshots from before `date`. The steps stay.
-    @concurrent func deletePictures(before date: Date) async {
-        for folder in folders {
-            for file in (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? [] where file.pathExtension == "jpg" {
-                // The core calls them by the time they were taken.
-                guard let taken = Double(file.deletingPathExtension().lastPathComponent), taken / 1000 < date.timeIntervalSince1970 else { continue }
-                try? FileManager.default.removeItem(at: file)
-            }
-        }
-    }
+    @concurrent func deletePictures(olderThan keep: Keep) async { keep.clean(folder) }
 
     func deleteAll() { folders.forEach { try? FileManager.default.removeItem(at: $0) } }
 
@@ -40,19 +31,13 @@ struct History {
     }
 }
 
-/// How long screenshots stay. The raw value is stored.
-enum Keep: Int, CaseIterable, Identifiable {
-    case day = 1, week = 7, month = 30
+extension Keep {
+    /// The usual ones, a tap away.
+    static let usual = [day, Keep(hours: 7 * 24), Keep(hours: 30 * 24)]
+    /// All that can be chosen: by the hour below two days, then by the day.
+    static let all = (1..<48).map { Keep(hours: $0) } + (2...90).map { Keep(hours: $0 * 24) }
 
-    var id: Self { self }
-    var name: LocalizedStringResource {
-        switch self {
-        case .day: .pics24H
-        case .week: .pics7D
-        case .month: .pics30D
-        }
-    }
-    var start: Date { .now - Double(rawValue) * 86400 }
+    var name: LocalizedStringResource { hours < 48 ? .picsHours(n: hours) : .picsDays(n: hours / 24) }
 }
 
 struct Conversation: Identifiable, Hashable {

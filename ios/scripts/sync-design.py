@@ -18,7 +18,7 @@ NAMED = re.findall(r"\.([A-Za-z_]\w*)", SWIFT) + re.findall(r'LocalizedStringRes
 USED = {re.sub(r"\W", "", name).lower() for name in NAMED}
 
 # Of the values in {braces}, those that are whole numbers. All others are text.
-NUMBERS = {("common.step", "n"), ("common.step", "total"), ("history.deleteAll.body", "n"), ("history.steps", "n"), ("history.failed", "n")}
+NUMBERS = {("common.step", "n"), ("common.step", "total"), ("history.deleteAll.body", "n"), ("history.steps", "n"), ("history.failed", "n"), ("pics.hours", "n"), ("pics.days", "n")}
 
 
 def rows():

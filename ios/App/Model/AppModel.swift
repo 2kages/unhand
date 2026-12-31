@@ -63,7 +63,7 @@ final class AppModel {
     @ObservationIgnored private var hasAskedForApps = false
     private var tunnel: TunnelControl { services.tunnel }
 
-    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered", keep = "keepPictures", cut = "cut", unlocks = "unlocks", apps = "apps" }
+    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered", cut = "cut", unlocks = "unlocks", apps = "apps" }
 
     init(_ services: Services) {
         self.services = services
@@ -76,7 +76,7 @@ final class AppModel {
         setup = Setup.resumed(from: stored, isPaired: isPaired, hasOffered: hasOffered, isDeveloperModeOn: services.isDeveloperModeOn())
         isSetupLater = services.defaults.bool(forKey: Key.isSetupLater)
         assistant = services.defaults.string(forKey: Key.assistant).flatMap(Assistant.init) ?? .chatGPT
-        keep = Keep(rawValue: services.defaults.integer(forKey: Key.keep)) ?? .day
+        keep = services.keep
         cut = services.defaults.dictionary(forKey: Key.cut) as? [String: Date] ?? [:]
         // The Keychain outlives a deleted app. In a new one nobody has agreed to this yet.
         if secrets.passcode != nil, !services.defaults.bool(forKey: Key.unlocks) {
@@ -342,14 +342,14 @@ final class AppModel {
 
     func keep(_ keep: Keep) async {
         self.keep = keep
-        services.defaults.set(keep.rawValue, forKey: Key.keep)
+        services.setKeep(keep)
         await clean()
     }
 
-    /// Only the app deletes screenshots by their age, so it happens while it is open.
+    /// While the app is not in front, its tunnel does this.
     private func clean() async {
         cleaned = .now
-        await services.history.deletePictures(before: keep.start)
+        await services.history.deletePictures(olderThan: keep)
     }
 
     // MARK: setting up

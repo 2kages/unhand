@@ -3668,17 +3668,17 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Screenshots older than %(keep)@ are deleted when this app is open."
+            "value" : "Screenshots older than %(keep)@ are deleted while Unhand runs."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ảnh màn hình quá %(keep)@ tự xoá khi app này đang mở."
+            "value" : "Ảnh màn hình quá %(keep)@ tự xoá khi Unhand đang chạy."
           }
         }
       },
-      "comment" : "Under the list and above the steps of a conversation. {keep}: pics.24h, pics.7d or pics.30d. True as it stands: deleting runs only while the app is open"
+      "comment" : "Under the list and above the steps of a conversation. {keep}: pics.hours or pics.days, any number. It runs in the background too, but not once the app is closed"
     },
     "pics.change" : {
       "extractionState" : "manual",
@@ -3732,56 +3732,95 @@
         }
       }
     },
-    "pics.24h" : {
+    "pics.hours" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "24 hours"
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(n)lld hours"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(n)lld hour"
+                }
+              }
+            }
           }
         },
         "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "24 giờ"
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(n)lld giờ"
+                }
+              }
+            }
           }
         }
-      }
+      },
+      "comment" : "1 to 47. The rows of the sheet are 24 hours, 7 days, 30 days and pics.custom"
     },
-    "pics.7d" : {
+    "pics.days" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "7 days"
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(n)lld days"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(n)lld day"
+                }
+              }
+            }
           }
         },
         "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "7 ngày"
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%(n)lld ngày"
+                }
+              }
+            }
           }
         }
-      }
+      },
+      "comment" : "2 to 90"
     },
-    "pics.30d" : {
+    "pics.custom" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "30 days"
+            "value" : "Custom"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "30 ngày"
+            "value" : "Tuỳ chọn"
           }
         }
-      }
+      },
+      "comment" : "The last row, with the time beside it when it is none of the three. It opens a wheel, from 1 hour to 90 days, and common.done"
     },
     "pic.gone" : {
       "extractionState" : "manual",
@@ -4928,17 +4967,17 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "History stays on this iPhone. A screenshot is deleted once it is %(keep)@ old and the app is open."
+            "value" : "History stays on this iPhone. Screenshots older than %(keep)@ are deleted while Unhand runs."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá %(keep)@ sẽ bị xoá khi app đang mở."
+            "value" : "Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá %(keep)@ tự xoá khi Unhand đang chạy."
           }
         }
       },
-      "comment" : "Where your data goes. {keep} as in pics.rule. Deleting by age runs only while the app is open"
+      "comment" : "Where your data goes. {keep} as in pics.rule"
     },
     "look.title" : {
       "extractionState" : "manual",

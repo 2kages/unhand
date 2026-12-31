@@ -1075,13 +1075,13 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `call.returnedError` | Returned (error) | Trả về (lỗi) |  |
 | `history.steps` | {n} steps<br>One: {n} step | {n} bước | Was “calls” |
 | `history.onPhone.ios` | Kept only on this iPhone. | Chỉ lưu trên iPhone này. | Followed by pics.rule and pics.change |
-| `pics.rule` | Screenshots older than {keep} are deleted when this app is open. | Ảnh màn hình quá {keep} tự xoá khi app này đang mở. | Under the list and above the steps of a conversation. {keep}: pics.24h, pics.7d or pics.30d. True as it stands: deleting runs only while the app is open |
+| `pics.rule` | Screenshots older than {keep} are deleted while Unhand runs. | Ảnh màn hình quá {keep} tự xoá khi Unhand đang chạy. | Under the list and above the steps of a conversation. {keep}: pics.hours or pics.days, any number. It runs in the background too, but not once the app is closed |
 | `pics.change` | Change | Đổi |  |
 | `pics.title` | Keep screenshots for | Giữ ảnh màn hình | The sheet, from History and from Settings |
 | `pics.body` | The steps stay. Only the screenshots go. | Các bước vẫn còn, chỉ ảnh bị xoá. |  |
-| `pics.24h` | 24 hours | 24 giờ |  |
-| `pics.7d` | 7 days | 7 ngày |  |
-| `pics.30d` | 30 days | 30 ngày |  |
+| `pics.hours` | {n} hours<br>One: {n} hour | {n} giờ | 1 to 47. The rows of the sheet are 24 hours, 7 days, 30 days and pics.custom |
+| `pics.days` | {n} days<br>One: {n} day | {n} ngày | 2 to 90 |
+| `pics.custom` | Custom | Tuỳ chọn | The last row, with the time beside it when it is none of the three. It opens a wheel, from 1 hour to 90 days, and common.done |
 | `pic.gone` | Screenshot deleted after {keep} | Ảnh đã tự xoá sau {keep} | Where the screenshot was. {keep} as in pics.rule |
 | `step.details` | Technical details | Chi tiết kỹ thuật |  |
 | `history.empty` | Nothing yet | Chưa có gì |  |
@@ -1175,7 +1175,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `unlock.help.wrong` | What if wrong? | Lưu sai thì sao? |  |
 | `unlock.help.wrong.body` | It tries once, then stops. | Thử một lần rồi dừng. |  |
 | `privacy.passcode` | The passcode you saved lies in the Keychain of this iPhone and goes to nobody. Turning off “Use while locked” deletes it. | Mật mã bạn lưu nằm trong Keychain của iPhone này, không gửi cho ai. Tắt “Dùng khi máy khoá” là xoá luôn. | Where your data goes. Only while a passcode is saved |
-| `privacy.history` | History stays on this iPhone. A screenshot is deleted once it is {keep} old and the app is open. | Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá {keep} sẽ bị xoá khi app đang mở. | Where your data goes. {keep} as in pics.rule. Deleting by age runs only while the app is open |
+| `privacy.history` | History stays on this iPhone. Screenshots older than {keep} are deleted while Unhand runs. | Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá {keep} tự xoá khi Unhand đang chạy. | Where your data goes. {keep} as in pics.rule |
 | `look.title` | Appearance | Giao diện | iPhone. Settings, below Language. Light until the owner chooses |
 | `look.light` | Light | Sáng | iPhone |
 | `look.dark` | Dark | Tối | iPhone |

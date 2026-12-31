@@ -10,6 +10,9 @@ struct Services {
     /// Whether AIs may call in, for the tunnel to read.
     var isOpen: Bool
     var setOpen: (Bool) -> Void
+    /// How long screenshots stay, for the tunnel to read as well.
+    var keep: Keep
+    var setKeep: (Keep) -> Void
     var tunnel: TunnelControl
     /// Pairs the phone with itself. It calls back when Settings shows this app.
     var pair: (@escaping () -> Void) async throws -> Data
@@ -32,12 +35,18 @@ struct Services {
         var pairing: Pairing? // a new one each time: it remembers what went wrong
         var canPair = false
         if #available(iOS 27, *) { canPair = true }
+        // Earlier builds kept it in days, for the app alone.
+        let days = UserDefaults.standard.integer(forKey: "keepPictures")
+        let keep = Shared.keep ?? (days > 0 ? Keep(hours: days * 24) : .day)
+        Shared.keep = keep
         return Services(
             secrets: Secrets.load() ?? Secrets(),
             save: { try $0.save() },
             defaults: .standard,
             isOpen: Shared.isOpen,
             setOpen: { Shared.isOpen = $0 },
+            keep: keep,
+            setKeep: { Shared.keep = $0 },
             tunnel: Vpn(),
             pair: { onOffer in
                 let new = Pairing()

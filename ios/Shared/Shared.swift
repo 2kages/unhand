@@ -16,6 +16,12 @@ enum Shared {
         get { !settings.bool(forKey: "closed") }
         set { settings.set(!newValue, forKey: "closed") }
     }
+
+    /// How long screenshots stay. Nil: never chosen.
+    static var keep: Keep? {
+        get { (settings.object(forKey: "keepHours") as? Int).map(Keep.init) }
+        set { settings.set(newValue?.hours, forKey: "keepHours") }
+    }
     private static let settings = UserDefaults(suiteName: group)!
 
     /// Without a signature, as in the simulator, there is no shared folder.

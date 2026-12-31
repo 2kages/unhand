@@ -177,13 +177,23 @@ import UIKit
         let left = { Set(try FileManager.default.contentsOfDirectory(atPath: talk.path)) }
         var services = Demo.services(for: "ctl-ready")
         services.history = History(folder: folder)
+        var stored: Keep?
+        services.setKeep = { stored = $0 }
         let model = AppModel(services)
         #expect(model.keep == .day)
-        await model.keep(.week)
+        await model.keep(Keep(hours: 7 * 24))
         #expect(try left() == [new, old, "calls.jsonl"])
-        #expect(AppModel(services).keep == .week)
         await model.keep(.day)
         #expect(try left() == [new, "calls.jsonl"])
+        await model.keep(Keep(hours: 11))
+        #expect(try left() == ["calls.jsonl"])
+        #expect(stored == Keep(hours: 11))
+    }
+
+    /// Any time reads well, and those that can be chosen hold the usual ones.
+    @Test func namesHowLongScreenshotsStay() {
+        #expect([1, 11, 24, 47, 48, 90 * 24].map { String(localized: Keep(hours: $0).name) } == ["1 hour", "11 hours", "24 hours", "47 hours", "2 days", "90 days"])
+        #expect(Set(Keep.usual).isSubset(of: Keep.all) && Set(Keep.all).count == Keep.all.count)
     }
 
     /// The app speaks another language at once.

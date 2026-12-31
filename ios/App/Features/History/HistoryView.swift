@@ -6,7 +6,7 @@ struct HistoryView: View {
     @Binding var conversations: [Conversation]?
     let open: (Conversation) -> Void
     @State private var isDeletingAll = Demo.shows("his-delete")
-    @State private var isKeepOpen = Demo.shows("his-keep")
+    @State private var isKeepOpen = Demo.shows("his-keep") || Demo.shows("his-keep-custom")
 
     var body: some View {
         let isEmpty = conversations?.isEmpty == true
@@ -101,12 +101,41 @@ struct KeepLine: View {
 
 struct KeepSheet: View {
     let model: AppModel
+    /// On the wheel. Nil: the usual ones are shown.
+    @State private var wheel: Keep?
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         SheetPage(.picsTitle) {
             Text(.picsBody).type(.body).foregroundStyle(.ink2)
-            Choices(all: Keep.allCases, now: model.keep, name: { say($0.name) }) { keep in Task { await model.keep(keep) } }
+            if let wheel {
+                Picker(selection: Binding { wheel } set: { self.wheel = $0 }) {
+                    ForEach(Keep.all, id: \.self) { Text($0.name) }
+                } label: { Text(.picsTitle) }
+                    .pickerStyle(.wheel).labelsHidden()
+                Button { choose(wheel) } label: { Text(.commonDone) }.buttonStyle(.primary)
+            } else {
+                let isUsual = Keep.usual.contains(model.keep)
+                Card(inset: 16) {
+                    ForEach(Keep.usual, id: \.self) { keep in
+                        row(say(keep.name), isChosen: keep == model.keep) { choose(keep) }
+                    }
+                    row(say(.picsCustom), value: isUsual ? nil : say(model.keep.name), isChosen: !isUsual) { wheel = model.keep }
+                }
+                .buttonStyle(.row)
+            }
         }
+        .onAppear { if Demo.shows("his-keep-custom") { wheel = Keep(hours: 3) } }
+    }
+
+    private func row(_ title: String, value: String? = nil, isChosen: Bool, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) { Row(title: title, value: value, end: isChosen ? .chosen : nil) {} }
+            .accessibilityAddTraits(isChosen ? .isSelected : [])
+    }
+
+    private func choose(_ keep: Keep) {
+        Task { await model.keep(keep) }
+        dismiss()
     }
 }
 
