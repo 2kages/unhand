@@ -42,7 +42,7 @@ const photo = (file, alt, eager) => {
 // ---------- templates ----------
 const wordmark = read("../design/brand/wordmark-light.svg").replaceAll("#171717", "currentColor");
 const notes = JSON.parse(read("notes.json"));
-const context = vm.createContext({ site, pages, visitors, asked, wordmark, demo, film, photo, year: new Date().getFullYear() });
+const context = vm.createContext({ site, visitors, asked, wordmark, demo, film, photo });
 const fill = (text) => text.replace(/\{\{([\s\S]+?)\}\}/g, (_, code) => vm.runInContext(`(${code})`, context));
 const include = (file, values = {}) => fill(Object.assign(context, values) && read(`parts/${file}.html`));
 let told;
