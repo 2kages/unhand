@@ -2,7 +2,7 @@ import Foundation
 
 /// How one part of the line is doing, and what the owner can do about it.
 struct Condition {
-    enum Fix { case retry, pairAgain, open, connectAgain }
+    enum Fix { case retry, pairAgain, open, connectAgain, addShortcut, reconnect }
     let mark: Mark
     let title: LocalizedStringResource
     var detail: String?
@@ -34,8 +34,16 @@ extension AppModel {
         guard let status, !isStarting else {
             return Condition(mark: .busy, title: .controlStarting, detail: isAsking ? say(.controlAsking) : nil)
         }
-        guard status.phone == "ready" else { return .fault(status.phone) }
+        guard status.phone == "ready" else { return status.phone == "mobile-data" ? onMobile : .fault(status.phone) }
         return isInAirplaneMode ? Condition(mark: .live, title: .controlAirplaneIos, detail: say(.controlAirplaneBody)) : Condition(mark: .live, title: .controlReady)
+    }
+
+    /// Only Airplane Mode or Wi-Fi helps. The app can do something about it if there is the shortcut.
+    private var onMobile: Condition {
+        var condition = Condition.fault("mobile-data")
+        guard services.reconnect != nil else { return condition }
+        (condition.detail, condition.fix) = shortcut == .missing ? (say(.reconnectAddBody), .addShortcut) : (say(.reconnectGoBody), .reconnect)
+        return condition
     }
 
     /// Control is open, and the owner turned on Airplane Mode for it.

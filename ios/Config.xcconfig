@@ -10,6 +10,9 @@ APP_ID = com.twokages.phoneconnector
 APP_GROUP = group.$(APP_ID)
 // The relay (../relay) that the AIs call and this phone connects to. Without "https://".
 RELAY_HOST = mcp.unhand.dev
+// The shortcut that reconnects on mobile data (App/Services/Reconnect.swift): what stands after icloud.com/shortcuts/ in its
+// link. Without one the app only tells its owner about Airplane Mode.
+RECONNECT_SHORTCUT =
 // Signing: a paid Apple developer account, since the app has a VPN.
 DEVELOPMENT_TEAM =
 

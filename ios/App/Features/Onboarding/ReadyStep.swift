@@ -24,6 +24,8 @@ struct ReadyStep: View {
                     switch fault.fix {
                     case .retry: Button(action: retry) { Text(.commonRetry) }.buttonStyle(.primary)
                     case .pairAgain: Button { flow.go(.pair) } label: { Text(.settingsPairAgain) }.buttonStyle(.primary)
+                    case .addShortcut: Button(action: model.addShortcut) { Text(.reconnectAdd) }.buttonStyle(.primary)
+                    case .reconnect: Button { model.reconnect() } label: { Text(.reconnectGo) }.buttonStyle(.primary)
                     default: EmptyView() // it goes on by itself
                     }
                 }

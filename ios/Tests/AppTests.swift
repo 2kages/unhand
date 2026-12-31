@@ -190,6 +190,48 @@ import UIKit
         #expect(stored == Keep(hours: 11))
     }
 
+    /// On mobile data the app offers the shortcut, and runs it by itself once it has worked. Never during a call unasked.
+    @Test func reconnectsOnMobileData() async throws {
+        var services = Demo.services(for: "ctl-wifi"), opened: [URL] = [], isInCall = false, notices: [[String]?] = []
+        let page = URL(string: "https://example.com")!, end = { (word: String) in URL(string: "\(Reconnect.scheme)://\(word)")! }
+        services.reconnect = Reconnect(page: page, open: { opened.append($0) }, isInCall: { isInCall })
+        services.setNotice = { notices.append($0) }
+        services.reconnectTime = 0.1
+        let model = AppModel(services)
+        await settle(model) { model.control.mark == .wait }
+        #expect(model.control.fix == .addShortcut && opened.isEmpty)
+        model.addShortcut()
+        #expect(model.control.fix == .reconnect && opened == [page])
+        // It is not there: Shortcuts doesn't come back, or says so.
+        model.reconnect()
+        #expect(model.control.fix == .reconnect && opened.last == Reconnect.run)
+        await settle(model) { model.shortcut == .missing }
+        #expect(model.control.fix == .addShortcut)
+        model.addShortcut()
+        model.opened(end("failed"))
+        #expect(model.control.fix == .addShortcut)
+        model.addShortcut()
+        isInCall = true
+        opened = []
+        model.reconnect()
+        #expect(opened.isEmpty && model.asksAboutCall)
+        model.reconnect(isAgreed: true)
+        #expect(opened == [Reconnect.run])
+        model.opened(end("done"))
+        #expect(model.shortcut == .works && notices.last??.count == 2)
+
+        // The next time the app is opened it does so alone, once.
+        opened = []
+        let next = AppModel(services)
+        await settle(next) { !opened.isEmpty }
+        #expect(opened.isEmpty, "not during a call")
+        isInCall = false
+        await settle(next) { opened.count > 1 }
+        #expect(opened == [Reconnect.run])
+        next.opened(URL(string: "https://example.com/failed")!)
+        #expect(next.shortcut == .works)
+    }
+
     /// Any time reads well, and those that can be chosen hold the usual ones.
     @Test func namesHowLongScreenshotsStay() {
         #expect([1, 11, 24, 47, 48, 90 * 24].map { String(localized: Keep(hours: $0).name) } == ["1 hour", "11 hours", "24 hours", "47 hours", "2 days", "90 days"])

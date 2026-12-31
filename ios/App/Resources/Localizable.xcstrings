@@ -2787,6 +2787,130 @@
       },
       "comment" : "iOS, mobile-data"
     },
+    "reconnect.add" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add shortcut"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thêm phím tắt"
+          }
+        }
+      },
+      "comment" : "iPhone, with control.wifi. Opens the page of a shortcut that turns Airplane Mode on and off. Added once"
+    },
+    "reconnect.add.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or add a shortcut that reconnects by itself."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoặc thêm phím tắt để tự nối lại."
+          }
+        }
+      },
+      "comment" : "In place of why.mobile-data.ios"
+    },
+    "reconnect.go" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnect"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nối lại"
+          }
+        }
+      },
+      "comment" : "Runs that shortcut. After the first time the app runs it by itself"
+    },
+    "reconnect.go.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Airplane Mode turns on for 10 seconds."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chế độ máy bay sẽ bật trong 10 giây."
+          }
+        }
+      }
+    },
+    "reconnect.call" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This ends your call"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuộc gọi sẽ bị ngắt"
+          }
+        }
+      },
+      "comment" : "Asked before it runs, only during a call, with reconnect.go.body below. Buttons: common.cancel, reconnect.go"
+    },
+    "reconnect.notice" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This iPhone left Wi-Fi"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone đã rời Wi-Fi"
+          }
+        }
+      },
+      "comment" : "Notification while the app is hidden"
+    },
+    "reconnect.notice.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to reconnect Unhand."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bấm để nối lại Unhand."
+          }
+        }
+      }
+    },
     "control.pairAgain" : {
       "extractionState" : "manual",
       "localizations" : {

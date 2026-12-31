@@ -47,6 +47,10 @@ final class AppModel {
     private(set) var cut: [String: Date]
     /// The phone was on mobile data and waits for the owner to turn on Airplane Mode until control is open.
     private(set) var needsAirplaneMode = false
+    /// The shortcut that turns Airplane Mode on and off.
+    private(set) var shortcut: Reconnect.Known
+    /// It would end a call, so the owner is asked first.
+    var asksAboutCall = false
 
     /// One for the screen and for Siri, which starts the app without a screen.
     static let shared = AppModel(Demo.services ?? .live)
@@ -58,12 +62,14 @@ final class AppModel {
     @ObservationIgnored private var isPairingCancelled = false
     /// When old screenshots were last looked for.
     @ObservationIgnored private var cleaned = Date.distantPast
+    /// When the shortcut was last started.
+    @ObservationIgnored private var reconnected: Date?
     /// Since when the relay doesn't answer.
     @ObservationIgnored private var lost: Date?
     @ObservationIgnored private var hasAskedForApps = false
     private var tunnel: TunnelControl { services.tunnel }
 
-    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered", cut = "cut", unlocks = "unlocks", apps = "apps" }
+    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered", shortcut = "shortcut", cut = "cut", unlocks = "unlocks", apps = "apps" }
 
     init(_ services: Services) {
         self.services = services
@@ -77,6 +83,7 @@ final class AppModel {
         isSetupLater = services.defaults.bool(forKey: Key.isSetupLater)
         assistant = services.defaults.string(forKey: Key.assistant).flatMap(Assistant.init) ?? .chatGPT
         keep = services.keep
+        shortcut = services.defaults.string(forKey: Key.shortcut).flatMap(Reconnect.Known.init) ?? .missing
         cut = services.defaults.dictionary(forKey: Key.cut) as? [String: Date] ?? [:]
         // The Keychain outlives a deleted app. In a new one nobody has agreed to this yet.
         if secrets.passcode != nil, !services.defaults.bool(forKey: Key.unlocks) {
@@ -107,6 +114,7 @@ final class AppModel {
     /// As long as the app is open: keeps the tunnel on, and looks every second how it is doing.
     func run() async {
         await tunnel.load()
+        if shortcut == .works { know(.works) } // the words may be in another language by now
         // iOS will ask about the VPN again, so the step that explains it comes first.
         if setup == .start, tunnel.isNew { setup = .vpn }
         while !Task.isCancelled {
@@ -116,6 +124,7 @@ final class AppModel {
                 if step == .on, problem == nil, setup > .vpn { await attempt(look) }
                 if let next = SignIn(status), signIn == nil { signIn = next } else { signIn?.follow(status, patience: services.patience) }
                 watchRelay()
+                reconnectByItself()
                 if cleaned.timeIntervalSinceNow < -600 { await clean() }
             }
             try? await Task.sleep(for: .seconds(1))
@@ -179,6 +188,52 @@ final class AppModel {
         guard step == .on else { return }
         status = status?.phone == "ready" ? await tunnel.ask("woke") : nil
         if status == nil { await attempt(tunnel.turnOff) } // `look` turns it on again
+    }
+
+    // MARK: Airplane Mode
+
+    /// Opens the page where the owner adds the shortcut.
+    func addShortcut() {
+        guard let reconnect = services.reconnect else { return }
+        know(.offered)
+        reconnected = nil
+        reconnect.open(reconnect.page)
+    }
+
+    /// Has the shortcut run. `isAgreed`: the owner knows that it ends their call.
+    func reconnect(isAgreed: Bool = false) {
+        guard let reconnect = services.reconnect else { return }
+        if !isAgreed, reconnect.isInCall() {
+            asksAboutCall = true
+            return
+        }
+        reconnected = .now
+        reconnect.open(Reconnect.run)
+    }
+
+    /// Shortcuts opened this app again.
+    func opened(_ url: URL) {
+        switch Reconnect.end(url) {
+        case .done: know(.works)
+        case .failed: know(.missing)
+        case .stopped, nil: break
+        }
+    }
+
+    /// Once the shortcut has run, the owner need not ask for it any more. Not over and over, and not during a call.
+    private func reconnectByItself() {
+        let since = reconnected.map { -$0.timeIntervalSinceNow } ?? .infinity
+        // Shortcuts never came back to say how it went, so it may not be there. Then its page is offered again.
+        if shortcut == .offered, reconnected != nil, since > services.reconnectTime { know(.missing) }
+        guard shortcut == .works, step == .on, status?.phone == "mobile-data", status?.network == "mobile",
+              since > 120, services.reconnect?.isInCall() == false else { return }
+        reconnect()
+    }
+
+    private func know(_ shortcut: Reconnect.Known) {
+        self.shortcut = shortcut
+        services.defaults.set(shortcut.rawValue, forKey: Key.shortcut)
+        services.setNotice(shortcut == .works && services.reconnect != nil ? [say(.reconnectNotice), say(.reconnectNoticeBody)] : nil)
     }
 
     // MARK: pairing

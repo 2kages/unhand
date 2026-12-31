@@ -13,7 +13,7 @@ struct UnhandApp: App {
 }
 
 private struct RootView: View {
-    let model: AppModel
+    @Bindable var model: AppModel
 
     var body: some View {
         Group {
@@ -24,6 +24,11 @@ private struct RootView: View {
             }
         }
         .onChange(of: model.signIn != nil, initial: true) { SignInWindow.show($1, model) }
+        .onOpenURL(perform: model.opened)
+        .alert(Text(.reconnectCall), isPresented: $model.asksAboutCall) {
+            Button(role: .destructive) { model.reconnect(isAgreed: true) } label: { Text(.reconnectGo) }
+            Button(role: .cancel) {} label: { Text(.commonCancel) }
+        } message: { Text(.reconnectGoBody) }
     }
 }
 

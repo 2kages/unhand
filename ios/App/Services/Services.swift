@@ -1,4 +1,5 @@
 import Foundation
+import UserNotifications
 
 /// What the model needs from the phone. A demo (`App/Demo`) and the tests put others in their place.
 @MainActor
@@ -21,6 +22,10 @@ struct Services {
     /// Has the button of this name pressed by way of the address. The answer: why it failed.
     var press: (_ name: String, _ address: String) async -> String?
     var history: History
+    /// Nil: this build has no shortcut for it.
+    var reconnect: Reconnect?
+    /// What the tunnel says while the app is hidden, see `Shared.notice`.
+    var setNotice: ([String]?) -> Void
     var wifi: () -> AsyncStream<Bool>
     /// Whether this iOS can pair with itself.
     var canPair: Bool
@@ -30,6 +35,8 @@ struct Services {
     var patience: TimeInterval = 15
     /// How long to wait for the relay before the owner may give it a push.
     var push: TimeInterval = 5
+    /// How long the shortcut takes at most, until the app is back.
+    var reconnectTime: TimeInterval = 20
 
     static var live: Services {
         var pairing: Pairing? // a new one each time: it remembers what went wrong
@@ -57,6 +64,11 @@ struct Services {
             mountDeveloperImage: DeveloperImage.mount,
             press: AddressCall.press,
             history: History(folder: Shared.history),
+            reconnect: .live,
+            setNotice: { words in
+                Shared.notice = words
+                if words != nil { UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in } }
+            },
             wifi: Pairing.wifi,
             canPair: canPair,
             isDeveloperModeOn: { DeveloperMode.isOn }

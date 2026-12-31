@@ -78,6 +78,7 @@ enum Demo {
         if !name.contains("find") { defaults.set(assistant(in: name).rawValue, forKey: "assistant") }
         defaults.set(name == "ctl-finish", forKey: "setupLater")
         defaults.set(name == "ctl-off", forKey: "paused")
+        if name.hasPrefix("ctl-wifi-go") { defaults.set("offered", forKey: "shortcut") }
 
         var secrets = Secrets.sample
         let isPaired = setup > .pair || name == "ob-pair-on"
@@ -109,6 +110,8 @@ enum Demo {
             },
             history: History(folder: ["his-empty", "ctl-finish", "ai-none"].contains(name) ? .temporaryDirectory.appending(path: "none")
                 : ["ob-try", "ob-add", "ob-ask"].contains(where: name.hasPrefix) ? firstFolder(isDone: name.hasSuffix("done")) : samplesFolder),
+            reconnect: name.contains("wifi-") ? Reconnect(page: URL(string: "https://example.com")!, open: { UIApplication.shared.open($0) }, isInCall: { name.hasSuffix("call") }) : nil,
+            setNotice: { _ in },
             wifi: { AsyncStream { $0.yield(!["ob-local-wifi", "ob-pair-wifi"].contains(name)) } },
             canPair: name != "ob-welcome-old",
             isDeveloperModeOn: { setup == .developer ? false : nil },
@@ -256,7 +259,7 @@ final class DemoTunnel: TunnelControl {
         if ends("loading", "download", "restart", "ob-start-image") { set(phone: "developer-image-missing") }
         if ends("relay", "check-failed", "test-failed") { set(relay: "connecting") }
         if ends("offline") { set(relay: "connecting", network: "none") }
-        if ends("ctl-wifi", "ob-start-wifi", "airplane") { set(phone: "mobile-data", network: "mobile") }
+        if ends("airplane") || name.hasPrefix("ctl-wifi") || name.hasPrefix("ob-start-wifi") { set(phone: "mobile-data", network: "mobile") }
         if ends("ctl-pair", "ob-start-pair") { set(phone: "pairing-rejected") }
         if ends("service") { set(phone: "pairing-service-not-found") }
         status.unlock = name == "set-unlock-stopped" ? "stopped" : nil

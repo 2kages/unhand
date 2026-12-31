@@ -22,6 +22,13 @@ enum Shared {
         get { (settings.object(forKey: "keepHours") as? Int).map(Keep.init) }
         set { settings.set(newValue?.hours, forKey: "keepHours") }
     }
+
+    /// What the tunnel tells the owner when only Airplane Mode helps and the app is not in front: a title and a line. Nil: nothing,
+    /// as the app can't reconnect by itself.
+    static var notice: [String]? {
+        get { settings.stringArray(forKey: "notice") }
+        set { settings.set(newValue, forKey: "notice") }
+    }
     private static let settings = UserDefaults(suiteName: group)!
 
     /// Without a signature, as in the simulator, there is no shared folder.

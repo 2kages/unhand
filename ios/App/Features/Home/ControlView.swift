@@ -119,6 +119,8 @@ struct ControlView: View {
                 case .pairAgain: fix(.settingsPairAgain, isPrimary: true, pairAgain)
                 case .open: fix(.mcpAllow, isPrimary: true) { model.setOpen(true) }
                 case .connectAgain: fix(.mcpAgain, isPrimary: false) { Task { await model.connectAgain() } }
+                case .addShortcut: fix(.reconnectAdd, isPrimary: true, model.addShortcut)
+                case .reconnect: fix(.reconnectGo, isPrimary: true) { model.reconnect() }
                 case nil: EmptyView()
                 }
             }

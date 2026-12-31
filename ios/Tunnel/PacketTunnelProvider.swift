@@ -1,5 +1,6 @@
 import Network
 import NetworkExtension
+import UserNotifications
 import os
 
 /// Leads the phone back to itself: what is sent to 10.7.0.1 comes back as if it came from there, so that the phone's own
@@ -23,6 +24,8 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     private var isShown = false
     private lazy var clock = DispatchSource.makeTimerSource(queue: queue)
     private static let patience = 15.0 * 60
+    /// The owner was told that control is lost.
+    private var isTold = false
     /// When the old screenshots were last deleted.
     private var cleaned = Date.distantPast
 
@@ -34,6 +37,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
                 cleaned = .now
                 Shared.keep?.clean(Shared.history)
             }
+            tell()
             guard !isShown, (try? Core.call("idle")["seconds"] as? Double) ?? .infinity > Self.patience else { return }
             leave("nobody uses it")
         }
@@ -101,6 +105,20 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             }
             completionHandler?((try? Core.call("status")).flatMap { try? JSONSerialization.data(withJSONObject: $0.merging(said) { status, _ in status }) })
         }
+    }
+
+    /// Tells the owner once when only Airplane Mode helps. If the app is in front, iOS shows nothing of it, and the app sees to it.
+    private func tell() {
+        let phone = (try? Core.call("status"))?["phone"] as? String, center = UNUserNotificationCenter.current(), id = "reconnect"
+        if phone == "ready", isTold {
+            isTold = false
+            center.removeDeliveredNotifications(withIdentifiers: [id])
+        }
+        guard phone == "mobile-data", !isTold, let words = Shared.notice, words.count == 2 else { return }
+        isTold = true
+        let notice = UNMutableNotificationContent()
+        (notice.title, notice.body, notice.sound) = (words[0], words[1], .default)
+        center.add(UNNotificationRequest(identifier: id, content: notice, trigger: nil))
     }
 
     /// The core belongs to this process and this tunnel, so all of it ends together.

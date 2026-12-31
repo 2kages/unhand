@@ -1355,6 +1355,41 @@ const COPY = {
   "Cần Wi-Fi một lần",
   null
  ],
+ "reconnect.add": [
+  "Add shortcut",
+  "Thêm phím tắt",
+  null
+ ],
+ "reconnect.add.body": [
+  "Or add a shortcut that reconnects by itself.",
+  "Hoặc thêm phím tắt để tự nối lại.",
+  null
+ ],
+ "reconnect.go": [
+  "Reconnect",
+  "Nối lại",
+  null
+ ],
+ "reconnect.go.body": [
+  "Airplane Mode turns on for 10 seconds.",
+  "Chế độ máy bay sẽ bật trong 10 giây.",
+  null
+ ],
+ "reconnect.call": [
+  "This ends your call",
+  "Cuộc gọi sẽ bị ngắt",
+  null
+ ],
+ "reconnect.notice": [
+  "This iPhone left Wi-Fi",
+  "iPhone đã rời Wi-Fi",
+  null
+ ],
+ "reconnect.notice.body": [
+  "Tap to reconnect Unhand.",
+  "Bấm để nối lại Unhand.",
+  null
+ ],
  "control.pairAgain": [
   "Needs pairing again",
   "Cần ghép đôi lại",

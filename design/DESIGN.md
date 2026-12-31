@@ -391,7 +391,7 @@ The card, first match wins:
 | restart needed | wait, `fail.restart` | `why.restart` | none: opening the app after the restart goes on by itself |
 | service not found | fail, `control.unreachable` | `why.pairing-service-not-found` | *Try again* |
 | pairing lost | wait, `control.pairAgain` | `why.pairing-rejected` | *Pair again* |
-| needs Wi-Fi once | wait, `control.wifi` | `why.mobile-data.ios` | |
+| needs Wi-Fi once | wait, `control.wifi` | `why.mobile-data.ios`; with the shortcut `reconnect.add.body`, then `reconnect.go.body` | with the shortcut *Add shortcut*, then *Reconnect* |
 | loading · starting | busy, `control.loading.ios` · `control.starting` | `control.loading.body` · `control.asking` when iOS asks | |
 | AIs kept out | wait, `mcp.isOff` | `mcp.off.body.ios` | *Let AIs connect* |
 | control open, still in Airplane Mode | live, `control.airplane.ios` | `control.airplane.body` | |
@@ -406,11 +406,13 @@ If setup was left before its end, *Finish setting up* is the heading, and a card
 - **The check runs inside the card.** The button turns into the real button that the check presses, at the same place and size, so nothing moves, and the card says not to touch the screen. Passed: `test.passed` and "just now". Failed: the parts appear as the line, and *Try again*.
 - **The MCP switch is not here.** Day to day the owner switches control. If AIs are kept out, this tab says so and lets them in with one tap.
 
-**History.** The list; a conversation; a step as a sheet with the screenshot large and what was sent and returned closed under *Technical details*. **Screenshots are deleted after 24 hours,** or 7 or 30 days if the owner chooses so. The rule and *Change* stand where the pictures are (`pics.rule`), and in Settings. Only the pictures go, the steps stay. Deleting runs while the app is open, so a picture can lie on the phone longer when the app stays closed; *Where your data goes* says that. *Delete all* is in the … menu and asks first.
+**History.** The list; a conversation; a step as a sheet with the screenshot large and what was sent and returned closed under *Technical details*. **Screenshots are deleted after 24 hours,** or after any time from 1 hour to 90 days that the owner chooses. The rule and *Change* stand where the pictures are (`pics.rule`), and in Settings. Only the pictures go, the steps stay. Deleting runs while Unhand runs, also in the background, but not once the app is closed; the rule says so. *Delete all* is in the … menu and asks first.
 
 **AI.** Each AI that can get in is a row, a tap opens its sheet. One that signed in: where the access goes, since when, last used, *What it did*, *Remove access*. One that has the address with the key can't be cut off alone, and the sheet says why. Connecting one is step 4 of the setup (section 10), on the same page. *Talk to AI* shows only once an AI can get in: one main button, Siri, and Back Tap, whose three steps open as a sheet (*Show me how*).
 
 **Plain words.** On iPhone the relay is *Unhand's server*, the MCP switch is *Let AIs connect*, Apple's package is *Apple's tools*, and an AI is always *connected*. In Vietnamese *thiết lập* is the setup, *Cài đặt* only the Settings.
+
+**Connecting again on mobile data** (`reconnect.*`). iOS opens its control services only on Wi-Fi or in Airplane Mode. A shortcut that the owner adds once turns Airplane Mode on for ten seconds and off again. The app offers it where it is needed: *Add shortcut*, then *Reconnect*. After it has worked once the app runs it by itself. It would end a phone call, so during one the app asks first. Once it has worked, a notification says that the iPhone left Wi-Fi while the app is hidden. If the shortcut is renamed or deleted, the app offers *Add shortcut* again. A build that has no link to the shortcut shows none of this.
 
 **Use while locked** (`set-unlock*`) lets AIs open the locked iPhone with a passcode that the owner saves. Off until then, never part of the setup, never suggested by the app. Above the field stands that the iPhone locks again when the AI is done; under it, that the passcode stays on this iPhone. Behind "?": where the passcode goes, who can open the phone and that the screen is open meanwhile, and what a wrong one does. One wrong try and it stops, and the row says *Stopped*: iPhone locks its owner out after a few. Turning it off deletes the passcode. It is shown nowhere, also not to the owner. *Siri, AI* and Back Tap never open a locked phone: whoever holds it can speak to it. No command of an AI runs while the sheet is open, or it could read the digits. A passcode counts only in the installation in which it was saved.
 
@@ -999,6 +1001,13 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `control.airplane.ios` | Connected to this iPhone | Đã nối được với iPhone | iPhone. Android keeps control.airplane |
 | `control.airplane.body` | Now turn off Airplane Mode. | Giờ tắt Chế độ máy bay. |  |
 | `control.wifi` | Needs Wi-Fi once | Cần Wi-Fi một lần | iOS, mobile-data |
+| `reconnect.add` | Add shortcut | Thêm phím tắt | iPhone, with control.wifi. Opens the page of a shortcut that turns Airplane Mode on and off. Added once |
+| `reconnect.add.body` | Or add a shortcut that reconnects by itself. | Hoặc thêm phím tắt để tự nối lại. | In place of why.mobile-data.ios |
+| `reconnect.go` | Reconnect | Nối lại | Runs that shortcut. After the first time the app runs it by itself |
+| `reconnect.go.body` | Airplane Mode turns on for 10 seconds. | Chế độ máy bay sẽ bật trong 10 giây. |  |
+| `reconnect.call` | This ends your call | Cuộc gọi sẽ bị ngắt | Asked before it runs, only during a call, with reconnect.go.body below. Buttons: common.cancel, reconnect.go |
+| `reconnect.notice` | This iPhone left Wi-Fi | iPhone đã rời Wi-Fi | Notification while the app is hidden |
+| `reconnect.notice.body` | Tap to reconnect Unhand. | Bấm để nối lại Unhand. |  |
 | `control.pairAgain` | Needs pairing again | Cần ghép đôi lại | iOS, pairing-rejected. Button: Pair again |
 | `control.unreachable` | Can’t control the phone yet | Chưa điều khiển được | + the reason, + Try again |
 | `control.access` | Accessibility is off | Chưa bật trợ năng | Android. Button: Open Accessibility |
