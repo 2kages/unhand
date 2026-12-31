@@ -1,37 +1,69 @@
 # Which AI can use your phone
 
 Unhand gives your AI an MCP address. This page says which AI apps really work with it, and how to add it to each.
-Last checked: 30 December 2026. These products change every few weeks; if a step is no longer right, please open an issue.
+Last checked: 31 December 2026. These products change every few weeks; if a step is no longer right, please open an issue.
 
-| AI | State | Reads and touches | Sees screenshots | Voice |
-|---|---|---|---|---|
-| [ChatGPT](#chatgpt), web and iPhone app | **proven with a real phone** | yes | yes | yes, ChatGPT Voice in the iPhone app |
-| [Claude Code](#claude-code) 2.1.354 | **proven with a simulated phone** | yes | yes | not tried |
-| [Codex CLI](#codex-cli) 0.159.0 | **proven with a simulated phone** | yes, once you allow it | yes | not tried |
-| [Antigravity CLI](#antigravity-cli) 1.6.6 | **proven with a simulated phone** | yes | yes, through a file it saves on your computer | not tried |
-| [Claude](#claude) app: web, desktop, mobile | documented only | expected | not known | documented for connected tools in general |
-| [Gemini](#gemini) app: web, mobile | documented only, **USA and English only** | expected | not known | not documented |
-| [Gemini CLI](#gemini-cli) 0.74.1 | connects; not tried with a model | not known | not known | – |
-| Gemini CLI 0.53.0 | **does not work** (with Node 24.15): fails to connect to any HTTP server we tried | no | no | – |
+## Two ways in
 
-- **Proven with a real phone**: used on an iPhone.
-- **Proven with a simulated phone**: the real AI app and its model called our real relay, running on the same computer, with a
-  pretended phone behind it. It read the screen, pressed a button, took a screenshot, and named a number and a shape that were only
-  in the picture.
-- **Documented only**: the maker says that it works. We have not tried it.
+| | The AI signs in | The address with the key |
+|---|---|---|
+| Address | `https://mcp.unhand.dev/mcp/` and 10 characters | the same with 16 more: the key |
+| Is it a secret? | no: an AI that has it must ask you on the phone first | **yes: whoever has it can use your phone**, and the phone doesn't ask |
+| In the AI | **OAuth** | **No authentication** |
+| Taking it away | one AI at a time: **AI** › the AI › **Remove access** | **AI** › **Address with the key** › **Change address**: ends it for every AI that has it |
+| iPhone app, from the next beta on | the main way: **Copy address** gives this one | the second way: **Use the address with the key**, also at **AI** › **Address with the key** |
+| Android app | not yet | the only way |
 
-`<address>` below is the MCP address from the Unhand app. **It is the key to your phone.** The command-line tools save it as
-plain text in their settings, so never add it to a project's settings that you share or commit.
+**Signing in:** the AI opens a page with a number. Open Unhand on the iPhone: it says who wants to use it and shows three numbers.
+Tap the one on the page. It waits two minutes. If you are not adding an AI right now, tap **Don’t Allow**.
+
+**In the iPhone app this comes with the next beta.** The app in the open beta today has only the address with the key, so until then
+use the second way.
+
+## What is proven
+
+| AI | The AI signs in | The address with the key |
+|---|---|---|
+| [ChatGPT](#chatgpt), web and iPhone app | **pretended phone**, web only, Plus account: signed in, read the screen | **real iPhone**: reads, touches, sees screenshots; voice with ChatGPT Voice in the iPhone app |
+| [Claude](#claude) app: web, desktop, mobile | **pretended phone**, web only, Max account: signed in, read the screen | not tried |
+| [Claude Code](#claude-code) 2.1.354 | **pretended phone**: signed in, read the screen | **pretended phone**: reads, touches, sees screenshots |
+| [Codex CLI](#codex-cli) 0.159.0 | not tried | **pretended phone**: reads, touches once you allow it, sees screenshots |
+| [Antigravity CLI](#antigravity-cli) 1.6.6 | not tried | **pretended phone**: reads, touches, sees screenshots through a file it saves on your computer |
+| [Gemini](#gemini) app: web, mobile, **USA and English only** | not tried | not tried |
+| [Gemini CLI](#gemini-cli) 0.74.1 | not tried | connects; not tried with a model |
+| Gemini CLI 0.53.0 | not tried | **does not work** (with Node 24.15): fails to connect to any HTTP server we tried |
+
+- **Real iPhone**: used with the app on an iPhone. **No AI has signed in to the app on a real iPhone yet.**
+- **Pretended phone**: the real AI and its model called our relay, with a program behind it that answers like a phone. In the column
+  on the right it read the screen, pressed a button, took a screenshot, and named a number and a shape that were only in the picture.
+  In the column on the left it only read the screen: touching and screenshots go the same way after the sign-in, but were not tried.
+- **Not tried**: what this page says about it comes from the maker's own pages.
+
+`<address>` below is the address from the Unhand app. The command-line tools save it as plain text in their settings. If it is the one
+with the key, never add it to a project's settings that you share or commit.
 
 ## ChatGPT
 
-1. On a computer, open [chatgpt.com/plugins](https://chatgpt.com/plugins).
-2. Choose **+**, then **Add custom MCP server**.
-3. Give it a name, paste the address into **Server URL**, and choose **No authentication**.
-4. Confirm the warning, choose **Create as a plugin**, and install the plugin.
-5. For voice, set the plugin's permission to **Allow all tools**. While you talk you can't confirm each step on the screen.
+**The AI signs in** (iPhone, from the next beta on):
 
-In a chat, type `@` and pick the plugin. After that it also works in the ChatGPT app on your phone.
+1. In Unhand, choose ChatGPT and tap **Copy address, open ChatGPT**. To do it on a computer: **Don’t see this?** › **Do it on a computer
+   instead**, and open [chatgpt.com/plugins](https://chatgpt.com/plugins) there.
+2. Choose **Add** (**+**), then **Add custom MCP server**.
+3. Name it Unhand, paste the address into **Server URL**, and leave **Authentication** on **OAuth**.
+4. Confirm the warning and choose **Create as a plugin**.
+5. Choose **Continue to Unhand**. A page shows a number.
+6. Open Unhand on the iPhone and tap the same number.
+
+**With the key** (Android, the open beta of today, or when no page with a number opens):
+
+1. Copy the address with the key. On the iPhone, from the next beta on: **Don’t see this?** › **Use the address
+   with the key** › **Copy address**. Before that, the address the app gives you is the one with the key.
+2. The same steps 2 to 4 as above, but change **Authentication** to **No authentication**.
+3. Install the plugin. The phone doesn't ask you anything.
+
+**Then, both ways:** in a chat, type `@` and pick the plugin. After that it also works in the ChatGPT app on your phone. For voice, set the
+plugin's permission to **Allow all tools**: while you talk you can't confirm each step on the screen. Both were seen with the
+key only.
 
 Good to know:
 - **Plans.** OpenAI's help page names only [Business and Enterprise/Edu](https://help.openai.com/en/articles/12584461), and its
@@ -48,7 +80,10 @@ Good to know:
 
 ```sh
 claude mcp add --transport http --scope user phone <address>
+claude mcp login phone    # only for the address that signs in: opens the page with the number
 ```
+
+The iPhone app gives you the first command with the address in it: **Send to my computer** or **Copy command**.
 
 Then ask: "Read my phone's screen." Claude Code asks before it uses a tool for the first time. For a run without questions:
 
@@ -59,7 +94,7 @@ claude -p "Open Settings on my phone and tell me the iOS version" --allowedTools
 Without `--allowedTools`, `claude -p` refuses every call to the phone. Remove it with `claude mcp remove --scope user phone`.
 
 Good to know:
-- Screenshots reach the model directly ([documented](https://code.claude.com/docs/en/mcp), and seen in our test).
+- Screenshots reach the model directly ([documented](https://code.claude.com/docs/en/mcp), and seen in our test with the key).
 - If you use Claude Code with your claude.ai account, connectors that you added there show up here too, say the same docs.
 
 ## Codex CLI
@@ -67,6 +102,10 @@ Good to know:
 ```sh
 codex mcp add phone --url <address>
 ```
+
+The iPhone app gives you this command with the address that signs in: **Send to my computer** or **Copy command**. We have not tried
+that way yet. If Codex doesn't open the page with the number by itself, `codex mcp login phone` is its command for signing in. What
+follows was seen with the address with the key.
 
 Reading and screenshots work at once. Tools that change something need your approval, and `codex exec` can't ask, so it refuses them.
 To allow them, add one line to `~/.codex/config.toml`:
@@ -88,6 +127,8 @@ Google's follow-up to Gemini CLI for personal accounts.
 agy mcp add phone <address>
 ```
 
+Tried only with the address with the key.
+
 Remove it with `agy mcp remove phone`.
 
 Good to know: it does not show a screenshot to the model but saves it as a file on your computer, and the model opens that file. If you
@@ -95,11 +136,14 @@ forbid it to read files, it can't see screenshots. The files stay in `~/.gemini/
 
 ## Claude
 
-Not tried by us yet. From [Anthropic's help page](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp):
+The steps are from [Anthropic's help page](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+We tried them on the web, with the address that signs in and a pretended phone:
 
 1. Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
 2. Choose **+ Add**, then **Add custom connector**.
-3. Paste the address, **Continue**, choose **No sign-in** as the sign-in method, then **Add**.
+3. Paste the address, then **Continue**. **Sign-in method** says **OAuth**, *Detected*: leave it, then **Add**, and connect it. A page
+   shows a number. Open Unhand on the iPhone and tap the same one.
+   With the key, choose **No sign-in** instead, then **Add** (not tried).
 4. In a chat, turn it on with **+** › **Connectors**.
 
 Good to know:
@@ -109,6 +153,7 @@ Good to know:
   mode. The page doesn't mention custom connectors.
 - **Your own relay** has to be public, with HTTPS on port 443: Anthropic's servers call it, not your computer.
 - Claude asks before it uses a tool; **Allow always** stops the questions for that tool.
+- While the phone is away, Claude keeps the connector and says so. After you remove its access on the phone it shows **Reconnect**.
 
 ## Gemini
 
@@ -127,7 +172,7 @@ Good to know:
   plan.
 - **Mobile**: you add it on the web, and can then use it in the mobile app too.
 - **It asks before every action** that changes something, and the page mentions no way to turn that off. Each touch would need your yes.
-- The page doesn't say whether a server without sign-in, like ours, is accepted, nor whether custom apps work in Gemini Live.
+- The page doesn't say whether a server without sign-in, as with the key, is accepted, nor whether custom apps work in Gemini Live.
 
 ## Gemini CLI
 
@@ -137,10 +182,10 @@ gemini mcp add --transport http --scope user phone <address>
 
 - Use a current version. 0.53.0 with Node 24.15 reported *Disconnected* for every HTTP server we tried, also for one that has nothing to do
   with Unhand; 0.74.1 connects.
-- We checked only that it connects, because the computer we tested on had no login for it.
+- We checked only that it connects with the key, because the computer we tested on had no login for it.
 - Google [replaced it with Antigravity CLI](https://geminicli.com/docs/get-started/authentication/) for the free tier and Google One users.
 
 ## Another AI
 
-It has to support remote MCP servers over *Streamable HTTP*, take a plain address without a sign-in, and, to see screenshots, pass
-pictures from tools on to its model. If you got one to work, tell us which version and what you did.
+It has to support remote MCP servers over *Streamable HTTP*, and either sign in with OAuth or take a plain address without a sign-in: then
+give it the address with the key. To see screenshots, it has to pass pictures from tools on to its model. If you got one to work, tell us which version and what you did.

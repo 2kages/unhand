@@ -7,9 +7,12 @@ Let an AI you already use, such as ChatGPT, read your phone's screen and operate
 
 - **It works on the phone itself.** No computer has to stay connected, no jailbreak, no root.
 - **You bring the AI.** Unhand has no model and no account of its own. It gives your AI an MCP address with ten tools.
-- **Works with** ChatGPT, proven on a real iPhone, and with Claude Code, Codex CLI and Antigravity CLI, proven with a simulated phone. The
-  Claude app should work by its documentation; we have not tried it. The Gemini app is limited: USA and English only, not tried, and it asks
-  before every action that changes something. Details and steps: [`docs/clients.md`](docs/clients.md).
+- **You let each AI in** (iPhone, from the next beta on): it shows a number, your iPhone asks, and you tap the same number. An AI that
+  can't sign in, and every AI on Android, gets an address with a key in it instead.
+- **Works with** ChatGPT, proven on a real iPhone with the key. Signing in is proven with a pretended phone only, not yet on a real
+  iPhone: with ChatGPT and Claude on the web, and with Claude Code. Codex CLI and Antigravity CLI are proven with the key and a
+  pretended phone. The Gemini app is limited: USA and English only, not tried, and it asks before every action that changes something.
+  Details and steps, for each way: [`docs/clients.md`](docs/clients.md).
 - **It is yours to read and run**: both apps, and the relay between the phone and the AI, which you can host yourself.
 
 | Part | State |
@@ -22,7 +25,7 @@ Let an AI you already use, such as ChatGPT, read your phone's screen and operate
 
 ```
 Your AI, such as ChatGPT or Claude Code
-   │   MCP over HTTPS, at an address only you and your AI know
+   │   MCP over HTTPS; the AI signs in, or its address has the key
    ▼
 relay   (relay/, Cloudflare Worker)     passes commands on, stores none of them
    ▲
@@ -74,10 +77,15 @@ never to enter passwords or codes. That is an instruction to the AI, not a lock:
 
 ## Security
 
-**The MCP address is the key to your phone.** There is no other password. Whoever has it can see and operate the phone while both
-switches in the app are on.
+An AI gets in one of two ways, and can then see and operate the phone while both switches in the app are on:
 
-- Give it only to your own AI. If it got out, make a new one in the app: the old one stops at once.
+- **It signs in** (iPhone, from the next beta on). Its address is no secret. You let it in on the phone by tapping the number its page
+  shows, and can take its access away in the app.
+- **By the address with the key** (iPhone and Android). **That address is the key to your phone**: there is no other password, and
+  whoever has it gets in. Give it only to your own AI. If it got out, change it in the app: the old one stops at once.
+
+Also:
+
 - What the AI sees of your screen goes to the company behind that AI, and passes through the relay on the way. The relay stores and
   logs none of it, but whoever runs a relay could change that. If this matters to you,
   [run your own](relay/README.md#run-your-own).
