@@ -253,12 +253,15 @@ const away = () => `${statusBar()}<div class="elsewhere"><div class="emblem"><sp
 const languageSheet = (back) => sheet(`<h2>${t("settings.language")}</h2>
   ${card([["en", "English"], ["vi", "Tiếng Việt"]].map(([code, name]) => `<button class="row bare" data-lang="${code}" data-go="${back}"><div>${name}</div>${code === (lang ? "vi" : "en") ? `<span class="tick">${icon("check", 22)}</span>` : ""}</button>`).join(""))}
   <p class="lead small">${t("lang.note")}</p>`, back);
-/** The passcode for AIs. `is`: off, on, stopped (one try failed) or wrong (what was typed can't be used). */
-const unlockSheet = (is) => sheet(`<h2>${t("set.unlock")}</h2>${is === "stopped" ? trouble("fail", "error", t("unlock.stopped")) : `<p class="lead">${t("unlock.body")}</p>`}
-  ${trouble("wait", "error", t("unlock.risk"))}
-  ${is === "on" ? "" : `<div class="secret">${is === "wrong" ? "•••" : t("unlock.field")}</div>${is === "wrong" ? `<p class="lead small bad">${t("unlock.digits")}</p>` : ""}${is === "off" ? btn(t("unlock.save"), { kind: "primary off" }) : main(t("unlock.save"), "set-unlocks")}`}
-  ${is === "on" || is === "stopped" ? `<button class="btn plain bad" data-go="set">${t("unlock.remove")}</button>` : ""}`, is === "on" ? "set-unlocks" : "set");
-function settings({ keep, kept = "24h", langs, unlock, unlocks = "off" } = {}) {
+/** The passcode for AIs. `is`: off, on, stopped (one try failed) or wrong (what was typed can't be used). At most 20 words in view, the rest behind "?". */
+const unlockSheet = (is, help) => sheet(help ? ["where", "who", "wrong"].map((k, i) => `<details class="more" name="unlock" ${i ? "" : "open"}><summary>${t(`unlock.help.${k}`)}${icon("chevron_right", 18)}</summary><p>${t(`unlock.help.${k}.body`)}</p></details>`).join("")
+  : `<div class="sheet-head"><h2>${t("set.unlock")}</h2><button class="round" data-go="set-unlock-help">?</button></div>
+  ${is === "on" ? "" : is === "stopped" ? trouble("fail", "error", t("unlock.stopped")) : trouble("wait", "error", t("unlock.risk"))}
+  ${is === "on" ? "" : `<div class="secret">${is === "wrong" ? "•••" : t("unlock.field")}</div>`}
+  ${is === "stopped" ? "" : `<p class="lead small ${is === "wrong" ? "bad" : ""}">${t(is === "wrong" ? "unlock.digits" : "unlock.body")}</p>`}
+  ${is === "on" ? "" : is === "off" ? btn(t("unlock.save"), { kind: "primary off" }) : main(t("unlock.save"), "set-unlocks")}
+  ${is === "on" || is === "stopped" ? `<button class="btn plain bad" data-go="set">${t("unlock.remove")}</button>` : ""}`, help ? "set-unlock" : is === "on" ? "set-unlocks" : "set");
+function settings({ keep, kept = "24h", langs, unlock, unlocks = "off", help } = {}) {
   return root("settings", t("settings.title"), `
     ${section("settings.general")}
     ${card(row("language", t("settings.language"), { value: t("settings.language.value"), more: "updown", go: "set-lang" }) + row("image", t("pics.title"), { value: t(`pics.${kept}`), more: "updown", go: "set-keep" }))}
@@ -266,6 +269,6 @@ function settings({ keep, kept = "24h", langs, unlock, unlocks = "off" } = {}) {
     ${card(row("phonelink_setup", t("settings.pairAgain"), { go: "set-pair" }) + row("lock_open", t("set.unlock"), { value: t(`set.unlock.${unlocks}`), more: "updown", go: `set-unlock${{ on: "-on", stopped: "-stopped" }[unlocks] ?? ""}` }) + row("checklist", t("settings.setup.ios"), { go: "ob-welcome" }))}
     ${section("settings.about")}
     ${card(row("privacy_tip", t("settings.privacy"), { go: "set-privacy" }) + row("description", t("settings.licences"), {}))}
-    <p class="after centre">${t("settings.version")} 1.0</p>`, { over: keep ? keepSheet(kept, "set") : langs ? languageSheet("set") : unlock ? unlockSheet(unlock) : "" });
+    <p class="after centre">${t("settings.version")} 1.0</p>`, { over: keep ? keepSheet(kept, "set") : langs ? languageSheet("set") : unlock ? unlockSheet(unlock, help) : "" });
 }
 const privacy = () => inner("settings", bar("", { to: "set" }), `<div class="head2"><h1>${t("settings.privacy")}</h1></div>` + card(row("forum", t("settings.privacy.screen.ios"), { more: "" }) + row("smartphone", t("privacy.history"), { more: "" }) + row("lock", t("settings.privacy.relay.ios"), { more: "" })));

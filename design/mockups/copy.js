@@ -2236,38 +2236,68 @@ const COPY = {
   null
  ],
  "unlock.body": [
-  "Save your iPhone’s passcode, and the AIs you gave access can use it while it is locked. The passcode stays on this iPhone. No AI sees it.",
-  "Lưu mật mã iPhone thì AI đã được cấp quyền dùng được cả khi máy khoá. Mật mã chỉ nằm trên iPhone này. AI không thấy.",
+  "Your passcode stays on this iPhone.",
+  "Chỉ lưu trên máy.",
   null
  ],
  "unlock.risk": [
-  "While an AI works, the iPhone lies unlocked for anyone near it, until it locks again. Whoever has the address with the key can open it too.",
-  "Khi AI đang làm, máy mở khoá cho cả người ở gần, tới lúc khoá lại. Ai có địa chỉ kèm chìa khoá cũng mở được máy.",
+  "While AI works, anyone nearby can use it.",
+  "Khi AI làm, ai ở gần cũng dùng được.",
   null
  ],
  "unlock.field": [
-  "Passcode, digits only",
-  "Mật mã, chỉ gồm số",
+  "Passcode",
+  "Mật mã",
   null
  ],
  "unlock.save": [
   "Save passcode",
-  "Lưu mật mã",
+  "Lưu",
   null
  ],
  "unlock.digits": [
-  "Only a passcode of 4 or more digits works. With letters in it, you unlock the iPhone yourself.",
-  "Chỉ dùng được mật mã từ 4 chữ số trở lên. Mật mã có chữ cái thì bạn tự mở khoá.",
+  "Use 4 or more digits.",
+  "Cần ít nhất 4 chữ số.",
   null
  ],
  "unlock.stopped": [
-  "The saved passcode didn’t open the iPhone. Unhand doesn’t try twice, because iPhone locks you out after a few wrong ones. Save it again.",
-  "Mật mã đã lưu không mở được máy. Unhand không thử lần hai, vì sai vài lần là iPhone chặn luôn cả bạn. Hãy lưu lại.",
+  "Wrong passcode. Save it again.",
+  "Mật mã sai. Hãy lưu lại.",
   null
  ],
  "unlock.remove": [
-  "Turn off and delete passcode",
-  "Tắt và xoá mật mã",
+  "Delete passcode",
+  "Xoá mật mã",
+  null
+ ],
+ "unlock.help.where": [
+  "Where does it go?",
+  "Mật mã đi đâu?",
+  null
+ ],
+ "unlock.help.where.body": [
+  "Only into this iPhone’s Keychain. No AI sees it.",
+  "Vào Keychain. AI không thấy.",
+  null
+ ],
+ "unlock.help.who": [
+  "Who can open it?",
+  "Ai mở được máy?",
+  null
+ ],
+ "unlock.help.who.body": [
+  "AIs with access, or the address with the key.",
+  "AI có quyền, và người có chìa khoá.",
+  null
+ ],
+ "unlock.help.wrong": [
+  "What if wrong?",
+  "Lưu sai thì sao?",
+  null
+ ],
+ "unlock.help.wrong.body": [
+  "It tries once, then stops.",
+  "Thử một lần rồi dừng.",
   null
  ],
  "privacy.passcode": [
