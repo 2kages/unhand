@@ -23,7 +23,6 @@ private struct RootView: View {
                 SetupView(model: model)
             }
         }
-        .onChange(of: model.signIn != nil, initial: true) { SignInWindow.show($1, model) }
         .onOpenURL(perform: model.opened)
         .alert(Text(.reconnectCall), isPresented: $model.asksAboutCall) {
             Button(role: .destructive) { model.reconnect(isAgreed: true) } label: { Text(.reconnectGo) }

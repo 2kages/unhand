@@ -58,7 +58,7 @@ import UIKit
         services.save = { saved.append($0) }
         #expect(AppModel(services).unlocking == .off && saved.isEmpty)
 
-        // The app was deleted and is there again: its Keychain is, what it remembered isn't.
+        // The app doesn't know that the owner agreed, but the Keychain has a passcode.
         services.secrets.passcode = "1234"
         let new = AppModel(services)
         #expect(new.unlocking == .off && new.isPaired)
@@ -114,73 +114,38 @@ import UIKit
         #expect(tunnel.starts == 1)
     }
 
-    /// The owner went to add an AI: it is in without a question, also if iOS ended the app meanwhile.
-    @Test(arguments: [false, true])
-    func letsTheExpectedAiIn(_ isEnded: Bool) async throws {
-        let services = Demo.services(for: "ob-add"), first = AppModel(services)
-        await settle(first) { first.status?.grants != nil }
-        #expect(first.setup == .add)
-        await first.expect()
-        #expect(first.signIn == nil)
-        let model = isEnded ? AppModel(services) : first
-        await settle(model) { model.signIn != nil }
-        #expect(model.signIn?.stage == .connected && model.signIn?.asking.name == "ChatGPT")
-        model.closeSignIn()
-        #expect(model.connections == 1 && model.setup == .try)
-        // Only once.
-        await settle(model) { model.signIn != nil }
-        #expect(model.signIn == nil)
+    /// The Keychain outlives a deleted app, what the app remembered and its VPN don't.
+    @Test func startsAnewWhenInstalledAgain() async throws {
+        var services = Demo.services(for: "ctl-ready"), saved: [Secrets] = []
+        for key in ["setup", "paused"] { services.defaults.removeObject(forKey: key) }
+        services.save = { saved.append($0) }
+        let address = services.secrets.address, tunnel = try #require(services.tunnel as? DemoTunnel), model = AppModel(services)
+        #expect(model.setup == .welcome && !model.isPaired)
+        #expect(saved.count == 1 && saved.first?.pairing == nil && saved.first?.address == address, "the AIs keep their address")
+        let run = Task { await model.run() }
+        defer { run.cancel() }
+        try await Task.sleep(for: .seconds(1.5))
+        #expect(tunnel.starts == 0)
     }
 
-    /// One that nobody expected asks.
-    @Test func allowsAnAi() async throws {
-        let (model, _) = try await model("ask")
-        await settle(model) { model.signIn != nil }
-        #expect(model.signIn?.stage == .asking)
-        await model.answer(true)
-        #expect(model.signIn?.stage == .connected)
-        model.closeSignIn()
-        #expect(model.signIn == nil && model.connections == 1)
+    /// Every version has stored `paused` at the end of pairing, also those without steps.
+    @Test(arguments: [false, true]) func staysPairedAfterAnUpdate(_ isPaused: Bool) {
+        var services = Demo.services(for: "ctl-ready"), saved: [Secrets] = []
+        services.defaults.removeObject(forKey: "setup")
+        services.defaults.set(isPaused, forKey: "paused")
+        services.save = { saved.append($0) }
+        let model = AppModel(services)
+        #expect(model.setup == .done && model.isPaired && saved.isEmpty)
     }
 
-    @Test func refusesAnAi() async throws {
-        let (model, _) = try await model("ask")
-        await settle(model) { model.signIn != nil }
-        await model.answer(false)
-        #expect(model.signIn == nil && model.status?.asking == nil)
-    }
-
-    /// The question is gone while the app shows it.
-    @Test func saysThatTheQuestionRanOut() async throws {
-        let (model, _) = try await model("ask-late")
-        await settle(model) { model.signIn?.stage == .late }
-        #expect(model.signIn?.stage == .late)
-    }
-
-    /// Added outside of the setup, it is a step of the setup all the same.
-    @Test func connectingAnAiIsAStepOfTheSetup() async throws {
-        let (model, tunnel) = try await model("ctl-finish")
-        #expect(model.setup == .add && model.isSetupLater)
-        tunnel.status.asking = Status.Asking(name: "ChatGPT", host: "chatgpt.com", sure: true)
-        await settle(model) { model.signIn != nil }
-        await model.answer(true)
-        model.closeSignIn()
-        #expect(model.setup == .try && model.isSetupLater)
-        model.finishIfUsed()
-        #expect(model.setup == .done && !model.isSetupLater)
-    }
-
-    @Test func takesAnAisAccessAway() async throws {
+    /// A new address keeps out every AI that had the old one.
+    @Test func keepsAisOut() async throws {
         let (model, _) = try await model("ai")
-        await settle(model) { model.status?.grants != nil }
-        let grant = try #require(model.status?.grants?.first)
-        #expect(grant.name == "ChatGPT")
-        await model.remove(grant)
-        #expect(model.status?.grants?.isEmpty == true)
-        #expect(User.all(grants: [], history: await model.services.history.all(), cut: model.cut).map(\.name) == ["Claude Code", "Codex"])
-        // Every AI that has the address with the key.
+        let address = model.secrets.address, history = await model.services.history.all()
+        #expect(Set(User.all(history, cut: model.cut).map(\.name)).isSuperset(of: ["ChatGPT", "Claude Code", "Codex"]))
         await model.changeAddress()
-        #expect(User.all(grants: [], history: await model.services.history.all(), cut: model.cut).isEmpty)
+        #expect(model.secrets.address != address && User.all(history, cut: model.cut).isEmpty)
+        #expect(User.all(history, cut: AppModel(model.services).cut).isEmpty, "the next start")
     }
 
     /// Only what is older than the owner wants goes, and the steps stay.
@@ -308,14 +273,10 @@ import UIKit
     /// What the core says (`status` in core/src/relay.rs), also the one of an older tunnel that is still running.
     @Test func readsTheStatusOfTheCore() throws {
         let read = { (json: String) in try JSONDecoder().decode(Status.self, from: Data(json.utf8)) }
-        let now = try read(#"{"relay":"ready","phone":"ready","calls":3,"hellos":1,"network":"wifi","asking":{"name":"Claude","host":"claude.ai","sure":true},"grants":[{"grant":"0f","name":"Claude Code","host":"localhost","sure":false,"since":1798650000}]}"#)
-        #expect(now.asking == Status.Asking(name: "Claude", host: "claude.ai", sure: true))
-        #expect(now.grants == [Status.Grant(grant: "0f", name: "Claude Code", host: "localhost", sure: false, since: 1_798_650_000)])
-        let quiet = try read(#"{"relay":"ready","phone":"ready","calls":0,"hellos":0,"network":"wifi","asking":null,"grants":[]}"#)
-        #expect(quiet.asking == nil && quiet.grants == [])
+        let now = try read(#"{"relay":"ready","phone":"ready","calls":3,"hellos":1,"network":"wifi","unlock":"ready"}"#)
+        #expect(now.calls == 3 && now.hellos == 1 && now.unlock == "ready")
         let old = try read(#"{"relay":"ready","phone":"ready","calls":0,"network":"wifi"}"#)
-        #expect(old.asking == nil && old.grants == nil && old.allowed == nil)
-        #expect(try read(#"{"relay":"ready","phone":"ready","calls":0,"network":"wifi","allowed":false}"#).allowed == false)
+        #expect(old.hellos == nil && old.unlock == nil)
     }
 
     /// Home, Siri and `run` may want one at the same moment.
@@ -445,7 +406,7 @@ struct DeveloperModeTests {
 
 struct AssistantTests {
     /// What the versions in the field have stored.
-    @Test(arguments: [("ChatGPT", .chatGPT), ("Claude", .claude), ("Gemini", .gemini), ("Claude Code", .chatGPT), ("Codex", .chatGPT), (nil, .chatGPT), ("gone", .chatGPT)] as [(String?, Assistant)])
+    @Test(arguments: [("ChatGPT", .chatGPT), ("Claude", .claude), ("Gemini", .chatGPT), ("Claude Code", .chatGPT), ("Codex", .chatGPT), (nil, .chatGPT), ("gone", .chatGPT)] as [(String?, Assistant)])
     @MainActor func readsTheStoredOne(_ stored: String?, _ assistant: Assistant) {
         let services = Demo.services(for: "ctl-ready")
         services.defaults.set(stored, forKey: "assistant")
@@ -453,9 +414,8 @@ struct AssistantTests {
     }
 
     /// These, and no programs of a computer's terminal.
-    @Test func offersFour() {
-        #expect(Assistant.allCases == [.chatGPT, .claude, .gemini, .other])
-        #expect(Assistant.allCases.filter(\.isAddedOnComputer) == [.gemini])
+    @Test func offersThree() {
+        #expect(Assistant.allCases == [.chatGPT, .claude, .other])
         for assistant in Assistant.allCases { #expect(assistant.lines.count == (assistant == .chatGPT ? 0 : 3)) }
     }
 
@@ -464,13 +424,10 @@ struct AssistantTests {
         #expect(Assistant.chatGPT.pageToOpen?.absoluteString == "https://chatgpt.com/plugins#no_universal_links")
         #expect(Assistant.claude.pageToOpen?.absoluteString == "https://claude.ai/customize/connectors?modal=add-custom-connector")
         #expect(Assistant.other.pageToOpen == nil)
-        #expect(Assistant.allCases.map(\.chat?.absoluteString) == ["https://chatgpt.com/#native", "https://claude.ai/new", "https://gemini.google.com/chat", nil])
+        #expect(Assistant.allCases.map(\.chat?.absoluteString) == ["https://chatgpt.com/#native", "https://claude.ai/new", nil])
     }
 
-    @Test func saysWhatItOpens() { #expect(Assistant.allCases.map(\.pageName) == ["chatgpt.com", "Claude", "Gemini", Assistant.other.name]) }
-
-    /// A phone with only the app of Gemini begins with ChatGPT all the same.
-    @Test func doesNotBeginWithGemini() { #expect(Assistant.allCases.map(\.app) == ["com.openai.chat", "com.anthropic.claude", nil, nil]) }
+    @Test func saysWhatItOpens() { #expect(Assistant.allCases.map(\.pageName) == ["chatgpt.com", "Claude", Assistant.other.name]) }
 
     /// Looks for the apps of the AIs once, and begins with the one that is there, unless the owner has chosen.
     @MainActor @Test func beginsWithTheAppThatIsThere() async throws {
@@ -488,10 +445,10 @@ struct AssistantTests {
         #expect(tunnel.heard.filter { $0 == "apps" }.count == 1, "never again")
 
         let chosen = Demo.services(for: "ctl-find-claude")
-        chosen.defaults.set("Gemini", forKey: "assistant")
+        chosen.defaults.set("other", forKey: "assistant")
         let other = AppModel(chosen)
         await run(other) { chosen.defaults.array(forKey: "apps") != nil }
-        #expect(other.assistant == .gemini && chosen.defaults.array(forKey: "apps") as? [String] == ["com.anthropic.claude"])
+        #expect(other.assistant == .other && chosen.defaults.array(forKey: "apps") as? [String] == ["com.anthropic.claude"])
     }
 }
 

@@ -40,8 +40,8 @@ struct Shot {
     static let chatGPT = [
         Shot(file: "web/add-menu", says: .shotGptAdd, mark: [40, 16.6, 94, 21]),
         Shot(file: "web/form", says: .shotGptUrlIos, mark: [8.5, 48.2, 91.5, 52.8], top: 23.6),
-        Shot(file: "web/form-bottom", says: .shotGptCreate, mark: [51, 90.6, 92, 95.5], top: 60),
-        Shot(file: "web/continue", says: .shotGptGo, mark: [13.5, 34, 85.5, 39.5], top: 10.4),
+        Shot(file: "web/form", says: .shotGptAuth, mark: [8.5, 57, 91.5, 61.8], top: 31),
+        Shot(file: "web/form-bottom", says: .shotGptCreateIos, mark: [51, 90.6, 92, 95.5], top: 60),
     ]
 }
 

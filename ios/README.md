@@ -1,14 +1,14 @@
 # Unhand for iPhone
 
-An app that lets ChatGPT, Claude or Gemini read the screen and tap for you, on the iPhone it is installed on. No computer. It needs
+An app that lets ChatGPT, Claude or another AI read the screen and tap for you, on the iPhone it is installed on. No computer. It needs
 iOS 27.
 
 To use it, install it from TestFlight: <https://testflight.apple.com/join/jqrFyWqC>. The app leads you through the setup. This page
 is for people who want to build or change it.
 
 ```
-ChatGPT / Claude / Gemini
-   │  https://<relay>/mcp/<this phone's code>
+ChatGPT / Claude / another AI
+   │  https://<relay>/mcp/<this phone's code and key>: whoever has this address can use the phone
 relay (../relay)               passes commands on, stores no content
    │  a WebSocket that the iPhone opens, so it works on mobile data
 Tunnel (the VPN in the app)    the Rust core runs here: iOS stops an app that is hidden, but not its VPN
@@ -51,7 +51,7 @@ To use your own relay, deploy [`../relay`](../relay) and set `RELAY_HOST`.
 | `App/Demo` | every screen in every state without a phone behind it (debug builds only) |
 | `Shared` | what the app and its tunnel both need: the secrets, the bridge to the core |
 | `Tunnel` | the VPN: the core runs inside |
-| `core` | the Rust core. `relay.rs` talks to the relay, `signin.rs` keeps the AIs that signed in, `tools.rs` does what an AI asks, `phone.rs` and `link.rs` reach the phone |
+| `core` | the Rust core. `relay.rs` talks to the relay, `tools.rs` does what an AI asks, `phone.rs` and `link.rs` reach the phone |
 
 What the relay and the phone say to each other is in [`../docs/protocol.md`](../docs/protocol.md). The tools an AI sees are in
 `../relay/src/tools.js`.

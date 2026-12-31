@@ -13,7 +13,6 @@ use crate::{
     pair::Offer,
     phone::Phone,
     relay::{Account, Line, Network, thread},
-    signin::SignIns,
 };
 
 static LINE: Mutex<Option<Arc<Line>>> = Mutex::new(None);
@@ -49,12 +48,10 @@ fn run(a: &Value) -> Result<Value> {
     let line = || LINE.lock().unwrap().clone().ok_or("not started".to_string());
     match text("do")?.as_str() {
         // In the extension: operate the phone for whoever calls at the account's address, if they may (`open`). `history`: a folder.
-        // `signins`: the file with the AIs that signed in.
         "start" => {
             let (route, history) = (Route::Loopback { pairing: data("pairing")?, port: 0 }, History(text("history")?.into()));
-            let sign_ins = SignIns::open(text("signins")?.into());
             let opener = Opener::new(text("passcode").ok(), history.0.with_file_name("unlocking"));
-            *LINE.lock().unwrap() = Some(Line::start(account()?, route, history, sign_ins, network()?, a["open"] == true, opener).map_err(|e| e.to_string())?);
+            *LINE.lock().unwrap() = Some(Line::start(account()?, route, history, network()?, a["open"] == true, opener).map_err(|e| e.to_string())?);
         }
         "stop" => line()?.close(),
         "account" => line()?.change(account()?),
@@ -68,11 +65,6 @@ fn run(a: &Value) -> Result<Value> {
         "talk" => line()?.siri(),
         // Which of these apps are on the phone: `ids`, with commas between them.
         "apps" => line()?.find_apps(text("ids")?.split(',').map(String::from).collect()),
-        // The owner goes to add an AI, which then signs in without a question. `name`: the relay's name for it, if it has one.
-        "expect" => line()?.expect(&text("name").unwrap_or_default()),
-        // The owner's answer to an AI that asks to sign in. `allowed`: it let the AI in.
-        "answer" => return Ok(json!({ "allowed": line()?.answer(a["yes"] == true) })),
-        "remove" => line()?.remove(&text("grant")?),
         "network" => line()?.moved(Some(network()?)),
         // In the app: pair the phone with itself.
         "offer" => {

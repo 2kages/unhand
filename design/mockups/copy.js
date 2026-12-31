@@ -540,6 +540,11 @@ const COPY = {
   "Đánh dấu ô, bấm Create as a plugin",
   null
  ],
+ "shot.gpt.create.ios": [
+  "Tick the box, create it, then install it",
+  "Đánh dấu ô, tạo rồi cài plugin",
+  null
+ ],
  "guide.claude.1": [
   "Tap + Add, then Add custom connector",
   "Bấm + Add, rồi Add custom connector",
@@ -565,11 +570,6 @@ const COPY = {
   "Mở Settings, rồi Connected Apps",
   null
  ],
- "guide.gemini.1.ios": [
-  "On a computer: Settings › Connected Apps",
-  "Máy tính: Settings › Connected Apps",
-  null
- ],
  "guide.gemini.2": [
   "Under Custom apps, paste the address",
   "Ở mục Custom apps, dán địa chỉ",
@@ -591,8 +591,8 @@ const COPY = {
   null
  ],
  "guide.other.3": [
-  "Then come back here",
-  "Rồi quay lại đây",
+  "Choose no sign-in",
+  "Tắt đăng nhập",
   null
  ],
  "guide.at": [
@@ -665,11 +665,6 @@ const COPY = {
   "Tìm trong Personal Intelligence. Google chỉ mở ở Mỹ, bằng tiếng Anh, từ 18 tuổi. Chúng tôi chưa thử.",
   null
  ],
- "guide.gemini.note.ios": [
-  "USA only, in English, from age 18. Not tried yet.",
-  "Chỉ ở Mỹ, bằng tiếng Anh, từ 18 tuổi. Chưa thử.",
-  null
- ],
  "guide.other.note": [
   "It has to take a remote MCP server (Streamable HTTP) without a sign-in. Many AI apps don’t.",
   "AI đó phải nhận MCP server từ xa (Streamable HTTP) không cần đăng nhập. Nhiều app chưa nhận.",
@@ -701,23 +696,8 @@ const COPY = {
   null
  ],
  "guide.other.note.ios": [
-  "It must take MCP servers with OAuth.",
-  "Phải nhận MCP server có OAuth.",
-  null
- ],
- "guide.notIn": [
-  "Not connecting?",
-  "Không kết nối được?",
-  null
- ],
- "guide.useKey": [
-  "Use the key",
-  "Dùng chìa khoá",
-  null
- ],
- "shot.gpt.go": [
-  "Tap Continue to Unhand, then come back",
-  "Bấm Continue to Unhand, rồi quay lại",
+  "It must take MCP servers without a sign-in.",
+  "Phải nhận MCP server không cần đăng nhập.",
   null
  ],
  "guide.connect": [
@@ -738,6 +718,16 @@ const COPY = {
  "guide.noAdd.body": [
   "This account can’t add it yet.",
   "Tài khoản này chưa thêm được.",
+  null
+ ],
+ "guide.secret.title": [
+  "Is the address secret?",
+  "Địa chỉ có cần giữ kín?",
+  null
+ ],
+ "guide.secret.body": [
+  "Yes. Anyone with it can use your phone.",
+  "Có. Ai có nó cũng dùng được máy bạn.",
   null
  ],
  "test.title": [
@@ -2210,51 +2200,6 @@ const COPY = {
   "Câu hỏi của iPhone và Siri vẫn theo ngôn ngữ của iPhone.",
   null
  ],
- "signin.ask.title": [
-  "{ai} wants to use this iPhone",
-  "{ai} muốn dùng iPhone này",
-  null
- ],
- "signin.ask.unsure": [
-  "From {host}. Name not checked.",
-  "Từ {host}, chưa kiểm tra tên.",
-  null
- ],
- "signin.ask.local": [
-  "On a computer. Name not checked.",
-  "Trên máy tính, chưa kiểm tra tên.",
-  null
- ],
- "signin.ask.deny": [
-  "Don’t Allow",
-  "Từ chối",
-  null
- ],
- "signin.list.local": [
-  "A program on a computer",
-  "Một chương trình trên máy tính",
-  null
- ],
- "signin.remove": [
-  "Remove access",
-  "Gỡ quyền",
-  null
- ],
- "signin.remove.ask": [
-  "Remove {ai}’s access?",
-  "Gỡ quyền truy cập của {ai}?",
-  null
- ],
- "signin.remove.body": [
-  "It has to sign in again before it can use this iPhone.",
-  "Nó phải đăng nhập lại mới dùng được iPhone này.",
-  null
- ],
- "signin.remove.go": [
-  "Remove",
-  "Gỡ",
-  null
- ],
  "ai.none": [
   "No AI has used this iPhone yet.",
   "Chưa có AI nào dùng iPhone này.",
@@ -2270,29 +2215,14 @@ const COPY = {
   "Đã được cấp quyền",
   null
  ],
- "ai.goes": [
-  "Access goes to",
-  "Cấp quyền cho",
-  null
- ],
- "ai.since": [
-  "Signed in",
-  "Đăng nhập từ",
-  null
- ],
  "ai.lastUsed": [
   "Last used",
   "Dùng lần cuối",
   null
  ],
- "ai.how": [
-  "Got in with",
-  "Vào bằng",
-  null
- ],
  "ai.keyAddress": [
-  "Address with the key",
-  "Địa chỉ kèm chìa khoá",
+  "Your address",
+  "Địa chỉ của bạn",
   null
  ],
  "ai.history": [
@@ -2308,26 +2238,6 @@ const COPY = {
  "key.how": [
   "Choose No authentication.",
   "Chọn No authentication.",
-  null
- ],
- "ask.late": [
-  "The question ran out",
-  "Hết thời gian trả lời",
-  null
- ],
- "ask.late.body": [
-  "Start again in {ai}.",
-  "Bắt đầu lại từ {ai}.",
-  null
- ],
- "ask.ok": [
-  "OK",
-  "OK",
-  null
- ],
- "ask.body": [
-  "Are you adding it?",
-  "Bạn đang thêm nó?",
   null
  ],
  "ai.key.too": [

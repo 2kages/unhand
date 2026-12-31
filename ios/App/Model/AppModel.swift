@@ -35,16 +35,12 @@ final class AppModel {
     /// This app has been in Settings once, so iOS has asked about the local network.
     private(set) var hasOffered: Bool
 
-    /// An AI that asks to sign in, until the owner has seen how it ended.
-    private(set) var signIn: SignIn?
-    /// How many AIs the owner has let in since the app started.
-    private(set) var connections = 0
     /// The connection to the relay takes a moment each time. This one takes longer, and the owner may give it a push.
     private(set) var isStuck = false
     /// How long screenshots stay.
     private(set) var keep: Keep
-    /// When the access of an AI was taken away. See `User.all`.
-    private(set) var cut: [String: Date]
+    /// When the address was changed. See `User.all`.
+    private(set) var cut: Date?
     /// The phone was on mobile data and waits for the owner to turn on Airplane Mode until control is open.
     private(set) var needsAirplaneMode = false
     /// The shortcut that turns Airplane Mode on and off.
@@ -69,13 +65,21 @@ final class AppModel {
     @ObservationIgnored private var hasAskedForApps = false
     private var tunnel: TunnelControl { services.tunnel }
 
-    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered", shortcut = "shortcut", before = "beforeAdding", cut = "cut", unlocks = "unlocks", apps = "apps" }
+    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered", shortcut = "shortcut", cut = "cut", unlocks = "unlocks", apps = "apps" }
 
     init(_ services: Services) {
         self.services = services
-        secrets = services.secrets
+        // The Keychain outlives a deleted app, but its VPN and what it remembered don't. So a new one starts at the beginning. The address
+        // stays, for the AIs that have it. Every version stores `paused` when it pairs, so an update isn't taken for a new app.
+        var secrets = services.secrets
+        let isNew = [Key.setup, Key.paused].allSatisfy { services.defaults.object(forKey: $0) == nil }, hasForgotten = isNew && secrets.pairing != nil
+        if hasForgotten { secrets.pairing = nil }
+        // Nobody has agreed to this yet in a new app.
+        let isUnasked = secrets.passcode != nil && !services.defaults.bool(forKey: Key.unlocks)
+        if isUnasked { secrets.passcode = nil }
+        self.secrets = secrets
         isOpen = services.isOpen
-        let isPaired = services.secrets.pairing != nil, stored = services.defaults.string(forKey: Key.setup)
+        let isPaired = secrets.pairing != nil, stored = services.defaults.string(forKey: Key.setup)
         step = !isPaired ? .unpaired : services.defaults.bool(forKey: Key.paused) ? .paused : .on
         let hasOffered = services.defaults.bool(forKey: Key.hasOffered)
         self.hasOffered = hasOffered
@@ -84,12 +88,8 @@ final class AppModel {
         assistant = services.defaults.string(forKey: Key.assistant).flatMap(Assistant.init) ?? .chatGPT
         keep = services.keep
         shortcut = services.defaults.string(forKey: Key.shortcut).flatMap(Reconnect.Known.init) ?? .missing
-        cut = services.defaults.dictionary(forKey: Key.cut) as? [String: Date] ?? [:]
-        // The Keychain outlives a deleted app. In a new one nobody has agreed to this yet.
-        if secrets.passcode != nil, !services.defaults.bool(forKey: Key.unlocks) {
-            secrets.passcode = nil
-            try? services.save(secrets)
-        }
+        cut = services.defaults.object(forKey: Key.cut) as? Date
+        if hasForgotten || isUnasked { try? services.save(secrets) }
     }
 
     var isPaired: Bool { secrets.pairing != nil }
@@ -122,8 +122,6 @@ final class AppModel {
                 tunnel.isShown = true
                 // While setting up, the VPN waits until the owner has read what it is for.
                 if step == .on, problem == nil, setup > .vpn { await attempt(look) }
-                if let next = SignIn(status), signIn == nil { signIn = next } else { signIn?.follow(status) }
-                welcome()
                 watchRelay()
                 reconnectByItself()
                 if cleaned.timeIntervalSinceNow < -600 { await clean() }
@@ -337,7 +335,8 @@ final class AppModel {
     func changeAddress() async {
         secrets.changeAddress()
         await attempt { try services.save(secrets) }
-        cutOff("")
+        cut = .now
+        services.defaults.set(cut, forKey: Key.cut)
         status = await tunnel.ask("account")
     }
 
@@ -362,52 +361,6 @@ final class AppModel {
     func holdBack() async -> Bool {
         guard tunnel.isOn else { return true }
         return await tunnel.ask("private") != nil
-    }
-
-    // MARK: AIs that sign in
-
-    /// The owner has the address now and goes to add the AI they chose. It signs in without a question.
-    func expect() async {
-        guard let answer = await tunnel.ask("expect", with: assistant == .other ? nil : assistant.rawValue) else { return }
-        status = answer
-        // Kept, as iOS may end the app while another one is in front.
-        services.defaults.set((answer.grants ?? []).map(\.grant), forKey: Key.before)
-    }
-
-    /// Whether the one that was expected is in.
-    private func welcome() {
-        guard signIn == nil, let before = services.defaults.stringArray(forKey: Key.before),
-              let new = status?.grants?.first(where: { !before.contains($0.grant) }) else { return }
-        signIn = SignIn(arrived: new)
-    }
-
-    /// The owner's answer to an AI that nobody expected.
-    func answer(_ isYes: Bool) async {
-        let answer = await tunnel.ask(isYes ? "allow" : "deny")
-        status = answer ?? status
-        if isYes { signIn?.allowed(answer) } else if answer != nil { signIn = nil }
-    }
-
-    /// The owner has seen how it ended.
-    func closeSignIn() {
-        if signIn?.stage == .connected {
-            connections += 1
-            services.defaults.removeObject(forKey: Key.before)
-            // Also when it was added outside of the setup.
-            if setup == .add { store(.try) }
-        }
-        signIn = nil
-    }
-
-    func remove(_ grant: Status.Grant) async {
-        guard let answer = await tunnel.ask("remove", with: grant.grant) else { return }
-        status = answer
-        cutOff(grant.name)
-    }
-
-    private func cutOff(_ name: String) {
-        cut[name] = .now
-        services.defaults.set(cut, forKey: Key.cut)
     }
 
     // MARK: history
