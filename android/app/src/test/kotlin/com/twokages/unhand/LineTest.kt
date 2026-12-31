@@ -166,6 +166,6 @@ class LineTest {
 
     @Test
     fun `makes an address as the relay wants it`() {
-        assertTrue(Regex("https://relay.example.com/mcp/[a-z0-9]{52}").matches(Account("https://relay.example.com").address))
+        assertTrue(Regex("https://relay.example.com/mcp/[a-z0-9]{26}").matches(Account("https://relay.example.com").address))
     }
 }

@@ -135,6 +135,11 @@ const SCREENS = [
     ["set-pair-waiting", "", () => pair({ again: true, waits: true }), {}],
     ["set-keep", "Keep screenshots for…", () => settings({ keep: true }), { need: "Choose how long screenshots stay.", act: "Pick one." }],
     ["set-7d", "After choosing 7 days", () => settings({ kept: "7d" }), { need: "See the new value.", act: "None." }],
+    ["set-unlock", "Use while locked: off", () => settings({ unlock: "off" }), { need: "Decide whether AIs may unlock the iPhone, and know what that means.", act: "Type the passcode, then Save passcode." }],
+    ["set-unlock-wrong", "Use while locked: can’t be used", () => settings({ unlock: "wrong" }), { need: "Know which passcodes work.", act: "Save passcode." }],
+    ["set-unlocks", "Use while locked is on", () => settings({ unlocks: "on" }), { need: "See that it is on.", act: "None." }],
+    ["set-unlock-on", "Use while locked: on", () => settings({ unlock: "on", unlocks: "on" }), { need: "Turn it off, and be sure that the passcode is gone.", act: "Turn off and delete passcode." }],
+    ["set-unlock-stopped", "Use while locked: stopped", () => settings({ unlock: "stopped", unlocks: "stopped" }), { need: "Know that the saved passcode is wrong.", act: "Save passcode." }],
     ["set-privacy", "Where your data goes", privacy, { need: "Read where the data goes.", act: "None." }],
   ]],
   ["Later: not in the app, not shown there", [

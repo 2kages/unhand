@@ -15,6 +15,7 @@ const OWN = {
   more: `<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>`,
   updown: `<path d="M8 10l4-4 4 4M8 14l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
   restart: `<path d="M19 12a7 7 0 1 1-2.2-5.1M19 3.5V7.5h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  lock_open: `<path d="M7 11V8a5 5 0 0 1 9.6-2M7 11h10a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 17 20H7a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 7 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
   image: `<path d="M5 5h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm0 11 4-4 3 3 3-4 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`,
 };
 const icon = (name, size = 20) => (OWN[name] ? `<svg width="${size}" height="${size}" viewBox="0 0 24 24">${OWN[name]}</svg>` : `<svg width="${size}" height="${size}" viewBox="0 -960 960 960"><path d="${ICONS[name]}"/></svg>`);
@@ -252,14 +253,19 @@ const away = () => `${statusBar()}<div class="elsewhere"><div class="emblem"><sp
 const languageSheet = (back) => sheet(`<h2>${t("settings.language")}</h2>
   ${card([["en", "English"], ["vi", "Tiếng Việt"]].map(([code, name]) => `<button class="row bare" data-lang="${code}" data-go="${back}"><div>${name}</div>${code === (lang ? "vi" : "en") ? `<span class="tick">${icon("check", 22)}</span>` : ""}</button>`).join(""))}
   <p class="lead small">${t("lang.note")}</p>`, back);
-function settings({ keep, kept = "24h", langs } = {}) {
+/** The passcode for AIs. `is`: off, on, stopped (one try failed) or wrong (what was typed can't be used). */
+const unlockSheet = (is) => sheet(`<h2>${t("set.unlock")}</h2>${is === "stopped" ? trouble("fail", "error", t("unlock.stopped")) : `<p class="lead">${t("unlock.body")}</p>`}
+  ${trouble("wait", "error", t("unlock.risk"))}
+  ${is === "on" ? "" : `<div class="secret">${is === "wrong" ? "•••" : t("unlock.field")}</div>${is === "wrong" ? `<p class="lead small bad">${t("unlock.digits")}</p>` : ""}${is === "off" ? btn(t("unlock.save"), { kind: "primary off" }) : main(t("unlock.save"), "set-unlocks")}`}
+  ${is === "on" || is === "stopped" ? `<button class="btn plain bad" data-go="set">${t("unlock.remove")}</button>` : ""}`, is === "on" ? "set-unlocks" : "set");
+function settings({ keep, kept = "24h", langs, unlock, unlocks = "off" } = {}) {
   return root("settings", t("settings.title"), `
     ${section("settings.general")}
     ${card(row("language", t("settings.language"), { value: t("settings.language.value"), more: "updown", go: "set-lang" }) + row("image", t("pics.title"), { value: t(`pics.${kept}`), more: "updown", go: "set-keep" }))}
     ${section("set.phone")}
-    ${card(row("phonelink_setup", t("settings.pairAgain"), { go: "set-pair" }) + row("checklist", t("settings.setup.ios"), { go: "ob-welcome" }))}
+    ${card(row("phonelink_setup", t("settings.pairAgain"), { go: "set-pair" }) + row("lock_open", t("set.unlock"), { value: t(`set.unlock.${unlocks}`), more: "updown", go: `set-unlock${{ on: "-on", stopped: "-stopped" }[unlocks] ?? ""}` }) + row("checklist", t("settings.setup.ios"), { go: "ob-welcome" }))}
     ${section("settings.about")}
     ${card(row("privacy_tip", t("settings.privacy"), { go: "set-privacy" }) + row("description", t("settings.licences"), {}))}
-    <p class="after centre">${t("settings.version")} 1.0</p>`, { over: keep ? keepSheet(kept, "set") : langs ? languageSheet("set") : "" });
+    <p class="after centre">${t("settings.version")} 1.0</p>`, { over: keep ? keepSheet(kept, "set") : langs ? languageSheet("set") : unlock ? unlockSheet(unlock) : "" });
 }
 const privacy = () => inner("settings", bar("", { to: "set" }), `<div class="head2"><h1>${t("settings.privacy")}</h1></div>` + card(row("forum", t("settings.privacy.screen.ios"), { more: "" }) + row("smartphone", t("privacy.history"), { more: "" }) + row("lock", t("settings.privacy.relay.ios"), { more: "" })));
