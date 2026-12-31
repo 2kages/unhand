@@ -20,7 +20,7 @@ export const asked = {
 };
 
 export default {
-"one-thing": { title: "Picked up your phone for one thing?", who: "Lose 20 minutes to one glance", h1: "Picked up your phone for one thing?", mark: "Let ChatGPT do it.",
+"one-thing": { voice: 1, title: "Picked up your phone for one thing?", who: "Lose 20 minutes to one glance", h1: "Picked up your phone for one thing?", mark: "Let ChatGPT do it.",
   lead: "Unhand lets ChatGPT use your iPhone for you. You ask at your computer. Your phone stays on the table.",
   you: "Where is my parcel?", answer: "Out for delivery. It comes before six.",
   calls: [["14:06:31", "Opened the parcel app", "Where is the parcel"], ["14:06:35", "Read the screen", "Out for delivery, before six"], ["14:06:38", "Closed the app", "Done"]],
@@ -96,7 +96,7 @@ export default {
   faq: [["What does she have to do each time?", "Nothing, on most days. If she saves her number passcode in the app, your AI can help while her phone is locked, too. After a restart, she unlocks it and opens the app once, on Wi-Fi."], ["Could a stranger do this to my mom?", "Not without the address from the app on her iPhone. Anyone who has it can use her phone while Unhand is on, and the phone doesn’t ask her first. So give it only to your AI. And give her one simple rule: never install this, and never send anyone the address, because a caller asks for it. A new address in the app shuts everyone out."], ["Can she ask it herself?", "Yes, as in the film. With ChatGPT set up on her iPhone, she can say what she needs, in English for now."], ["Do I see her screen myself?", "You don’t have to. Your AI looks at it and tells you in plain words what is there. There is no live picture."]],
   close: ["Fix the phone. Then just talk.", "Your next call can be about dinner."] },
 
-"unanswered": { title: "Still haven’t answered that text?", who: "Read a text and never answer", h1: "Still haven’t answered that text?", mark: "Say it. ChatGPT types it.",
+"unanswered": { voice: 1, title: "Still haven’t answered that text?", who: "Read a text and never answer", h1: "Still haven’t answered that text?", mark: "Say it. ChatGPT types it.",
   lead: "Unhand lets ChatGPT use your iPhone. It finds who is waiting, reads you the message and types your answer.",
   you: "Who is still waiting for me?", answer: "Dana, since Tuesday. It’s about Saturday.",
   calls: [["21:04:11", "Opened Messages", "Who is waiting for an answer"], ["21:04:15", "Read the screen", "Dana, Sam and Lea"], ["21:05:30", "Typed “Sorry, long week!…”", "Not sent yet"], ["21:06:02", "Tapped “Send”", "You said yes"]],
@@ -127,7 +127,7 @@ export default {
   faq: [["My AI already has a calendar connector. Do I need this?", "Keep it, it’s great for the calendar. Unhand brings the side that has no connector: the school’s app, and what is on your phone."], ["What about my children’s data?", "You decide what it opens. Your AI, and the company that makes it, see what is on the screen, names too. So pick the page with the dates, and leave the others closed."]],
   close: ["Be there on Spirit Day. In blue.", "Let your phone do the typing."] },
 
-"no-api": { title: "Your shortcut stops at “Open app”?", who: "Fight with Shortcuts", h1: "Your shortcut stops at “Open app”?", mark: "ChatGPT taps the rest.",
+"no-api": { voice: 1, title: "Your shortcut stops at “Open app”?", who: "Fight with Shortcuts", h1: "Your shortcut stops at “Open app”?", mark: "ChatGPT taps the rest.",
   lead: "Unhand lets ChatGPT use your iPhone’s screen, the way you do. The app doesn’t have to support anything.",
   you: "Is Thursday’s class still free?", answer: "Yes, two places left on Thursday at six.",
   calls: [["12:10:05", "Opened the gym app", "Look for Thursday’s class"], ["12:10:09", "Read the screen", "Classes are behind “Schedule”"], ["12:10:14", "Tapped “Schedule”", "Open the list"], ["12:10:19", "Read the screen", "Two places left at six"]],
