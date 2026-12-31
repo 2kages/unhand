@@ -9,13 +9,14 @@ Fixes go into the newest version only.
 
 ## What protects your phone
 
-**The address is the key.** An MCP address holds the phone's `id` and a random `key` of 32 characters, far too many to guess. There
-is no other sign-in: whoever has the address can read the screen and operate the phone, as long as
+**An AI gets in one of two ways.** With the address that holds the phone's `id` and a random `key` of 16 characters (32 in older
+apps), far too many to guess: whoever has that address is in. Or, in newer iPhone apps, it signs in at an address with the `id` alone,
+which is no secret, and you say yes on the phone. Whoever is in can read the screen and operate the phone, as long as
 
 - the app is running and both of its switches are on, and
 - the phone is unlocked.
 
-So treat the address like a password. It stands in the settings of your AI, and that company has it too.
+So treat the address with the key like a password. It stands in the settings of your AI, and that company has it too.
 
 **Make a new address** when the old one may be known to others: in the app's menu, *Change address*. The old one stops working as
 soon as the phone has told the relay, which takes a moment while it is connected. Then give the new one to your AI.

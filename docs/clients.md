@@ -27,7 +27,7 @@ use the second way.
 | [ChatGPT](#chatgpt), web and iPhone app | **pretended phone**, web only, Plus account: signed in, read the screen | **real iPhone**: reads, touches, sees screenshots; voice with ChatGPT Voice in the iPhone app |
 | [Claude](#claude) app: web, desktop, mobile | **pretended phone**, web only, Max account: signed in, read the screen | not tried |
 | [Claude Code](#claude-code) 2.1.354 | **pretended phone**: signed in, read the screen | **pretended phone**: reads, touches, sees screenshots |
-| [Codex CLI](#codex-cli) 0.159.0 | not tried | **pretended phone**: reads, touches once you allow it, sees screenshots |
+| [Codex CLI](#codex-cli) 0.159.0 | **pretended phone**: signed in, reads, touches once you allow it, sees screenshots | **pretended phone**: reads, touches once you allow it, sees screenshots |
 | [Antigravity CLI](#antigravity-cli) 1.6.6 | not tried | **pretended phone**: reads, touches, sees screenshots through a file it saves on your computer |
 | [Gemini](#gemini) app: web, mobile, **USA and English only** | not tried | not tried |
 | [Gemini CLI](#gemini-cli) 0.74.1 | not tried | connects; not tried with a model |
@@ -36,7 +36,8 @@ use the second way.
 - **Real iPhone**: used with the app on an iPhone. **No AI has signed in to the app on a real iPhone yet.**
 - **Pretended phone**: the real AI and its model called our relay, with a program behind it that answers like a phone. In the column
   on the right it read the screen, pressed a button, took a screenshot, and named a number and a shape that were only in the picture.
-  In the column on the left it only read the screen: touching and screenshots go the same way after the sign-in, but were not tried.
+  In the column on the left Codex did the same. The others only read the screen: touching and screenshots go the same way after the
+  sign-in, but were not tried with them.
 - **Not tried**: what this page says about it comes from the maker's own pages.
 
 `<address>` below is the address from the Unhand app. The command-line tools save it as plain text in their settings. If it is the one
@@ -103,9 +104,9 @@ Good to know:
 codex mcp add phone --url <address>
 ```
 
-The iPhone app gives you this command with the address that signs in: **Send to my computer** or **Copy command**. We have not tried
-that way yet. If Codex doesn't open the page with the number by itself, `codex mcp login phone` is its command for signing in. What
-follows was seen with the address with the key.
+The iPhone app gives you this command with the address that signs in: **Send to my computer** or **Copy command**. Codex sees that it
+has to sign in and starts that at once: it opens the page with the number, and prints its address in case no browser opens. If you missed
+it, `codex mcp login phone` starts it again. With the key nothing opens.
 
 Reading and screenshots work at once. Tools that change something need your approval, and `codex exec` can't ask, so it refuses them.
 To allow them, add one line to `~/.codex/config.toml`:
