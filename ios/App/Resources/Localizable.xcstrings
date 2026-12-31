@@ -1660,7 +1660,7 @@
           }
         }
       },
-      "comment" : "The iPhone offers ChatGPT, Claude, Gemini and Another AI, no more (the owner, 2026-12-31)"
+      "comment" : "The iPhone offers ChatGPT, Claude, Gemini and Another AI, no more"
     },
     "ai.claudecode" : {
       "extractionState" : "manual",
@@ -7064,7 +7064,7 @@
           }
         }
       },
-      "comment" : "Always in view while it is off, in a neutral note with a lock. the owner, 2026-12-31: the warning before it sounded unsafe. What it said stands in unlock.help.who.body"
+      "comment" : "Always in view while it is off, in a neutral note with a lock. The warning before it sounded unsafe. What it said stands in unlock.help.who.body"
     },
     "unlock.field" : {
       "extractionState" : "manual",
