@@ -700,11 +700,6 @@ const COPY = {
   "Chọn No sign-in, bấm Add",
   null
  ],
- "guide.claude.3.ios": [
-  "Leave OAuth, tap Add",
-  "Để nguyên OAuth, bấm Add",
-  null
- ],
  "guide.gemini.1": [
   "Open Settings, then Connected Apps",
   "Mở Settings, rồi Connected Apps",

@@ -154,7 +154,6 @@
   {"key": "guide.claude.1.ios", "en": "Tap Add custom connector", "vi": "Bấm Add custom connector", "note": "iPhone: three short lines, then guide.other.2 and .3. What the page asks for by itself is not told"},
   {"key": "guide.claude.2", "en": "Paste the address, tap Continue", "vi": "Dán địa chỉ, bấm Continue"},
   {"key": "guide.claude.3", "en": "Choose No sign-in, tap Add", "vi": "Chọn No sign-in, bấm Add"},
-  {"key": "guide.claude.3.ios", "en": "Leave OAuth, tap Add", "vi": "Để nguyên OAuth, bấm Add", "note": "iPhone: the address signs in. Then guide.other.3"},
   {"key": "guide.gemini.1", "en": "Open Settings, then Connected Apps", "vi": "Mở Settings, rồi Connected Apps"},
   {"key": "guide.gemini.1.ios", "en": "On a computer: Settings › Connected Apps", "vi": "Máy tính: Settings › Connected Apps", "note": "iPhone, as guide.claude.1.ios"},
   {"key": "guide.gemini.2", "en": "Under Custom apps, paste the address", "vi": "Ở mục Custom apps, dán địa chỉ"},

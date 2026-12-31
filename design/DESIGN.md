@@ -43,7 +43,7 @@ Unhand is not connected with Vercel. We use the font under its licence and follo
 
 ## 3. Colour
 
-Light and dark follow the system. There is no setting for it.
+On Android light and dark follow the system, without a setting. On iPhone the owner chooses in Settings › Appearance: *Light*, *Dark* or *System*; light until then. The launch screen is always light, because iOS draws it before the app can say what was chosen.
 
 <!-- colours -->
 | Role | Light | Dark | Use |
@@ -369,7 +369,7 @@ Four tabs. Every state, with what the owner needs there, is in the mockups (name
 | **Control** (`ctl-*`) | One sentence; one card with *Allow control*, its state and *Check the connection*; the last request | The one thing used every day. Nothing else is on it |
 | **History** (`his`, `conv`, `step`) | Conversations, their steps, the screenshots | Looked at often, and it grows |
 | **AI** (`ai-*`, `add-*`, `talk`) | The AIs that can get in, *Connect another AI*, *Talk to AI*, *Let AIs connect* (the MCP switch), the address with the key | Everything about the other end. Rare, but it must be easy to find when an AI can't get in |
-| **Settings** (`set-*`) | Language, how long screenshots stay · *Pair again*, *Use while locked*, *Setup guide* · about | What is left |
+| **Settings** (`set-*`) | Language, appearance, how long screenshots stay · *Pair again*, *Use while locked*, *Setup guide* · about | What is left |
 
 The first page of a tab has a large title and no bar.
 
@@ -533,7 +533,7 @@ Welcome → **1 Accessibility** → **2 Background** → **3 Getting ready** (th
 - **The way back.** *Open Accessibility* leads to the list of services: Android keeps the direct page for system apps. Settings opens inside our task, so one *back* returns to the app. When the service starts during setup, the app comes to the front by itself.
 - **Android's back gesture** works on every page, also where no arrow is drawn: one step back, and on the last page the same as *Done*.
 - **No chevrons.** Android's rows have none; a row is simply tappable. A closed question has the arrow that points down.
-- **Opening an AI.** *Copy address, open ChatGPT* opens the browser, also when the AI's app is installed: the page that takes the address is a web page. For ChatGPT that page is `https://chatgpt.com/plugins`; the home page on a phone only offers the app. An installed app may take the link over, so each app opens it in a way that stays in the browser (iOS: the address ends in `#no_universal_links`). Seen at phone size in a desktop browser only, with a Pro and a Plus account; on a real phone, and with a Free account, nobody has tried it. *Copy, open ChatGPT* of the first request may open the app.
+- **Opening an AI.** *Open ChatGPT* copies the address and opens the page that takes it, `https://chatgpt.com/plugins`. That stays in the browser, also when the app of ChatGPT is installed, because a server can be added on the website only (iOS: the link ends in `#no_universal_links`; Android: opened with a browser). Claude's link opens its app where it is installed, else the website. Gemini takes the address on a computer only. The first request opens the app of the AI. On iPhone the setup looks once which of these apps are there and begins with that AI. Seen at phone size in a desktop browser, with a Pro and a Plus account of ChatGPT; not yet on a real phone, nor with a Free account.
 - **Android's Stop bar** lies over the top of the screen while an AI works. After the app's own test it goes away at once (8.11), so that the line of steps, the arrow and *Later* are free.
 - **Not asked:** notifications. "Install unknown apps" and Play Protect come before the app opens; the website and the README cover them.
 
@@ -839,7 +839,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `guide.claude.1.ios` | Tap Add custom connector | Bấm Add custom connector | iPhone: three short lines, then guide.other.2 and .3. What the page asks for by itself is not told |
 | `guide.claude.2` | Paste the address, tap Continue | Dán địa chỉ, bấm Continue |  |
 | `guide.claude.3` | Choose No sign-in, tap Add | Chọn No sign-in, bấm Add |  |
-| `guide.claude.3.ios` | Leave OAuth, tap Add | Để nguyên OAuth, bấm Add | iPhone: the address signs in. Then guide.other.3 |
 | `guide.gemini.1` | Open Settings, then Connected Apps | Mở Settings, rồi Connected Apps |  |
 | `guide.gemini.1.ios` | On a computer: Settings › Connected Apps | Máy tính: Settings › Connected Apps | iPhone, as guide.claude.1.ios |
 | `guide.gemini.2` | Under Custom apps, paste the address | Ở mục Custom apps, dán địa chỉ |  |
