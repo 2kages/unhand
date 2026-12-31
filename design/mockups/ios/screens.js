@@ -90,7 +90,7 @@ const TALKS = () => [
   [say("Find a café that’s open now", "Tìm quán cà phê đang mở cửa"), "ChatGPT", say("5 minutes ago", "5 phút trước"), 7, 1],
   [say("Read the latest notifications", "Đọc các thông báo mới nhất"), "Claude", say("yesterday", "hôm qua"), 6, 0],
   [say("Turn on dark mode", "Bật giao diện tối"), "ChatGPT", say("yesterday", "hôm qua"), 4, 0],
-  [say("Look up train times to the airport for tomorrow morning", "Xem giờ tàu ra sân bay sáng mai"), "Gemini", say("2 days ago", "2 ngày trước"), 19, 0],
+  [say("Look up train times to the airport for tomorrow morning", "Xem giờ tàu ra sân bay sáng mai"), "Claude", say("2 days ago", "2 ngày trước"), 19, 0],
   [say("Check the weather for Saturday", "Xem thời tiết thứ Bảy"), "ChatGPT", say("3 days ago", "3 ngày trước"), 5, 0],
   [say("Add milk to the shopping list", "Thêm sữa vào danh sách mua đồ"), "Claude", say("last week", "tuần trước"), 8, 0],
 ];
@@ -174,32 +174,25 @@ const said = (...texts) => `<div class="said">${texts.map((text) => `<p class="l
 const bigMark = (kind = "passed", glyph = { passed: "check", fail: "close" }[kind]) => `<div class="ob-art fill mark-stage"><span class="bigmark ${kind}">${icon(glyph, 52)}</span></div>`;
 const pairRow = (key, value) => `<div class="row bare"><div class="kv"><span>${t(key)}</span><span>${value}</span></div></div>`;
 
-// Who can get in. Signed in: the phone holds its token and can take it away. With the key: it holds the address, like everyone who has it.
-const USERS = () => [
-  ["chatgpt", "ChatGPT", say("5 minutes ago", "5 phút trước"), "chatgpt.com", say("30 Dec 2026", "30 thg 12, 2026")],
-  ["key", "DeskHelper", say("yesterday", "hôm qua")],
-];
-/** One AI, on a sheet: where its access goes, and the one way to take it away. */
+// Who has the address and has used it: the phone knows them from History.
+const USERS = () => [["chatgpt", "ChatGPT", say("5 minutes ago", "5 phút trước")], ["claude", "Claude", say("yesterday", "hôm qua")]];
+/** One AI, on a sheet. The address is the same for all, so the one way to keep it out keeps out every AI. */
 function userSheet(who) {
-  const [, name, used, host, since] = USERS().find(([k]) => k === who);
-  return sheet(`<h2>${name}</h2>
-    ${card(host ? pairRow("ai.goes", host) + pairRow("ai.since", since) + pairRow("ai.lastUsed", used) : pairRow("ai.how", t("ai.keyAddress")) + pairRow("ai.lastUsed", used))}
-    ${host ? "" : `<p class="lead small">${t("ai.key.cut")}</p>`}
-    ${btn(t("ai.history"), { glyph: "history", go: "his" })}
-    <button class="btn plain bad" data-go="${host ? "ai-leave" : "ai-change"}">${t(host ? "signin.remove" : "settings.changeAddress")}</button>`, "ai");
+  const [, name, used] = USERS().find(([k]) => k === who);
+  return sheet(`<h2>${name}</h2>${card(pairRow("ai.lastUsed", used))}<p class="lead small">${t("ai.key.cut")}</p>
+    ${btn(t("ai.history"), { glyph: "history", go: "his" })}<button class="btn plain bad" data-go="ai-leave">${t("settings.changeAddress")}</button>`, "ai");
 }
-/** The address with the key: the same sheet wherever it opens. `rest`: what only the AI tab offers. */
-const keySheet = (go, shut, copied, rest = "") => sheet(`<h2>${t("ai.keyAddress")}</h2><div class="address">${KEYED}</div><p class="lead">${t("key.how")}</p>${trouble("wait", "error", t("key.warn"))}
-  ${main(copied ? t("common.copied") : t("home.address.copy.ios"), go, copied ? "check" : "content_copy")}${rest}`, shut);
-function ai({ none, off, relay, address, copied, ask, badge, who, leave, gone } = {}) {
-  const over = ask ? alertBox(t("settings.changeAddress.ask"), t("settings.changeAddress.body"), [[t("common.cancel"), "", "ai-address"], [t("settings.changeAddress"), "bad", "ai"]])
-    : leave ? alertBox(t("signin.remove.ask", { ai: "ChatGPT" }), t("signin.remove.body"), [[t("common.cancel"), "", "ai-chatgpt"], [t("signin.remove.go"), "bad", "ai-removed"]])
-    : who ? userSheet(who)
-    : address ? keySheet("ai-address-copied", "ai", copied, `${btn(t("home.address.share.ios"), { glyph: "share" })}<button class="btn plain bad" data-go="ai-change">${t("settings.changeAddress")}</button>`) : "";
+/** The address that lets an AI in. The key is in it. */
+const keySheet = (copied) => sheet(`<h2>${t("ai.keyAddress")}</h2><div class="address">${KEYED}</div><p class="lead">${t("key.how")}</p>${trouble("wait", "error", t("key.warn"))}
+  ${main(copied ? t("common.copied") : t("home.address.copy.ios"), "ai-address-copied", copied ? "check" : "content_copy")}${btn(t("home.address.share.ios"), { glyph: "share" })}<button class="btn plain bad" data-go="ai-change">${t("settings.changeAddress")}</button>`, "ai");
+/** `ask`: change the address? It names the sheet below, to which Cancel leads. Afterwards no AI is in. */
+function ai({ none, off, relay, address, copied, ask, badge, who } = {}) {
+  const over = ask ? alertBox(t("settings.changeAddress.ask"), t("settings.changeAddress.body"), [[t("common.cancel"), "", ask], [t("settings.changeAddress"), "bad", "ai-none"]])
+    : who ? userSheet(who) : address ? keySheet(copied) : "";
   const line = off ? ["", "", "mcp.off.body.ios"] : relay ? ["busy", "mcp.connecting.ios", "mcp.connecting.body"] : []; // off: the switch says it
   return root("ai", t("home.node.ai"), `
     ${none ? `<div class="blank left"><p>${t("ai.none")}</p>${main(t("home.finish.go"), "add")}</div>`
-      : `${section("ai.can")}${card(USERS().filter(([k]) => !(gone && k === "chatgpt")).map(([k, name, used]) => row("", `<b>${name}</b>`, { value: used, go: `ai-${k}` })).join("") + row("", t("ai.addMore"), { go: "add", more: "add_circle" }))}
+      : `${section("ai.can")}${card(USERS().map(([k, name, used]) => row("", `<b>${name}</b>`, { value: used, go: `ai-${k}` })).join("") + row("", t("ai.addMore"), { go: "add", more: "add_circle" }))}
         ${card(row("graphic_eq", `<b>${t("home.talk")}</b>`, { sub: t("home.talk.body"), go: "talk" }))}`}
     ${section("settings.connection")}
     ${card(`<div class="row"><div><b>${t("mcp.allow")}</b>${line[1] ? `<p class="state ${line[0]}">${t(line[1])}</p>` : ""}${line[2] ? `<p>${t(line[2])}</p>` : ""}</div>${toggle(!off, off ? "ai" : "ai-off")}</div>${relay ? `<div class="row-fix">${btn(t("mcp.again"), { small: true, go: "ai" })}</div>` : ""}`
