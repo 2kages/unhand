@@ -194,6 +194,13 @@ final class AppModel {
         status = await tunnel.ask("account")
     }
 
+    /// What AIs may open the locked phone with; nil: they may not.
+    func setPasscode(_ passcode: String?) async {
+        secrets.passcode = passcode
+        await attempt { try services.save(secrets) }
+        status = await tunnel.ask("passcode")
+    }
+
     // MARK: setting up
 
     func reach(_ step: Setup) {

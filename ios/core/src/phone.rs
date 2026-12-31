@@ -2,7 +2,7 @@
 //!
 //! Opening the screen reader only when a command needs it (`ax`) follows iphone-control (MIT).
 
-use std::{collections::{HashMap, HashSet}, time::Duration};
+use std::{collections::{HashMap, HashSet}, sync::Arc, time::Duration};
 
 use ictl_ax::{Element, ObjectRef, Session, tree::trait_bit};
 use idevice::{RsdService, core_device::{AppServiceClient, CoreDeviceServiceClient, ImageFormat, IndigoHidClient, ScreenCaptureServiceClient, UniversalHidServiceClient}};
@@ -11,6 +11,7 @@ use crate::{
     apps::App,
     image,
     link::{self, Link, Result, Route, Stream},
+    lock::Opener,
     screen::{Item, Screen},
 };
 
@@ -39,11 +40,15 @@ pub struct Phone {
     pub last: Option<Screen>,
     /// The last command, in words for the owner.
     pub did: String,
+    /// What opens the phone when it is locked.
+    pub opener: Option<Arc<Opener>>,
+    /// Whether it was opened that way, and is to be locked again.
+    pub opened: bool,
 }
 
 impl Phone {
     pub fn new(route: Route) -> Self {
-        Self { route, search: Duration::from_secs(20), link: None, ax: None, astray: true, touch: None, keys: None, springboard: 0, web: HashMap::new(), apps: Vec::new(), pixels: 0.0, last: None, did: String::new() }
+        Self { route, search: Duration::from_secs(20), link: None, ax: None, astray: true, touch: None, keys: None, springboard: 0, web: HashMap::new(), apps: Vec::new(), pixels: 0.0, last: None, did: String::new(), opener: None, opened: false }
     }
 
     /// Lets go of the connection; the next use opens a new one.
@@ -192,6 +197,17 @@ impl Phone {
                 }
             }
         }
+    }
+
+    /// The process whose app is in front.
+    pub async fn front(&mut self) -> Result<i64> {
+        self.know(&HashSet::new()).await;
+        let front = self.ax().await?.frontmost_app_within(Duration::from_secs(3)).await;
+        front.map(|f| f.pid).map_err(|e| e.to_string())
+    }
+
+    pub fn is_springboard(&self, pid: i64) -> bool {
+        pid != 0 && pid == self.springboard
     }
 
     pub(crate) async fn end(&mut self, pid: i64) -> Result<()> {

@@ -50,6 +50,112 @@ fn main() {
                     std::fs::write(path, jpeg).unwrap();
                 }
             }
+            Some("locked") => println!("locked: {:?}", phone.is_locked().await),
+            // Wakes a locked phone up to its passcode page, and types nothing there.
+            // One step after the other on a locked phone, to see what each does. Tells how much there is, not what.
+            Some("steps") => {
+                if args.iter().any(|step| step == "in") {
+                    let code = std::io::stdin().lines().next().expect("the passcode on standard input").unwrap().trim().to_string();
+                    phone.opener = Some(std::sync::Arc::new(phonecore::lock::Opener::new(Some(code), std::env::temp_dir().join("phonectl-unlocking"))));
+                }
+                for step in &args[1..] {
+                    let t = Instant::now();
+                    let said = match step.as_str() {
+                        "home" => format!("{:?}", phone.home().await),
+                        "lock" => format!("{:?}", phone.lock().await),
+                        "up" => format!("{:?}", phone.swipe((214.0, 918.0), (214.0, 400.0)).await),
+                        "rest" => { phone.rest(); String::new() }
+                        "new" => { phone.unread().await; phone.drop_link(); String::new() }
+                        "locked" => format!("{:?}", phone.is_locked().await),
+                        // Leaves a digit on the keypad, never as many as a passcode has.
+                        "digit" => match phone.ask_for_passcode().await {
+                            Ok(Some(page)) if page.entered < 3 => format!("{:?} after {}", phone.tap(page.keys[1]).await, page.entered),
+                            other => format!("nothing typed: {}", other.is_ok_and(|page| page.is_some())),
+                        },
+                        "in" => { let done = phone.let_in().await; format!("{done:?}, by the passcode: {}", phone.opened) }
+                        // What of a lock screen there is.
+                        "marks" => match phone.elements().await {
+                            Ok((front, over, _)) => format!("{} + {} elements, SpringBoard {}, {:?}", front.len(), over.len(), phone.is_springboard(front[0].pid()),
+                                front.iter().filter(|e| !e.identifier.is_empty()).map(|e| format!("{} {}", ictl_ax::node::kind(e), e.identifier)).collect::<std::collections::BTreeSet<_>>()),
+                            Err(why) => why,
+                        },
+                        "notes" => { let _ = phone.read().await; format!("{:?}", phone.pull_down(0.2).await) }
+                        "light" => match phone.picture().await {
+                            Ok((jpeg, w, h)) => format!("{w}x{h}, {} KB", jpeg.len() / 1024),
+                            Err(why) => why,
+                        },
+                        "read" => {
+                            // Touches need the size of the screen.
+                            let _ = phone.read().await;
+                            match phone.elements().await {
+                                Ok((front, over, _)) => format!("{} + {} elements, SpringBoard {}, digits {:?}, fields {:?}", front.len(), over.len(), phone.is_springboard(front[0].pid()),
+                                    front.iter().filter(|e| e.label.len() == 1 && e.label != " ").map(|e| e.label.as_str()).collect::<String>(),
+                                    front.iter().filter(|e| ictl_ax::node::kind(e).contains("TextField")).map(|e| (&e.label, &e.value)).collect::<Vec<_>>()),
+                                Err(why) => why,
+                            }
+                        }
+                        ms => { tokio::time::sleep(std::time::Duration::from_millis(ms.parse().unwrap())).await; continue }
+                    };
+                    println!("{step}: {said} ({:?})", t.elapsed());
+                }
+                phone.unread().await;
+            }
+            Some("keypad") => {
+                println!("locked: {:?}, keypad: {:?}", phone.is_locked().await, phone.ask_for_passcode().await);
+                println!("{:?}", t.elapsed());
+                phone.rest();
+                if let Ok((front, over, _)) = phone.elements().await {
+                    println!("{} and {} elements, SpringBoard in front: {}", front.len(), over.len(), phone.is_springboard(front[0].pid()));
+                    for e in front.iter().chain(&over).filter(|e| ictl_ax::node::kind(e).contains("TextField") || e.label.len() == 1) {
+                        println!("  {} l{:?} v{:?} {:?}", ictl_ax::node::kind(e), e.label, e.value, e.frame);
+                    }
+                }
+                phone.unread().await;
+            }
+            // Locks the phone, opens it with the passcode from standard input, and locks it again. Says nothing of the passcode, nor
+            // of what is on the screen.
+            Some("unlock") => {
+                let code = std::io::stdin().lines().next().expect("the passcode on standard input").unwrap().trim().to_string();
+                assert!(code.len() >= 4 && code.bytes().all(|b| b.is_ascii_digit()), "a passcode of at least 4 digits; nothing was touched");
+                let mark = std::env::temp_dir().join("phonectl-unlocking");
+                phone.opener = Some(std::sync::Arc::new(phonecore::lock::Opener::new(Some(code), mark.clone())));
+                phone.check().await.expect("a way to the phone");
+                println!("connected in {:?}, locked: {:?}", t.elapsed(), phone.is_locked().await);
+                if phone.is_locked().await == Ok(false) {
+                    phone.lock().await.unwrap();
+                    tokio::time::sleep(std::time::Duration::from_secs(4)).await;
+                    println!("locked it: {:?}", phone.is_locked().await);
+                }
+                // Again only as long as no whole passcode was typed.
+                for n in 1..=3 {
+                    let t = Instant::now();
+                    let done = phone.let_in().await;
+                    println!("try {n}: {done:?} in {:?}, by the passcode: {}, mark left: {}", t.elapsed(), phone.opened, mark.exists());
+                    if done.is_ok() || mark.exists() {
+                        break;
+                    }
+                    if let Ok((front, over, _)) = phone.elements().await {
+                        println!("  {} and {} elements, SpringBoard in front: {}", front.len(), over.len(), phone.is_springboard(front[0].pid()));
+                        for e in front.iter().chain(&over).filter(|e| ictl_ax::node::kind(e).contains("TextField") || e.label.len() == 1) {
+                            println!("  {} l{:?} v{:?} {:?}", ictl_ax::node::kind(e), e.label, e.value, e.frame);
+                        }
+                    }
+                }
+                if phone.is_locked().await == Ok(false) {
+                    println!("open; the screen has {:?} elements", phone.read().await.map(|s| s.items.len()));
+                    // An app to open meanwhile: tells only which of its processes run after a while.
+                    if let Some(app) = args.get(1) {
+                        println!("opened {app}: {:?}", phone.open(Some(app), None).await.map(|_| ()));
+                        tokio::time::sleep(std::time::Duration::from_secs(10)).await;
+                        let all = phone.processes().await.unwrap_or_default();
+                        println!("running: {:?}", all.iter().filter_map(|(_, file)| file.rsplit('/').next()).filter(|name| name.contains(app.as_str())).collect::<Vec<_>>());
+                    }
+                    phone.lock().await.unwrap();
+                    tokio::time::sleep(std::time::Duration::from_secs(2)).await;
+                    println!("locked again: {:?}", phone.is_locked().await);
+                }
+                phone.unread().await;
+            }
             Some("apps") => {
                 phone.load_apps().await.unwrap();
                 println!("{} apps in {:?}: {}", phone.app_names().len(), t.elapsed(), phone.app_names().join(", "));
@@ -65,7 +171,7 @@ fn main() {
                 let mut parts = file.split_whitespace().map(String::from);
                 let mut next = || parts.next().expect("relay id secret key");
                 let account = Account { relay: next(), id: next(), secret: next(), key: next(), version: env!("CARGO_PKG_VERSION").into() };
-                let line = Line::start(account, Route::Usb, History(args.get(2).expect("history folder").into()), Network::Wifi, true).unwrap();
+                let line = Line::start(account, Route::Usb, History(args.get(2).expect("history folder").into()), Network::Wifi, true, phonecore::lock::Opener::new(None, std::env::temp_dir().join("unlocking"))).unwrap();
                 // "closed" and "open" do what the app's switch for MCP does, Enter what the other one does.
                 let own = line.clone();
                 std::thread::spawn(move || {
@@ -88,7 +194,7 @@ fn main() {
                     tokio::time::sleep(std::time::Duration::from_millis(200)).await;
                 }
             }
-            _ => println!("raw | read | shot [file] | apps | call <tool> ['{{\"json\":1}}'] | serve <account file> <history folder>"),
+            _ => println!("raw | read | locked | keypad | unlock | shot [file] | apps | call <tool> ['{{\"json\":1}}'] | serve <account file> <history folder>"),
         }
         println!("{:?}, at most {:.1} MB held", t.elapsed(), PEAK.load(Relaxed) as f64 / 1e6);
     });

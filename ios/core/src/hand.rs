@@ -23,6 +23,7 @@ const KEY_A: u64 = 0x04;
 const KEY_V: u64 = 0x19;
 const RETURN: u64 = 0x28;
 const DELETE: u64 = 0x2A;
+const SPACE: u64 = 0x2C;
 const RIGHT: u64 = 0x4F;
 const LEFT: u64 = 0x50;
 const DOWN: u64 = 0x51;
@@ -177,6 +178,10 @@ impl Phone {
 
     pub async fn home(&mut self) -> Result<()> {
         self.button(HOME, 40).await
+    }
+
+    pub async fn space(&mut self) -> Result<()> {
+        self.keys(&[SPACE]).await
     }
 
     pub async fn app_switcher(&mut self) -> Result<()> {

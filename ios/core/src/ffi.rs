@@ -9,6 +9,7 @@ use crate::{
     ddi,
     history::History,
     link::{Result, Route},
+    lock::Opener,
     pair::Offer,
     phone::Phone,
     relay::{Account, Line, Network, thread},
@@ -49,10 +50,13 @@ fn run(a: &Value) -> Result<Value> {
         // In the extension: operate the phone for whoever calls at the account's address, if they may (`open`). `history`: a folder.
         "start" => {
             let (route, history) = (Route::Loopback { pairing: data("pairing")?, port: 0 }, History(text("history")?.into()));
-            *LINE.lock().unwrap() = Some(Line::start(account()?, route, history, network()?, a["open"] == true).map_err(|e| e.to_string())?);
+            let opener = Opener::new(text("passcode").ok(), history.0.with_file_name("unlocking"));
+            *LINE.lock().unwrap() = Some(Line::start(account()?, route, history, network()?, a["open"] == true, opener).map_err(|e| e.to_string())?);
         }
         "stop" => line()?.close(),
         "account" => line()?.change(account()?),
+        // The owner typed the passcode anew; without one: took it away.
+        "passcode" => line()?.opener.set(text("passcode").ok()),
         "let_in" => line()?.let_in(a["open"] == true),
         "status" => return Ok(line()?.status()),
         "idle" => return Ok(json!({ "seconds": line()?.idle().as_secs() })),

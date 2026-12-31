@@ -61,4 +61,6 @@ struct Status: Codable, Equatable {
     let calls: Int
     /// "wifi", "mobile" or, as in Airplane Mode, "none".
     let network: String
+    /// Whether AIs may open the locked phone: "ready", "off", or "stopped" after a try that failed.
+    var unlock: String?
 }

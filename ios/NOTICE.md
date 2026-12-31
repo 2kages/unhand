@@ -10,6 +10,7 @@ The app's own code is under the [MIT licence](../LICENSE). These projects are in
 | `core/src/pair.rs` | adapted | [Mobile Dive](https://github.com/PallavAg/mobile-dive) `iOS/Native/Pair.rs`; [Freefall](https://github.com/senoldogann/freefall) `mac/src/invitation.rs` | Apache-2.0; MIT |
 | `core/src/apps.rs` (`load_apps`) | adapted | Mobile Dive `iOS/Native/Names.rs` | Apache-2.0 |
 | `core/src/ddi.rs` | adapted | Freefall `mac/src/image.rs` | MIT |
+| `core/src/lock.rs` | adapted | Freefall `mac/src/phone/lock.rs`; the way to the keypad follows iphone-control | MIT |
 | `core/src/link.rs` (addresses, staying on after Wi-Fi) | adapted | Freefall `mac/src/alone.rs` | MIT |
 | `App/Services/Pairing.swift` | adapted | Mobile Dive `iOS/App/SelfPair.swift` | Apache-2.0 |
 | `App/Services/DeveloperImage.swift` | adapted | Mobile Dive `iOS/App/FlightAssets.swift` | Apache-2.0 |

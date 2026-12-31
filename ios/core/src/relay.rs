@@ -19,7 +19,7 @@ use tokio_tungstenite::{
     tungstenite::{Message, client::IntoClientRequest, protocol::{CloseFrame, frame::coding::CloseCode}},
 };
 
-use crate::{history::{self, History}, link::{ON_MOBILE, Result, Route}, phone::Phone, tools::{self, Reply}};
+use crate::{history::{self, History}, link::{ON_MOBILE, Result, Route}, lock::Opener, phone::Phone, tools::{self, Reply}};
 
 const PING: Duration = Duration::from_secs(25);
 const PONG: Duration = Duration::from_secs(10);
@@ -90,6 +90,7 @@ pub struct Line {
     /// Look whether the phone can be reached. However often that is asked for meanwhile, it is done once more.
     look: Notify,
     jobs: UnboundedSender<Job>,
+    pub opener: Arc<Opener>,
 }
 
 type Socket = WebSocketStream<MaybeTlsStream<TcpStream>>;
@@ -99,14 +100,16 @@ type Taken = VecDeque<(String, Option<String>)>;
 
 impl Line {
     /// Starts to answer calls, on a thread of its own. `open`: as in [`Line::let_in`].
-    pub fn start(account: Account, route: Route, history: History, network: Network, open: bool) -> std::io::Result<Arc<Self>> {
+    pub fn start(account: Account, route: Route, history: History, network: Network, open: bool, opener: Opener) -> std::io::Result<Arc<Self>> {
         let (jobs, todo) = mpsc::unbounded_channel();
         let (answers, done) = mpsc::unbounded_channel();
         let state = State { relay: Err("connecting".into()), phone: None, calls: 0, busy: false, used: SystemTime::now(), network, heard: UNIX_EPOCH };
-        let line = Arc::new(Self { account: Mutex::new(account), open: watch::Sender::new(open), state: Mutex::new(state), kick: Notify::new(), look: Notify::new(), jobs });
+        let line = Arc::new(Self { account: Mutex::new(account), open: watch::Sender::new(open), state: Mutex::new(state), kick: Notify::new(), look: Notify::new(), jobs, opener: Arc::new(opener) });
         line.look.notify_one();
         let own = line.clone();
-        thread(move || async move { tokio::join!(own.work(Phone::new(route), history, todo, answers), own.talk(done)) })?;
+        let mut phone = Phone::new(route);
+        phone.opener = Some(line.opener.clone());
+        thread(move || async move { tokio::join!(own.work(phone, history, todo, answers), own.talk(done)) })?;
         Ok(line)
     }
 
@@ -175,7 +178,7 @@ impl Line {
             Network::Wifi => "wifi",
             Network::Mobile => "mobile",
         };
-        json!({ "relay": word(&state.relay), "phone": state.phone.as_ref().map_or("checking".into(), word), "calls": state.calls, "network": network })
+        json!({ "relay": word(&state.relay), "phone": state.phone.as_ref().map_or("checking".into(), word), "calls": state.calls, "network": network, "unlock": self.opener.state() })
     }
 
     /// One command after the other: the phone has one screen.
@@ -192,6 +195,14 @@ impl Line {
                 job = todo.recv() => job,
                 _ = until(again) => None,
                 _ = until(rest) => {
+                    // No AI has used it for a while: what was opened for one is closed again. Not if another app is in front by
+                    // now: then its owner has taken it up.
+                    if std::mem::take(&mut phone.opened) && phone.is_locked().await == Ok(false) {
+                        if phone.left_alone().await {
+                            let _ = phone.lock().await;
+                        }
+                        phone.unread().await;
+                    }
                     phone.rest();
                     rest = None;
                     continue;

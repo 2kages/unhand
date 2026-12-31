@@ -7,6 +7,7 @@ pub mod hand;
 pub mod history;
 pub mod image;
 pub mod link;
+pub mod lock;
 pub mod pair;
 pub mod phone;
 pub mod relay;

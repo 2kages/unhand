@@ -11,6 +11,8 @@ struct Secrets: Codable {
     private(set) var key = random(32)
     /// Made by pairing the phone with itself.
     var pairing: Data?
+    /// What opens this phone, if its owner lets AIs do that. It goes to the core in the tunnel and nowhere else.
+    var passcode: String?
 
     /// What the owner gives to an AI. Whoever has it can use the phone.
     var address: String { "https://\(Shared.relayHost)/mcp/\(id)\(key)" }

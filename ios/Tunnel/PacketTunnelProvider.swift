@@ -55,7 +55,8 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     /// Fails until the phone was unlocked once after a restart: the Keychain is closed before.
     private func begin() {
         guard !isRunning, let secrets = Secrets.load(), let pairing = secrets.pairing else { return }
-        let with: [String: Any] = ["pairing": pairing.base64EncodedString(), "history": Shared.history.path, "network": network, "open": Shared.isOpen]
+        var with: [String: Any] = ["pairing": pairing.base64EncodedString(), "history": Shared.history.path, "network": network, "open": Shared.isOpen]
+        with["passcode"] = secrets.passcode
         isRunning = (try? Core.call("start", secrets.account.merging(with) { $1 })) != nil
     }
 
@@ -67,7 +68,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     }
 
     /// The app asks for the status. Before it: "open" or "closed" to let AIs call in or not, "account" when the address is
-    /// another one, "woke" to look for the phone again, "talk" to have ChatGPT listen in the background.
+    /// another one, "passcode" when that is, "woke" to look for the phone again, "talk" to have ChatGPT listen in the background.
     override func handleAppMessage(_ message: Data, completionHandler: ((Data?) -> Void)?) {
         queue.async { [self] in
             guard let word = try? JSONDecoder().decode(Word.self, from: message) else {
@@ -80,6 +81,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             switch word.what {
             case let what where ["open", "closed"].contains(what): _ = try? Core.call("let_in", ["open": what == "open"])
             case "account": _ = Secrets.load().map { try? Core.call("account", $0.account) }
+            case "passcode": _ = Secrets.load().map { try? Core.call("passcode", $0.passcode.map { ["passcode": $0] } ?? [:]) }
             case let what where ["woke", "talk"].contains(what): _ = try? Core.call(what)
             default: break
             }

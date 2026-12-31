@@ -53,7 +53,25 @@ pub fn explain(why: &str) -> String {
 }
 
 pub async fn call(phone: &mut Phone, tool: &str, a: &Value) -> Reply {
-    run(phone, tool, a).await.unwrap_or_else(|why| Reply::failed(&why))
+    let answer = async {
+        // Not for Siri: whoever holds the locked phone can speak to it.
+        let was_locked = needs_open(tool, a) && phone.let_in().await?;
+        let mut reply = run(phone, tool, a).await?;
+        if was_locked {
+            reply.text.insert_str(0, "(The iPhone was locked. PhoneConnector unlocked it with the passcode its owner saved.)\n");
+        }
+        Ok(reply)
+    };
+    answer.await.unwrap_or_else(|why: String| Reply::failed(&why))
+}
+
+/// Whether a command is about what an open phone shows.
+fn needs_open(tool: &str, a: &Value) -> bool {
+    match tool {
+        "phone_read" | "phone_screenshot" | "phone_wait" | "phone_open" | "phone_close" | "phone_touch" | "phone_type" => true,
+        "phone_button" => !matches!(a["button"].as_str(), Some("lock" | "volume_up" | "volume_down")),
+        _ => false,
+    }
 }
 
 /// A command in words, for the history. What was touched is added in quotes once it is known. The app shows its own words in
@@ -199,6 +217,10 @@ async fn wait(phone: &mut Phone, text: Option<&str>, gone: bool, seconds: f64) -
         // Every look makes the phone work, so the longer it takes, the less often.
         sleep((start.elapsed() / 10).clamp(Duration::from_millis(600), Duration::from_secs(2))).await;
         screen = phone.read().await?;
+        // Nobody touches it meanwhile, so it may lock itself.
+        if phone.is_springboard(screen.pid) && phone.let_in().await? {
+            screen = phone.read().await?;
+        }
     }
 }
 
@@ -369,6 +391,7 @@ async fn button(phone: &mut Phone, a: &Value) -> Result<Reply> {
     match button {
         "lock" => {
             phone.lock().await?;
+            phone.opened = false;
             return Ok(Reply::new("The iPhone is locked. To go on, the user has to unlock it.".into()));
         }
         "volume_up" | "volume_down" => {
@@ -424,6 +447,13 @@ async fn write(phone: &mut Phone, a: &Value) -> Result<Reply> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn siri_opens_no_locked_phone() {
+        let press = |button: &str| needs_open("phone_button", &serde_json::json!({ "button": button }));
+        assert!(needs_open("phone_read", &Value::Null) && press("home"));
+        assert!(!needs_open(TALK, &Value::Null) && !press("lock") && !press("volume_up"));
+    }
 
     #[test]
     fn compares_what_is_read() {
