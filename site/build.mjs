@@ -20,6 +20,8 @@ const conversation = vm.runInContext(`(title, client, calls) => inner("history",
   '<div class="head2"><p class="title">' + title + '</p><p class="lead">' + client + " · " + t("history.steps", { n: calls.length }) + "</p></div>" +
   card('<div class="steps-list">' + calls.map(([time, did, why], i) => part(i ? "" : "none", node("dot"), i < calls.length - 1 ? "" : "none",
     '<div class="kv"><span>' + did + '</span><span class="stamp">' + time + '</span></div><p class="say">' + why + "</p>")).join("") + "</div>"))`, app);
+/** The address of a file with a mark that changes with it, so that nobody keeps an older one. */
+const marked = (path) => `/${path}?v=${createHash("sha256").update(readFileSync(here(path))).digest("hex").slice(0, 8)}`;
 const LINE = "An illustration with made-up data, not a recording.";
 /** What the visitor asks, the phone's list of what the AI did, and the answer. Always with the line that says what it is. */
 const demo = ({ you, answer, calls, client = "ChatGPT" }) => `<figure class="demo">
@@ -38,8 +40,7 @@ const film = (name, instead) => {
   const missing = ["mp4", "webm", "jpg"].filter((end) => !existsSync(here(`media/${file}.${end}`)));
   if (missing.length && process.argv.includes("--live")) throw new Error(`site/media/${file}: ${missing.join(", ")} missing`);
   if (missing.length) return absent.add(file), instead;
-  // The mark changes with the file, so that nobody keeps an older cut.
-  const at = (end) => `/media/${file}.${end}?v=${createHash("sha256").update(readFileSync(here(`media/${file}.${end}`))).digest("hex").slice(0, 8)}`;
+  const at = (end) => marked(`media/${file}.${end}`);
   const [w, h] = about.ratio.split("/").map(Number);
   return `<video class="film" style="--shape:${w / h}" width="${w * 120}" height="${h * 120}" controls playsinline preload="metadata" poster="${at("jpg")}" aria-label="${plain(about.shows)}"><source src="${at("webm")}" type='video/webm; codecs="vp9, opus"'><source src="${at("mp4")}" type="video/mp4"></video>
   <p class="fine under-demo">${MADE} ${about.apps}</p>`;
@@ -47,13 +48,13 @@ const film = (name, instead) => {
 const hasFilm = (name) => film(name, "") !== "";
 const photo = (file, alt, eager) => {
   if (!existsSync(here(`photos/${file}.webp`))) throw new Error(`site/photos/${file}.webp is missing`);
-  return `<img src="/photos/${file}.webp" alt="${plain(alt)}" width="1248" height="832" ${eager ? "" : `loading="lazy" `}decoding="async">`;
+  return `<img src="${marked(`photos/${file}.webp`)}" alt="${plain(alt)}" width="1248" height="832" ${eager ? "" : `loading="lazy" `}decoding="async">`;
 };
 
 // ---------- templates ----------
 const wordmark = read("../design/brand/wordmark-light.svg").replaceAll("#171717", "currentColor");
 const notes = JSON.parse(read("notes.json"));
-const context = vm.createContext({ site, visitors, asked, wordmark, demo, film, hasFilm, photo });
+const context = vm.createContext({ site, visitors, asked, wordmark, demo, film, hasFilm, marked, photo });
 const fill = (text) => text.replace(/\{\{([\s\S]+?)\}\}/g, (_, code) => vm.runInContext(`(${code})`, context));
 const include = (file, values = {}) => fill(Object.assign(context, values) && read(`parts/${file}.html`));
 let told;
