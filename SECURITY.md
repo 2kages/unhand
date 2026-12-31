@@ -24,6 +24,9 @@ iPhone builds up to 261231.1532 can also let an AI in by signing in. Newer ones 
 **Change address**. The old one stops working as soon as the phone has told the relay, which takes a moment while it is connected. **It shuts out every
 AI that had it.** One AI can't be shut out alone, so give the new address to each one that you want to keep.
 
+**Deleting the iPhone app doesn't change the address:** it stays in the Keychain. If you install Unhand again and set it up, every AI that had the
+address gets in again. If you don't want that, change it, before you delete the app or after you set it up again.
+
 **Stop everything** at once: switch it off in the app, or close the app. Commands that are waiting fail, and a finger that is still
 down is lifted.
 
