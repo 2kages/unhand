@@ -18,7 +18,7 @@ which is no secret, and you say yes on the phone. Whoever is in can read the scr
 
 So treat the address with the key like a password. It stands in the settings of your AI, and that company has it too.
 
-**Make a new address** when the old one may be known to others: in the app's menu, *Change address*. The old one stops working as
+**Make a new address** when the old one may be known to others: in the app, *Change address*. The old one stops working as
 soon as the phone has told the relay, which takes a moment while it is connected. Then give the new one to your AI.
 
 **Stop everything** at once: switch it off in the app, or close the app. Commands that are waiting fail, and a finger that is still

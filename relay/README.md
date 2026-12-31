@@ -8,9 +8,9 @@ it passes commands and answers on. One Durable Object per phone. The protocol: [
 | `src/index.js` | the addresses, and who is calling |
 | `src/phone.js` | one phone: its connection, and the commands it has not answered yet |
 | `src/tools.js` | the MCP tools and what the AI is told, in words for an iPhone or an Android phone |
+| `src/signin.js` | AIs sign in (OAuth) at `/mcp/<id>`; the phone decides, and nothing is stored here. See [the protocol](../docs/protocol.md#signing-in) |
 | `test.mjs` | tests with pretended phones |
-| `src/signin.js` | a trial: AIs sign in (OAuth) at `/mcp/<id>`; the phone decides, and nothing is stored here. See [the protocol](../docs/protocol.md#signing-in-a-trial) |
-| `pretend.mjs`, `test-signin.mjs` | a pretended phone that takes sign-ins, and the tests for it |
+| `test-signin.mjs` | tests of signing in, with the pretended phone of `pretend.mjs`. That one also stands in for a phone when you try a real AI |
 
 It stores four things per phone: the SHA-256 of the phone's secret, the SHA-256 of the key in its address, its platform, and
 whether its owner switched it off. Commands, screen contents and pictures pass through its memory and are not stored.
@@ -31,6 +31,7 @@ It prints your address, such as `https://unhand-relay.<you>.workers.dev`. Test i
 
 ```sh
 node test.mjs https://unhand-relay.<you>.workers.dev
+node test-signin.mjs https://unhand-relay.<you>.workers.dev
 ```
 
 **A domain of your own:** it has to be on the same Cloudflare account. Put it in `wrangler.toml` and deploy again:
@@ -46,26 +47,6 @@ routes = [{ pattern = "phone.example.com", custom_domain = true }]
 
 Don't rename the Worker or the class `Phone` once phones use it: what is stored about them hangs on both names, and every
 phone's address would stop working until its app calls in again.
-
-## Protocol note: `hello`
-
-A phone that sends the header `X-Hello: 1` with its WebSocket call is told when an AI connects to its address, that is, when an MCP
-client sends `initialize`:
-
-```json
-{ "hello": { "client": "Claude" } }
-```
-
-- `client` is `ChatGPT`, `Claude`, `Gemini`, `Codex`, `Antigravity`, or the name the client gives itself, up to 40 characters. It is
-  only what the client says.
-- There is no `id` and no `tool`, and nothing to answer. Without the header the phone never gets this message.
-- It can come many times: clients say hello again whenever they reconnect.
-- It is not stored and not repeated. If the phone is not connected at that moment, it never hears of it.
-
-An app must not depend on it: a relay that somebody runs may be older and never send it, and it can get lost. So keep a button such as
-"I've added it" next to it.
-
-Not known yet: whether ChatGPT says hello when the connector is added, or only when it is first used.
 
 ## Work on it
 
