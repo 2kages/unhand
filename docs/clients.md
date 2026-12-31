@@ -11,7 +11,7 @@ Last checked: 31 December 2026. These products change every few weeks; if a step
 | Is it a secret? | no: an AI that has it must ask you on the phone first | **yes: whoever has it can use your phone**, and the phone doesn't ask |
 | In the AI | **OAuth** | **No authentication** |
 | Taking it away | one AI at a time: **AI** › the AI › **Remove access** | **AI** › **Address with the key** › **Change address**: ends it for every AI that has it |
-| iPhone app, from the next beta on | the main way: **Copy address** gives this one | the second way: **Use the address with the key**, also at **AI** › **Address with the key** |
+| iPhone app, from the next beta on | the main way: the page of each AI gives this one | the second way: **?** › **No number shows?** › **Use the key**, also at **AI** › **Address with the key** |
 | Android app | not yet | the only way |
 
 **Signing in:** the AI opens a page with a number. Open Unhand on the iPhone: it says who wants to use it and shows three numbers.
@@ -47,8 +47,8 @@ with the key, never add it to a project's settings that you share or commit.
 
 **The AI signs in** (iPhone, from the next beta on):
 
-1. In Unhand, choose ChatGPT and tap **Copy address, open ChatGPT**. To do it on a computer: **Don’t see this?** › **Do it on a computer
-   instead**, and open [chatgpt.com/plugins](https://chatgpt.com/plugins) there.
+1. In Unhand, choose ChatGPT and tap **Open ChatGPT**. It copies the address and opens [chatgpt.com/plugins](https://chatgpt.com/plugins)
+   in the browser. To do it on a computer: **?** › **On computer** sends the address and that page there.
 2. Choose **Add** (**+**), then **Add custom MCP server**.
 3. Name it Unhand, paste the address into **Server URL**, and leave **Authentication** on **OAuth**.
 4. Confirm the warning and choose **Create as a plugin**.
@@ -57,8 +57,8 @@ with the key, never add it to a project's settings that you share or commit.
 
 **With the key** (Android, the open beta of today, or when no page with a number opens):
 
-1. Copy the address with the key. On the iPhone, from the next beta on: **Don’t see this?** › **Use the address
-   with the key** › **Copy address**. Before that, the address the app gives you is the one with the key.
+1. Copy the address with the key. On the iPhone, from the next beta on: **?** › **No number shows?** › **Use the key** ›
+   **Copy address**. Before that, the address the app gives you is the one with the key.
 2. The same steps 2 to 4 as above, but change **Authentication** to **No authentication**.
 3. Install the plugin. The phone doesn't ask you anything.
 
@@ -84,7 +84,8 @@ claude mcp add --transport http --scope user phone <address>
 claude mcp login phone    # only for the address that signs in: opens the page with the number
 ```
 
-The iPhone app gives you the first command with the address in it: **Send to my computer** or **Copy command**.
+Where the address comes from: in the iPhone app, from the next beta on, choose **Another AI** and tap **Copy address**; that is the one
+that signs in. The Android app gives you the first command with its address, the one with the key, already in it.
 
 Then ask: "Read my phone's screen." Claude Code asks before it uses a tool for the first time. For a run without questions:
 
@@ -104,9 +105,9 @@ Good to know:
 codex mcp add phone --url <address>
 ```
 
-The iPhone app gives you this command with the address that signs in: **Send to my computer** or **Copy command**. Codex sees that it
-has to sign in and starts that at once: it opens the page with the number, and prints its address in case no browser opens. If you missed
-it, `codex mcp login phone` starts it again. With the key nothing opens.
+The address comes from the same place as for [Claude Code](#claude-code). With the one that signs in, Codex sees that it has to and starts
+at once: it opens the page with the number, and prints its address in case no browser opens. If you missed it, `codex mcp login phone`
+starts it again. With the key nothing opens.
 
 Reading and screenshots work at once. Tools that change something need your approval, and `codex exec` can't ask, so it refuses them.
 To allow them, add one line to `~/.codex/config.toml`:
@@ -149,7 +150,9 @@ We tried them on the web, with the address that signs in and a pretended phone:
 
 Good to know:
 - **Plans**: all, also Free, which is limited to one custom connector. On Team and Enterprise an owner has to add it.
-- **Mobile**: the page counts the mobile apps among those that use connectors. It doesn't say whether you can add one there.
+- **Mobile**: the page counts the mobile apps among those that use connectors. It doesn't say whether you can add one there, but the
+  iPhone app of Claude [says that it opens the link](https://claude.ai/.well-known/apple-app-site-association) to the form for a custom
+  connector. From the next beta on, **Open Claude** in Unhand copies the address and opens that link. Not tried on a real iPhone yet.
 - **Voice**: ["Claude can use the tools you've connected"](https://support.claude.com/en/articles/11101966-using-voice-mode) in voice
   mode. The page doesn't mention custom connectors.
 - **Your own relay** has to be public, with HTTPS on port 443: Anthropic's servers call it, not your computer.
