@@ -233,7 +233,7 @@ The AIs appear by name only. Their logos are not ours to ship.
 
 ### Brand files
 
-The mark is one line that bends into a P around the dot of a touch.
+The mark is one line that bends into a U around the dot of a touch. In the name it is the U: its line is as thick as the stems of the letters after it, so the word reads as one. The app icon and the mark alone are the same U.
 
 | File | For |
 |---|---|
@@ -242,7 +242,7 @@ The mark is one line that bends into a P around the dot of a touch.
 | `brand/mark.svg` | The mark alone, in `currentColor` with the dot in `brand` |
 | `brand/wordmark-light.svg`, `wordmark-dark.svg` | For light and dark backgrounds. Letters are outlines, no font needed |
 
-Keep a space of one dot around the mark. Below 24 px use the mark without the word. Don't recolour, tilt or animate it.
+Never put the mark next to the name: the name has it already. Keep a space of one dot around either. Where the name would be less than 16 px high, use the mark alone. Don't recolour, tilt or animate it.
 
 ## 8. Components
 
@@ -260,7 +260,7 @@ A button says what happens: "Start pairing", "Copy address". After it, the state
 
 ### 8.2 The node
 
-24 × 24, on the rail at the left. It is the dot of a touch, and the counter of the P in our mark.
+24 × 24, on the rail at the left. It is the dot of a touch, as in our mark.
 
 | State | Drawing | Used for |
 |---|---|---|
@@ -417,7 +417,7 @@ If setup was left before its end, *Finish setting up* is the heading, and a card
 
 ### Android: Home (`home-*`)
 
-1. Bar: mark and wordmark at the left, gear at the right.
+1. Bar: wordmark at the left, gear at the right.
 2. One sentence in `title`: can the AI use this phone?
 3. Card: the line, the two switches, the address.
 4. Card: *Talk to AI*.
@@ -604,7 +604,7 @@ So that nothing is built twice: `design/` is the contract. A change to a page st
 
 - **Fixed text size:** set `fontScale = 1f` on the `Configuration` in `attachBaseContext`. Changing `LocalDensity` misses dialogs and sheets, which bring their own.
 - Set `includeFontPadding = false` and `LineHeightStyle(Center, None)`.
-- **Bar:** `TopAppBar` in `page`, title in `headline`, no colour change on scroll. Home: mark and wordmark instead of a title.
+- **Bar:** `TopAppBar` in `page`, title in `headline`, no colour change on scroll. Home: the wordmark instead of a title.
 - **Cards:** `Surface(shape = 22.dp, border = 1.dp hairline)`, 20 at the sides, one `LazyColumn`.
 - **Switch:** Material 3 `Switch`; checked track `liveFill`, thumb `onLive`; unchecked track `raised`, border and thumb `outline`. No icon in the thumb.
 - **Buttons:** `Button` / `FilledTonalButton`, height 52, `CircleShape`.
