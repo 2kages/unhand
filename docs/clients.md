@@ -47,7 +47,7 @@ with the key, never add it to a project's settings that you share or commit.
 
 **The AI signs in** (iPhone, from the next beta on):
 
-1. In Unhand, choose ChatGPT and tap **Open ChatGPT**. It copies the address and opens [chatgpt.com/plugins](https://chatgpt.com/plugins)
+1. In Unhand, choose ChatGPT and tap **Open chatgpt.com**. It copies the address and opens [chatgpt.com/plugins](https://chatgpt.com/plugins)
    in the browser. To do it on a computer: **?** › **On computer** sends the address and that page there.
 2. Choose **Add** (**+**), then **Add custom MCP server**.
 3. Name it Unhand, paste the address into **Server URL**, and leave **Authentication** on **OAuth**.
