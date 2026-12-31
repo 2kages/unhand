@@ -98,7 +98,7 @@ function add(which = "chatgpt", { menu, help, setup, key, mode } = {}) {
   // The title is the choice of the AI. The sentence is that of the picture in view.
   const title = `<h1 class="display choose" data-go="${id(which)}-menu"><span>${other ? t("guide.other.title") : t("guide.connect", values)}</span>${icon("updown", 26)}</h1>`;
   const words = chat ? said(...GPT.map(([, , step]) => t(step))) : "";
-  const give = t(far ? "home.address.share.ios" : other ? "home.address.copy.ios" : "guide.open.ios", values), glyph = far ? "share" : "content_copy";
+  const give = t(far ? "home.address.share.ios" : other ? "home.address.copy.ios" : "guide.open.ios", which === "chatgpt" ? { ai: "chatgpt.com" } : values), glyph = far ? "share" : "content_copy";
   const over = menu ? `<div class="over clear end" data-go="${id(which)}"><div class="menu" data-stay>${Object.entries(AIS).map(([k, [n, , note]]) => `<button data-go="${id(k)}"><b>${n || t("ai.other")}</b><span>${k === which ? icon("check", 20) : t(note)}</span></button>`).join("")}</div></div>`
     : key ? keySheet(`${id(which)}-waiting`, `${id(which)}-help`)
     : help ? helpSheet(id(which), [...(chat ? [[t("guide.noAdd.title"), t("guide.noAdd.body")]] : [[t("guide.more"), t(`guide.${which}.note.ios`)]]), [t("guide.noNumber"), `<u data-go="${id(which)}-key">${t("guide.useKey")}</u>`]], btn(t(far ? "home.address.copy.ios" : "guide.computer.ios"))) : "";
