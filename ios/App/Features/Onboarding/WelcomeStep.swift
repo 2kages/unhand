@@ -82,6 +82,7 @@ struct WelcomeStep: View {
 /// What the app does, in one picture: a wish, and the phone that carries it out. No words of an app in it.
 private struct Wish: View {
     @Environment(\.zoom) private var zoom
+    @Environment(\.colorScheme) private var scheme
     /// The map is drawn for a whole iPhone, and shown at this size.
     private let scale: CGFloat = 0.5
 
@@ -89,6 +90,7 @@ private struct Wish: View {
         VStack(alignment: .leading, spacing: 18) {
             DrawnRequest(text: .obDemoAskIos, isWide: false)
             map.frame(width: 200).frame(minHeight: 110, maxHeight: .infinity)
+                .colorMultiply(Color(white: scheme == .dark ? 0.86 : 1)) // or the phone's white edge is lost against it
                 .clipShape(shape(27))
                 .padding(EdgeInsets(top: 7, leading: 7, bottom: 0, trailing: 7))
                 .background(.ink, in: shape(34))
