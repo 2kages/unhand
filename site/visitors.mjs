@@ -111,7 +111,7 @@ export default {
   faq: [["Will they see that I read it?", "Only if your read receipts are on, as always. Opening the chat counts, whoever taps."], ["Which messengers work?", "It uses the screen the way you do, so the app needs no support for it. Apps with normal buttons and text work best. Start with the one you use most."], ["Who sees my chats?", "The AI you chose, and the company that makes it, see the chats it opens. You decide which ones, so leave out what isn’t yours to share."]],
   close: ["Start with one.", "Dana only wants to know about Saturday."] },
 
-"school-flyers": { title: "School dates, lost on page two?", who: "Type school dates into a calendar", h1: "School dates, lost on page two?", mark: "ChatGPT types them in.",
+"school-flyers": { voice: 1, title: "School dates, lost on page two?", who: "Type school dates into a calendar", h1: "School dates, lost on page two?", mark: "ChatGPT types them in.",
   lead: "Unhand lets ChatGPT use your iPhone. It reads the newsletter and puts the dates in your calendar. You check them.",
   you: "Put the school dates in our calendar.", answer: "Four dates are in. Spirit Day is 27 January.",
   calls: [["20:15:12", "Opened “Newsletter.pdf”", "The mail from school"], ["20:15:20", "Took a picture", "Page two is a flyer"], ["20:16:28", "Typed “Picture Day”", "Thursday 14 January"], ["20:16:51", "Typed “Spirit Day”", "Wednesday 27 January"]],
@@ -175,7 +175,7 @@ export default {
   faq: [["And my bank’s app?", "Keep that one for yourself. Unhand doesn’t type passwords, your AI would see the screen, and a banking app can say no to helpers."], ["I use a VPN. Does that work?", "One at a time: an iPhone runs one VPN, and Unhand needs that spot. You switch between the two. If your phone needs its VPN all day, as it may in China, Unhand isn’t the right fit yet."]],
   close: ["Live there. Ask in your own words.", "Start with lunch."] },
 
-"real-iphone": { dev: 1, who: "Write code with an AI agent", h1: "Your agent can’t reach your iPhone?", mark: "Now it can.",
+"real-iphone": { dev: 1, voice: 1, who: "Write code with an AI agent", h1: "Your agent can’t reach your iPhone?", mark: "Now it can.",
   lead: "Unhand turns your iPhone into an MCP server. Your agent reads the screen, taps and types. No cable, no Mac left running.",
   you: "Open my page on the phone. Does the button fit?", answer: "No. The toolbar covers half of it.",
   calls: [["10:02:11", "Opened the page in Safari", "Look at it on the phone"], ["10:02:15", "Took a picture", "Does the button fit"], ["10:02:17", "Read the screen", "“Pay” is half hidden"]],
@@ -190,7 +190,7 @@ export default {
   faq: [["How is this different from mobile-mcp?", "<a href=\"https://github.com/mobile-next/mobile-mcp\">mobile-mcp</a> runs on a computer and drives devices from there, which is great for test suites. Unhand runs on the phone you carry, so no computer has to stay on for it."], ["What about prompt injection?", "Unhand marks everything on the screen as something to read, not to obey. No tool can rule it out completely, so stay close on pages you don’t trust."], ["Can I run the relay myself?", "Yes, all of it is yours to run. The relay is a Cloudflare Worker, and the code is in the repository. You then build the app with Xcode and a paid Apple developer account."]],
   close: ["Give your agent a phone.", "One address. That’s it."] },
 
-"no-mac": { dev: 1, who: "Build websites without a Mac", h1: "Only broken on the iPhone?", mark: "Let your agent look.",
+"no-mac": { dev: 1, voice: 1, who: "Build websites without a Mac", h1: "Only broken on the iPhone?", mark: "Let your agent look.",
   lead: "Unhand lets your coding agent open your page on your real iPhone, see what is wrong, and check the fix. You don’t need a Mac.",
   you: "Open the checkout on my phone. Is anything cut off?", answer: "Yes. The toolbar covers half of the Pay button.",
   calls: [["15:20:11", "Opened the preview in Safari", "Look at the checkout"], ["15:20:15", "Took a picture", "Is anything cut off"], ["15:20:17", "Read the screen", "“Pay” is half hidden"], ["15:22:40", "Took a picture", "After the fix it fits"]],
