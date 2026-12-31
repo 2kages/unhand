@@ -3,7 +3,6 @@
 let lang = 0;
 
 const HOST = "mcp.unhand.dev";
-const SIGNIN = `https://${HOST}/mcp/k7m2x9q4hd`; // where an AI signs in: the id only, no key, so it is no secret
 const KEYED = `${HOST}/mcp/…2m9q`; // the address with the key, the way the app shows it
 const PAGE = () => (lang ? "Chế độ nhà phát triển" : "Developer Mode"); // iOS's own name for that page
 const SHOTS = "../shots/"; // real screenshots

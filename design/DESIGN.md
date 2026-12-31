@@ -436,7 +436,6 @@ The sentence, first match wins:
 | a command runs | `home.live.ai` |
 | `step == .paused` | `home.paused` |
 | a problem, or accessibility off | `home.action` |
-| no status yet | `home.starting` |
 | `!isOpen` | `home.closed` |
 | `network == "none"` | `home.offline` |
 | `relay != "ready"` | `home.relay` |
@@ -461,7 +460,7 @@ The sentence, first match wins:
 | Test (`test-*`) | running, passed, failed (one leg red, later ones "The parts above have to work first."), missed the button. *Try again* disabled while running |
 | Add to your AI (`guide`, `guide-*`) | first the list: ChatGPT, Claude, Claude Code, Codex, Gemini, Another AI. They are not equals, and the tag at the end of each row says so. Then the same page as step 4 of the setup (section 10), without *I've added it*. Facts from [`docs/clients.md`](../docs/clients.md) |
 | Voice | *Make it your phone's assistant*, only if the role works |
-| History (`history`, `history-empty`, `history-delete`) | list, swipe, ask before *Delete all*. Closes itself when the last one is gone |
+| History (`history`, `history-delete`) | list, swipe, ask before *Delete all*. Closes itself when the last one is gone |
 | Conversation (`conversation`) | calls on the line, reloads every 2 s, *Share* gives `calls.jsonl` |
 | Call (`call`, `call-error`, `call-gone`) | with screenshot, failed, screenshot deleted |
 | Settings (`settings`) | Connection, Voice, Language, About |
@@ -677,7 +676,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `common.copied` | Copied | Đã sao chép | For 3 s, then back |
 | `common.share` | Share | Chia sẻ |  |
 | `common.delete` | Delete | Xoá |  |
-| `common.ready` | Ready | Sẵn sàng |  |
 | `common.step` | Step {n} of {total} | Bước {n}/{total} | Above the title of each numbered page. VoiceOver / TalkBack read it for the line of steps |
 | `common.help` | Help | Trợ giúp | Spoken label of the “?” beside the main button (iPhone) |
 
@@ -696,7 +694,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | --- | --- | --- | --- |
 | `ob.welcome.title` | Your AI can use your phone. | AI của bạn dùng được điện thoại của bạn. |  |
 | `ob.welcome.title.ios` | Your AI can use your phone | AI dùng được điện thoại của bạn | iPhone. Android keeps ob.welcome.title |
-| `ob.welcome.body.ios` | It sees the screen, taps, types and opens apps for you. Setup has 5 steps and one restart. | AI xem màn hình, bấm, gõ và mở app thay bạn. Thiết lập gồm 5 bước, máy khởi động lại một lần. |  |
 | `ob.welcome.body.android` | It taps, types and opens apps for you. Setup has 5 steps. | AI bấm, gõ và mở app thay bạn. Cài đặt gồm 5 bước. |  |
 | `ob.demo.ask` | Find a café near me that’s open now. | Tìm quán cà phê gần đây còn mở cửa. | ob.demo.*: the drawn request and calls, put into did.open, did.tapOn, did.type |
 | `ob.demo.ask.ios` | Find me a café. | Tìm quán cà phê. | iPhone, in the picture of Welcome. Android keeps ob.demo.ask |
@@ -721,30 +718,12 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | --- | --- | --- | --- |
 | `ob.dev.title` | Turn on {page} | Bật {page} | {page} is in the language of the phone: Developer Mode / Chế độ nhà phát triển |
 | `ob.local.title` | Allow the local network | Cho phép mạng cục bộ | iOS, the first page of step 1. Shown until one offer to pair of ours has been up |
-| `ob.local.body` | iPhone asks once: tap Allow. The app uses it to reach this iPhone itself. | iPhone sẽ hỏi một lần: bấm Cho phép. App dùng mạng này để nối với chính iPhone này. | The page has no picture: the sentence says what to tap |
-| `ob.dev.body` | Apple requires it to control the screen. | Apple yêu cầu vậy để điều khiển màn hình. |  |
 | `ob.dev.go` | Open Settings | Mở Cài đặt | Copies {page}, then opens Settings. The offer to pair is up since the page before |
-| `ob.dev.already` | It’s already on | Đang bật sẵn rồi |  |
 | `ob.dev.already.ios` | Already on | Đã bật | iPhone. Android keeps ob.dev.already |
-| `ob.at.settings` | In Settings | Trong Cài đặt | ob.at.*, ob.code: ours, in a drawing: where or when its pieces come |
-| `ob.at.restart` | After the restart | Sau khi khởi động lại |  |
-| `ob.at.reopen` | Then open Unhand again | Rồi mở lại Unhand |  |
-| `ob.code` | Your iPhone passcode | Mật mã iPhone của bạn | Under the drawn dots |
 | `ob.dev.why.title` | Not a developer? | Bạn không phải lập trình viên? | Closed question, until the owner has been to Settings |
 | `ob.dev.why.body` | You don’t need to be. | Không sao cả. |  |
-| `ob.dev.paste` | Paste | Dán | ob.dev.paste … ob.dev.turnOn, ob.ask.*, ob.pair.ask, ob.vpn.ask: iOS’s own words, for the drawings. Read from the iOS 26.5 runtime |
-| `ob.dev.search` | Search | Tìm kiếm | The empty search field of Settings |
-| `ob.dev.autofill` | AutoFill | Tự động điền | Next to Paste in iOS’s edit menu, the bubble above the field |
-| `ob.dev.restart` | Restart | Khởi động lại | In a floating panel without a title: Restart (red) at the left, Cancel at the right. iOS’s sentence above them is not drawn: at the size of the drawing nobody can read it |
-| `ob.dev.cancel` | Cancel | Hủy | iOS spells it Hủy |
-| `ob.dev.turnOn.ask` | Turn On Developer Mode? | Bật Chế độ nhà phát triển? | After the restart. iOS also holds “Ready to Enable Developer Mode” with Enable; in Vietnamese the button is Bật in both |
-| `ob.dev.turnOn` | Turn On | Bật |  |
 | `ob.wifi.title` | Connect to Wi-Fi first | Nối Wi-Fi trước đã | A page of its own while there is no Wi-Fi |
-| `ob.wifi.body` | Setup goes on by itself once Wi-Fi is there. | Có Wi-Fi là app tự làm tiếp. |  |
 | `ob.wifi.wait` | Waiting for Wi-Fi | Đang chờ Wi-Fi |  |
-| `shot.search.ios` | Tap Search, then paste “{page}” | Bấm Tìm kiếm, dán “{page}” | iPhone. Android keeps shot.search |
-| `shot.pair.row.ios` | Tap the Unhand row, enter your passcode | Bấm dòng có chữ Unhand, nhập mật mã | iPhone. Android keeps shot.pair.row |
-| `shot.back` | Open Unhand again | Mở lại Unhand | The last line for Developer Mode and pairing: nothing else brings the owner back |
 | `ob.dev.step.paste` | Tap Search, then Paste. | Bấm Tìm kiếm, rồi Dán. | ob.dev.step.*, ob.pair.step.*: the sentence of each picture (iPhone) |
 | `ob.dev.step.switch` | Open {page}, switch it on. | Mở {page}, gạt bật. |  |
 | `ob.dev.step.restart` | Restart, then open Unhand again. | Khởi động lại, rồi mở lại Unhand. |  |
@@ -754,7 +733,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | Key | English | Vietnamese | Note |
 | --- | --- | --- | --- |
 | `ob.pair.title` | Pair with Unhand | Ghép đôi với Unhand | The words of the row in Settings, which iOS shows in English on every iPhone |
-| `ob.pair.body` | At the bottom of {page}. Only once. | Ở cuối trang {page}. Chỉ làm một lần. |  |
 | `ob.pair.on` | Paired | Đã ghép đôi | Only when the owner goes back to this page |
 | `ob.pair.ask` | Allow “Unhand” to find devices on local networks? | Cho phép “Unhand” tìm các thiết bị trên mạng cục bộ? | *.ask: the question of the system, drawn before it comes. The words are the system’s |
 | `ob.ask.allow` | Allow | Cho phép | iOS’s buttons. Allow is the marked one |
@@ -766,7 +744,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `ob.pair.task.body` | Find {page} in Settings | Tìm {page} trong Cài đặt |  |
 | `ob.pair.task.done` | Paired | Đã ghép đôi |  |
 | `ob.pair.task.done.body` | Go back to Unhand | Mở lại Unhand |  |
-| `ob.pair.where` | The row is at the bottom of {page}. | Dòng đó nằm ở cuối trang {page}. |  |
 | `ob.pair.step.paste` | Tap Search, then Paste again. | Bấm Tìm kiếm, lại Dán. |  |
 | `ob.pair.step.row` | Tap Pair with Unhand. | Bấm dòng có chữ Unhand. |  |
 
@@ -816,14 +793,8 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `guide.add` | Add it to {ai} | Thêm vào {ai} | For another AI: guide.title |
 | `guide.secret` | This address is the key to your phone. You can change it in Settings. | Địa chỉ này là chìa khoá vào máy bạn. Đổi được trong Cài đặt. | The one line under the title |
 | `guide.go` | Copy address, open {ai} | Chép địa chỉ, mở {ai} | ChatGPT, Claude, Gemini. Opens the page where that AI takes the address. Afterwards ob.connect.added becomes the main button |
-| `guide.go.ios` | Copy address, open {ai} | Sao chép địa chỉ, mở {ai} | iPhone. Android keeps guide.go |
 | `guide.computer` | Use my computer | Làm trên máy tính | Share sheet with the address and the page to open |
 | `guide.computer.ios` | On computer | Trên máy tính | iPhone. Android keeps guide.computer |
-| `shot.search` | Paste into Search | Dán vào ô Tìm kiếm | shot.*: ours, one line under a real screenshot. The app has copied the name of the page |
-| `shot.dev.restart` | Turn it on, tap Restart | Bật lên, bấm Khởi động lại |  |
-| `shot.dev.turnOn` | After the restart, tap Turn On | Khởi động lại xong, bấm Bật |  |
-| `shot.pair.row` | Tap the row with Unhand, then enter your passcode | Bấm dòng có chữ Unhand, rồi nhập mật mã | It names the passcode because iOS may not let anyone take a picture of that page |
-| `shot.allow` | Tap Allow | Bấm Cho phép | iOS |
 | `shot.a.app` | Tap Unhand | Bấm Unhand | Android |
 | `shot.a.ok` | Tap OK, then go back | Bấm OK, rồi quay lại |  |
 | `shot.a.menu` | Tap the three dots, top right | Bấm dấu ba chấm ở góc trên bên phải |  |
@@ -851,7 +822,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `ob.connect.added` | I’ve added it | Tôi thêm xong rồi | Main button once the address or the command was copied or shared. It stays with a relay that says hello: a hello can be missed |
 | `guide.command.title` | Run this on your computer | Chạy lệnh này trên máy tính | Claude Code, Codex. The command has the address in it |
 | `guide.command.send` | Send to my computer | Gửi sang máy tính | Share sheet |
-| `guide.command.send.ios` | Send command | Gửi lệnh | iPhone. Android keeps guide.command.send |
 | `guide.command.copy` | Copy command | Sao chép lệnh |  |
 | `guide.help` | Don’t see this? | Không thấy mục này? | Disclosure: guide.<ai>.note |
 | `guide.more` | Good to know | Nên biết | The same disclosure for Claude Code and Codex |
@@ -867,16 +837,10 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `guide.other.auth` | Sign-in | Đăng nhập |  |
 | `guide.other.none` | None | Không |  |
 | `add.done` | {ai} is connected | Đã kết nối {ai} |  |
-| `add.done.body` | Ask it something in a new chat. | Giờ nhờ nó một việc trong cuộc chat mới. |  |
 | `guide.other.title` | Connect another AI | Kết nối AI khác |  |
 | `guide.other.note.ios` | It must take MCP servers with OAuth. | Phải nhận MCP server có OAuth. | *.note.ios: the notes for the address that signs in. Android has no sign-in yet and keeps the notes without .ios |
-| `guide.asks` | When {ai} shows a number, come back here and tap the same one. | Khi {ai} hiện một con số, quay lại đây và bấm đúng số đó. | The one sentence of Add to your AI with the sign-in address |
-| `guide.asks.other` | Your iPhone asks you before the AI gets in. | iPhone sẽ hỏi bạn trước khi AI đó vào được. |  |
 | `guide.noNumber` | No number shows? | Không hiện số? |  |
 | `guide.useKey` | Use the key | Dùng chìa khoá |  |
-| `guide.claudecode.note.ios` | Claude Code asks before each new tool. | Claude Code hỏi trước mỗi công cụ mới. |  |
-| `guide.codex.note.ios` | Codex asks before each change. | Codex hỏi trước mỗi thay đổi. |  |
-| `ai.computer` | On a computer | Trên máy tính |  |
 | `shot.gpt.go` | Tap Continue to Unhand, then come back | Bấm Continue to Unhand, rồi quay lại | The fourth step. The button carries the name that the owner gave the plugin |
 | `guide.connect` | Connect {ai} | Kết nối {ai} | The title of the page. One verb everywhere: connect |
 | `guide.open.ios` | Open {ai} | Mở {ai} | iPhone. Copies the address or the request first; the copy sign on the button says so |
@@ -942,18 +906,13 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | --- | --- | --- | --- |
 | `voice.title` | Start it with your voice | Gọi AI bằng giọng nói |  |
 | `voice.body` | Opens ChatGPT Voice, then goes home. Speak when it answers. | Mở ChatGPT Voice rồi về màn hình chính. Nghe nó trả lời thì nói. |  |
-| `voice.siri` | Siri | Siri |  |
 | `voice.siri.say` | “Siri, AI” | “Siri, AI” | English also “Start AI”, “Talk to AI”; Vietnamese also “Bật AI”, “Nói chuyện với AI” |
 | `voice.siri.body` | Nothing to set up | Không cần cài gì |  |
-| `voice.siri.cost` | No extra battery use | Không tốn thêm pin |  |
 | `voice.back` | Back Tap | Back Tap | Apple’s name in both languages |
 | `voice.back.body` | Tap the back of the iPhone twice | Gõ 2 lần vào lưng máy |  |
 | `voice.back.cost` | Uses more battery | Tốn thêm pin |  |
-| `voice.vocal` | Vocal Shortcuts | Vocal Shortcuts |  |
 | `voice.vocal.body` | Your own phrase, without “Siri” | Câu gọi riêng, không cần “Siri” |  |
 | `voice.vocal.cost` | Keeps the microphone on | Giữ micro luôn mở |  |
-| `voice.measured` | Both keep running after you close this app. On an iPhone 14 Plus they took 10–13% of the processor. | Hai cách này vẫn chạy khi đã đóng app. Trên iPhone 14 Plus chúng tốn 10–13% CPU. | Back Tap and Vocal Shortcuts |
-| `voice.shortcut` | To use Back Tap or Vocal Shortcuts | Để dùng Back Tap hoặc Vocal Shortcuts |  |
 | `voice.shortcut.body` | Make a shortcut with “Talk to AI”, then choose it in Settings › Accessibility. | Tạo phím tắt với “Nói chuyện với AI”, rồi chọn nó trong Cài đặt › Trợ năng. |  |
 | `voice.shortcut.open` | Open Shortcuts | Mở Phím tắt |  |
 | `voice.needs` | For voice you need | Muốn dùng giọng nói thì cần |  |
@@ -968,30 +927,16 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | --- | --- | --- | --- |
 | `a.access.title` | Turn on accessibility | Bật trợ năng |  |
 | `a.access.body` | It lets your AI see the screen and tap. You can turn it off any time. | Để AI thấy màn hình và bấm được. Muốn tắt lúc nào cũng được. |  |
-| `a.access.list` | Downloaded apps | Ứng dụng đã tải xuống | Android’s heading above Unhand in the list; “Installed apps” on some phones |
-| `a.access.off` | Off | Đang tắt | Android’s second line of the row |
-| `a.access.drawn` | Use Unhand | Sử dụng tính năng Unhand | The drawn switch in step 3 |
-| `a.access.dialog` | Allow Unhand to have full control of your device? | Cho phép Unhand toàn quyền kiểm soát thiết bị của bạn? | Android’s own words, checked on Android 15. Its three buttons stand one below the other |
-| `a.allow` | Allow | Cho phép | Android’s own buttons |
-| `a.deny` | Deny | Từ chối |  |
-| `a.uninstall` | Uninstall | Gỡ cài đặt | Android’s third button in that question |
 | `a.access.go` | Open Accessibility | Mở Trợ năng |  |
 | `a.access.on` | Accessibility is on | Trợ năng đã bật |  |
 | `a.restricted.first.title` | Android may say no at first | Lần đầu Android có thể chặn | Only when Android says the app was installed from a file (Android 13 or later) and the service was never on. “May”: not every phone refuses |
 | `a.restricted.first` | It does that to apps from a file. Tap OK, then go back. | Android làm vậy với app cài từ file. Bấm OK rồi quay lại. |  |
-| `a.restricted.row` | Controlled by Restricted Setting | Do chế độ Cài đặt hạn chế kiểm soát | Android’s second line of the greyed row |
-| `a.restricted.warning` | App was denied access | Ứng dụng đã bị từ chối cấp quyền | Android 15’s warning, for the drawing: dark also in light mode. Android 13 and 14: Restricted setting |
-| `a.restricted.ok` | OK | OK |  |
 | `a.restricted.title` | Unblock Unhand | Mở chặn cho Unhand | Android 13 or later. Shown once the owner came back and the service is still off |
 | `a.restricted.body` | Android does this to every app from outside Google Play. Then go back. | Android làm vậy với mọi app cài ngoài Google Play. Xong thì quay lại. |  |
 | `a.restricted.go` | Open App info | Mở Thông tin ứng dụng |  |
-| `a.restricted.page` | App info | Thông tin ứng dụng | Android’s title of that page, for the drawing |
-| `a.restricted.drawn` | Allow restricted settings | Cho phép các chế độ cài đặt bị hạn chế | In the drawn ⋮ menu |
-| `a.restricted.unlock` | Your PIN or fingerprint | Mã PIN hoặc vân tay của bạn | Ours, under the drawn dots: Android asks to unlock before it allows |
 | `a.restricted.not` | It wasn’t blocked | Máy không chặn | Quiet button: back to the page with the switch |
 | `a.battery.title` | Let it run in the background | Cho phép chạy nền |  |
 | `a.battery.body` | Otherwise Android may cut the connection. | Không thì Android có thể ngắt kết nối. |  |
-| `a.battery.dialog` | Let app always run in background? | Cho phép ứng dụng luôn chạy trong nền? | Android’s own words |
 | `a.battery.go` | Allow background use | Cho phép chạy nền |  |
 | `a.battery.on` | Background use is allowed | Chạy nền: đã bật |  |
 | `a.battery.skip` | Not now | Để sau |  |
@@ -1006,16 +951,13 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `home.live.ai` | {ai} is using this phone | {ai} đang dùng máy này | Android, while a command runs |
 | `home.paused` | Control is off | Điều khiển đang tắt |  |
 | `home.closed` | AIs can’t call in | AI chưa gọi vào được | MCP off, control ready |
-| `home.starting` | Starting | Đang bật |  |
 | `home.offline` | Waiting for a connection | Đang chờ có mạng |  |
 | `home.relay` | Connecting to the relay | Đang nối máy chủ trung gian |  |
 | `home.action` | Needs your help | Cần bạn xử lý | Something only the owner can fix |
 | `home.control` | Allow control | Cho phép điều khiển | The first switch |
 | `home.mcp` | MCP on | Bật MCP | The second switch |
-| `home.node.phone.ios` | This iPhone | iPhone này | The end of the line |
 | `home.node.phone.android` | This phone | Máy này |  |
 | `home.node.ai` | Your AI | AI của bạn | The other end of the line |
-| `home.address` | Your address | Địa chỉ của bạn |  |
 | `home.address.copy` | Copy address | Sao chép địa chỉ |  |
 | `home.address.copy.ios` | Copy address | Chép địa chỉ | iPhone. Android keeps home.address.copy |
 | `home.address.share` | Send to another of your devices | Gửi sang máy khác của bạn |  |
@@ -1026,7 +968,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `home.test.ios` | Test connection | Kiểm tra | iPhone. Android keeps home.test |
 | `home.talk` | Talk to AI | Nói chuyện với AI |  |
 | `home.talk.body` | Opens ChatGPT Voice | Mở ChatGPT Voice |  |
-| `home.talk.setup` | Set up Siri, Back Tap and more | Cài Siri, Back Tap và cách khác | iOS |
 | `home.finish` | Finish setting up | Làm nốt phần cài đặt | Card while onboarding was left before Connect or Test |
 | `home.finish.ios` | Finish setting up | Làm nốt phần thiết lập | iPhone. Android keeps home.finish |
 | `home.finish.body` | Next: {step} | Tiếp theo: {step} |  |
@@ -1039,7 +980,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `home.settings` | Settings | Cài đặt | Label of the gear |
 | `home.live.ai.ios` | {ai} is using it now | {ai} đang dùng máy | While a command runs. Not built: the core doesn’t tell the app |
 | `home.finish.go` | Connect AI | Kết nối AI |  |
-| `home.last` | {ai} used it {when} | {ai} dùng {when} | Under the card of Control, read from History. {when}: “5 minutes ago”, or home.last.now |
 | `home.last.now` | just now | vừa xong |  |
 | `home.last.title` | Last request | Yêu cầu gần nhất |  |
 | `home.notYet` | AI can’t use it yet | AI chưa dùng được máy | The heading of Control: it is on its way |
@@ -1051,14 +991,11 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | --- | --- | --- | --- |
 | `control.off` | Off | Đang tắt |  |
 | `control.off.body` | Nothing here can be read or tapped. | AI không đọc hay bấm được gì. |  |
-| `control.problem` | Not running | Chưa chạy được | + the reason, + Try again |
-| `control.loading` | Loading Apple’s control package | Đang nạp gói điều khiển của Apple | iOS |
 | `control.loading.ios` | Loading Apple’s tools | Đang nạp công cụ của Apple | iPhone. Android keeps control.loading |
 | `control.loading.body` | About 20 MB, only once. | Khoảng 20 MB, chỉ cần một lần. | iOS |
 | `control.starting` | Starting | Đang bật |  |
 | `control.asking` | Choose Allow when iPhone asks about the VPN. | iPhone hỏi về VPN thì chọn Cho phép. | iOS |
 | `control.ready` | Ready | Sẵn sàng |  |
-| `control.airplane` | Control is open | Đã mở được phần điều khiển | iOS: ready, no network |
 | `control.airplane.ios` | Connected to this iPhone | Đã nối được với iPhone | iPhone. Android keeps control.airplane |
 | `control.airplane.body` | Now turn off Airplane Mode. | Giờ tắt Chế độ máy bay. |  |
 | `control.wifi` | Needs Wi-Fi once | Cần Wi-Fi một lần | iOS, mobile-data |
@@ -1093,7 +1030,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `mcp.connecting.body` | It keeps trying by itself. | App đang tự thử lại. |  |
 | `mcp.again` | Connect again | Kết nối lại | Off, then on, in one tap |
 | `mcp.isOff` | AIs are kept out | Đang không cho AI kết nối | On Control, when MCP was switched off in the AI tab |
-| `mcp.turnOn` | Turn on MCP | Bật MCP |  |
 | `mcp.allow` | Allow AIs | Cho phép AI | The name of the MCP switch on iPhone, in the AI tab |
 
 ### Why it doesn’t work (Words.explain)
@@ -1107,7 +1043,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `why.vpn-refused` | iPhone needs your Allow. Your internet doesn’t go through this VPN. | Cần bạn chọn Cho phép. Mạng của bạn không đi qua VPN này. | vpn-refused |
 | `why.vpn` | Turn off your other VPN first. iPhone runs one at a time. | Tắt VPN khác trước. iPhone chỉ chạy một VPN mỗi lúc. | vpn, tunnel-off: ours didn’t start. The app can’t see another VPN, so it says what helps most often |
 | `why.pairing-rejected` | iPhone no longer accepts the earlier pairing. | iPhone không nhận lần ghép đôi trước nữa. | pairing-rejected |
-| `why.mobile-data` | Starting needs Wi-Fi. No Wi-Fi? Turn on Airplane Mode until control is open, then turn it off. | Lúc mới bật cần Wi-Fi. Không có thì bật Chế độ máy bay tới khi mở được điều khiển, rồi tắt đi. | mobile-data |
 | `why.mobile-data.ios` | Or turn on Airplane Mode until Unhand connects. | Hoặc bật Chế độ máy bay tới khi nối được. | iPhone. Android keeps why.mobile-data |
 | `why.pairing-service-not-found` | Try again. If that doesn’t help, restart the iPhone. | Thử lại. Vẫn vậy thì khởi động lại iPhone. | pairing-service-not-found |
 | `why.restart-needed` | Restart the iPhone, then open this app. | Khởi động lại iPhone rồi mở app này. | restart-needed |
@@ -1198,7 +1133,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `settings.changeAddress` | Change address | Đổi địa chỉ |  |
 | `settings.changeAddress.ask` | Change the address? | Đổi địa chỉ? |  |
 | `settings.changeAddress.body` | The old address stops working at once. You’ll need to add the new one to each AI you use. | Địa chỉ cũ ngừng dùng được ngay. Bạn cần thêm địa chỉ mới vào từng AI đang dùng. |  |
-| `settings.signIns` | AIs that signed in | AI đã đăng nhập | iOS. Row in Settings, to the page with the address without a key and the list |
 | `settings.pairAgain` | Pair again | Ghép đôi lại | iOS |
 | `settings.setup` | Setup guide | Xem lại hướng dẫn cài đặt |  |
 | `settings.setup.ios` | Setup guide | Xem lại hướng dẫn thiết lập | iPhone. Android keeps settings.setup |
@@ -1253,17 +1187,9 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | Key | English | Vietnamese | Note |
 | --- | --- | --- | --- |
 | `signin.ask.title` | {ai} wants to use this iPhone | {ai} muốn dùng iPhone này | signin.*: iOS, a trial (docs/protocol.md, Signing in). Not drawn yet. Over everything, when an AI asks to sign in |
-| `signin.ask.body` | Tap the number that its sign-in page shows. | Bấm số đang hiện trên trang đăng nhập của nó. | Three numbers follow, one of them the page’s |
-| `signin.ask.sure` | The access goes to {host}. | Quyền này cấp cho {host}. | The relay knows the name for that host: Claude, ChatGPT, Gemini |
 | `signin.ask.unsure` | From {host}. Name not checked. | Từ {host}, chưa kiểm tra tên. |  |
 | `signin.ask.local` | On a computer. Name not checked. | Trên máy tính, chưa kiểm tra tên. | Claude Code, Codex and the like |
-| `signin.ask.notYou` | Not adding an AI right now? Tap Don’t Allow. | Bạn không đang thêm AI nào? Bấm Không cho phép. |  |
 | `signin.ask.deny` | Don’t Allow | Không cho phép |  |
-| `signin.address.title` | Address with sign-in | Địa chỉ có đăng nhập |  |
-| `signin.address.body` | A trial. This address is no secret: an AI that gets it has to ask you here first. | Bản thử. Địa chỉ này không cần giữ kín: AI nhận được nó phải hỏi bạn ở đây trước. | Under the address, in place of home.address.warn |
-| `signin.list.title` | Signed in | Đã đăng nhập |  |
-| `signin.list.none` | No AI has signed in yet. | Chưa có AI nào đăng nhập. |  |
-| `signin.list.since` | {host} · since {date} | {host} · từ {date} | Second line of a row: claude.ai · since 30 Dec 2026 |
 | `signin.list.local` | A program on a computer | Một chương trình trên máy tính | In place of the host |
 | `signin.remove` | Remove access | Gỡ quyền | A tap on a row asks first |
 | `signin.remove.ask` | Remove {ai}’s access? | Gỡ quyền truy cập của {ai}? |  |
@@ -1274,7 +1200,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 
 | Key | English | Vietnamese | Note |
 | --- | --- | --- | --- |
-| `ai.used` | Used this iPhone | Đã dùng iPhone này |  |
 | `ai.none` | No AI has used this iPhone yet. | Chưa có AI nào dùng iPhone này. |  |
 | `ai.addMore` | Connect another AI | Kết nối AI khác |  |
 | `ai.can` | Have access | Đã được cấp quyền | ai.*, key.*: the sheet of one AI in the AI tab |
@@ -1285,7 +1210,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `ai.keyAddress` | Address with the key | Địa chỉ kèm chìa khoá |  |
 | `ai.history` | View history | Xem lịch sử |  |
 | `ai.key.cut` | To cut it off, change the address. Every AI that has the address then needs the new one. | Muốn chặn thì đổi địa chỉ. Khi đó mọi AI đang giữ địa chỉ cũ đều phải thêm địa chỉ mới. |  |
-| `key.noAsk` | With it, the iPhone doesn’t ask. | Dùng địa chỉ này thì iPhone không hỏi. |  |
 | `key.how` | Choose No authentication. | Chọn No authentication. |  |
 | `ask.wrong` | That wasn’t the number | Không phải số đó | ask.*: the endings of the question when an AI signs in |
 | `ask.wrong.body` | Start again in {ai}. | Bắt đầu lại từ {ai}. |  |
@@ -1293,7 +1217,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `ask.late.body` | Start again in {ai}. | Bắt đầu lại từ {ai}. |  |
 | `ask.ok` | OK | OK |  |
 | `ask.body` | Tap the number it shows. | Bấm số nó hiện. | The question of an AI that signs in |
-| `ask.notYou` | Not connecting an AI right now? Tap Don’t Allow. | Bạn không đang kết nối AI nào? Bấm Không cho phép. | In body size, above Don’t Allow |
 | `ai.key.too` | Anyone who has it gets in too | Ai có địa chỉ này cũng vào được | Under the row of the address with the key |
 | `key.warn` | Anyone with it can use your phone. | Ai có nó cũng dùng được máy bạn. | iPhone, on the sheet Address with the key. Android keeps home.address.warn |
 
@@ -1303,7 +1226,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | --- | --- | --- | --- |
 | `talk.title` | Talk to AI | Nói chuyện với AI | App Intent title. Never write “iPhone” in the description: Apple refuses it |
 | `talk.about` | Lets the AI control this device, opens ChatGPT Voice, says hello so it answers right away, then leaves it in the background. | Cho AI điều khiển máy này, mở ChatGPT Voice, chào để nó trả lời ngay, rồi để nó chạy nền. |  |
-| `talk.starting` | Opening ChatGPT Voice | Đang mở ChatGPT Voice |  |
 | `talk.listening` | ChatGPT is listening. You can speak now. | ChatGPT đang nghe. Bạn nói được rồi. | Android toast |
 | `talk.failed` | ChatGPT Voice didn’t start. Have a look at ChatGPT’s screen. | ChatGPT chưa bật được Voice. Xem màn hình ChatGPT. | Android toast |
 | `talk.missing` | ChatGPT isn’t installed on this phone. | Chưa cài ChatGPT trên máy này. | Android toast |
@@ -1327,7 +1249,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `setup.stopped` | It stopped before the end | Đã dừng giữa chừng |  |
 | `setup.stopped.body` | It couldn’t find the next row. If you touched the screen, try again. | App không tìm thấy dòng tiếp theo. Nếu bạn vừa chạm màn hình, hãy thử lại. |  |
 | `setup.self` | Do manually | Tự làm |  |
-| `setup.on` | On | Đang bật |  |
 | `manual.title` | Set up Back Tap yourself | Tự thiết lập Back Tap | manual.*: the same by hand, when the app’s own taps stop |
 | `manual.1` | In Shortcuts, tap +, then add “Talk to AI” | Trong Phím tắt, bấm +, rồi thêm “Nói chuyện với AI” |  |
 | `manual.2` | In Settings, open Accessibility › Touch › Back Tap | Trong Cài đặt, mở Trợ năng › Cảm ứng › Back Tap |  |
@@ -1349,14 +1270,6 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `sys.siri1` | AI | AI | App Shortcuts, as today |
 | `sys.siri2` | Start AI | Bật AI |  |
 | `sys.siri3` | Talk to AI | Nói chuyện với AI |  |
-
-### Android system pieces
-
-| Key | English | Vietnamese | Note |
-| --- | --- | --- | --- |
-| `a.notification.on` | An AI can use this phone | AI dùng được máy này | Only if a foreground service needs a notification |
-| `a.notification.channel` | Connection | Kết nối |  |
-| `home.locked` | Unlock the phone so the AI can use it. | Mở khoá máy thì AI mới dùng được. |  |
 <!-- /copy -->
 
 ## 16. Proposals

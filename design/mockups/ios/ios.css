@@ -22,7 +22,6 @@ body { color: var(--ink); font: var(--type-body); display: grid; grid-template-c
 #notes h3 { font: var(--type-headline); letter-spacing: var(--track-headline); }
 #notes dt { font: var(--type-label); color: var(--ink3); margin-top: 12px; }
 #notes dd { margin: 2px 0 0; text-wrap: pretty; }
-#notes .flag { background: var(--wait-soft); border-radius: var(--radius-inner); padding: 12px 14px; text-wrap: pretty; }
 #notes .tools { display: flex; gap: 14px; }
 #notes .tools a { color: var(--ink2); text-underline-offset: 3px; cursor: pointer; text-decoration: underline; }
 #menu { display: none; }
@@ -58,7 +57,6 @@ body.bare .phone { width: 100vw; height: 100dvh; }
 .se h1.display, .se .large h1 { font-size: 28px; line-height: 34px; }
 .se .scroll.ob { gap: 12px; }
 .dock { position: static; margin-top: 0; padding-top: 8px; background: none; flex: none; }
-.spacer { flex: 1; }
 [data-tab] { cursor: pointer; }
 u[data-go] { text-underline-offset: 3px; color: var(--ink); font-weight: 500; }
 
@@ -97,8 +95,6 @@ u[data-go] { text-underline-offset: 3px; color: var(--ink); font-weight: 500; }
 .legs .part > div:last-child { padding: 12px 0 4px; }
 .leg { line-height: 24px; font-weight: 500; }
 .node .next { font-size: 12px; }
-.lastline { display: flex; align-items: center; gap: 2px; align-self: flex-start; min-height: 44px; padding: 0 18px; font: var(--type-detail); color: var(--ink2); }
-.lastline svg { color: var(--ink3); }
 .card.todo { padding: 18px; flex: none; }
 .card.todo .btn { margin-top: 14px; min-height: 48px; border-radius: 24px; }
 .note > div { flex: 1; min-width: 0; }
@@ -153,7 +149,6 @@ u[data-go] { text-underline-offset: 3px; color: var(--ink); font-weight: 500; }
 .row .state { font: var(--type-detail); font-weight: 500; margin: 0; }
 .row .state.live { color: var(--live); }
 .row-fix { padding: 0 16px 14px; margin-top: -4px; }
-.row.lead-in svg:first-child { color: var(--ink2); }
 .row.top { align-items: flex-start; }
 .row.top > svg:first-child { margin-top: 2px; }
 .row .hint { margin-top: 8px; color: var(--ink3); }

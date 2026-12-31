@@ -65,11 +65,6 @@ const COPY = {
   "Xoá",
   null
  ],
- "common.ready": [
-  "Ready",
-  "Sẵn sàng",
-  null
- ],
  "common.step": [
   "Step {n} of {total}",
   "Bước {n}/{total}",
@@ -108,11 +103,6 @@ const COPY = {
  "ob.welcome.title.ios": [
   "Your AI can use your phone",
   "AI dùng được điện thoại của bạn",
-  null
- ],
- "ob.welcome.body.ios": [
-  "It sees the screen, taps, types and opens apps for you. Setup has 5 steps and one restart.",
-  "AI xem màn hình, bấm, gõ và mở app thay bạn. Thiết lập gồm 5 bước, máy khởi động lại một lần.",
   null
  ],
  "ob.welcome.body.android": [
@@ -210,49 +200,14 @@ const COPY = {
   "Cho phép mạng cục bộ",
   null
  ],
- "ob.local.body": [
-  "iPhone asks once: tap Allow. The app uses it to reach this iPhone itself.",
-  "iPhone sẽ hỏi một lần: bấm Cho phép. App dùng mạng này để nối với chính iPhone này.",
-  null
- ],
- "ob.dev.body": [
-  "Apple requires it to control the screen.",
-  "Apple yêu cầu vậy để điều khiển màn hình.",
-  null
- ],
  "ob.dev.go": [
   "Open Settings",
   "Mở Cài đặt",
   null
  ],
- "ob.dev.already": [
-  "It’s already on",
-  "Đang bật sẵn rồi",
-  null
- ],
  "ob.dev.already.ios": [
   "Already on",
   "Đã bật",
-  null
- ],
- "ob.at.settings": [
-  "In Settings",
-  "Trong Cài đặt",
-  null
- ],
- "ob.at.restart": [
-  "After the restart",
-  "Sau khi khởi động lại",
-  null
- ],
- "ob.at.reopen": [
-  "Then open Unhand again",
-  "Rồi mở lại Unhand",
-  null
- ],
- "ob.code": [
-  "Your iPhone passcode",
-  "Mật mã iPhone của bạn",
   null
  ],
  "ob.dev.why.title": [
@@ -265,69 +220,14 @@ const COPY = {
   "Không sao cả.",
   null
  ],
- "ob.dev.paste": [
-  "Paste",
-  "Dán",
-  null
- ],
- "ob.dev.search": [
-  "Search",
-  "Tìm kiếm",
-  null
- ],
- "ob.dev.autofill": [
-  "AutoFill",
-  "Tự động điền",
-  null
- ],
- "ob.dev.restart": [
-  "Restart",
-  "Khởi động lại",
-  null
- ],
- "ob.dev.cancel": [
-  "Cancel",
-  "Hủy",
-  null
- ],
- "ob.dev.turnOn.ask": [
-  "Turn On Developer Mode?",
-  "Bật Chế độ nhà phát triển?",
-  null
- ],
- "ob.dev.turnOn": [
-  "Turn On",
-  "Bật",
-  null
- ],
  "ob.wifi.title": [
   "Connect to Wi-Fi first",
   "Nối Wi-Fi trước đã",
   null
  ],
- "ob.wifi.body": [
-  "Setup goes on by itself once Wi-Fi is there.",
-  "Có Wi-Fi là app tự làm tiếp.",
-  null
- ],
  "ob.wifi.wait": [
   "Waiting for Wi-Fi",
   "Đang chờ Wi-Fi",
-  null
- ],
- "shot.search.ios": [
-  "Tap Search, then paste “{page}”",
-  "Bấm Tìm kiếm, dán “{page}”",
-  null
- ],
- "shot.pair.row.ios": [
-  "Tap the Unhand row, enter your passcode",
-  "Bấm dòng có chữ Unhand, nhập mật mã",
-  null
- ],
- "shot.back": [
-  "Open Unhand again",
-  "Mở lại Unhand",
   null
  ],
  "ob.dev.step.paste": [
@@ -348,11 +248,6 @@ const COPY = {
  "ob.pair.title": [
   "Pair with Unhand",
   "Ghép đôi với Unhand",
-  null
- ],
- "ob.pair.body": [
-  "At the bottom of {page}. Only once.",
-  "Ở cuối trang {page}. Chỉ làm một lần.",
   null
  ],
  "ob.pair.on": [
@@ -408,11 +303,6 @@ const COPY = {
  "ob.pair.task.done.body": [
   "Go back to Unhand",
   "Mở lại Unhand",
-  null
- ],
- "ob.pair.where": [
-  "The row is at the bottom of {page}.",
-  "Dòng đó nằm ở cuối trang {page}.",
   null
  ],
  "ob.pair.step.paste": [
@@ -585,11 +475,6 @@ const COPY = {
   "Chép địa chỉ, mở {ai}",
   null
  ],
- "guide.go.ios": [
-  "Copy address, open {ai}",
-  "Sao chép địa chỉ, mở {ai}",
-  null
- ],
  "guide.computer": [
   "Use my computer",
   "Làm trên máy tính",
@@ -598,31 +483,6 @@ const COPY = {
  "guide.computer.ios": [
   "On computer",
   "Trên máy tính",
-  null
- ],
- "shot.search": [
-  "Paste into Search",
-  "Dán vào ô Tìm kiếm",
-  null
- ],
- "shot.dev.restart": [
-  "Turn it on, tap Restart",
-  "Bật lên, bấm Khởi động lại",
-  null
- ],
- "shot.dev.turnOn": [
-  "After the restart, tap Turn On",
-  "Khởi động lại xong, bấm Bật",
-  null
- ],
- "shot.pair.row": [
-  "Tap the row with Unhand, then enter your passcode",
-  "Bấm dòng có chữ Unhand, rồi nhập mật mã",
-  null
- ],
- "shot.allow": [
-  "Tap Allow",
-  "Bấm Cho phép",
   null
  ],
  "shot.a.app": [
@@ -760,11 +620,6 @@ const COPY = {
   "Gửi sang máy tính",
   null
  ],
- "guide.command.send.ios": [
-  "Send command",
-  "Gửi lệnh",
-  null
- ],
  "guide.command.copy": [
   "Copy command",
   "Sao chép lệnh",
@@ -840,11 +695,6 @@ const COPY = {
   "Đã kết nối {ai}",
   null
  ],
- "add.done.body": [
-  "Ask it something in a new chat.",
-  "Giờ nhờ nó một việc trong cuộc chat mới.",
-  null
- ],
  "guide.other.title": [
   "Connect another AI",
   "Kết nối AI khác",
@@ -855,16 +705,6 @@ const COPY = {
   "Phải nhận MCP server có OAuth.",
   null
  ],
- "guide.asks": [
-  "When {ai} shows a number, come back here and tap the same one.",
-  "Khi {ai} hiện một con số, quay lại đây và bấm đúng số đó.",
-  null
- ],
- "guide.asks.other": [
-  "Your iPhone asks you before the AI gets in.",
-  "iPhone sẽ hỏi bạn trước khi AI đó vào được.",
-  null
- ],
  "guide.noNumber": [
   "No number shows?",
   "Không hiện số?",
@@ -873,21 +713,6 @@ const COPY = {
  "guide.useKey": [
   "Use the key",
   "Dùng chìa khoá",
-  null
- ],
- "guide.claudecode.note.ios": [
-  "Claude Code asks before each new tool.",
-  "Claude Code hỏi trước mỗi công cụ mới.",
-  null
- ],
- "guide.codex.note.ios": [
-  "Codex asks before each change.",
-  "Codex hỏi trước mỗi thay đổi.",
-  null
- ],
- "ai.computer": [
-  "On a computer",
-  "Trên máy tính",
   null
  ],
  "shot.gpt.go": [
@@ -1140,11 +965,6 @@ const COPY = {
   "Mở ChatGPT Voice rồi về màn hình chính. Nghe nó trả lời thì nói.",
   null
  ],
- "voice.siri": [
-  "Siri",
-  "Siri",
-  null
- ],
  "voice.siri.say": [
   "“Siri, AI”",
   "“Siri, AI”",
@@ -1153,11 +973,6 @@ const COPY = {
  "voice.siri.body": [
   "Nothing to set up",
   "Không cần cài gì",
-  null
- ],
- "voice.siri.cost": [
-  "No extra battery use",
-  "Không tốn thêm pin",
   null
  ],
  "voice.back": [
@@ -1175,11 +990,6 @@ const COPY = {
   "Tốn thêm pin",
   null
  ],
- "voice.vocal": [
-  "Vocal Shortcuts",
-  "Vocal Shortcuts",
-  null
- ],
  "voice.vocal.body": [
   "Your own phrase, without “Siri”",
   "Câu gọi riêng, không cần “Siri”",
@@ -1188,16 +998,6 @@ const COPY = {
  "voice.vocal.cost": [
   "Keeps the microphone on",
   "Giữ micro luôn mở",
-  null
- ],
- "voice.measured": [
-  "Both keep running after you close this app. On an iPhone 14 Plus they took 10–13% of the processor.",
-  "Hai cách này vẫn chạy khi đã đóng app. Trên iPhone 14 Plus chúng tốn 10–13% CPU.",
-  null
- ],
- "voice.shortcut": [
-  "To use Back Tap or Vocal Shortcuts",
-  "Để dùng Back Tap hoặc Vocal Shortcuts",
   null
  ],
  "voice.shortcut.body": [
@@ -1245,41 +1045,6 @@ const COPY = {
   "Để AI thấy màn hình và bấm được. Muốn tắt lúc nào cũng được.",
   null
  ],
- "a.access.list": [
-  "Downloaded apps",
-  "Ứng dụng đã tải xuống",
-  null
- ],
- "a.access.off": [
-  "Off",
-  "Đang tắt",
-  null
- ],
- "a.access.drawn": [
-  "Use Unhand",
-  "Sử dụng tính năng Unhand",
-  null
- ],
- "a.access.dialog": [
-  "Allow Unhand to have full control of your device?",
-  "Cho phép Unhand toàn quyền kiểm soát thiết bị của bạn?",
-  null
- ],
- "a.allow": [
-  "Allow",
-  "Cho phép",
-  null
- ],
- "a.deny": [
-  "Deny",
-  "Từ chối",
-  null
- ],
- "a.uninstall": [
-  "Uninstall",
-  "Gỡ cài đặt",
-  null
- ],
  "a.access.go": [
   "Open Accessibility",
   "Mở Trợ năng",
@@ -1300,21 +1065,6 @@ const COPY = {
   "Android làm vậy với app cài từ file. Bấm OK rồi quay lại.",
   null
  ],
- "a.restricted.row": [
-  "Controlled by Restricted Setting",
-  "Do chế độ Cài đặt hạn chế kiểm soát",
-  null
- ],
- "a.restricted.warning": [
-  "App was denied access",
-  "Ứng dụng đã bị từ chối cấp quyền",
-  null
- ],
- "a.restricted.ok": [
-  "OK",
-  "OK",
-  null
- ],
  "a.restricted.title": [
   "Unblock Unhand",
   "Mở chặn cho Unhand",
@@ -1330,21 +1080,6 @@ const COPY = {
   "Mở Thông tin ứng dụng",
   null
  ],
- "a.restricted.page": [
-  "App info",
-  "Thông tin ứng dụng",
-  null
- ],
- "a.restricted.drawn": [
-  "Allow restricted settings",
-  "Cho phép các chế độ cài đặt bị hạn chế",
-  null
- ],
- "a.restricted.unlock": [
-  "Your PIN or fingerprint",
-  "Mã PIN hoặc vân tay của bạn",
-  null
- ],
  "a.restricted.not": [
   "It wasn’t blocked",
   "Máy không chặn",
@@ -1358,11 +1093,6 @@ const COPY = {
  "a.battery.body": [
   "Otherwise Android may cut the connection.",
   "Không thì Android có thể ngắt kết nối.",
-  null
- ],
- "a.battery.dialog": [
-  "Let app always run in background?",
-  "Cho phép ứng dụng luôn chạy trong nền?",
   null
  ],
  "a.battery.go": [
@@ -1410,11 +1140,6 @@ const COPY = {
   "AI chưa gọi vào được",
   null
  ],
- "home.starting": [
-  "Starting",
-  "Đang bật",
-  null
- ],
  "home.offline": [
   "Waiting for a connection",
   "Đang chờ có mạng",
@@ -1440,11 +1165,6 @@ const COPY = {
   "Bật MCP",
   null
  ],
- "home.node.phone.ios": [
-  "This iPhone",
-  "iPhone này",
-  null
- ],
  "home.node.phone.android": [
   "This phone",
   "Máy này",
@@ -1453,11 +1173,6 @@ const COPY = {
  "home.node.ai": [
   "Your AI",
   "AI của bạn",
-  null
- ],
- "home.address": [
-  "Your address",
-  "Địa chỉ của bạn",
   null
  ],
  "home.address.copy": [
@@ -1508,11 +1223,6 @@ const COPY = {
  "home.talk.body": [
   "Opens ChatGPT Voice",
   "Mở ChatGPT Voice",
-  null
- ],
- "home.talk.setup": [
-  "Set up Siri, Back Tap and more",
-  "Cài Siri, Back Tap và cách khác",
   null
  ],
  "home.finish": [
@@ -1575,11 +1285,6 @@ const COPY = {
   "Kết nối AI",
   null
  ],
- "home.last": [
-  "{ai} used it {when}",
-  "{ai} dùng {when}",
-  null
- ],
  "home.last.now": [
   "just now",
   "vừa xong",
@@ -1610,16 +1315,6 @@ const COPY = {
   "AI không đọc hay bấm được gì.",
   null
  ],
- "control.problem": [
-  "Not running",
-  "Chưa chạy được",
-  null
- ],
- "control.loading": [
-  "Loading Apple’s control package",
-  "Đang nạp gói điều khiển của Apple",
-  null
- ],
  "control.loading.ios": [
   "Loading Apple’s tools",
   "Đang nạp công cụ của Apple",
@@ -1643,11 +1338,6 @@ const COPY = {
  "control.ready": [
   "Ready",
   "Sẵn sàng",
-  null
- ],
- "control.airplane": [
-  "Control is open",
-  "Đã mở được phần điều khiển",
   null
  ],
  "control.airplane.ios": [
@@ -1795,11 +1485,6 @@ const COPY = {
   "Đang không cho AI kết nối",
   null
  ],
- "mcp.turnOn": [
-  "Turn on MCP",
-  "Bật MCP",
-  null
- ],
  "mcp.allow": [
   "Allow AIs",
   "Cho phép AI",
@@ -1838,11 +1523,6 @@ const COPY = {
  "why.pairing-rejected": [
   "iPhone no longer accepts the earlier pairing.",
   "iPhone không nhận lần ghép đôi trước nữa.",
-  null
- ],
- "why.mobile-data": [
-  "Starting needs Wi-Fi. No Wi-Fi? Turn on Airplane Mode until control is open, then turn it off.",
-  "Lúc mới bật cần Wi-Fi. Không có thì bật Chế độ máy bay tới khi mở được điều khiển, rồi tắt đi.",
   null
  ],
  "why.mobile-data.ios": [
@@ -2220,11 +1900,6 @@ const COPY = {
   "Địa chỉ cũ ngừng dùng được ngay. Bạn cần thêm địa chỉ mới vào từng AI đang dùng.",
   null
  ],
- "settings.signIns": [
-  "AIs that signed in",
-  "AI đã đăng nhập",
-  null
- ],
  "settings.pairAgain": [
   "Pair again",
   "Ghép đôi lại",
@@ -2470,16 +2145,6 @@ const COPY = {
   "{ai} muốn dùng iPhone này",
   null
  ],
- "signin.ask.body": [
-  "Tap the number that its sign-in page shows.",
-  "Bấm số đang hiện trên trang đăng nhập của nó.",
-  null
- ],
- "signin.ask.sure": [
-  "The access goes to {host}.",
-  "Quyền này cấp cho {host}.",
-  null
- ],
  "signin.ask.unsure": [
   "From {host}. Name not checked.",
   "Từ {host}, chưa kiểm tra tên.",
@@ -2490,39 +2155,9 @@ const COPY = {
   "Trên máy tính, chưa kiểm tra tên.",
   null
  ],
- "signin.ask.notYou": [
-  "Not adding an AI right now? Tap Don’t Allow.",
-  "Bạn không đang thêm AI nào? Bấm Không cho phép.",
-  null
- ],
  "signin.ask.deny": [
   "Don’t Allow",
   "Không cho phép",
-  null
- ],
- "signin.address.title": [
-  "Address with sign-in",
-  "Địa chỉ có đăng nhập",
-  null
- ],
- "signin.address.body": [
-  "A trial. This address is no secret: an AI that gets it has to ask you here first.",
-  "Bản thử. Địa chỉ này không cần giữ kín: AI nhận được nó phải hỏi bạn ở đây trước.",
-  null
- ],
- "signin.list.title": [
-  "Signed in",
-  "Đã đăng nhập",
-  null
- ],
- "signin.list.none": [
-  "No AI has signed in yet.",
-  "Chưa có AI nào đăng nhập.",
-  null
- ],
- "signin.list.since": [
-  "{host} · since {date}",
-  "{host} · từ {date}",
   null
  ],
  "signin.list.local": [
@@ -2548,11 +2183,6 @@ const COPY = {
  "signin.remove.go": [
   "Remove",
   "Gỡ",
-  null
- ],
- "ai.used": [
-  "Used this iPhone",
-  "Đã dùng iPhone này",
   null
  ],
  "ai.none": [
@@ -2605,11 +2235,6 @@ const COPY = {
   "Muốn chặn thì đổi địa chỉ. Khi đó mọi AI đang giữ địa chỉ cũ đều phải thêm địa chỉ mới.",
   null
  ],
- "key.noAsk": [
-  "With it, the iPhone doesn’t ask.",
-  "Dùng địa chỉ này thì iPhone không hỏi.",
-  null
- ],
  "key.how": [
   "Choose No authentication.",
   "Chọn No authentication.",
@@ -2645,11 +2270,6 @@ const COPY = {
   "Bấm số nó hiện.",
   null
  ],
- "ask.notYou": [
-  "Not connecting an AI right now? Tap Don’t Allow.",
-  "Bạn không đang kết nối AI nào? Bấm Không cho phép.",
-  null
- ],
  "ai.key.too": [
   "Anyone who has it gets in too",
   "Ai có địa chỉ này cũng vào được",
@@ -2668,11 +2288,6 @@ const COPY = {
  "talk.about": [
   "Lets the AI control this device, opens ChatGPT Voice, says hello so it answers right away, then leaves it in the background.",
   "Cho AI điều khiển máy này, mở ChatGPT Voice, chào để nó trả lời ngay, rồi để nó chạy nền.",
-  null
- ],
- "talk.starting": [
-  "Opening ChatGPT Voice",
-  "Đang mở ChatGPT Voice",
   null
  ],
  "talk.listening": [
@@ -2790,11 +2405,6 @@ const COPY = {
   "Tự làm",
   null
  ],
- "setup.on": [
-  "On",
-  "Đang bật",
-  null
- ],
  "manual.title": [
   "Set up Back Tap yourself",
   "Tự thiết lập Back Tap",
@@ -2873,21 +2483,6 @@ const COPY = {
  "sys.siri3": [
   "Talk to AI",
   "Nói chuyện với AI",
-  null
- ],
- "a.notification.on": [
-  "An AI can use this phone",
-  "AI dùng được máy này",
-  null
- ],
- "a.notification.channel": [
-  "Connection",
-  "Kết nối",
-  null
- ],
- "home.locked": [
-  "Unlock the phone so the AI can use it.",
-  "Mở khoá máy thì AI mới dùng được.",
   null
  ]
 };
