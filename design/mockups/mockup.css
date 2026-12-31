@@ -150,28 +150,12 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 
 /* ---------- drawings ---------- */
 .drawn { border-radius: var(--radius-inner); background: var(--raised); padding: 10px; margin-top: 10px; font: var(--type-detail); letter-spacing: 0; }
-.drawn .field { display: flex; gap: 8px; align-items: center; background: var(--surface); border-radius: 18px; height: 36px; padding: 0 12px; }
-.drawn .field svg { width: 17px; height: 17px; color: var(--ink3); }
-.drawn .entry { display: flex; justify-content: space-between; align-items: center; background: var(--surface); border-radius: 12px; min-height: 40px; padding: 8px 12px; gap: 8px; }
-.drawn .entry + .entry, .drawn .field + .entry { margin-top: 8px; }
-.drawn .switch { zoom: .8; }
-.drawn.alone { margin-top: 0; }
-.drawn .asks { background: var(--surface); border-radius: 12px; padding: 12px; }
-.drawn .asks b { font-weight: 500; display: block; text-wrap: pretty; }
-.drawn .asks div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-.drawn .asks div span { text-align: center; border-radius: 16px; line-height: 32px; background: var(--raised); color: var(--ink2); }
-.drawn .asks div .yes { background: var(--ink); color: var(--on-ink); font-weight: 500; }
-.drawn .entry > span:has(+ .dimmed) { flex: none; max-width: 100%; }
-.drawn .asks.list div { grid-template-columns: 1fr; gap: 6px; }
-.drawn .dimmed { color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .demo { display: flex; flex-direction: column; justify-content: flex-end; padding: 30px 6px 14px; flex: 1; }
 .ask { align-self: flex-start; background: var(--raised); border-radius: 20px 20px 20px 6px; padding: 11px 16px; margin-bottom: 4px; }
 .demo .part > div:last-child { padding: 13px 0 7px; }
 .demo .part > div > p { line-height: 24px; }
 .stamp { font: var(--type-stamp); color: var(--ink3); letter-spacing: 0; }
 .demo .part > div:last-child { display: flex; justify-content: space-between; align-items: center; }
-.touch { position: relative; }
-.touch::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid var(--live-fill); opacity: .35; }
 
 .target { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 30px 16px; font: var(--type-headline); text-align: center; background: var(--surface); border: 1px solid var(--hairline); border-radius: 26px; }
 .target .big { width: 64px; height: 64px; border-radius: 32px; border: 3px solid var(--outline); display: grid; place-items: center; }
@@ -225,63 +209,8 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 .scroll.ob { flex: 1; gap: 16px; padding-top: 0; }
 .scroll.ob .intro { padding: 4px 4px 0; }
 .ob-art { flex: 1; margin: 0; border-radius: 26px; padding: 14px 14px; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 0; }
-/* few pieces are drawn larger, many smaller: the drawing fills the room it has */
-.ob-art.n1 > *, .ob-art.n2 .piece { zoom: 1.3; }
-.ob-art.n3 .piece { zoom: 1.2; }
-.ob-art.n4 .piece { zoom: 1.08; }
-.ob-art.n5 .piece { zoom: .88; }
-.ob-art.n5 { gap: 8px; }
+.ob-art.n1 > * { zoom: 1.3; }
 .android .ob-art { border-radius: var(--radius-card); }
-.piece { display: flex; gap: 10px; align-items: center; }
-.piece > i { flex: none; width: 22px; height: 22px; border-radius: 11px; display: grid; place-items: center; background: var(--surface); color: var(--ink2); font: 500 12px/1 var(--sans); }
-.piece > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-.ob-art .entry + .entry, .ob-art .field + .entry { margin-top: 0; }
-.ob-art .field { border-radius: 12px; height: 40px; }
-.ob-art .field span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.keys { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; color: var(--ink3); }
-.key { display: inline-flex; align-items: center; gap: 4px; background: var(--surface); color: var(--ink); border-radius: 16px; line-height: 32px; padding: 0 12px; box-shadow: inset 0 0 0 1px var(--hairline); }
-.heading { font: 500 12px/16px var(--n-font); color: var(--n-tint); padding: 0 14px; }
-/* where to tap: ours, on top of whatever is drawn */
-.tap { position: relative; }
-.tap::after { content: ""; position: absolute; right: -9px; bottom: -11px; width: 24px; height: 24px; border-radius: 12px; border: 2px solid var(--live-fill); background: color-mix(in srgb, var(--live-fill) 30%, transparent); z-index: 1; }
-.n-row.tap::after, .n-popup.tap::after { right: 34px; bottom: -10px; }
-.android .n-alert .tap::after { right: -4px; bottom: -14px; }
-
-/* the system's own things, the way the system draws them. Never our tokens, never our font */
-.ob-art { --n-font: -apple-system, "SF Pro Text", system-ui, sans-serif; --n-bg: #fff; --n-ink: #000; --n-ink2: #3c3c4399; --n-fill: #78788029; --n-tint: #007aff; --n-red: #ff3b30; --n-on: #34c759; --n-off: #78788029; }
-[data-theme="dark"] .ob-art { --n-bg: #2c2c2e; --n-ink: #fff; --n-ink2: #ebebf599; --n-fill: #7878805c; --n-tint: #0a84ff; --n-red: #ff453a; --n-on: #30d158; --n-off: #7878805c; }
-.android .ob-art { --n-font: "Google Sans Text", Roboto, system-ui, sans-serif; --n-bg: #fff; --n-ink: #1a1b20; --n-ink2: #44474e; --n-tint: #415f91; --n-on: #415f91; --n-off: #e0e2ec; --n-dialog: #ecedf4; }
-.android[data-theme="dark"] .ob-art { --n-bg: #1e2025; --n-ink: #e2e2e9; --n-ink2: #c4c6d0; --n-tint: #aac7ff; --n-on: #aac7ff; --n-off: #44474e; --n-dialog: #282a2f; }
-.n-alert, .n-row, .n-popup { font-family: var(--n-font); color: var(--n-ink); letter-spacing: 0; }
-.n-alert { background: var(--n-bg); border-radius: 24px; padding: 12px 12px 10px; box-shadow: 0 4px 18px #00000014; font-size: 12px; line-height: 16px; }
-.n-alert b { display: block; font-weight: 600; font-size: 14px; line-height: 18px; text-wrap: pretty; }
-.n-alert p { color: var(--n-ink2); margin-top: 4px; text-wrap: pretty; }
-.n-alert > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-.n-alert span { text-align: center; line-height: 32px; border-radius: 16px; background: var(--n-fill); font-weight: 500; font-size: 14px; }
-.n-alert .fill { background: var(--n-tint); color: #fff; }
-.n-alert .red { color: var(--n-red); }
-.n-alert > div:first-child { margin-top: 0; }
-.android .n-alert { background: var(--n-dialog); border-radius: 24px; padding: 18px 20px 8px; box-shadow: none; }
-.android .n-alert b { font-weight: 400; font-size: 17px; line-height: 22px; }
-.android .n-alert > div { display: flex; justify-content: flex-end; gap: 2px; margin-top: 8px; }
-.android .n-alert span { background: none; color: var(--n-tint); padding: 0 12px; line-height: 36px; }
-.android .n-alert.list > div { flex-direction: column; margin: 12px -20px -8px; gap: 0; }
-.android .n-alert.list span { border-top: 1px solid color-mix(in srgb, var(--n-ink) 12%, transparent); line-height: 40px; color: var(--n-ink); border-radius: 0; }
-.n-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--n-bg); border-radius: 18px; min-height: 44px; padding: 8px 14px; font-size: 15px; line-height: 20px; }
-.n-row svg { color: var(--n-ink2); }
-.n-row.top { background: none; padding: 0 6px; min-height: 32px; }
-.n-row.top svg { color: var(--n-ink); }
-.n-row .dots { font-size: 20px; line-height: 24px; width: 24px; text-align: center; font-weight: 700; }
-.n-switch { display: block; width: 58px; height: 26px; border-radius: 13px; background: var(--n-off); position: relative; }
-.n-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 35px; height: 22px; border-radius: 11px; background: #fff; }
-.android .n-switch { width: 46px; height: 28px; border-radius: 14px; }
-.android .n-switch { box-shadow: inset 0 0 0 2px var(--n-ink2); }
-.android .n-switch::after { width: 16px; height: 16px; top: 6px; left: 6px; border-radius: 8px; background: var(--n-ink2); }
-.n-popup { align-self: flex-end; background: var(--n-dialog, var(--n-bg)); border-radius: 12px; padding: 12px 16px; font-size: 14px; line-height: 20px; box-shadow: 0 2px 10px #00000026; }
-.n-code { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 4px 0 0; }
-.n-code div { display: flex; gap: 9px; }
-.n-code i { width: 11px; height: 11px; border-radius: 6px; border: 1.5px solid var(--ink); }
-.n-code i:nth-child(-n+3) { background: var(--ink); }
 
 .ob-art .demo { flex: none; padding: 0; }
 .ob-art .ask { background: var(--surface); font: 500 20px/28px var(--sans); align-self: stretch; margin: 0; padding: 16px 18px; }
@@ -301,29 +230,6 @@ h1.display { font: var(--type-display); letter-spacing: var(--track-display); }
 .big .row { min-height: 60px; }
 .after u { text-underline-offset: 3px; cursor: pointer; }
 
-/* ours in a drawing, besides the dot: where or when its pieces come */
-.at { font: var(--type-detail); letter-spacing: 0; font-weight: 500; color: var(--ink2); padding: 2px 4px 0; }
-.at:not(:first-child) { margin-top: 6px; }
-.n-code .at { padding: 0; font-weight: 400; }
-/* Android's own: the app in a list, the page of the service, App info, the warning that is dark also in light mode */
-.n-app { flex: none; width: 30px; height: 30px; border-radius: 15px; background: #000; display: grid; place-items: center; }
-.n-app svg { width: 17px; height: 17px; }
-.n-row.app { justify-content: flex-start; background: none; padding: 4px 14px; }
-.n-row.app b { display: block; font-weight: 400; }
-.n-row.app small { display: block; font-size: 12px; line-height: 16px; color: var(--n-ink2); }
-.n-row.app.grey { opacity: .45; }
-.n-row.app.grey.tap::after { opacity: 2.2; }
-.n-row.use { background: color-mix(in srgb, var(--n-tint) 18%, var(--n-bg)); border-radius: 24px; min-height: 56px; padding: 8px 18px; }
-.n-top > div { display: flex; align-items: center; gap: 14px; padding: 0 6px; color: var(--n-ink); }
-.n-top > div > span:first-of-type { flex: 1; }
-.n-top b { display: block; font: 400 22px/28px var(--n-font); color: var(--n-ink); padding: 10px 6px 0; }
-.ob-art svg.line { fill: none; stroke: currentColor; stroke-width: 2; }
-.android .n-alert .glyph { display: block; margin: 0 auto 10px; }
-.android .n-alert .n-app { margin: 0 auto 10px; }
-.dots.tap::after, .entry .tap::after { right: -14px; bottom: -17px; }
-.android .n-alert:has(.glyph, .n-app) b { text-align: center; }
-.android .n-alert.dark { background: #1f1f23; color: #fff; }
-.android .n-alert.dark span { color: #aac7ff; }
 .android .more summary svg { rotate: 90deg; }
 .android .more[open] summary svg { rotate: -90deg; }
 .android .row .more { display: none; }

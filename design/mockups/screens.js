@@ -95,15 +95,6 @@ const quiet = (text, go) => btn(text, { kind: "plain", go });
 const obPage = ({ step, back: to, later, bar: own, top = "", art = "", title, body, extra = "", dock = "", over = "" }) =>
   `${statusBar()}${own ?? obBar(step, to, later)}<div class="scroll ob">${top}${art}${intro(title, body)}${extra}</div><div class="dock">${dock}</div><div class="foot"></div>${over}`;
 
-// What the owner is about to see outside of this app, drawn in the order in which it comes.
-/** Ours in a drawing, besides the dot: a few words that say where or when the pieces below come. */
-const at = (key) => ({ caption: t(key) });
-/** Several pieces get numbers; one piece stands alone. */
-const stage = (...items) => {
-  const pieces = items.filter((item) => !item.caption).length, many = pieces > 1;
-  let n = 0;
-  return `<div class="drawn ob-art n${pieces}">${items.map((item) => (item.caption ? `<p class="at">${item.caption}</p>` : many ? `<div class="piece"><i>${++n}</i><div>${item}</div></div>` : item)).join("")}</div>`;
-};
 /** A real screenshot of what comes next, cut to the part that matters and shown one at a time; several can be swiped.
     [kind, file, caption, frame around what to tap as left, top, right, bottom in % of the whole picture per language, top of the cut in %]. */
 const SHOT = { android: 2400 / 1080, web: 844 / 390 }, SPAN = 56;
@@ -115,21 +106,6 @@ const shots = (...list) => `<div class="ob-art shots"><div class="reel ${list.le
 /** Where no real picture exists (a maker whose screens look different, an AI whose page nobody has shot): the same lines, without a picture. */
 const lines = (...keys) => `<div class="ob-art lines"><ol>${keys.map((key, i) => `<li><i>${i + 1}</i><span>${t(key)}</span></li>`).join("")}</ol></div>`;
 const shown = (plain, ...list) => (plain ? lines(...list.map(([, , caption]) => caption)) : shots(...list));
-// The system's own things look the way the system draws them (.n-*), never like ours. Only the dot that marks where to tap is ours.
-/** A question of the system: [answer, "tap" for the one to choose, "red" as the system shows it]. `list`: one below the other. */
-const sysAsk = (text, answers, { list, body, dark, glyph = "" } = {}) => `<div class="n-alert ${list ? "list" : ""} ${dark ? "dark" : ""}">${glyph}${text ? `<b>${text}</b>` : ""}${body ? `<p>${body}</p>` : ""}<div>${answers.map(([label, cls = ""]) => `<span class="${cls}">${label}</span>`).join("")}</div></div>`;
-const sysRow = (name, end = "", cls = "") => `<div class="n-row ${cls}"><span>${name}</span>${end}</div>`;
-/** Off: the way the owner finds it. */
-const sysSwitch = () => `<span class="tap"><span class="n-switch"></span></span>`;
-const sysCode = () => `<div class="n-code"><div>${"<i></i>".repeat(6)}</div><p class="at">${t("a.restricted.unlock")}</p></div>`;
-const chevron = () => icon("chevron_right", 18);
-const heading = (text) => `<p class="heading">${text}</p>`;
-// The pages of the AIs are websites: drawn plainly, in their own words.
-const entry = (name, end = "", cls = "") => `<div class="entry ${cls}"><span>${name}</span>${end}</div>`;
-const value = (text) => `<span class="dimmed">${text}</span>`;
-const field = (text) => `<div class="field">${icon("language")}<span>${text}</span></div>`;
-/** Buttons to tap one after the other. */
-const chain = (...names) => `<div class="keys">${names.map((name) => `<span class="key">${name}</span>`).join(icon("chevron_right", 16))}</div>`;
 /** Closed until the owner asks: what only some people need. */
 const more = (title, body, open) => `<details class="more" ${open ? "open" : ""}><summary>${title}${icon("chevron_right", 18)}</summary><p>${body}</p></details>`;
 const waitingLine = (text) => `<div class="waiting">${node("busy")}<p>${text}</p></div>`;
@@ -139,7 +115,7 @@ const demo = () => {
   const calls = [["did.open", { app: t("ob.demo.app") }, "2.0"], ["did.tapOn", { name: t("ob.demo.search") }, "1.8"], ["did.type", { text: t("ob.demo.typed") }, "5.8"], ["did.scroll", {}, "1.5"], ["did.tapOn", { name: t("ob.demo.filter") }, "1.8"]];
   return `<div class="demo"><p class="ask">${t("ob.demo.ask")}</p>${calls.map(([key, values, s], i) => part("live", i === 4 ? node("live") : node("dot"), i === 4 ? "none" : "live", `<p>${t(key, values)}</p><span class="stamp">${lang ? s.replace(".", ",") : s} s</span>`)).join("")}</div>`;
 };
-const welcome = () => obPage({ bar: `<div class="bar">${brand()}</div>`, art: stage(demo()),
+const welcome = () => obPage({ bar: `<div class="bar">${brand()}</div>`, art: `<div class="drawn ob-art n1">${demo()}</div>`,
   title: t("ob.welcome.title"), body: t("ob.welcome.body.android"),
   dock: main(t("ob.welcome.start"), "ob-access-first") + quiet(t("ob.welcome.which"), "guide") });
 
@@ -162,15 +138,6 @@ const AIS = {
 /** The list of AIs. They are not equals: the tag at the end of each row says what is true of that one. */
 const aiList = (prefix) => `${card(Object.entries(AIS).map(([k, [name]]) => row("", `<b>${name || t("ai.other")}</b>`, { value: t(k === "other" ? "ai.other.body" : `ai.${k}`), go: `${prefix}-${k}` })).join(""), "big")}
   <p class="after">${t("ob.connect.sees")} <u data-go="settings-privacy">${t("settings.privacy")}</u></p>`;
-/** The page of each AI, in the words that page shows. ChatGPT's and Claude's we have seen; Gemini's names come from Google's help page.
-    Marked with the dot: where the address goes, and what has to be chosen. */
-const pasted = () => `<span class="tap">${value(`${HOST.slice(0, 16)}…`)}</span>`;
-const ART = {
-  chatgpt: () => [at("guide.at"), chain("Add", "Add custom MCP server"), entry("Name", value(t("common.app"))) + entry("Server URL", pasted()) + entry("Authentication", `<span class="tap">${value("No authentication")}</span>`), chain(`${icon("check", 16)}I understand`, "Create as a plugin"), at("guide.chatgpt.install")],
-  claude: () => [at("guide.at"), chain("+ Add", "Add custom connector"), `<div class="tap">${field(`${HOST.slice(0, 22)}…`)}</div>` + chain("Continue"), entry("Sign-in method", `<span class="tap">${value("No sign-in")}</span>`) + chain("Add")],
-  gemini: () => [at("guide.at"), chain("Settings", "Connected Apps"), heading("Custom apps") + `<div class="tap">${field(`${HOST.slice(0, 22)}…`)}</div>` + chain("Next")],
-  other: () => [entry(t("guide.other.field"), pasted()), entry(t("guide.other.auth"), value(t("guide.other.none")))],
-};
 const addTitle = (ai) => (ai === "other" ? t("guide.title") : t("guide.add", { ai: AIS[ai][0] }));
 const choose = () => frame(obBar(4, "ob-test-passed", "home-finish"), `${intro(t("ob.connect.title"))}${aiList("ob-connect")}`);
 const guides = () => frame(bar(t("guide.title")), aiList("guide"));
@@ -216,11 +183,6 @@ const test = (mode) => frame(bar(t("test.title")), `<h1 style="padding:6px 0">${
 const assistant = () => frame(bar(t("settings.voice")), `${intro(t("voice.title"), t("home.talk.body")).replace(' class="display"', "")}
   ${card(row("record_voice_over", `<b>${t("talk.assistant")}</b>`, { sub: t("talk.assistant.body") }))}${section("voice.needs")}${card([1, 2, 3].map((n) => row(["smartphone", "touch_app", "lock"][n - 1], t(`voice.needs.${n}`), { more: "" })).join(""))}`);
 // ---------- the two permissions ----------
-const APP = `<i class="n-app"><svg viewBox="172 152 720 720"><path d="M324 812V420a208 208 0 1 1 208 208" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round"/><circle cx="532" cy="420" r="92" fill="#00B8A0"/></svg></i>`;
-const SHIELD = `<svg class="glyph line" width="20" height="20" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.9 8.5 7 10 4.1-1.5 7-5.4 7-10V6z"/></svg>`;
-const OPEN = `<svg class="line" width="18" height="18" viewBox="0 0 24 24"><path d="M11 5H5v14h14v-6M14 4h6v6M20 4l-9 9"/></svg>`;
-/** Unhand in Android's list of services: its icon, the name, and a second line. `grey`: restricted. */
-const appRow = (second, cls = "") => `<div class="n-row app ${cls}">${APP}<span><b>Unhand</b><small>${second}</small></span></div>`;
 /** Android step 1, the way Android goes: an app that came as a file may be refused at the first try, and can be allowed in App info only after that.
     `first`: Android says the app came as a file, so the refusal is announced. `blocked`: the owner came back and it is still off. */
 const access = (on, blocked, first, plain) => (blocked
