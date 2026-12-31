@@ -164,6 +164,23 @@ assert.equal((await (await ai(key("b"))).callTool({ name: "phone_read", argument
 fourth.socket.close();
 step("a new address ends the old one");
 
+// An app from before 31 December 2026 (id of 20, key of 32), and the same one updated: it keeps the start of both.
+const long = "testphonelong0000000", short = long.slice(0, 10), longKey = "c".repeat(32);
+const says = (text) => ({ id }, send) => send({ id, text, error: false });
+const readBy = async (client) => (await client.callTool({ name: "phone_read", arguments: {} })).content[0].text;
+const changed = await phone({ of: short, addressKey: key("d"), answer: says("updated") });
+const before = await phone({ of: long, addressKey: longKey, answer: says("old") });
+const kept = await ai(longKey, long);
+assert.equal(await readBy(kept), "old");
+assert.deepEqual(await Promise.all([status(`/mcp/${long}${"z".repeat(32)}`, post), status(`/mcp/${long}${key("c")}`, post), status(`/mcp/${short}${longKey}`, post), status(`/mcp/${short}${key("c")}`, post), status(`/phone/${long}`), status(`/phone/${long}0`)]), [404, 404, 404, 404, 400, 404]);
+step("an app with a longer id and key works, and only with both; one that has the same start but another key gets nothing of it");
+before.socket.close();
+const updated = await phone({ of: short, addressKey: key("c"), answer: says("updated") });
+assert.deepEqual([await readBy(kept), await readBy(await ai(key("c"), short))], ["updated", "updated"]);
+assert.equal(await status(`/mcp/${long}${key("c")}${"z".repeat(16)}`, post), 200); // what was cut off no longer counts
+for (const { socket } of [changed, updated]) socket.close();
+step("once it is updated, whoever has the long address reaches it under the short one");
+
 const silence = await unanswered;
 assert.ok(silence.isError && /^ERROR: The Android phone did not answer in time/.test(silence.content[0].text));
 step("a phone that doesn't answer: says after 50 seconds that nobody knows whether it ran");

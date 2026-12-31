@@ -209,4 +209,13 @@ assert.ok((await late).isError && !downgraded.asked.some((m) => m.tool));
 assert.equal(await status(`/mcp/${id}`, post(list, fourth.token)), 404);
 downgraded.socket.close();
 step("a command of an AI that signed in never reaches an app that would not check it");
+
+// An app from before 31 December 2026, with an id of 20 and a key of 32.
+const longId = "testsignlong00000000";
+const longer = await phone({ id: longId, key: "k".repeat(32) });
+const signedIn = await signIn(longer, new Kept(), longId);
+assert.match((await signedIn.client.callTool({ name: "phone_read", arguments: {} })).content[0].text, /^phone_read for Test client/);
+assert.equal(await status(`/mcp/${longId}${"k".repeat(32)}`, post(list)), 200);
+longer.socket.close();
+step("signing in works with a longer id, too");
 process.exit(0);

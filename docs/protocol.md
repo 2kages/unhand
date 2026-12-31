@@ -29,6 +29,13 @@ https://<relay>/mcp/<id><key>        26 characters after /mcp/, nothing between 
 
 Whoever has it can use the phone.
 
+**Apps from before 31 December 2026** have an `id` of 20 and a `key` of 32, so 52 characters after `/mcp/`. The relay takes both
+lengths, everywhere: 10 with 16, or 20 with 32, never mixed. An app that is updated keeps the first 10 characters of its `id` and
+the first 16 of its `key`, and calls in with those; for the relay that is another phone. An AI that still has the long address
+reaches it all the same: the relay cuts the address in the same way, and if a phone with that `id` and that `key` has called in,
+it is that one. Otherwise the long address is taken as it is. A sign-in at `/mcp/<id>` is not carried over: it has no key that
+could show that both are the same phone, so the owner adds the new address to that AI. New apps make the short ones only.
+
 ## The phone calls in
 
 ```
@@ -40,7 +47,7 @@ X-Platform: android
 X-Hello: 1
 ```
 
-`X-Address-Key` is the hash of the 16 characters of `key` as ASCII text, not of any decoded bytes.
+`X-Address-Key` is the hash of the characters of `key` (16, or 32 in an older app) as ASCII text, not of any decoded bytes.
 `X-Platform` is `ios` or `android`. Without the header the phone counts as `ios`, because the first iPhone builds do not
 send it. The relay remembers it and words its tools, instructions and errors for that device.
 Newer iPhone builds also send `X-App-Version`. It is optional, and the relay ignores it.

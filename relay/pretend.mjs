@@ -1,5 +1,5 @@
 // A pretended phone that lets AIs sign in, the way the apps are meant to. To try a real AI with it:
-//   node pretend.mjs [https://host] [id]
+//   node pretend.mjs [https://host] [id]      (an id of 20: an app from before 31 December 2026, with a key of 32)
 // `SignIns` is the pattern for the apps: everything about who may use the phone is kept there, on the phone. The relay keeps none of it.
 import { createHash, randomInt } from "node:crypto";
 import { createInterface } from "node:readline";
@@ -91,7 +91,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     console.log(`\n${client.name} (${client.host}${client.sure ? "" : ", not checked"}) wants to use this phone. Its page shows ${number}.\nEnter: tap ${number}. Any other number: tap that one. n: say no.`);
   };
   keys.on("line", (line) => signIns.tap(line.trim() || signIns.asking?.number));
-  const { socket } = await pretend({ base, id, secret: sha(`pretended ${id}`).slice(0, 40), key: random(16), signIns, run: ({ tool, args }, who) => {
+  const { socket } = await pretend({ base, id, secret: sha(`pretended ${id}`).slice(0, 40), key: random(id.length === 20 ? 32 : 16), signIns, run: ({ tool, args }, who) => {
     console.log(`${new Date().toISOString().slice(11, 19)}  ${who.name} (${who.host}${who.sure ? "" : ", not checked"})  ${tool} ${JSON.stringify(args)}`);
     return { error: false, image: null, text: `App: Settings · screen 585x1266\n[0] Text "Pretended phone"\n[1] Text "Lucky number ${number}"\n[2] Button "General"\n(${tool} was called by ${who.name})` };
   } });
