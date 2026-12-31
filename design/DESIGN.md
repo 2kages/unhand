@@ -616,7 +616,25 @@ So that nothing is built twice: `design/` is the contract. A change to a page st
 
 ## 13. Web notes
 
-`mockups/tokens.css` has the tokens as CSS variables (`--ink`, `--live`, …), light and dark through `prefers-color-scheme`. Load Geist and Geist Mono from files in the repo (`woff2`, variable), not from a third party. Larger titles, as in [`site/site.css`](../site/site.css): 44 to 88 px at the top of a page, 32 to 48 px for a section, line height 1 to 1.06, weight 600, tracking −0.04 to −0.048 em. Use the line to explain the product: phone, two switches, AI. Text at most 68 characters wide.
+The website has a look of its own, because it does another job: the app has to be quiet, a landing page has to make somebody feel understood and then hopeful. Warm paper, one deep green, yellow, large serif headlines, photos of the moment. The app inside the drawn phones keeps the app's own look.
+
+| Token (`site/site.css`) | Value | Role |
+|---|---|---|
+| `paper`, `shade`, `sheet`, `edge` | #FFF8EA, #FFF1D8, #FFFFFF, #EADFC6 | the page, a band of it, cards and bubbles, their edge |
+| `text`, `text2`, `text3` | #171717, #3C4B48, #5E6E6A | headlines, text, small print |
+| `green` | #00786A | the promise: the button, the answer, the last block. White text on it |
+| `yellow` | #FFD23F | under the few words that matter in a headline, behind the visitors' own words, small dots. Nothing else |
+| `red` | #D8001B | the label of what goes wrong in a photo. Nothing else |
+
+- **Letters:** Fraunces 600 for headlines and quotes, Nunito 700–800 for small headings, labels and buttons, Geist for text, 18 px. Header and footer 17–18 px. All from files in the repo, never from a third party. A page in Vietnamese needs the Vietnamese subsets; both typefaces have them, and Fraunces keeps stacked accents inside a line height of 1.05.
+- **Always light,** also when the system is dark.
+- **One filled button per screen,** always *Get the free beta*. On a phone it stays at the bottom. GitHub is a link.
+- **The order of a page:** the problem in the visitor's words → what they say themselves, quoted word for word → what they tried → what the app does → what they should know first → questions.
+- **Photos** show the same person before, trying, and after. A hand never touches the phone in the last one. Labels hang over the edge of a photo and never cover a face, a hand or a phone. Under each stands *Photo made with AI*.
+- **A drawn phone** shows the app's own History, made from the mockups, and says below it that it is an illustration. Never colour it.
+- **No footnotes.** A sentence is true as it stands, or it goes. Everything that can hold somebody up is on *Limits and details*, linked from every page.
+- **No JavaScript, nothing that moves by itself,** no purple, no glow.
+- Text at most 68 characters wide. Below 860 px everything is one column, aligned to the left.
 
 ## 14. Voice and tone
 
