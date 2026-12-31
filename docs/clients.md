@@ -28,7 +28,8 @@ from the app.
 | [Codex CLI](#codex-cli) 0.159.0 | **pretended phone**: reads, touches once you allow it, sees screenshots |
 | [Antigravity CLI](#antigravity-cli) 1.6.6 | **pretended phone**: reads, touches, sees screenshots through a file it saves on your computer |
 
-- **Real iPhone**: used with the app on an iPhone.
+- **Real iPhone**: used with the app on an iPhone, with builds before 261231.1846. That one, the first without a sign-in, has not run on a real
+  iPhone yet.
 - **Pretended phone**: the real AI and its model called our relay, with a program behind it that answers like a phone. It read the screen, pressed
   a button, took a screenshot, and named a number and a shape that were only in the picture.
 - **Not tried**: what this page says about it comes from the maker's own pages.
