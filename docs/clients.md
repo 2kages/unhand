@@ -8,14 +8,23 @@ Last checked: 31 December 2026. These products change every few weeks; if a step
 | | The AI signs in | The address with the key |
 |---|---|---|
 | Address | `https://mcp.unhand.dev/mcp/` and 10 characters | the same with 16 more: the key |
-| Is it a secret? | no: an AI that has it must ask you on the phone first | **yes: whoever has it can use your phone**, and the phone doesn't ask |
+| Is it a secret? | no: only the AI you are adding gets in with it, for any other the iPhone asks you first ([more](#signing-in)) | **yes: whoever has it can use your phone**, and the phone doesn't ask |
 | In the AI | **OAuth** | **No authentication** |
 | Taking it away | one AI at a time: **AI** › the AI › **Remove access** | **AI** › **Address with the key** › **Change address**: ends it for every AI that has it |
-| iPhone app, from the next beta on | the main way: the page of each AI gives this one | the second way: **?** › **No number shows?** › **Use the key**, also at **AI** › **Address with the key** |
+| iPhone app, from the next beta on | the main way: the page of each AI gives this one | the second way: **?** › **Not connecting?** › **Use the key**, also at **AI** › **Address with the key** |
 | Android app | not yet | the only way |
 
-**Signing in:** the AI opens a page with a number. Open Unhand on the iPhone: it says who wants to use it and shows three numbers.
-Tap the one on the page. It waits two minutes. If you are not adding an AI right now, tap **Don’t Allow**.
+### Signing in
+
+Choose your AI in Unhand and take the address there. For the next 15 minutes that AI is let in without a question, once. Nothing to type,
+no number to compare.
+
+At any other time, and for any other AI, the iPhone asks: "… wants to use this iPhone". Tap **Allow** only if you are adding it, otherwise
+**Don’t Allow**. The question waits two minutes.
+
+- If you chose **Another AI**, Unhand can't know its name, so the first one that signs in within the 15 minutes is let in.
+- Unhand sees that it is ChatGPT, Claude or Gemini, but not whose account it is. If one is in the list at **AI** that you didn't add, tap it,
+  then **Remove access**.
 
 **In the iPhone app this comes with the next beta.** The app in the open beta today has only the address with the key, so until then
 use the second way.
@@ -37,7 +46,7 @@ use the second way.
 - **Pretended phone**: the real AI and its model called our relay, with a program behind it that answers like a phone. In the column
   on the right it read the screen, pressed a button, took a screenshot, and named a number and a shape that were only in the picture.
   In the column on the left Codex did the same. The others only read the screen: touching and screenshots go the same way after the
-  sign-in, but were not tried with them.
+  sign-in, but were not tried with them. All of them signed in while the page still showed a number to tap; without it, none was tried yet.
 - **Not tried**: what this page says about it comes from the maker's own pages.
 
 `<address>` below is the address from the Unhand app. The command-line tools save it as plain text in their settings. If it is the one
@@ -52,12 +61,12 @@ with the key, never add it to a project's settings that you share or commit.
 2. Choose **Add** (**+**), then **Add custom MCP server**.
 3. Name it Unhand, paste the address into **Server URL**, and leave **Authentication** on **OAuth**.
 4. Confirm the warning and choose **Create as a plugin**.
-5. Choose **Continue to Unhand**. A page shows a number.
-6. Open Unhand on the iPhone and tap the same number.
+5. Choose **Continue to Unhand**. A page says that it is connecting. If you took more than 15 minutes, open Unhand on the iPhone and tap
+   **Allow**.
 
-**With the key** (Android, the open beta of today, or when no page with a number opens):
+**With the key** (Android, the open beta of today, or when signing in doesn't work):
 
-1. Copy the address with the key. On the iPhone, from the next beta on: **?** › **No number shows?** › **Use the key** ›
+1. Copy the address with the key. On the iPhone, from the next beta on: **?** › **Not connecting?** › **Use the key** ›
    **Copy address**. Before that, the address the app gives you is the one with the key.
 2. The same steps 2 to 4 as above, but change **Authentication** to **No authentication**.
 3. Install the plugin. The phone doesn't ask you anything.
@@ -81,7 +90,7 @@ Good to know:
 
 ```sh
 claude mcp add --transport http --scope user phone <address>
-claude mcp login phone    # only for the address that signs in: opens the page with the number
+claude mcp login phone    # only for the address that signs in: opens the sign-in page
 ```
 
 Where the address comes from: in the iPhone app, from the next beta on, choose **Another AI** and tap **Copy address**; that is the one
@@ -106,7 +115,7 @@ codex mcp add phone --url <address>
 ```
 
 The address comes from the same place as for [Claude Code](#claude-code). With the one that signs in, Codex sees that it has to and starts
-at once: it opens the page with the number, and prints its address in case no browser opens. If you missed it, `codex mcp login phone`
+at once: it opens the sign-in page, and prints its address in case no browser opens. If you missed it, `codex mcp login phone`
 starts it again. With the key nothing opens.
 
 Reading and screenshots work at once. Tools that change something need your approval, and `codex exec` can't ask, so it refuses them.
@@ -143,8 +152,8 @@ We tried them on the web, with the address that signs in and a pretended phone:
 
 1. Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
 2. Choose **+ Add**, then **Add custom connector**.
-3. Paste the address, then **Continue**. **Sign-in method** says **OAuth**, *Detected*: leave it, then **Add**, and connect it. A page
-   shows a number. Open Unhand on the iPhone and tap the same one.
+3. Paste the address, then **Continue**. **Sign-in method** says **OAuth**, *Detected*: leave it, then **Add**, and connect it. If the
+   iPhone asks, tap **Allow**.
    With the key, choose **No sign-in** instead, then **Add** (not tried).
 4. In a chat, turn it on with **+** › **Connectors**.
 

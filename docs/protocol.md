@@ -177,19 +177,25 @@ number, for `from`.
 ## Signing in
 
 A second address, `https://<relay>/mcp/<id>`, without the key. It is no secret: an AI that calls it is sent to sign in
-(OAuth 2.1 as MCP asks for it), the owner says yes in the app, and the AI gets a token of its own. Nothing is typed. **The phone
+(OAuth 2.1 as MCP asks for it), the phone lets it in or asks its owner, and the AI gets a token of its own. Nothing is typed. **The phone
 keeps everything**: who is asking, the tokens and the list of AIs. The relay stores nothing of it and only passes on; its side is
 `relay/src/signin.js`. The iPhone app does the phone's side in `ios/core/src/signin.rs`; the Android app does not yet.
 `relay/pretend.mjs` is a pretended phone that does the same, for the relay's tests.
 
-A phone takes part by calling in with one more header:
+A phone takes part by calling in with these headers:
 
 ```
 X-Sign-In: 1
+X-Sign-In-Number: 0
 ```
 
-The relay marks the connection with it and stores nothing. Without it `/mcp/<id>` answers `404`, as long as that phone is
-connected. The address with the key works as before, next to it.
+The relay marks the connection with them and stores nothing. Without `X-Sign-In` `/mcp/<id>` answers `404`, as long as that phone
+is connected. The address with the key works as before, next to it.
+
+`X-Sign-In-Number: 0` says that the app needs no number: the sign-in page then shows none, and only says that it is connecting and
+that the owner may have to tap **Allow**. Without that header, for apps made before it, the page shows two digits for the owner to tap
+in the app. While the phone is away the relay can't know which app it has, so the page shows the digits, with a hint for those whose app
+has none.
 
 ### Questions, relay → phone
 
@@ -199,22 +205,31 @@ sent a second time; if the phone calls in anew meanwhile, the sign-in page says 
 
 | `auth` | With | The phone answers |
 |---|---|---|
-| `approve` | `number`: the two digits on the sign-in page. `client`: `{ id, name, host, sure }`. `redirect`, `challenge`: to be kept with the code. | when the owner has answered: `{ "code": "…" }`, or `{ "error": true }` |
+| `approve` | `client`: `{ id, name, host, sure }`. `redirect`, `challenge`: to be kept with the code. `number`: the two digits on the sign-in page, if it shows any; an app that sent `X-Sign-In-Number: 0` ignores them. | at once for the AI it expects, otherwise when the owner has answered: `{ "code": "…" }`, or `{ "error": true }` |
 | `token` | `code`, `verifier`, `client` (its id), `redirect` | `{ "token": "…" }`, or `{ "error": true }` |
 | `check` | `grant`: the SHA-256 of a token, as 64 hex digits | `{ "ok": true }` or `{ "ok": false }` |
 
 `client.host` is where the AI's maker takes the code: `claude.ai`, `chatgpt.com`, or `localhost` for a program on the owner's
 computer. `client.sure` is `true` when `name` is the relay's name for that host (`Claude`, `ChatGPT`, `Gemini`); otherwise
-`name` is only what the client calls itself, and the app must show it as that.
+`name` is only what the client calls itself, and the app must show it as that. The iPhone app relies on these three names to know the AI
+it expects, so a relay must not change them, nor give one to a host that isn't that maker's alone.
 
 What the phone must do:
 
-- **`approve`**: show the owner who asks (`client.name`, `client.host`, and whether the name is `sure`), with `number` among
-  other numbers to tap, and a way to say no. The sign-in page tells them to open the app and tap the number it shows; the
-  phone may also notify them. Whoever taps the right number has that page before them, and not a request that somebody else
-  started with the same address. The right number: make a random `code`, keep its SHA-256 with `client`, `redirect` and
-  `challenge` for 60 seconds, and answer with it. Any other number, a no, or nothing within `left`: `error`. One request at
-  a time: a newer one takes the place of the one before, which gets `error`.
+- **`approve`**: let in the AI that the owner is adding right now, and ask about every other one.
+  - *Expected.* When the owner chooses an AI in the app and takes the address for it, the app expects that AI for 15 minutes and lets it
+    in without a question: the one whose `client.sure` is `true` and whose `client.name` is the chosen one. With "Another AI" chosen
+    there is no such name, so it is the first one that asks. Only one sign-in: once an AI has fetched its token, nothing is expected
+    any more.
+  - *Everything else*, also within the 15 minutes: show the owner who asks (`client.name`, `client.host`, and whether the name is
+    `sure`), with **Allow** and **Don't Allow**. The phone may also notify them.
+  - *Yes*: make a random `code`, keep its SHA-256 with `client`, `redirect` and `challenge` for 60 seconds, and answer with it. A no, or
+    nothing within `left`: `error`. One question at a time: a newer one takes the place of the one before, which gets `error`.
+  - An app without `X-Sign-In-Number: 0` expects nothing. It shows `number` among other numbers, and only a tap on the right one is a yes.
+
+  What this protects: the address is no secret, so somebody else may call it at any time, and then the owner is asked. `sure` proves
+  whose AI it is, not whose account. So whoever knows the address and signs in with the same AI within the 15 minutes, before the owner
+  does, gets in without a question, and with "Another AI" anyone who comes first. The app shows every AI that is in, and takes its access away.
 - **`token`**: the code must be known, not used and not too old; `client` and `redirect` must be the ones it was made for; and
   the SHA-256 of `verifier`, as base64url without padding, must equal `challenge`. Then make a random token of 32 to 64
   characters `a-z0-9`, keep its SHA-256 with `client`, and answer with it. A code that comes a second time may be stolen:
@@ -235,7 +250,7 @@ an AI's access away in the app; from the next call on, the relay answers that AI
 | `GET /.well-known/oauth-protected-resource/mcp/<id>` | which authorization server: the relay itself (RFC 9728) |
 | `GET /.well-known/oauth-authorization-server` | the same for every phone (RFC 8414). Which phone is meant is in `resource`, which MCP clients must send. |
 | `POST /register` | for clients that register themselves (RFC 7591). Nothing is stored: the `client_id` it returns holds the registration. |
-| `GET`, `POST /authorize` | the page that names the AI, shows the number and sends the owner to the app. It sends itself off at once, and the relay holds that request until the phone has answered, also while the phone is only just being opened. A `client_id` that is an `https` address is a Client ID Metadata Document, fetched each time. The code goes only to a `redirect_uri` the client registered. |
+| `GET`, `POST /authorize` | the page that names the AI and sends the owner to the app, with a number only for a phone that didn't send `X-Sign-In-Number: 0`. It sends itself off at once, and the relay holds that request until the phone has answered, also while the phone is only just being opened. A `client_id` that is an `https` address is a Client ID Metadata Document, fetched each time. The code goes only to a `redirect_uri` the client registered. |
 | `POST /token` | passes the code on to the phone. `503` while the phone is away. |
 
 What real clients do, seen on 30 and 31 December 2026 ([`clients.md`](clients.md#what-is-proven) says what was tried with which AI):

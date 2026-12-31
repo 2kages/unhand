@@ -11,12 +11,23 @@ Fixes go into the newest version only.
 
 **An AI gets in one of two ways.** With the address that holds the phone's `id` and a random `key` of 16 characters (32 in older
 apps), far too many to guess: whoever has that address is in. Or, in newer iPhone apps, it signs in at an address with the `id` alone,
-which is no secret, and you say yes on the phone. Whoever is in can read the screen and operate the phone, as long as
+which is no secret, and the phone lets it in or asks you (see below). Whoever is in can read the screen and operate the phone, as long as
 
 - the app is running and both of its switches are on, and
 - the phone is unlocked, or its owner has saved the passcode in the app (iPhone only, see below).
 
 So treat the address with the key like a password. It stands in the settings of your AI, and that company has it too.
+
+**Signing in, from the next iPhone beta on.** For 15 minutes after you take the address in the app, the AI you chose there is let in without
+a question, and only once. At any other time, and for any other AI, the phone asks you, and nobody gets in unless you tap *Allow*. What this
+does not stop:
+
+- The phone sees that it is ChatGPT, Claude or Gemini, but not whose account it is. Somebody who knows the address and signs in with the
+  same AI within those 15 minutes, before you do, gets in.
+- If you chose *Another AI*, there is no name to check, so whoever signs in first within the 15 minutes gets in.
+
+Then the phone asks about your own AI, because only one was let in without a question. If that happens, look at the list of AIs in the app.
+If one is there that you didn't add, tap it, then *Remove access*. It is refused from its next command on.
 
 **Make a new address** when the old one may be known to others: in the app, *Change address*. The old one stops working as
 soon as the phone has told the relay, which takes a moment while it is connected. Then give the new one to your AI.

@@ -7,7 +7,7 @@ import { site } from "./config.mjs";
 
 /** The questions that every page answers. A list of answers becomes a list. No developer tools here: those are for the two pages with `dev`. First what the visitor gets, then how, then a condition as an easy step. */
 export const asked = {
-  safe: ["Is it safe to give an AI my phone?", `You stay in charge. When you connect an AI, your iPhone asks you first, and one switch in the app stops everything. Your passwords stay with you: ${site.name} doesn’t type into password fields. Your AI is told to ask you before it orders, pays, sends, posts or deletes. That is an instruction, not a lock, so stay close when it matters.`],
+  safe: ["Is it safe to give an AI my phone?", `You stay in charge. You pick your AI in the app, you can remove it there, and one switch stops everything. Your passwords stay with you: ${site.name} doesn’t type into password fields. Your AI is told to ask you before it orders, pays, sends, posts or deletes. That is an instruction, not a lock, so stay close when it matters.`],
   sees: ["Who can see my screen?", "The AI you choose, while it works for you, and the company that makes it. So pick one you trust. The screen passes through our server on the way, and we don’t store any of it."],
   works: ["Which AI can I use?", [
     "<b>ChatGPT.</b> In the chat and by voice. Take a quick look on chatgpt.com first: if you see “Add custom MCP server”, you’re ready to go. OpenAI doesn’t offer it on every account yet.",
