@@ -18,6 +18,9 @@ export const films = {
   "sore-thumbs": { ratio: "9/16", shows: "A woman who is cooking asks for three messages to be answered. The AI asks before it sends, then types and sends them on the phone by itself.", apps: messages },
   "moms-phone": { ratio: "9/16", shows: "An older woman says that the text on her phone is too small. The AI makes it bigger in Settings by itself and opens Messages.", apps: `Settings is the real app. ${messages}` },
   "same-ai": { ratio: "9/16", shows: "A man asks for an address from a message to be saved. The AI finds it and types it into the contact by itself.", apps: `Contacts is the real app. ${messages}` },
+  "say-it": { ratio: "9/16", shows: "A man who is stirring batter asks for a recipe’s ingredients in his notes. The AI reads them in Safari, opens Notes and types the list by itself.", apps: "Safari is the real app, and the recipe in it is a demo page. Notes is a demo app that looks like the real one." },
+  "messy-hands": { ratio: "9/16", shows: "A woman with one hand in the dough asks for the next step. The AI scrolls down the recipe by itself and tells her step four.", apps: "Safari is the real app, and the recipe in it is a demo page." },
+  "foreign-apps": { ratio: "9/16", shows: "A man asks in English for noodles with free delivery. The AI finds them on a page in Korean and puts them in his cart by itself. Nothing is ordered.", apps: "Safari is the real app, and the delivery service in it is a demo page." },
 };
 
 export const pages = {

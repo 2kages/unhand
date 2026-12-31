@@ -16,7 +16,7 @@ export const asked = {
   meanwhile: ["What do I do while it works?", "Whatever you like. It goes step by step, a few seconds for each, and tells you when it’s done. That is the idea: the tapping is no longer your job."],
   cost: ["What does it cost?", `Nothing. ${site.name} is free, and it works with the AI plan you have.`],
   pictures: ["Are the pictures real?", "They show everyday moments, not real customers. The photos are made with AI, and the phone screens are drawings with made-up data."],
-  film: ["Are the pictures real?", "They show everyday moments, not real customers. The photos and the people in the film are made with AI, the voices by a computer, and all names and messages are made up. What happens on the phone in the film is real work by an AI, sped up. It ran in Apple’s iPhone simulator, not on a real iPhone."],
+  film: ["Are the pictures real?", "They show everyday moments, not real customers. The photos and the people in the film are made with AI, the voices by a computer, and all names, messages and web pages in it are made up. What happens on the phone in the film is real work by an AI, sped up. It ran in Apple’s iPhone simulator, not on a real iPhone."],
 };
 
 export default {
@@ -159,7 +159,7 @@ export default {
   faq: [["What about limits?", "They are the ones of your own ChatGPT plan, the plan you may already have. And you choose which AI you use."], ["Does it replace Siri completely?", "It takes over the jobs with many steps. Siri stays for timers, lights and calls, so you have both."], ["Where does the iPhone list come from?", "From Apple’s <a href=\"https://support.apple.com/en-us/127893\">page about Siri AI</a>, read in December 2026."]],
   close: ["Your AI is good enough.", "Hand it the phone you have."] },
 
-"foreign-apps": { who: "Live abroad with apps you can’t read", h1: "The app is in Korean?", mark: "Ask in English.",
+"foreign-apps": { voice: 1, who: "Live abroad with apps you can’t read", h1: "The app is in Korean?", mark: "Ask in English.",
   lead: "Unhand lets ChatGPT use your iPhone. It reads the screen, tells you what it says, and taps the right button.",
   you: "Something quick, with free delivery.", answer: "A noodle place, 25 minutes, free delivery. Open it?",
   calls: [["12:10:05", "Opened the delivery app", "Lunch"], ["12:10:09", "Read the screen", "It is all in Korean"], ["12:10:40", "Tapped “분식”", "Snacks and noodles"], ["12:10:46", "Read the screen", "Free delivery, 25 minutes"]],
