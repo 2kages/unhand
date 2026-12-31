@@ -10,7 +10,7 @@ Last checked: 31 December 2026. These products change every few weeks; if a step
 | The address | `https://mcp.unhand.dev/mcp/` and 26 characters; the key is in it |
 | Is it a secret? | **Yes. Whoever has it can use your phone** while Unhand is switched on, and the phone doesn't ask. Give it only to your own AI |
 | In the AI | **No authentication**, or whatever it calls an address without a sign-in |
-| Where you find it | iPhone: choose your AI in the app, which copies it for you, or **AI** › **Your address**. Android: the page of your AI |
+| Where you find it | Choose your AI in the app: the button there copies it. On the iPhone also at **AI** › **Your address** |
 | Shutting an AI out | **Change address**, on the iPhone at **AI** › **Your address**, on Android in **Settings**. The old address stops, for **every** AI that has it. Then add the new one to those you want to keep |
 
 You can also remove Unhand in the AI's own settings. That AI then stops using it, but the address stays good for anyone who knows it.
@@ -66,7 +66,7 @@ Good to know:
 claude mcp add --transport http --scope user phone <address>
 ```
 
-In the iPhone app, choose **Another AI** and tap **Copy address**. The Android app gives you the whole command, with its address already in it.
+For the address, choose **Another AI** in the app and tap **Copy address**.
 
 Then ask: "Read my phone's screen." Claude Code asks before it uses a tool for the first time. For a run without questions:
 
