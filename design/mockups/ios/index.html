@@ -23,7 +23,7 @@
 <script>
   // What is shown: ?lang=vi&mode=dark&size=small&bare=1#state
   const query = new URLSearchParams(location.search);
-  const look = { lang: query.get("lang") ?? "en", mode: query.get("mode") ?? "light", size: query.get("size") ?? "normal", words: query.get("words") ?? "now" };
+  const look = { lang: query.get("lang") ?? "en", mode: query.get("mode") ?? "light", size: query.get("size") ?? "normal", words: query.get("words") ?? "less" };
   const bare = query.has("bare"), every = query.has("all");
   const START = "ob-welcome";
   const device = document.querySelector("#device"), notes = document.querySelector("#notes"), list = document.querySelector("#list");
@@ -31,7 +31,7 @@
   const left = { control: "ctl-ready", history: "his", ai: "ai", settings: "set" };
   let timer, tapped = false;
 
-  const CHOICES = { lang: [["en", "English"], ["vi", "Tiếng Việt"]], mode: [["light", "Light"], ["dark", "Dark"]], size: [["normal", "402 × 874"], ["small", "375 × 667"]], words: [["now", "As built"], ["less", "Draft: fewer words"]] };
+  const CHOICES = { lang: [["en", "English"], ["vi", "Tiếng Việt"]], mode: [["light", "Light"], ["dark", "Dark"]], size: [["normal", "402 × 874"], ["small", "375 × 667"]], words: [["less", "Approved: fewer words"], ["now", "Before"]] };
   function controls() {
     document.querySelector("#controls").innerHTML = Object.entries(CHOICES).map(([key, options]) =>
       `<div class="choice">${options.map(([value, label]) => `<button data-key="${key}" data-value="${value}" aria-pressed="${look[key] === value}">${label}</button>`).join("")}</div>`).join("");
@@ -65,6 +65,7 @@
     let id = location.hash.slice(1);
     if (!screen(id)) id = START;
     const [, name, built, about] = screen(id), less = look.words === "less";
+    useWords(less);
     const draw = (less && LESS[id]) || built, auto = (less && LESS_AUTO[id]) || about.auto;
     lang = look.lang === "vi" ? 1 : 0;
     document.documentElement.dataset.theme = look.mode;
