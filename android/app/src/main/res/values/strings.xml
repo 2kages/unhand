@@ -47,7 +47,7 @@
     <string name="guide_command_copy">Copy command</string>
     <string name="guide_help">Don’t see this?</string>
     <string name="guide_more">Good to know</string>
-    <string name="guide_chatgpt_note">Then your account can’t add it yet. OpenAI promises it for Business, Enterprise and Edu.</string>
+    <string name="guide_chatgpt_note">No “Add custom MCP server”? Then your account can’t add it yet. OpenAI promises it for Business, Enterprise and Edu.</string>
     <string name="guide_claude_note">Free takes one connector. On Team and Enterprise, an owner has to add it. We haven’t tried Claude ourselves.</string>
     <string name="guide_claudecode_note">It asks before each new tool. Your address is saved as plain text on that computer.</string>
     <string name="guide_codex_note">It asks before each change. Your address is saved as plain text on that computer.</string>
@@ -63,7 +63,7 @@
     <string name="test_leg_access">Accessibility service</string>
     <string name="test_leg_relay">Relay</string>
     <string name="test_leg_press">Read the screen and tap</string>
-    <string name="test_running">Testing</string>
+    <string name="test_running">Checking</string>
     <string name="test_passed">Everything works</string>
     <string name="test_failed">One part isn’t working</string>
     <string name="test_missed">It tapped, but missed the button.</string>
@@ -124,7 +124,7 @@
     <string name="home_address_share">Send to another of your devices</string>
     <string name="home_address_warn">Anyone with this address can use your phone.</string>
     <string name="home_guide">Add to your AI</string>
-    <string name="home_test">Test the connection</string>
+    <string name="home_test">Check the connection</string>
     <string name="home_talk">Talk to AI</string>
     <string name="home_talk_body">Opens ChatGPT Voice</string>
     <string name="home_finish">Finish setting up</string>

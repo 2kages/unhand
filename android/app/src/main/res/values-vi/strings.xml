@@ -47,7 +47,7 @@
     <string name="guide_command_copy">Sao chép lệnh</string>
     <string name="guide_help">Không thấy mục này?</string>
     <string name="guide_more">Nên biết</string>
-    <string name="guide_chatgpt_note">Tài khoản của bạn chưa thêm được. OpenAI chỉ hứa cho gói Business, Enterprise và Edu.</string>
+    <string name="guide_chatgpt_note">Không có “Add custom MCP server”? Tài khoản của bạn chưa thêm được. OpenAI chỉ hứa cho gói Business, Enterprise và Edu.</string>
     <string name="guide_claude_note">Gói Free thêm được một connector. Gói Team và Enterprise phải do chủ nhóm thêm. Chúng tôi chưa tự thử với Claude.</string>
     <string name="guide_claudecode_note">Claude Code hỏi trước mỗi công cụ mới. Địa chỉ được lưu dạng chữ thường trên máy tính đó.</string>
     <string name="guide_codex_note">Codex hỏi trước mỗi thay đổi. Địa chỉ được lưu dạng chữ thường trên máy tính đó.</string>
@@ -111,7 +111,7 @@
     <string name="a_service_about">Cho phép AI của bạn xem màn hình và thao tác thay bạn. Tắt công tắc trong app để dừng ngay.</string>
     <string name="home_live_android">AI dùng được máy này</string>
     <string name="home_live_ai">%1$s đang dùng máy này</string>
-    <string name="home_paused">Đang tắt điều khiển</string>
+    <string name="home_paused">Điều khiển đang tắt</string>
     <string name="home_closed">AI chưa gọi vào được</string>
     <string name="home_offline">Đang chờ có mạng</string>
     <string name="home_relay">Đang nối máy chủ trung gian</string>
