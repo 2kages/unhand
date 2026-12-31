@@ -1,5 +1,6 @@
 name: relay
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: [relay/**, .github/workflows/relay.yml]
