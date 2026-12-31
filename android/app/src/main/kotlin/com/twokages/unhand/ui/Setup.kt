@@ -247,7 +247,7 @@ private fun First(ai: Ai, bar: @Composable () -> Unit) {
     val name = ai.label
     SetupPage(
         bar, if (ai.title == null) stringResource(R.string.ob_try_title_other) else stringResource(R.string.ob_try_title, name),
-        stringResource(if (ai.isCommand) R.string.ob_try_body_computer else R.string.ob_try_body),
+        stringResource(R.string.ob_try_body),
         extra = { More(stringResource(R.string.ob_try_help), stringResource(ai.help, name) + " " + stringResource(R.string.ob_try_help_unlocked)) },
         dock = {
             if (ai.home == null) CopyButton(stringResource(R.string.ob_try_copy), prompt, Modifier.fillMaxWidth(), icon = null)

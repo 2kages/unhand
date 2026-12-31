@@ -1,7 +1,6 @@
 package com.twokages.unhand
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
 
 class SetupTest {
@@ -29,16 +28,7 @@ class SetupTest {
     }
 
     @Test
-    fun `writes the command that adds the address`() {
-        val address = Account("https://relay.example.com", id = "i".repeat(10), key = "k".repeat(16)).address
-        assertEquals("claude mcp add --transport http --scope user phone https://relay.example.com/mcp/${"i".repeat(10)}${"k".repeat(16)}", Ai.CLAUDE_CODE.command(address))
-        assertEquals("codex mcp add phone --url $address", Ai.CODEX.command(address))
-        for (ai in listOf(Ai.CHATGPT, Ai.CLAUDE, Ai.GEMINI, Ai.OTHER)) assertNull(ai.command(address))
-    }
-
-    @Test
-    fun `shows an address without most of its key`() {
-        val account = Account("https://relay.example.com", key = "a".repeat(12) + "1234")
-        assertEquals("https://relay.example.com/mcp/…1234", account.shown)
+    fun `offers ChatGPT, Claude and any other AI`() {
+        assertEquals("CHATGPT, CLAUDE, OTHER", Ai.entries.joinToString())
     }
 }

@@ -81,7 +81,7 @@ const AIS = {
 /** Real screenshots of ChatGPT's page. The form starts with OAuth, and the address needs no sign-in, so that field has a picture of its own. */
 const GPT = [["web", "add-menu", "shot.gpt.add", { en: [40, 16.6, 94, 21] }, 0], ["web", "form", "shot.gpt.url.ios", { en: [8.5, 48.2, 91.5, 52.8] }, 23.6], ["web", "form", "shot.gpt.auth", { en: [8.5, 57, 91.5, 61.8] }, 31], ["web", "form-bottom", "shot.gpt.create.ios", { en: [51, 90.6, 92, 95.5] }, 66]];
 /** The AIs whose page nobody has shot: three short lines. */
-const LINES = { claude: ["guide.claude.1.ios", "guide.claude.2", "guide.claude.3"], other: ["guide.other.1", "guide.other.2", "guide.other.3"] };
+const LINES = { claude: ["guide.claude.1.ios", "guide.other.2", "guide.claude.3"], other: ["guide.other.1", "guide.other.2", "guide.other.3"] };
 const stepsBar = (now) => `<div class="steps">${[1, 2, 3, 4, 5].map((n) => `${n > 1 ? `<u class="${n <= now ? "done" : ""}"></u>` : ""}<i class="${n < now ? "done" : n === now ? "now" : ""}"></i>`).join("")}</div>`;
 /**
  * One page. Its title is the choice of the AI (the last one used is already there), the button gives the address, and the AI that has it is in.
