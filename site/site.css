@@ -200,6 +200,9 @@ mark { background: linear-gradient(transparent 58%, var(--yellow) 58%); color: i
 .know.calm { text-align: left; }
 .photo.good .tag.br { background: var(--green); }
 .asked details ul { padding-bottom: 18px; display: grid; gap: 12px; font-size: 17px; }
+/* The drawn phone never wider than its column (432px times --k, 40px of margins): it would push the bubble out of the page. */
+@media (max-width: 376px) { .glass .device { --k: .74; } }
+@media (max-width: 359px) { .glass .device { --k: .64; } }
 @media (max-width: 860px) { .checks.across { grid-template-columns: 1fr; gap: 14px; } }
 
 /* Everybody the site is for: 13 cards, the first one four times as large, so four columns come out even. Two on a phone, the first one across both. */
