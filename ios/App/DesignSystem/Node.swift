@@ -69,9 +69,3 @@ private struct TouchRing: View {
             }
     }
 }
-
-/// A node that fills the upper part of a page.
-struct BigNode: View {
-    let mark: Mark
-    var body: some View { Node(mark: mark).scaleEffect(3, anchor: .topLeading).frame(width: 72, height: 72, alignment: .topLeading).padding(.top, 120).padding(.bottom, 24) }
-}

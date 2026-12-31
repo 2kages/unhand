@@ -7,13 +7,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lets this iPhone pair with itself, so the AI you choose can control it."
+            "value" : "Unhand uses it to reach this iPhone itself, so your AI can control it."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Để iPhone này ghép đôi với chính nó, nhờ vậy AI bạn chọn mới điều khiển được."
+            "value" : "Unhand dùng nó để nối với chính iPhone này, nhờ vậy AI mới điều khiển được máy."
           }
         }
       }

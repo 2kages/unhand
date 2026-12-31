@@ -1,0 +1,67 @@
+import SwiftUI
+
+/// The first start and the test, on one page with nothing to tap: the VPN, the phone's own control service, Apple's package if it is
+/// missing, and then the app has the button on this page pressed by way of its address.
+struct ReadyStep: View {
+    let model: AppModel
+    let flow: SetupFlow
+    @State private var test: SelfTest
+    /// Of the test. Nil: the phone can't be controlled yet.
+    @State private var round: Int?
+    /// It stays, even if the relay is gone for a moment after it.
+    @State private var isDone = false
+
+    init(model: AppModel, flow: SetupFlow) {
+        (self.model, self.flow) = (model, flow)
+        _test = State(initialValue: SelfTest(model))
+    }
+
+    var body: some View {
+        let fault = isDone ? nil : fault
+        Group {
+            if let fault {
+                FaultPage(fault: fault, waiting: fault.symbol == "wifi" ? .obWifiWait : nil) {
+                    switch fault.fix {
+                    case .retry: Button(action: retry) { Text(.commonRetry) }.buttonStyle(.primary)
+                    case .pairAgain: Button { flow.go(.pair) } label: { Text(.settingsPairAgain) }.buttonStyle(.primary)
+                    default: EmptyView() // it goes on by itself
+                    }
+                }
+            } else if !isDone, model.isInAirplaneMode {
+                StagePage(title: .controlAirplaneIos, text: .controlAirplaneBody, waiting: .mcpWaitNetwork) { BigMark() } dock: {}
+            } else {
+                StagePage(title: isDone ? .obStartReadyIos : .obStartTitle, text: isDone ? .obStartReadyBody : nil, waiting: isDone ? nil : leg) {
+                    // A real button, not a drawing: the test finds it the way VoiceOver does.
+                    LargeTestTarget(test: test).modifier(StagePanel())
+                } dock: {
+                    if isDone { Button { flow.next() } label: { Text(.commonContinue) }.buttonStyle(.primary) }
+                }
+            }
+        }
+        .stepBar(flow, later: flow.later)
+        // The test needs the relay, and so a network.
+        .onChange(of: model.control.mark == .live && model.status?.network != "none", initial: true) { _, isReady in if isReady, round == nil { round = 0 } }
+        .onChange(of: test.hasPassed) { if $1 { isDone = true } }
+        .task(id: round) { if round != nil { await test.run() } }
+        .sensoryFeedback(trigger: fault != nil) { $1 ? .error : nil }
+        .sensoryFeedback(.success, trigger: isDone) { $1 }
+    }
+
+    private func retry() {
+        if let round { self.round = round + 1 } else { Task { await model.retry() } }
+    }
+
+    /// What goes on now.
+    private var leg: LocalizedStringResource {
+        if round != nil { return .obStartTestIos }
+        if model.isLoadingImage { return .obStartImage }
+        if model.status?.phone == "ready" { return .mcpWaitNetwork }
+        return model.status == nil ? .obStartVpn : .obStartPhone
+    }
+
+    private var fault: Condition? {
+        if round != nil { return test.fault }
+        let control = model.control
+        return control.mark == .fail || control.mark == .wait ? control : nil
+    }
+}

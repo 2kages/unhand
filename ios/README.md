@@ -1,4 +1,4 @@
-# PhoneConnector for iPhone
+# Unhand for iPhone
 
 An app that lets ChatGPT, Claude or Gemini read the screen and tap for you, on the iPhone it is installed on. No computer. It needs
 iOS 27. Tiếng Việt: [README.vi.md](README.vi.md).
@@ -34,6 +34,9 @@ To put it on your own phone you need a **paid** Apple developer account, because
 3. `./build.sh CODE_SIGNING_ALLOWED=YES -allowProvisioningUpdates`, then distribute the archive with Xcode's Organizer. Or run
    `xcodegen generate` and run the app from Xcode.
 
+After a change of the core's dependencies run `python3 scripts/rust-licences.py`: it checks their licences and writes
+`licenses/Rust-crates.txt`, which the app shows.
+
 To use your own relay, deploy [`../relay`](../relay) and set `RELAY_HOST`.
 
 ## Where things are
@@ -48,13 +51,13 @@ To use your own relay, deploy [`../relay`](../relay) and set `RELAY_HOST`.
 | `App/Demo` | every screen in every state without a phone behind it (debug builds only) |
 | `Shared` | what the app and its tunnel both need: the secrets, the bridge to the core |
 | `Tunnel` | the VPN: the core runs inside |
-| `core` | the Rust core. `relay.rs` talks to the relay, `tools.rs` does what an AI asks, `phone.rs` and `link.rs` reach the phone |
+| `core` | the Rust core. `relay.rs` talks to the relay, `signin.rs` keeps the AIs that signed in, `tools.rs` does what an AI asks, `phone.rs` and `link.rs` reach the phone |
 
 What the relay and the phone say to each other is in [`../docs/protocol.md`](../docs/protocol.md). The tools an AI sees are in
 `../relay/src/tools.js`.
 
-**See a screen without a phone:** run the app in the simulator with `-demo home-ready`. The names are those of
-[`../design/mockups`](../design/mockups/index.html), for example `ob-pair-waiting`, `home-mcp-off` or `call-error`. Add
+**See a screen without a phone:** run the app in the simulator with `-demo ctl-ready`. The names are in
+[`App/Demo/Demo.swift`](App/Demo/Demo.swift), for example `ob-pair-waiting`, `ctl-mcp-off` or `step-failed`. Add
 `-AppleLanguages "(vi)"` for Vietnamese.
 
 **Try the core on a Mac:** `cd core && PHONE_UDID=<your phone> cargo run --features usb --bin phonectl`, with the phone on a cable.
@@ -92,7 +95,7 @@ Each of these was found on a real iPhone.
 
 ## Limits
 
-- iOS 27, for pairing without a computer. An unlocked phone. One VPN at a time.
+- iOS 27, for pairing without a computer. An unlocked phone, or its passcode saved in Settings. One VPN at a time.
 - After a restart, open the app once. There is no need to pair again.
 - Out on mobile data, don't swipe the app closed. If you did, open it, turn on Airplane Mode until it says that control is open, then turn it off.
 - It uses services that Apple made for developers, and Apple takes VPN apps only from organisations: the App Store is unlikely to accept

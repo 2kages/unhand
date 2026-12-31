@@ -4,7 +4,7 @@ version = "1.0.0"
 edition = "2024"
 license = "MIT"
 publish = false
-description = "PhoneConnector for iOS: reads and operates the iPhone it runs on, for an AI that calls over MCP"
+description = "Unhand for iOS: reads and operates the iPhone it runs on, for an AI that calls over MCP"
 
 [lib]
 crate-type = ["staticlib", "rlib"]

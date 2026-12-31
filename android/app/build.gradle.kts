@@ -5,16 +5,16 @@ plugins {
 }
 
 android {
-    namespace = "com.twokages.phoneconnector"
+    namespace = "com.twokages.unhand"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.twokages.phoneconnector"
+        applicationId = "com.twokages.unhand"
         minSdk = 30
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
-        buildConfigField("String", "RELAY", "\"${property("relay")}\"")
+        for (name in listOf("relay", "source")) buildConfigField("String", name.uppercase(), "\"${property(name)}\"")
     }
 
     // The key is given from outside: -Pkeystore=… and the environment variable ORG_GRADLE_PROJECT_keystorePassword

@@ -12,7 +12,7 @@ import os
 /// adapted from Freefall, ios/Route/RouteProvider.swift, Copyright (c) 2026 Senol Dogan, MIT (licenses/Freefall-MIT.txt).
 /// cell-use and Pinky (Apache-2.0) go the same way.
 final class PacketTunnelProvider: NEPacketTunnelProvider {
-    private let queue = DispatchQueue(label: "phoneconnector")
+    private let queue = DispatchQueue(label: "unhand")
     private let paths = NWPathMonitor(prohibitedInterfaceTypes: [.other, .loopback])
     /// What the phone is connected to: "wifi", "mobile" or "none".
     private var network = "none"
@@ -55,7 +55,9 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     /// Fails until the phone was unlocked once after a restart: the Keychain is closed before.
     private func begin() {
         guard !isRunning, let secrets = Secrets.load(), let pairing = secrets.pairing else { return }
-        var with: [String: Any] = ["pairing": pairing.base64EncodedString(), "history": Shared.history.path, "network": network, "open": Shared.isOpen]
+        var with: [String: Any] = [
+            "pairing": pairing.base64EncodedString(), "history": Shared.history.path, "signins": Shared.signIns.path, "network": network, "open": Shared.isOpen,
+        ]
         with["passcode"] = secrets.passcode
         isRunning = (try? Core.call("start", secrets.account.merging(with) { $1 })) != nil
     }
@@ -67,8 +69,9 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         }
     }
 
-    /// The app asks for the status. Before it: "open" or "closed" to let AIs call in or not, "account" when the address is
-    /// another one, "passcode" when that is, "woke" to look for the phone again, "talk" to have ChatGPT listen in the background.
+    /// The app asks for the status, and gets what the core said to its word with it. Before it: "open" or "closed" to let AIs call in or not, "account" when the address is
+    /// another one, "passcode" when that is, "private" to run nothing for a few seconds because the owner types it, "woke" to look for the phone again, "talk" to have ChatGPT listen in the background, "tap" with the number
+    /// the owner tapped for an AI that asks to sign in (none: no), "remove" with the AI whose access they take away.
     override func handleAppMessage(_ message: Data, completionHandler: ((Data?) -> Void)?) {
         queue.async { [self] in
             guard let word = try? JSONDecoder().decode(Word.self, from: message) else {
@@ -78,14 +81,17 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             isShown = word.isShown
             follow(word.app)
             begin()
+            var said: [String: Any] = [:]
             switch word.what {
             case let what where ["open", "closed"].contains(what): _ = try? Core.call("let_in", ["open": what == "open"])
             case "account": _ = Secrets.load().map { try? Core.call("account", $0.account) }
             case "passcode": _ = Secrets.load().map { try? Core.call("passcode", $0.passcode.map { ["passcode": $0] } ?? [:]) }
-            case let what where ["woke", "talk"].contains(what): _ = try? Core.call(what)
+            case let what where ["woke", "talk", "private"].contains(what): _ = try? Core.call(what)
+            case "tap": said = (try? Core.call("tap", word.with.map { ["number": $0] } ?? [:])) ?? [:]
+            case "remove": _ = try? Core.call("remove", ["grant": word.with ?? ""])
             default: break
             }
-            completionHandler?((try? Core.call("status")).flatMap { try? JSONSerialization.data(withJSONObject: $0) })
+            completionHandler?((try? Core.call("status")).flatMap { try? JSONSerialization.data(withJSONObject: $0.merging(said) { status, _ in status }) })
         }
     }
 

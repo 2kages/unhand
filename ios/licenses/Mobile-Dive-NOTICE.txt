@@ -1,0 +1,47 @@
+This app contains code adapted from Mobile Dive (https://github.com/PallavAg/mobile-dive): pairing the iPhone with itself, the
+list of apps and the download of Apple's developer image. Below are the parts of Mobile Dive's NOTICE that concern this code. The
+paths in it are those of Mobile Dive. Parts left out are marked [...].
+
+Mobile Dive
+Copyright 2026 PallavAg
+
+Original Mobile Dive code is licensed under the Apache License, Version 2.0, in LICENSE.
+Code published before this change, up to 1.0 (25), was released under the MIT license and
+stays available under it. Third-party parts keep their own licenses, listed below.
+
+[...]
+
+cell-use
+Copyright 2026 Raynan Wuyep and cell-use contributors.
+
+Original project code is licensed under the Apache License, Version 2.0.
+Third-party components retain their own licenses and copyright notices.
+See the license files in iOS/App and Docs/Licenses.
+
+[...]
+
+The local recovery workflow draws on iCTRL, StikDebug and CellUse.
+https://github.com/OpenMinis/iCTRL
+https://github.com/StikDebug/StikDebug/blob/main/PAIRING.md
+https://github.com/Raynan00/cell-use
+
+[...]
+
+Mobile Dive device control
+Mobile Dive uses the MIT-licensed developer connection sources identified
+in iOS/Vendor/README.md. See the included RoamRun and iphone-control
+licenses and third-party notices. CoreDevice pairing support uses idevice
+(see iOS/Vendor/RoamRun/RoamRunDevice/licenses/idevice.txt).
+
+[...]
+
+Mobile Dive developer support
+The local preparation module uses the pinned idevice library and the license
+in iOS/Vendor/RoamRun/RoamRunDevice/licenses/idevice.txt. Its optional
+webpki-roots dependency is covered by CDLA-Permissive-2.0, included in
+iOS/Vendor/Context/webpki-roots-LICENSE.txt.
+The image files belong to Apple. They are excluded from this project, its
+source package and the app. When a missing image is confirmed, setup offers
+an optional download from the community mirror at
+https://github.com/doronz88/DeveloperDiskImage/tree/03e4af735b4aed4139404f1ca3ad708033abca5a
+Apple's software terms apply separately to that download.

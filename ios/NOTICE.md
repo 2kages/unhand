@@ -19,7 +19,11 @@ The app's own code is under the [MIT licence](../LICENSE). These projects are in
 | `App/Resources/Fonts/` | copied | [Geist](https://github.com/vercel/geist-font) 1.10.0 | OFL 1.1 |
 
 The core is built on [idevice](https://github.com/jkcoxson/idevice) (MIT, Copyright 2026 Jackson Coxson), and on other libraries
-that Cargo fetches (`core/Cargo.lock`), each under its own licence.
+that Cargo fetches. Their notices are in [`licenses/Rust-crates.txt`](licenses/Rust-crates.txt), written by
+`scripts/rust-licences.py`.
+
+Mobile Dive comes with a NOTICE. The parts of it that concern the adapted code are in
+[`licenses/Mobile-Dive-NOTICE.txt`](licenses/Mobile-Dive-NOTICE.txt). The other sources of adapted code are under MIT or OFL.
 
 Copyright of the above: iphone-control, 2026 iphone-control contributors. Mobile Dive, 2026 PallavAg. Freefall, 2026 Senol Dogan.
 Geist, 2026 The Geist Project Authors.

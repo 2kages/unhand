@@ -13,7 +13,7 @@ Fixes go into the newest version only.
 is no other sign-in: whoever has the address can read the screen and operate the phone, as long as
 
 - the app is running and both of its switches are on, and
-- the phone is unlocked.
+- the phone is unlocked, or its owner has saved the passcode in the app (iPhone only, see below).
 
 So treat the address like a password. It stands in the settings of your AI, and that company has it too.
 
@@ -22,6 +22,21 @@ soon as the phone has told the relay, which takes a moment while it is connected
 
 **Stop everything** at once: switch it off in the app, or close the app. Commands that are waiting fail, and a finger that is still
 down is lifted.
+
+**A saved passcode (iPhone, off by default)** lets the app unlock the phone for an AI. It takes away what the lock screen protects
+you from: from then on every AI that has access, and everyone who has the address with the key, can open the locked phone and use it.
+What limits that:
+
+- The passcode lies in the Keychain of this iPhone, readable only by Unhand, and in no backup. It goes to the part of the app that
+  runs in the background, and from there only as touches on the keypad. The relay and the AI never get it, and it stands in no
+  history, message or error.
+- It is tried once. If iOS doesn't open, the app stops until you save the passcode again, so it can't use up iOS's tries.
+- A phone that the app unlocked is locked again after a minute without a command, unless another app is in front by then.
+- Starting ChatGPT by voice or Back Tap never unlocks the phone.
+- After a restart, only you can unlock it.
+
+Don't type the passcode anywhere while an AI is at work on the phone: we have not tested whether a screenshot could catch it.
+*Turn off and delete passcode* in the same place ends all of this at once.
 
 The phone proves itself to the relay with a separate `secret` that is not part of the address. Knowing the address is not enough to
 pretend to be the phone.
@@ -32,7 +47,7 @@ pretend to be the phone.
 |---|---|
 | **Your AI's company** | everything the AI reads from your screen, and every command. Its own privacy rules apply. |
 | **The relay** | the same, on its way through: it is encrypted to the relay and from the relay, not end to end. The relay stores only the SHA-256 of `secret` and `key`, the platform, and whether you switched it off. It writes no logs. Whoever runs a relay could change its code to look, and Cloudflare, where it runs, could too. |
-| **Other apps on the phone** | not the address: it lies where only PhoneConnector can read it. |
+| **Other apps on the phone** | not the address: it lies where only Unhand can read it. |
 | **Us** | no accounts, no analytics. The relay that the published app uses is run by the maintainers, with the code in `relay/`. |
 
 If you don't want to trust our relay, [run your own](relay/README.md#run-your-own).

@@ -44,11 +44,13 @@ pub struct Phone {
     pub opener: Option<Arc<Opener>>,
     /// Whether it was opened that way, and is to be locked again.
     pub opened: bool,
+    /// The process that the last command left in front of a phone opened that way.
+    pub left: Option<i64>,
 }
 
 impl Phone {
     pub fn new(route: Route) -> Self {
-        Self { route, search: Duration::from_secs(20), link: None, ax: None, astray: true, touch: None, keys: None, springboard: 0, web: HashMap::new(), apps: Vec::new(), pixels: 0.0, last: None, did: String::new(), opener: None, opened: false }
+        Self { route, search: Duration::from_secs(20), link: None, ax: None, astray: true, touch: None, keys: None, springboard: 0, web: HashMap::new(), apps: Vec::new(), pixels: 0.0, last: None, did: String::new(), opener: None, opened: false, left: None }
     }
 
     /// Lets go of the connection; the next use opens a new one.

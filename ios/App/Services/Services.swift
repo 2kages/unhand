@@ -21,6 +21,12 @@ struct Services {
     var wifi: () -> AsyncStream<Bool>
     /// Whether this iOS can pair with itself.
     var canPair: Bool
+    /// Nil: iOS doesn't say.
+    var isDeveloperModeOn: () -> Bool?
+    /// How long to wait for an AI after the owner tapped a number, if the tunnel doesn't say whether it was the right one.
+    var patience: TimeInterval = 15
+    /// How long to wait for the relay before the owner may give it a push.
+    var push: TimeInterval = 5
 
     static var live: Services {
         var pairing: Pairing? // a new one each time: it remembers what went wrong
@@ -43,7 +49,8 @@ struct Services {
             press: AddressCall.press,
             history: History(folder: Shared.history),
             wifi: Pairing.wifi,
-            canPair: canPair
+            canPair: canPair,
+            isDeveloperModeOn: { DeveloperMode.isOn }
         )
     }
 }
@@ -59,6 +66,10 @@ protocol TunnelControl: AnyObject {
     func load() async
     func turnOn() async throws
     func turnOff() async throws
-    /// Nil: it does not answer.
-    func ask(_ what: String) async -> Status?
+    /// `with`: what goes with it, see `Word`. Nil: it does not answer.
+    func ask(_ what: String, with: String?) async -> Status?
+}
+
+extension TunnelControl {
+    func ask(_ what: String) async -> Status? { await ask(what, with: nil) }
 }

@@ -25,7 +25,7 @@ final class Pairing: NSObject, @MainActor NetServiceDelegate {
         // Settings looks for something to pair with on the Wi-Fi only.
         guard await Self.isOnWifi() else { throw Core.Failure(why: "no-wifi") }
         self.onOffer = onOffer
-        let offer = try await Core.ask("offer", ["name": "PhoneConnector"])
+        let offer = try await Core.ask("offer", ["name": "Unhand"])
         guard let name = offer["service"] as? String, let port = offer["port"] as? Int32, let txt = offer["txt"] as? [String: String] else { throw Core.Failure(why: "offer") }
         let service = NetService(domain: "local.", type: "_remotepairing-pairable-host._tcp.", name: name, port: port)
         service.delegate = self
@@ -47,7 +47,7 @@ final class Pairing: NSObject, @MainActor NetServiceDelegate {
         do {
             let answer = try await Core.ask("accept")
             guard let record = (answer["pairing"] as? String).flatMap({ Data(base64Encoded: $0) }) else { throw Core.Failure(why: "accept") }
-            work?.updateTitle(String(localized: .obPairTaskDone), subtitle: String(localized: .obPairTaskDoneBody))
+            work?.updateTitle(say(.obPairTaskDone), subtitle: say(.obPairTaskDoneBody))
             return record
         } catch where isDenied {
             throw Core.Failure(why: "local-network")
@@ -97,8 +97,8 @@ final class Pairing: NSObject, @MainActor NetServiceDelegate {
         }
         let request = BGContinuedProcessingTaskRequest(
             identifier: Self.identifier,
-            title: String(localized: .obPairTaskTitle),
-            subtitle: String(localized: .obPairTaskBody(page: developerModePage))
+            title: say(.obPairTaskTitle),
+            subtitle: say(.obPairTaskBody(page: developerModePage))
         )
         request.strategy = .fail
         DispatchQueue.global(qos: .userInitiated).async { try? BGTaskScheduler.shared.submit(request) }

@@ -1,8 +1,9 @@
-# `npx wrangler deploy` puts this on your own Cloudflare account, at https://phone-connector-relay.<you>.workers.dev.
-name = "phone-connector-relay"
+# `npx wrangler deploy` puts this on your own Cloudflare account, at https://unhand-relay.<you>.workers.dev.
+name = "unhand-relay"
 main = "src/index.js"
 compatibility_date = "2026-05-27"
-compatibility_flags = ["nodejs_compat"]
+# global_fetch_strictly_public: an AI app's own document (signin.js) is fetched from the open internet only.
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
 # For a domain of your own, which must be on the same account:
 # routes = [{ pattern = "phone.example.com", custom_domain = true }]
 

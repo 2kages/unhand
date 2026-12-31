@@ -6,7 +6,7 @@
         android:shortcutShortLabel="@string/talk_title">
         <intent
             android:action="android.intent.action.ASSIST"
-            android:targetClass="com.twokages.phoneconnector.TalkActivity"
-            android:targetPackage="com.twokages.phoneconnector" />
+            android:targetClass="com.twokages.unhand.TalkActivity"
+            android:targetPackage="com.twokages.unhand" />
     </shortcut>
 </shortcuts>

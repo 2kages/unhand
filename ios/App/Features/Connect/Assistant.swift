@@ -1,49 +1,73 @@
 import Foundation
 
-/// The AIs that take an address. Known by name only: their logos are not ours to show.
-enum Assistant: String, CaseIterable {
-    case chatGPT = "ChatGPT", claude = "Claude", gemini = "Gemini"
+/// The AIs to add this phone to: those that a run of ours stands behind (../docs/clients.md), and any other. Known by name only: their
+/// logos are not ours to show. The raw value is stored.
+enum Assistant: String, CaseIterable, Identifiable {
+    case chatGPT = "ChatGPT", claudeCode = "Claude Code", codex = "Codex", other
 
-    /// Where it takes the address.
-    var page: URL {
+    var id: Self { self }
+    var name: String { self == .other ? say(.aiOther) : rawValue }
+
+    /// What is true of this one, in a few words.
+    var tag: LocalizedStringResource {
         switch self {
-        case .chatGPT: URL(string: "https://chatgpt.com/plugins")!
-        case .claude: URL(string: "https://claude.ai/customize/connectors")!
-        case .gemini: URL(string: "https://gemini.google.com/app")!
+        case .chatGPT: .aiChatgpt
+        case .claudeCode: .aiClaudecode
+        case .codex: .aiCodex
+        case .other: .aiOtherBody
         }
     }
 
-    /// `page`, in short.
-    var site: String {
+    // MARK: adding the address
+
+    var addTitle: LocalizedStringResource {
         switch self {
-        case .chatGPT: "chatgpt.com/plugins"
-        case .claude: "claude.ai"
-        case .gemini: "gemini.google.com"
+        case .chatGPT: .guideConnect(ai: name)
+        case .claudeCode, .codex: .guideCommandTitle
+        case .other: .guideOtherTitle
         }
     }
 
-    /// Where to talk to it. Opens its app, if the phone has it.
-    var chat: URL {
+    /// For an AI in the terminal of a computer: the command that adds the address.
+    var command: ((_ address: String) -> String)? {
         switch self {
-        case .chatGPT: URL(string: "https://chatgpt.com/")!
-        case .claude: URL(string: "https://claude.ai/new")!
-        case .gemini: URL(string: "https://gemini.google.com/app")!
+        case .claudeCode: { "claude mcp add --transport http --scope user phone \($0)" }
+        case .codex: { "codex mcp add phone --url \($0)" }
+        default: nil
         }
     }
 
-    var steps: [LocalizedStringResource] {
-        switch self {
-        case .chatGPT: [.guideChatgpt1, .guideChatgpt2, .guideChatgpt3, .guideChatgpt4]
-        case .claude: [.guideClaude1, .guideClaude2, .guideClaude3]
-        case .gemini: [.guideGemini1, .guideGemini2, .guideGemini3]
-        }
-    }
+    /// The page that takes the address.
+    var page: URL? { self == .chatGPT ? URL(string: "https://chatgpt.com/plugins") : nil }
+
+    /// The app of ChatGPT takes the links to its site, but has no such page. The site lets a link that ends like this stay in the
+    /// browser (`apple-app-site-association`).
+    var pageInBrowser: URL? { page.flatMap { URL(string: $0.absoluteString + "#no_universal_links") } }
 
     var note: LocalizedStringResource {
         switch self {
         case .chatGPT: .guideChatgptNote
-        case .claude: .guideClaudeNote
-        case .gemini: .guideGeminiNote
+        case .claudeCode: .guideClaudecodeNoteIos
+        case .codex: .guideCodexNoteIos
+        case .other: .guideOtherNoteIos
+        }
+    }
+
+    var waiting: LocalizedStringResource { self == .other ? .obTryWaitingOther : .obTryWaiting(ai: name) }
+
+    // MARK: the first request
+
+    var tryTitle: LocalizedStringResource { self == .other ? .obTryTitleOther : .obTryTitle(ai: name) }
+
+    /// Where to talk to it. Opens its app, if the phone has it. Nil: on a computer, or not known.
+    var chat: URL? { self == .chatGPT ? URL(string: "https://chatgpt.com/") : nil }
+
+    /// What to look at first if nothing happens.
+    var help: LocalizedStringResource {
+        switch self {
+        case .chatGPT: .obTryHelpAt
+        case .claudeCode, .codex: .obTryHelpCommand(ai: name)
+        case .other: .obTryHelpOther
         }
     }
 }

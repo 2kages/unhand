@@ -16,10 +16,10 @@ final class Vpn: TunnelControl {
         let manager = manager ?? NETunnelProviderManager()
         let tunnel = NETunnelProviderProtocol()
         tunnel.providerBundleIdentifier = Bundle.main.bundleIdentifier! + ".tunnel"
-        tunnel.serverAddress = String(localized: .sysVpnServer)
+        tunnel.serverAddress = say(.sysVpnServer)
         tunnel.disconnectOnSleep = false
         manager.protocolConfiguration = tunnel
-        manager.localizedDescription = "PhoneConnector"
+        manager.localizedDescription = "Unhand"
         manager.isEnabled = true
         // The first time, iOS asks the owner.
         do { try await manager.saveToPreferences() } catch { throw Core.Failure(why: "vpn-refused") }
@@ -40,9 +40,9 @@ final class Vpn: TunnelControl {
     }
 
     /// Asks the tunnel, which answers with its status. Nil: it does not answer.
-    func ask(_ what: String) async -> Status? {
+    func ask(_ what: String, with: String?) async -> Status? {
         guard isOn, let session = manager?.connection as? NETunnelProviderSession,
-              let word = try? JSONEncoder().encode(Word(what: what, app: getpid(), isShown: isShown)) else { return nil }
+              let word = try? JSONEncoder().encode(Word(what: what, with: with, app: getpid(), isShown: isShown)) else { return nil }
         let (answers, tell) = AsyncStream<Data?>.makeStream()
         guard (try? session.sendProviderMessage(word) { tell.yield($0) }) != nil else { return nil }
         // iOS does not promise an answer.
@@ -61,6 +61,31 @@ struct Status: Codable, Equatable {
     let calls: Int
     /// "wifi", "mobile" or, as in Airplane Mode, "none".
     let network: String
+    /// How many times an AI has connected to the address since the tunnel started. That isn't a command yet.
+    var hellos: Int?
+    /// The AI that asks to sign in and waits for the owner's tap, and those that signed in, the newest first (`core/src/signin.rs`).
+    var asking: Asking?
+    var grants: [Grant]?
+    /// Only in the answer to "tap": whether it was the number on the AI's page.
+    var right: Bool?
+
+    /// Who an AI is. `host`: where its maker takes the access, or "localhost" for a program on a computer. `sure`: `name` is the
+    /// relay's name for that host. Else it is only what the AI calls itself.
+    struct Asking: Codable, Equatable, Identifiable {
+        let name: String, host: String, sure: Bool
+        /// One of them is on the AI's sign-in page.
+        let numbers: [String]
+        var id: String { ([name, host] + numbers).joined(separator: " ") }
+    }
+
+    struct Grant: Codable, Hashable, Identifiable {
+        /// What the core knows it by.
+        let grant: String
+        let name: String, host: String, sure: Bool
+        /// Seconds since 1970.
+        let since: Double
+        var id: String { grant }
+    }
     /// Whether AIs may open the locked phone: "ready", "off", or "stopped" after a try that failed.
     var unlock: String?
 }

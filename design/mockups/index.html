@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>PhoneConnector mockups</title>
+<title>Unhand mockups: Android</title>
 <link rel="icon" href="../brand/icon.svg">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="mockup.css">
@@ -29,9 +29,9 @@
   footer { padding: 60px 40px; color: var(--ink3); font: var(--type-detail); }
 </style>
 <header>
-  <img class="wm" alt="PhoneConnector">
-  <p>Every screen and state. Choose the system, the mode and the language, and click a screen to go through the flow from there. Start with <a href="screen.html#ob-welcome">the onboarding</a> or <a href="screen.html#home-ready">Home</a>. The spec is <a href="../DESIGN.md">DESIGN.md</a>.</p>
-  <p>The screens are drawn at full length, where a phone would scroll. Questions of the system are drawn only roughly, and iOS uses SF Symbols in place of these icons.</p>
+  <img class="wm" alt="Unhand">
+  <p>Every screen and state of the Android app. Choose the mode and the language, and click a screen to go through the flow from there. Start with <a href="screen.html#ob-welcome">the onboarding</a> or <a href="screen.html#home-ready">Home</a>. The spec is <a href="../DESIGN.md">DESIGN.md</a>.</p>
+  <p>The screens are drawn at full length, where a phone would scroll. Questions of the system are drawn only roughly.</p>
 </header>
 <div class="tools"><div id="controls"></div><nav></nav></div>
 <main></main>
@@ -46,7 +46,7 @@
     main.replaceChildren(...SCREENS.flatMap(([name, list]) => {
       const title = Object.assign(document.createElement("h2"), { textContent: name, id: slug(name) });
       const grid = Object.assign(document.createElement("div"), { className: "grid" });
-      grid.append(...list.filter(([, , on]) => on.includes(os)).map(([id, caption]) => {
+      grid.append(...list.map(([id, caption]) => {
         const figure = document.createElement("figure");
         figure.innerHTML = `<figcaption>${caption}</figcaption><a href="screen.html#${id}" aria-label="${caption}"></a>`;
         figure.lastChild.append(phone(id));

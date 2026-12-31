@@ -1,6 +1,6 @@
 # Which AI can use your phone
 
-PhoneConnector gives your AI an MCP address. This page says which AI apps really work with it, and how to add it to each.
+Unhand gives your AI an MCP address. This page says which AI apps really work with it, and how to add it to each.
 Last checked: 30 December 2026. These products change every few weeks; if a step is no longer right, please open an issue.
 
 | AI | State | Reads and touches | Sees screenshots | Voice |
@@ -20,7 +20,7 @@ Last checked: 30 December 2026. These products change every few weeks; if a step
   in the picture.
 - **Documented only**: the maker says that it works. We have not tried it.
 
-`<address>` below is the MCP address from the PhoneConnector app. **It is the key to your phone.** The command-line tools save it as
+`<address>` below is the MCP address from the Unhand app. **It is the key to your phone.** The command-line tools save it as
 plain text in their settings, so never add it to a project's settings that you share or commit.
 
 ## ChatGPT
@@ -136,7 +136,7 @@ gemini mcp add --transport http --scope user phone <address>
 ```
 
 - Use a current version. 0.53.0 with Node 24.15 reported *Disconnected* for every HTTP server we tried, also for one that has nothing to do
-  with PhoneConnector; 0.74.1 connects.
+  with Unhand; 0.74.1 connects.
 - We checked only that it connects, because the computer we tested on had no login for it.
 - Google [replaced it with Antigravity CLI](https://geminicli.com/docs/get-started/authentication/) for the free tier and Google One users.
 

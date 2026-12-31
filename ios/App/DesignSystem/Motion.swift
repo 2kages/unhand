@@ -15,4 +15,6 @@ enum Layout {
     /// The corners that the system gives the cards of a list.
     static let card: CGFloat = 26
     static let inner: CGFloat = 14
+    /// The iPhone SE, and larger ones with Display Zoom.
+    @MainActor static let isSmall = UIScreen.main.bounds.height < 700
 }

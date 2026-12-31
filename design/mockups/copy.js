@@ -1,8 +1,8 @@
 // Made by design/sync.mjs from design/copy.json. Don't edit.
 const COPY = {
  "common.app": [
-  "PhoneConnector",
-  "PhoneConnector",
+  "Unhand",
+  "Unhand",
   null
  ],
  "common.continue": [
@@ -75,19 +75,44 @@ const COPY = {
   "Bước {n}/{total}",
   null
  ],
+ "tab.control": [
+  "Control",
+  "Điều khiển",
+  null
+ ],
+ "tab.history": [
+  "History",
+  "Lịch sử",
+  null
+ ],
+ "tab.ai": [
+  "AI",
+  "AI",
+  null
+ ],
+ "tab.settings": [
+  "Settings",
+  "Cài đặt",
+  null
+ ],
  "ob.welcome.title": [
   "Your AI can use your phone.",
   "AI của bạn dùng được điện thoại của bạn.",
   null
  ],
- "ob.welcome.body": [
-  "The AI you already use reads the screen, then taps, types and opens apps for you. Ask by typing, or just say it.",
-  "AI bạn đang dùng đọc màn hình rồi bấm, gõ, mở app thay bạn. Bạn gõ chữ hoặc nói đều được.",
+ "ob.welcome.body.ios": [
+  "It sees the screen, taps, types and opens apps for you. Setup has 5 steps and one restart.",
+  "AI xem màn hình, bấm, gõ và mở app thay bạn. Thiết lập gồm 5 bước, máy khởi động lại một lần.",
   null
  ],
- "ob.welcome.facts": [
-  "Open source. No computer, no account with us.",
-  "Mã nguồn mở. Không cần máy tính, không cần tài khoản riêng.",
+ "ob.welcome.body.android": [
+  "It taps, types and opens apps for you. Setup has 5 steps.",
+  "AI bấm, gõ và mở app thay bạn. Cài đặt gồm 5 bước.",
+  null
+ ],
+ "ob.demo.ask": [
+  "Find a café near me that’s open now.",
+  "Tìm quán cà phê gần đây còn mở cửa.",
   null
  ],
  "ob.demo.app": [
@@ -115,214 +140,219 @@ const COPY = {
   "Bắt đầu cài đặt",
   null
  ],
- "ob.does.title": [
-  "It works the way you do.",
-  "Nó dùng máy như bạn dùng.",
+ "ob.welcome.start.ios": [
+  "Set it up",
+  "Bắt đầu thiết lập",
   null
  ],
- "ob.does.body": [
-  "No integrations. If you can do it on the screen, your AI can try it.",
-  "Không cần app nào hỗ trợ sẵn. Việc bạn làm được trên màn hình thì AI thử làm được.",
+ "ob.welcome.which": [
+  "Which AIs work?",
+  "Dùng được với AI nào?",
   null
  ],
- "ob.does.ask1": [
-  "“Find a café near me that’s open now.”",
-  "“Tìm quán cà phê gần đây còn mở cửa.”",
+ "ob.welcome.which.ios": [
+  "Will my AI work?",
+  "AI của tôi có dùng được không?",
   null
  ],
- "ob.does.ask2": [
-  "“What did I miss in my notifications?”",
-  "“Thông báo có gì mới không?”",
+ "ob.old.title": [
+  "Needs iOS 27",
+  "Cần iOS 27",
   null
  ],
- "ob.does.ask3": [
-  "“Turn on Low Power Mode.”",
-  "“Bật Chế độ nguồn điện thấp.”",
-  null
- ],
- "ob.does.ask3.android": [
-  "“Turn on Battery Saver.”",
-  "“Bật Tiết kiệm pin.”",
-  null
- ],
- "ob.does.control.title": [
-  "You stay in control",
-  "Bạn vẫn là người quyết định",
-  null
- ],
- "ob.does.stop": [
-  "One switch stops everything.",
-  "Một công tắc là dừng tất cả.",
-  null
- ],
- "ob.does.password": [
-  "It won’t type into password fields.",
-  "Không gõ vào ô mật khẩu.",
-  null
- ],
- "ob.does.history": [
-  "Every step is saved in History, only on this phone.",
-  "Mọi bước đều có trong Lịch sử, chỉ lưu trên máy này.",
-  null
- ],
- "ob.does.privacy": [
-  "While an AI uses your phone, what’s on the screen goes to that AI through our relay, {host}. The relay passes it on and stores none of it.",
-  "Khi AI dùng máy, nội dung màn hình đi qua {host} tới AI đó. Máy chủ này chỉ chuyển tiếp, không lưu lại.",
-  null
- ],
- "ob.needs.title": [
-  "Before you start",
-  "Trước khi bắt đầu",
-  null
- ],
- "ob.needs.body": [
-  "About five minutes. You do this once.",
-  "Khoảng năm phút, chỉ làm một lần.",
-  null
- ],
- "ob.needs.ios": [
-  "iOS 27 or later",
-  "iOS 27 trở lên",
-  null
- ],
- "ob.needs.ios.ok": [
-  "This iPhone has iOS {version}.",
-  "Máy này đang dùng iOS {version}.",
-  null
- ],
- "ob.needs.ios.bad": [
+ "ob.old.body": [
   "This iPhone has iOS {version}. Update it in Settings › General › Software Update.",
   "Máy này đang dùng iOS {version}. Cập nhật trong Cài đặt › Cài đặt chung › Cập nhật phần mềm.",
   null
  ],
- "ob.needs.wifi": [
-  "Wi-Fi",
-  "Wi-Fi",
+ "which.title": [
+  "Works with",
+  "Dùng được với",
   null
  ],
- "ob.needs.wifi.ok": [
-  "Connected. After setup, mobile data works too.",
-  "Đã nối. Cài xong thì dùng 4G cũng được.",
+ "which.chatgpt": [
+  "Not sure about ChatGPT? Open its Plugins page and tap Add. “Add custom MCP server” has to be there.",
+  "Chưa chắc về ChatGPT? Mở trang Plugins của nó, bấm Add. Phải có dòng “Add custom MCP server”.",
   null
  ],
- "ob.needs.wifi.bad": [
-  "Not connected. Pairing needs Wi-Fi.",
-  "Chưa nối. Ghép đôi cần Wi-Fi.",
+ "which.check": [
+  "Check my ChatGPT",
+  "Kiểm tra ChatGPT của tôi",
   null
  ],
- "ob.needs.dev": [
-  "Developer Mode",
-  "Chế độ nhà phát triển",
+ "ob.dev.title": [
+  "Turn on {page}",
+  "Bật {page}",
   null
  ],
- "ob.needs.dev.body": [
-  "An Apple setting that lets an app control this iPhone. If it’s off, turning it on restarts the phone.",
-  "Phần cài đặt của Apple cho phép app điều khiển iPhone này. Nếu đang tắt, bật lên thì máy khởi động lại.",
+ "ob.local.title": [
+  "Allow the local network",
+  "Cho phép mạng cục bộ",
   null
  ],
- "ob.needs.vpn": [
-  "No other VPN",
-  "Không dùng VPN khác",
+ "ob.local.body": [
+  "iPhone asks once: tap Allow. The app uses it to reach this iPhone itself.",
+  "iPhone sẽ hỏi một lần: bấm Cho phép. App dùng mạng này để nối với chính iPhone này.",
   null
  ],
- "ob.needs.vpn.body": [
-  "iPhone runs one VPN at a time, and PhoneConnector needs it.",
-  "iPhone chỉ chạy một VPN mỗi lúc, và PhoneConnector cần dùng nó.",
+ "ob.dev.body": [
+  "Apple requires it to control the screen.",
+  "Apple yêu cầu vậy để điều khiển màn hình.",
+  null
+ ],
+ "ob.dev.go": [
+  "Open Settings",
+  "Mở Cài đặt",
+  null
+ ],
+ "ob.dev.already": [
+  "It’s already on",
+  "Đang bật sẵn rồi",
+  null
+ ],
+ "ob.dev.already.ios": [
+  "It’s already on",
+  "Đã bật sẵn rồi",
+  null
+ ],
+ "ob.at.settings": [
+  "In Settings",
+  "Trong Cài đặt",
+  null
+ ],
+ "ob.at.restart": [
+  "After the restart",
+  "Sau khi khởi động lại",
+  null
+ ],
+ "ob.at.reopen": [
+  "Then open Unhand again",
+  "Rồi mở lại Unhand",
+  null
+ ],
+ "ob.code": [
+  "Your iPhone passcode",
+  "Mật mã iPhone của bạn",
+  null
+ ],
+ "ob.dev.why.title": [
+  "Not a developer?",
+  "Bạn không phải lập trình viên?",
+  null
+ ],
+ "ob.dev.why.body": [
+  "You don’t need to be. This app uses Apple’s tools for developers to control the screen. You can turn the mode off in Settings at any time.",
+  "Không sao. App này dùng bộ công cụ Apple làm cho lập trình viên để điều khiển màn hình. Muốn tắt chế độ này, vào Cài đặt lúc nào cũng được.",
+  null
+ ],
+ "ob.dev.paste": [
+  "Paste",
+  "Dán",
+  null
+ ],
+ "ob.dev.search": [
+  "Search",
+  "Tìm kiếm",
+  null
+ ],
+ "ob.dev.autofill": [
+  "AutoFill",
+  "Tự động điền",
+  null
+ ],
+ "ob.dev.restart": [
+  "Restart",
+  "Khởi động lại",
+  null
+ ],
+ "ob.dev.cancel": [
+  "Cancel",
+  "Hủy",
+  null
+ ],
+ "ob.dev.turnOn.ask": [
+  "Turn On Developer Mode?",
+  "Bật Chế độ nhà phát triển?",
+  null
+ ],
+ "ob.dev.turnOn": [
+  "Turn On",
+  "Bật",
+  null
+ ],
+ "ob.wifi.title": [
+  "Connect to Wi-Fi first",
+  "Nối Wi-Fi trước đã",
+  null
+ ],
+ "ob.wifi.body": [
+  "Setup goes on by itself once Wi-Fi is there.",
+  "Có Wi-Fi là app tự làm tiếp.",
+  null
+ ],
+ "ob.wifi.wait": [
+  "Waiting for Wi-Fi",
+  "Đang chờ Wi-Fi",
+  null
+ ],
+ "shot.search.ios": [
+  "Tap Search, then paste “{page}”",
+  "Bấm Tìm kiếm, dán “{page}”",
+  null
+ ],
+ "shot.pair.row.ios": [
+  "Tap the Unhand row, enter your passcode",
+  "Bấm dòng có chữ Unhand, nhập mật mã",
+  null
+ ],
+ "shot.back": [
+  "Open Unhand again",
+  "Mở lại Unhand",
   null
  ],
  "ob.pair.title": [
-  "Pair this iPhone with itself",
-  "Ghép đôi iPhone với app này",
+  "Pair with Unhand",
+  "Ghép đôi với Unhand",
   null
  ],
  "ob.pair.body": [
-  "Apple asks for this once, so that only you can let an app control your iPhone.",
-  "Apple yêu cầu bước này một lần, để chỉ có bạn mới cho app điều khiển iPhone được.",
+  "At the bottom of {page}. Only once.",
+  "Ở cuối trang {page}. Chỉ làm một lần.",
   null
  ],
- "ob.pair.s1": [
-  "Tap Start pairing",
-  "Bấm Ghép đôi",
-  null
- ],
- "ob.pair.s1.body": [
-  "If iPhone asks about devices on your local network, choose Allow.",
-  "iPhone hỏi về Mạng cục bộ thì chọn Cho phép.",
-  null
- ],
- "ob.pair.s2": [
-  "Find {page} in Settings",
-  "Tìm {page} trong Cài đặt",
-  null
- ],
- "ob.pair.s2.body": [
-  "Open Settings, type {page} in the search field at the bottom, and choose the first result.",
-  "Mở Cài đặt, gõ {page} vào ô tìm kiếm ở dưới cùng, rồi chọn kết quả đầu tiên.",
-  null
- ],
- "ob.pair.s3": [
-  "Tap “Pair with PhoneConnector”",
-  "Bấm “Pair with PhoneConnector”",
-  null
- ],
- "ob.pair.s3.body": [
-  "It’s at the bottom of that page. Enter your passcode, then come back here.",
-  "Dòng này ở cuối trang đó. Nhập mật mã, rồi quay lại đây.",
-  null
- ],
- "ob.pair.restart.title": [
-  "Is the switch on that page off?",
-  "Công tắc ở trang đó đang tắt?",
-  null
- ],
- "ob.pair.restart.body": [
-  "Turn it on. iPhone restarts. Then open PhoneConnector and pair from the start: your place here is kept.",
-  "Bật lên thì iPhone khởi động lại. Sau đó mở PhoneConnector và ghép đôi lại từ đầu, app nhớ bạn đang ở bước này.",
-  null
- ],
- "ob.pair.start": [
-  "Start pairing",
-  "Ghép đôi",
-  null
- ],
- "ob.pair.preparing": [
-  "Getting ready",
-  "Đang chuẩn bị",
-  null
- ],
- "ob.pair.waiting": [
-  "Waiting for you to choose PhoneConnector in Settings",
-  "Đang chờ bạn chọn PhoneConnector trong Cài đặt",
-  null
- ],
- "ob.pair.missing.title": [
-  "Can’t find it in Settings?",
-  "Không thấy trong Cài đặt?",
-  null
- ],
- "ob.pair.missing.body": [
-  "Leave this app waiting for about 10 seconds. Then close Settings completely and open it again.",
-  "Để app này chờ khoảng 10 giây, đóng hẳn Cài đặt rồi mở lại.",
-  null
- ],
- "ob.pair.done.title": [
+ "ob.pair.on": [
   "Paired",
   "Đã ghép đôi",
   null
  ],
- "ob.pair.done.body": [
-  "You won’t need to do this again, not even after a restart.",
-  "Không phải làm lại nữa, kể cả khi khởi động lại máy.",
+ "ob.pair.ask": [
+  "Allow “Unhand” to find devices on local networks?",
+  "Cho phép “Unhand” tìm các thiết bị trên mạng cục bộ?",
   null
  ],
- "ob.pair.back.title": [
-  "Welcome back",
-  "Bạn đang ở bước này",
+ "ob.ask.allow": [
+  "Allow",
+  "Cho phép",
   null
  ],
- "ob.pair.back.body": [
-  "If you just turned on {page}, start pairing now. This time there’s no restart.",
-  "Nếu vừa bật {page} thì bấm Ghép đôi. Lần này máy không khởi động lại nữa.",
+ "ob.ask.deny": [
+  "Don’t Allow",
+  "Từ chối",
+  null
+ ],
+ "ob.pair.waiting": [
+  "Waiting for you in Settings",
+  "Đang chờ bạn bên Cài đặt",
+  null
+ ],
+ "ob.pair.missing.title": [
+  "Can’t find it?",
+  "Không tìm thấy?",
+  null
+ ],
+ "ob.pair.missing.body": [
+  "Wait 10 seconds, close Settings completely, then open it again.",
+  "Chờ 10 giây, đóng hẳn Cài đặt rồi mở lại.",
   null
  ],
  "ob.pair.task.title": [
@@ -341,8 +371,13 @@ const COPY = {
   null
  ],
  "ob.pair.task.done.body": [
-  "Go back to PhoneConnector",
-  "Mở lại PhoneConnector",
+  "Go back to Unhand",
+  "Mở lại Unhand",
+  null
+ ],
+ "ob.pair.where": [
+  "The row is at the bottom of {page}.",
+  "Dòng đó nằm ở cuối trang {page}.",
   null
  ],
  "ob.vpn.title": [
@@ -351,23 +386,18 @@ const COPY = {
   null
  ],
  "ob.vpn.body": [
-  "iPhone will ask to add a VPN configuration. Choose Allow and enter your passcode.",
-  "iPhone sẽ hỏi thêm cấu hình VPN. Chọn Cho phép và nhập mật mã.",
+  "iPhone asks once: tap Allow. Its warning is the same for every VPN; your internet doesn’t go through this one.",
+  "iPhone sẽ hỏi một lần: bấm Cho phép. Lời cảnh báo đó VPN nào cũng có; mạng của bạn không đi qua VPN này.",
   null
  ],
- "ob.vpn.why1": [
-  "It only leads this phone back to itself.",
-  "VPN này chỉ dẫn điện thoại về chính nó.",
+ "ob.vpn.ask": [
+  "“Unhand” Would Like to Add VPN Configurations",
+  "“Unhand” muốn thêm cấu hình VPN",
   null
  ],
- "ob.vpn.why2": [
-  "Traffic from your other apps does not go through it.",
-  "Mạng của các app khác không đi qua đây.",
-  null
- ],
- "ob.vpn.why3": [
-  "It stops when you close PhoneConnector.",
-  "Đóng PhoneConnector là VPN tắt theo.",
+ "ob.vpn.ask.body": [
+  "All network activity on this iPhone may be filtered or monitored when using VPN.",
+  "Tất cả hoạt động mạng trên iPhone này có thể được lọc hoặc giám sát khi sử dụng VPN.",
   null
  ],
  "ob.vpn.go": [
@@ -375,59 +405,104 @@ const COPY = {
   "Thêm VPN",
   null
  ],
+ "ob.vpn.other.title": [
+  "Have another VPN?",
+  "Đang dùng VPN khác?",
+  null
+ ],
+ "ob.vpn.other.body": [
+  "iPhone runs one VPN at a time. While Unhand is on, the other one is off.",
+  "iPhone chỉ chạy một VPN mỗi lúc. Khi Unhand đang bật thì VPN kia tắt.",
+  null
+ ],
  "ob.start.title": [
-  "Starting for the first time",
-  "Bật lần đầu",
+  "Getting ready",
+  "Đang chuẩn bị",
   null
  ],
  "ob.start.vpn": [
-  "VPN",
-  "VPN",
-  null
- ],
- "ob.start.image": [
-  "Apple’s control package",
-  "Gói điều khiển của Apple",
-  null
- ],
- "ob.start.image.body": [
-  "About 20 MB, once. Checked before it’s used.",
-  "Khoảng 20 MB, chỉ cần một lần. Có kiểm tra trước khi dùng.",
+  "Turning on the VPN",
+  "Đang bật VPN",
   null
  ],
  "ob.start.phone": [
-  "iPhone’s control service",
-  "Phần điều khiển của iPhone",
+  "Connecting to iPhone",
+  "Đang nối với iPhone",
   null
  ],
- "ob.start.wait": [
-  "Keep this screen open.",
-  "Cứ để màn hình này mở.",
+ "ob.start.image": [
+  "Downloading Apple’s tools, 20 MB, only once",
+  "Đang tải công cụ của Apple, 20 MB, chỉ một lần",
   null
  ],
- "ob.start.ready": [
+ "ob.start.test": [
+  "Now it taps by itself",
+  "Giờ máy tự bấm thử",
+  null
+ ],
+ "ob.start.test.ios": [
+  "Now it taps by itself. Don’t touch the screen.",
+  "Giờ máy tự bấm thử. Đừng chạm vào màn hình.",
+  null
+ ],
+ "ob.start.ready.ios": [
   "This iPhone is ready",
   "iPhone này đã sẵn sàng",
   null
  ],
+ "ob.start.ready.android": [
+  "This phone is ready",
+  "Máy này đã sẵn sàng",
+  null
+ ],
+ "ob.start.ready.body": [
+  "It pressed the button by itself.",
+  "Máy vừa tự bấm nút này.",
+  null
+ ],
  "ob.connect.title": [
-  "Connect your AI",
-  "Nối với AI của bạn",
+  "Which AI do you use?",
+  "Bạn dùng AI nào?",
   null
  ],
- "ob.connect.body": [
-  "Give your AI this address. That’s how it reaches this phone.",
-  "Đưa địa chỉ này cho AI. AI gọi vào máy bằng địa chỉ đó.",
+ "ob.connect.sees": [
+  "The AI you choose sees this phone’s screen.",
+  "AI bạn chọn sẽ thấy màn hình máy này.",
   null
  ],
- "ob.connect.added": [
-  "I’ve added it",
-  "Tôi đã thêm xong",
+ "ai.chatgpt": [
+  "Not every account",
+  "Tuỳ tài khoản",
   null
  ],
- "ob.connect.computer": [
-  "Easier on your computer? Share the address to it, and add it there.",
-  "Làm trên máy tính dễ hơn? Gửi địa chỉ sang đó rồi thêm.",
+ "ai.claude": [
+  "Not tried yet",
+  "Chưa thử",
+  null
+ ],
+ "ai.claudecode": [
+  "On a computer",
+  "Trên máy tính",
+  null
+ ],
+ "ai.codex": [
+  "On a computer",
+  "Trên máy tính",
+  null
+ ],
+ "ai.gemini": [
+  "USA only, not tried",
+  "Chỉ ở Mỹ, chưa thử",
+  null
+ ],
+ "ai.other": [
+  "Another AI",
+  "AI khác",
+  null
+ ],
+ "ai.other.body": [
+  "If it takes MCP servers",
+  "Nếu thêm được MCP",
   null
  ],
  "guide.title": [
@@ -435,74 +510,309 @@ const COPY = {
   "Thêm vào AI",
   null
  ],
- "guide.open": [
-  "Open {site}",
-  "Mở {site}",
+ "guide.add": [
+  "Add it to {ai}",
+  "Thêm vào {ai}",
   null
  ],
- "guide.chatgpt.1": [
-  "Open chatgpt.com/plugins in a browser.",
-  "Mở chatgpt.com/plugins bằng trình duyệt.",
+ "guide.secret": [
+  "This address is the key to your phone. You can change it in Settings.",
+  "Địa chỉ này là chìa khoá vào máy bạn. Đổi được trong Cài đặt.",
   null
  ],
- "guide.chatgpt.2": [
-  "Choose Add, then Add custom MCP server.",
-  "Chọn Add, rồi Add custom MCP server.",
+ "guide.go": [
+  "Copy address, open {ai}",
+  "Chép địa chỉ, mở {ai}",
   null
  ],
- "guide.chatgpt.3": [
-  "Give it a name and paste the address into Server URL. For Authentication, choose No authentication.",
-  "Đặt tên, dán địa chỉ vào ô Server URL. Authentication chọn No authentication.",
+ "guide.go.ios": [
+  "Copy address, open {ai}",
+  "Sao chép địa chỉ, mở {ai}",
   null
  ],
- "guide.chatgpt.4": [
-  "Tick I understand, then choose Create as a plugin, then Connect.",
-  "Đánh dấu ô I understand, bấm Create as a plugin, rồi Connect.",
+ "guide.computer": [
+  "Use my computer",
+  "Làm trên máy tính",
   null
  ],
- "guide.chatgpt.note": [
-  "If you don’t see Add custom MCP server, your account can’t use it yet: OpenAI promises it only for Business, Enterprise and Edu. For voice, go to Settings › Plugins in ChatGPT, choose this plugin and set Permission to Allow all tools. In a voice chat, ChatGPT can’t ask you about each step.",
-  "Không thấy Add custom MCP server thì tài khoản của bạn chưa dùng được: OpenAI chỉ hứa cho gói Business, Enterprise và Edu. Muốn điều khiển bằng giọng nói thì vào Settings, Plugins trong ChatGPT, chọn plugin này, đổi Permission thành Allow all tools. Khi đang nói chuyện, ChatGPT không hỏi được từng bước.",
+ "guide.computer.ios": [
+  "Do it on a computer instead",
+  "Làm trên máy tính",
+  null
+ ],
+ "shot.search": [
+  "Paste into Search",
+  "Dán vào ô Tìm kiếm",
+  null
+ ],
+ "shot.dev.restart": [
+  "Turn it on, tap Restart",
+  "Bật lên, bấm Khởi động lại",
+  null
+ ],
+ "shot.dev.turnOn": [
+  "After the restart, tap Turn On",
+  "Khởi động lại xong, bấm Bật",
+  null
+ ],
+ "shot.pair.row": [
+  "Tap the row with Unhand, then enter your passcode",
+  "Bấm dòng có chữ Unhand, rồi nhập mật mã",
+  null
+ ],
+ "shot.allow": [
+  "Tap Allow",
+  "Bấm Cho phép",
+  null
+ ],
+ "shot.a.app": [
+  "Tap Unhand",
+  "Bấm Unhand",
+  null
+ ],
+ "shot.a.ok": [
+  "Tap OK, then go back",
+  "Bấm OK, rồi quay lại",
+  null
+ ],
+ "shot.a.menu": [
+  "Tap the three dots, top right",
+  "Bấm dấu ba chấm ở góc trên bên phải",
+  null
+ ],
+ "shot.a.unblock": [
+  "Tap Allow restricted settings",
+  "Bấm Cho phép các chế độ cài đặt bị hạn chế",
+  null
+ ],
+ "shot.a.switch": [
+  "Turn on the switch",
+  "Bật công tắc",
+  null
+ ],
+ "shot.a.allow": [
+  "Tap Allow",
+  "Bấm Cho phép",
+  null
+ ],
+ "shot.gpt.add": [
+  "Tap Add, then Add custom MCP server",
+  "Bấm Add, rồi Add custom MCP server",
+  null
+ ],
+ "shot.gpt.url": [
+  "Paste the address into Server URL",
+  "Dán địa chỉ vào ô Server URL",
+  null
+ ],
+ "shot.gpt.url.ios": [
+  "Name it Unhand, paste into Server URL",
+  "Đặt tên Unhand, dán vào Server URL",
+  null
+ ],
+ "shot.gpt.auth": [
+  "Change OAuth to No authentication",
+  "Đổi OAuth thành No authentication",
+  null
+ ],
+ "shot.gpt.create": [
+  "Tick the box, tap Create as a plugin",
+  "Đánh dấu ô, bấm Create as a plugin",
   null
  ],
  "guide.claude.1": [
-  "Open claude.ai/customize/connectors in a browser.",
-  "Mở claude.ai/customize/connectors bằng trình duyệt.",
+  "Tap + Add, then Add custom connector",
+  "Bấm + Add, rồi Add custom connector",
   null
  ],
  "guide.claude.2": [
-  "Choose + Add, then Add custom connector.",
-  "Chọn + Add, rồi Add custom connector.",
+  "Paste the address, tap Continue",
+  "Dán địa chỉ, bấm Continue",
   null
  ],
  "guide.claude.3": [
-  "Paste the address and choose Continue. For Sign-in method, choose No sign-in, then Add.",
-  "Dán địa chỉ, bấm Continue. Sign-in method chọn No sign-in, rồi Add.",
-  null
- ],
- "guide.claude.note": [
-  "We haven’t tried this one yet. Claude’s help page says it works on every plan. Free takes one custom connector; on Team and Enterprise an owner has to add it.",
-  "Chúng tôi chưa thử cách này. Trang trợ giúp của Claude nói gói nào cũng dùng được. Gói Free chỉ thêm được một connector; gói Team và Enterprise phải do chủ nhóm thêm.",
+  "Choose No sign-in, tap Add",
+  "Chọn No sign-in, bấm Add",
   null
  ],
  "guide.gemini.1": [
-  "Open gemini.google.com in a browser and go to Settings › Connected Apps. If it isn’t there, look under Personal Intelligence.",
-  "Mở gemini.google.com bằng trình duyệt, vào Settings, Connected Apps. Nếu không thấy, tìm trong Personal Intelligence.",
+  "Open Settings, then Connected Apps",
+  "Mở Settings, rồi Connected Apps",
   null
  ],
  "guide.gemini.2": [
-  "Under Custom apps, paste the address into the link field. No field? Choose Add a custom app first. Then choose Next and follow the steps.",
-  "Ở mục Custom apps, dán địa chỉ vào ô nhập link. Nếu không thấy ô này, chọn Add a custom app trước. Sau đó bấm Next rồi làm theo các bước.",
+  "Under Custom apps, paste the address",
+  "Ở mục Custom apps, dán địa chỉ",
   null
  ],
  "guide.gemini.3": [
-  "In a chat, type @ and choose the PhoneConnector app.",
-  "Khi chat, gõ @ rồi chọn app PhoneConnector.",
+  "Tap Next",
+  "Bấm Next",
+  null
+ ],
+ "guide.other.1": [
+  "Find where it adds a custom MCP server",
+  "Tìm chỗ thêm MCP server riêng",
+  null
+ ],
+ "guide.other.2": [
+  "Paste the address",
+  "Dán địa chỉ",
+  null
+ ],
+ "guide.other.3": [
+  "When it shows a number, tap it here",
+  "Khi nó hiện số, bấm số đó ở đây",
+  null
+ ],
+ "guide.at": [
+  "On the page that opens",
+  "Ở trang vừa mở ra",
+  null
+ ],
+ "guide.chatgpt.install": [
+  "Then install the plugin",
+  "Rồi cài plugin đó",
+  null
+ ],
+ "ob.connect.added": [
+  "I’ve added it",
+  "Tôi thêm xong rồi",
+  null
+ ],
+ "guide.command.title": [
+  "Run this on your computer",
+  "Chạy lệnh này trên máy tính",
+  null
+ ],
+ "guide.command.send": [
+  "Send to my computer",
+  "Gửi sang máy tính",
+  null
+ ],
+ "guide.command.copy": [
+  "Copy command",
+  "Sao chép lệnh",
+  null
+ ],
+ "guide.help": [
+  "Don’t see this?",
+  "Không thấy mục này?",
+  null
+ ],
+ "guide.more": [
+  "Good to know",
+  "Nên biết",
+  null
+ ],
+ "guide.chatgpt.note": [
+  "No “Add custom MCP server”? Then your account can’t add it yet. OpenAI promises it for Business, Enterprise and Edu.",
+  "Không có “Add custom MCP server”? Tài khoản của bạn chưa thêm được. OpenAI chỉ hứa cho gói Business, Enterprise và Edu.",
+  null
+ ],
+ "guide.claude.note": [
+  "Free takes one connector. On Team and Enterprise, an owner has to add it. We haven’t tried Claude ourselves.",
+  "Gói Free thêm được một connector. Gói Team và Enterprise phải do chủ nhóm thêm. Chúng tôi chưa tự thử với Claude.",
+  null
+ ],
+ "guide.claudecode.note": [
+  "It asks before each new tool. Your address is saved as plain text on that computer.",
+  "Claude Code hỏi trước mỗi công cụ mới. Địa chỉ được lưu dạng chữ thường trên máy tính đó.",
+  null
+ ],
+ "guide.codex.note": [
+  "It asks before each change. Your address is saved as plain text on that computer.",
+  "Codex hỏi trước mỗi thay đổi. Địa chỉ được lưu dạng chữ thường trên máy tính đó.",
   null
  ],
  "guide.gemini.note": [
-  "We haven’t tried this one yet, and it may refuse an address without a sign-in. Google offers it only in the USA, in English, from age 18, with a personal account. Gemini asks you before every action that changes something.",
-  "Chúng tôi chưa thử cách này, và Gemini có thể không nhận địa chỉ không cần đăng nhập. Google chỉ mở ở Mỹ, bằng tiếng Anh, từ 18 tuổi, với tài khoản cá nhân. Gemini hỏi bạn trước mỗi thao tác làm thay đổi gì đó.",
+  "Look under Personal Intelligence. Google offers this only in the USA, in English, from age 18. We haven’t tried it.",
+  "Tìm trong Personal Intelligence. Google chỉ mở ở Mỹ, bằng tiếng Anh, từ 18 tuổi. Chúng tôi chưa thử.",
+  null
+ ],
+ "guide.other.note": [
+  "It has to take a remote MCP server (Streamable HTTP) without a sign-in. Many AI apps don’t.",
+  "AI đó phải nhận MCP server từ xa (Streamable HTTP) không cần đăng nhập. Nhiều app chưa nhận.",
+  null
+ ],
+ "guide.other.field": [
+  "Custom MCP server",
+  "MCP server riêng",
+  null
+ ],
+ "guide.other.auth": [
+  "Sign-in",
+  "Đăng nhập",
+  null
+ ],
+ "guide.other.none": [
+  "None",
+  "Không",
+  null
+ ],
+ "add.done": [
+  "{ai} is connected",
+  "Đã kết nối {ai}",
+  null
+ ],
+ "add.done.body": [
+  "Ask it something in a new chat.",
+  "Giờ nhờ nó một việc trong cuộc chat mới.",
+  null
+ ],
+ "guide.other.title": [
+  "Connect another AI",
+  "Kết nối AI khác",
+  null
+ ],
+ "guide.other.note.ios": [
+  "It has to take a remote MCP server that signs in (OAuth).",
+  "AI đó phải nhận MCP server từ xa có đăng nhập (OAuth).",
+  null
+ ],
+ "guide.asks": [
+  "When {ai} shows a number, come back here and tap the same one.",
+  "Khi {ai} hiện một con số, quay lại đây và bấm đúng số đó.",
+  null
+ ],
+ "guide.asks.other": [
+  "Your iPhone asks you before the AI gets in.",
+  "iPhone sẽ hỏi bạn trước khi AI đó vào được.",
+  null
+ ],
+ "guide.noNumber": [
+  "No page with a number opens?",
+  "Không thấy trang hiện số?",
+  null
+ ],
+ "guide.useKey": [
+  "Use the address with the key",
+  "Dùng địa chỉ kèm chìa khoá",
+  null
+ ],
+ "guide.claudecode.note.ios": [
+  "Claude Code asks before each new tool.",
+  "Claude Code hỏi trước mỗi công cụ mới.",
+  null
+ ],
+ "guide.codex.note.ios": [
+  "Codex asks before each change.",
+  "Codex hỏi trước mỗi thay đổi.",
+  null
+ ],
+ "ai.computer": [
+  "On a computer",
+  "Trên máy tính",
+  null
+ ],
+ "shot.gpt.go": [
+  "Tap Continue to Unhand, then come back",
+  "Bấm Continue to Unhand, rồi quay lại",
+  null
+ ],
+ "guide.connect": [
+  "Connect {ai}",
+  "Kết nối {ai}",
   null
  ],
  "test.title": [
@@ -510,14 +820,9 @@ const COPY = {
   "Kiểm tra",
   null
  ],
- "ob.test.title": [
-  "See it work",
-  "Xem nó chạy thử",
-  null
- ],
  "test.body": [
-  "The app calls its own address, as ChatGPT would, and presses this button for you.",
-  "App gọi vào địa chỉ MCP của chính nó, giống như ChatGPT sẽ gọi, rồi bấm ô này thay bạn.",
+  "The app calls itself, the way your AI will.",
+  "App tự gọi vào chính nó, giống như AI sẽ gọi.",
   null
  ],
  "test.target": [
@@ -526,8 +831,8 @@ const COPY = {
   null
  ],
  "test.pressed": [
-  "The AI pressed it",
-  "AI bấm được rồi",
+  "Pressed",
+  "Đã bấm được",
   null
  ],
  "test.leg.vpn": [
@@ -545,6 +850,11 @@ const COPY = {
   "Máy chủ trung gian",
   null
  ],
+ "test.leg.relay.ios": [
+  "Unhand’s server",
+  "Máy chủ Unhand",
+  null
+ ],
  "test.leg.phone": [
   "iPhone’s control service",
   "Phần điều khiển của iPhone",
@@ -556,18 +866,18 @@ const COPY = {
   null
  ],
  "test.running": [
-  "Testing",
+  "Checking",
   "Đang kiểm tra",
   null
  ],
  "test.passed": [
   "Everything works",
-  "Mọi chặng đều chạy",
+  "Mọi thứ đều chạy",
   null
  ],
  "test.failed": [
   "One part isn’t working",
-  "Có một chặng chưa chạy",
+  "Có một chỗ chưa chạy",
   null
  ],
  "test.vpnSilent": [
@@ -576,13 +886,18 @@ const COPY = {
   null
  ],
  "test.missed": [
-  "It tapped, but missed the button above.",
-  "Đã bấm nhưng không trúng ô ở trên.",
+  "It tapped, but missed the button.",
+  "Đã bấm nhưng không trúng nút.",
+  null
+ ],
+ "test.missed.ios": [
+  "It missed. Keep your hands off the screen.",
+  "Bấm trượt. Đừng chạm vào màn hình.",
   null
  ],
  "test.blocked": [
-  "The parts above have to work first.",
-  "Các chặng trên phải chạy trước.",
+  "Waiting for the part above.",
+  "Chờ phần ở trên chạy trước.",
   null
  ],
  "test.oddAnswer": [
@@ -595,14 +910,119 @@ const COPY = {
   "Kiểm tra",
   null
  ],
+ "test.noAnswer": [
+  "No answer. Check your connection.",
+  "Không trả lời. Kiểm tra mạng.",
+  null
+ ],
+ "test.hands": [
+  "The iPhone taps the button below by itself. Don’t touch the screen.",
+  "iPhone sẽ tự bấm ô bên dưới. Đừng chạm vào màn hình.",
+  null
+ ],
+ "ob.try.title": [
+  "Ask {ai} this",
+  "Nhờ {ai} việc này",
+  null
+ ],
+ "ob.try.title.other": [
+  "Ask your AI this",
+  "Nhờ AI việc này",
+  null
+ ],
+ "ob.try.body": [
+  "In a new chat. Then just watch.",
+  "Trong cuộc chat mới. Rồi cứ để yên mà xem.",
+  null
+ ],
+ "ob.try.body.computer": [
+  "On your computer. Then watch this phone.",
+  "Trên máy tính. Rồi nhìn máy này.",
+  null
+ ],
+ "ob.try.prompt": [
+  "Use Unhand to open Maps and find a café near me.",
+  "Dùng Unhand mở Bản đồ và tìm quán cà phê gần tôi.",
+  null
+ ],
+ "ob.try.go": [
+  "Copy, open {ai}",
+  "Sao chép, mở {ai}",
+  null
+ ],
+ "ob.try.copy": [
+  "Copy",
+  "Sao chép",
+  null
+ ],
+ "ob.try.waiting": [
+  "Waiting for {ai}",
+  "Đang chờ {ai}",
+  null
+ ],
+ "ob.try.waiting.other": [
+  "Waiting for your AI",
+  "Đang chờ AI",
+  null
+ ],
+ "ob.try.help": [
+  "Nothing happens?",
+  "Không thấy gì?",
+  null
+ ],
+ "ob.try.help.at": [
+  "Type @ in the chat and choose Unhand.",
+  "Gõ @ trong khung chat rồi chọn Unhand.",
+  null
+ ],
+ "ob.try.help.plus": [
+  "In the chat, choose + › Connectors and turn it on.",
+  "Trong khung chat, bấm + › Connectors rồi bật nó lên.",
+  null
+ ],
+ "ob.try.help.command": [
+  "Start {ai} again.",
+  "Mở lại {ai}.",
+  null
+ ],
+ "ob.try.help.other": [
+  "Turn it on for this chat.",
+  "Bật nó trong cuộc chat này.",
+  null
+ ],
+ "ob.try.help.unlocked": [
+  "Keep this phone unlocked.",
+  "Để máy này mở khoá.",
+  null
+ ],
+ "ob.try.done": [
+  "It works",
+  "Chạy được rồi",
+  null
+ ],
+ "ob.done.keep.ios": [
+  "Don’t swipe this app closed. The switch on the next page stops your AI.",
+  "Đừng vuốt đóng app này. Muốn AI dừng, gạt công tắc ở trang sau.",
+  null
+ ],
+ "ob.done.keep.android": [
+  "The switch on the next page stops your AI.",
+  "Muốn AI dừng, gạt công tắc ở trang sau.",
+  null
+ ],
+ "ob.done.home": [
+  "Done",
+  "Xong",
+  null
+ ],
  "voice.title": [
   "Start it with your voice",
   "Gọi AI bằng giọng nói",
   null
  ],
  "voice.body": [
-  "Opens ChatGPT Voice, says hello so it answers right away, then goes back to the Home Screen. Speak when you hear it.",
-  "Mở ChatGPT Voice, chào để nó trả lời ngay, rồi về màn hình chính. Nghe nó trả lời là bạn nói được.",
+  "Opens ChatGPT Voice, then goes home. Speak when it answers.",
+  "Mở ChatGPT Voice rồi về màn hình chính. Nghe nó trả lời thì nói.",
   null
  ],
  "voice.siri": [
@@ -616,8 +1036,8 @@ const COPY = {
   null
  ],
  "voice.siri.body": [
-  "Works now, nothing to set up. To say “Siri” instead of “Hey Siri”: Settings › Siri › Requests.",
-  "Dùng được ngay. Muốn gọi “Siri” thay cho “Hey Siri”: Cài đặt › Siri › Requests.",
+  "Nothing to set up",
+  "Không cần cài gì",
   null
  ],
  "voice.siri.cost": [
@@ -631,13 +1051,13 @@ const COPY = {
   null
  ],
  "voice.back.body": [
-  "Tap the back of the iPhone twice. Settings › Accessibility › Touch › Back Tap.",
-  "Gõ 2 lần vào lưng máy. Cài đặt › Trợ năng › Touch › Back Tap.",
+  "Tap the back of the iPhone twice",
+  "Gõ 2 lần vào lưng máy",
   null
  ],
  "voice.back.cost": [
-  "Reads the motion sensor while the screen is on",
-  "Đọc cảm biến chuyển động suốt lúc màn hình sáng",
+  "Uses more battery",
+  "Tốn thêm pin",
   null
  ],
  "voice.vocal": [
@@ -646,28 +1066,28 @@ const COPY = {
   null
  ],
  "voice.vocal.body": [
-  "Your own phrase, without saying Siri. Settings › Accessibility › Vocal Shortcuts.",
-  "Câu gọi riêng, không cần gọi Siri. Cài đặt › Trợ năng › Vocal Shortcuts.",
+  "Your own phrase, without “Siri”",
+  "Câu gọi riêng, không cần “Siri”",
   null
  ],
  "voice.vocal.cost": [
-  "Keeps the microphone on all the time (orange dot)",
-  "Giữ micro mở suốt (chấm cam)",
+  "Keeps the microphone on",
+  "Giữ micro luôn mở",
   null
  ],
  "voice.measured": [
-  "Back Tap and Vocal Shortcuts belong to iOS and run even when PhoneConnector is closed. Measured on an iPhone 14 Plus, they took 10–13% of the processor, so the phone gets warm.",
-  "Back Tap và Vocal Shortcuts là của iOS, chạy cả khi PhoneConnector đã đóng. Đo trên iPhone 14 Plus: tốn 10–13% CPU nên máy ấm lên.",
+  "Both keep running after you close this app. On an iPhone 14 Plus they took 10–13% of the processor.",
+  "Hai cách này vẫn chạy khi đã đóng app. Trên iPhone 14 Plus chúng tốn 10–13% CPU.",
   null
  ],
  "voice.shortcut": [
-  "Both need a shortcut first",
-  "Cả hai cần tạo phím tắt trước",
+  "To use Back Tap or Vocal Shortcuts",
+  "Để dùng Back Tap hoặc Vocal Shortcuts",
   null
  ],
  "voice.shortcut.body": [
-  "In the Shortcuts app, create a shortcut with PhoneConnector’s action “Talk to AI”. Then choose it in Back Tap or Vocal Shortcuts.",
-  "Trong app Phím tắt, tạo một phím tắt với hành động “Nói chuyện với AI” của PhoneConnector. Rồi chọn nó ở Back Tap hoặc Vocal Shortcuts.",
+  "Make a shortcut with “Talk to AI”, then choose it in Settings › Accessibility.",
+  "Tạo phím tắt với “Nói chuyện với AI”, rồi chọn nó trong Cài đặt › Trợ năng.",
   null
  ],
  "voice.shortcut.open": [
@@ -681,13 +1101,13 @@ const COPY = {
   null
  ],
  "voice.needs.1": [
-  "The ChatGPT app, signed in to the account that has this plugin",
-  "App ChatGPT đăng nhập đúng tài khoản có plugin này",
+  "ChatGPT, with Unhand added",
+  "ChatGPT đã thêm Unhand",
   null
  ],
  "voice.needs.2": [
-  "The plugin’s Permission set to Allow all tools",
-  "Quyền của plugin là Allow all tools",
+  "Its Permission set to Allow all tools",
+  "Permission đặt là Allow all tools",
   null
  ],
  "voice.needs.3": [
@@ -696,43 +1116,8 @@ const COPY = {
   null
  ],
  "voice.idle": [
-  "Started this way without opening the app, everything turns off after 15 minutes without a command.",
-  "Gọi bằng các cách này mà không mở app thì sau 15 phút không có lệnh nào, mọi thứ tự tắt.",
-  null
- ],
- "ob.done.title": [
-  "Ready when you are",
-  "Dùng được rồi",
-  null
- ],
- "ob.done.body": [
-  "Open {ai} and ask for something. Try this:",
-  "Mở {ai} rồi nhờ một việc. Thử câu này:",
-  null
- ],
- "ob.done.prompt": [
-  "Use PhoneConnector to open Maps and find a café near me.",
-  "Dùng PhoneConnector mở Bản đồ và tìm quán cà phê gần tôi.",
-  null
- ],
- "ob.done.open": [
-  "Open {ai}",
-  "Mở {ai}",
-  null
- ],
- "ob.done.home": [
-  "Go to PhoneConnector",
-  "Vào PhoneConnector",
-  null
- ],
- "ob.done.note.ios": [
-  "Leave PhoneConnector in the background. If you swipe it closed, everything stops, including the VPN.",
-  "Cứ để PhoneConnector chạy nền. Vuốt đóng app là tắt hết, kể cả VPN.",
-  null
- ],
- "ob.done.note.android": [
-  "It keeps working while you use other apps. To stop, turn off Allow control.",
-  "Sang app khác vẫn chạy. Muốn dừng thì tắt công tắc Cho phép điều khiển.",
+  "Turns itself off after 15 minutes without a command.",
+  "Sau 15 phút không có lệnh nào thì tự tắt.",
   null
  ],
  "a.access.title": [
@@ -741,33 +1126,43 @@ const COPY = {
   null
  ],
  "a.access.body": [
-  "Android lets an app read the screen and tap only through this service.",
-  "Android chỉ cho app đọc màn hình và bấm qua dịch vụ này.",
+  "It lets your AI see the screen and tap. You can turn it off any time.",
+  "Để AI thấy màn hình và bấm được. Muốn tắt lúc nào cũng được.",
   null
  ],
- "a.access.s1": [
-  "Open Accessibility settings",
-  "Mở cài đặt Trợ năng",
+ "a.access.list": [
+  "Downloaded apps",
+  "Ứng dụng đã tải xuống",
   null
  ],
- "a.access.s2": [
-  "Choose PhoneConnector",
-  "Chọn PhoneConnector",
-  null
- ],
- "a.access.s2.body": [
-  "On some phones it’s under Installed apps.",
-  "Một số máy để trong mục Ứng dụng đã cài.",
-  null
- ],
- "a.access.s3": [
-  "Turn it on, then choose Allow",
-  "Bật lên, rồi chọn Cho phép",
+ "a.access.off": [
+  "Off",
+  "Đang tắt",
   null
  ],
  "a.access.drawn": [
-  "Use PhoneConnector",
-  "Dùng PhoneConnector",
+  "Use Unhand",
+  "Sử dụng tính năng Unhand",
+  null
+ ],
+ "a.access.dialog": [
+  "Allow Unhand to have full control of your device?",
+  "Cho phép Unhand toàn quyền kiểm soát thiết bị của bạn?",
+  null
+ ],
+ "a.allow": [
+  "Allow",
+  "Cho phép",
+  null
+ ],
+ "a.deny": [
+  "Deny",
+  "Từ chối",
+  null
+ ],
+ "a.uninstall": [
+  "Uninstall",
+  "Gỡ cài đặt",
   null
  ],
  "a.access.go": [
@@ -780,14 +1175,39 @@ const COPY = {
   "Trợ năng đã bật",
   null
  ],
+ "a.restricted.first.title": [
+  "Android may say no at first",
+  "Lần đầu Android có thể chặn",
+  null
+ ],
+ "a.restricted.first": [
+  "It does that to apps from a file. Tap OK, then go back.",
+  "Android làm vậy với app cài từ file. Bấm OK rồi quay lại.",
+  null
+ ],
+ "a.restricted.row": [
+  "Controlled by Restricted Setting",
+  "Do chế độ Cài đặt hạn chế kiểm soát",
+  null
+ ],
+ "a.restricted.warning": [
+  "App was denied access",
+  "Ứng dụng đã bị từ chối cấp quyền",
+  null
+ ],
+ "a.restricted.ok": [
+  "OK",
+  "OK",
+  null
+ ],
  "a.restricted.title": [
-  "Android says “Restricted setting”?",
-  "Android báo “Cài đặt bị hạn chế”?",
+  "Unblock Unhand",
+  "Mở chặn cho Unhand",
   null
  ],
  "a.restricted.body": [
-  "Android does this to apps installed outside Google Play. Open App info, tap ⋮ at the top, choose Allow restricted settings, then come back and try again.",
-  "Android chặn vậy với app cài ngoài Google Play. Mở Thông tin ứng dụng, bấm ⋮ ở góc trên, chọn “Cho phép cài đặt bị hạn chế”, rồi quay lại làm lại.",
+  "Android does this to every app from outside Google Play. Then go back.",
+  "Android làm vậy với mọi app cài ngoài Google Play. Xong thì quay lại.",
   null
  ],
  "a.restricted.go": [
@@ -795,14 +1215,39 @@ const COPY = {
   "Mở Thông tin ứng dụng",
   null
  ],
+ "a.restricted.page": [
+  "App info",
+  "Thông tin ứng dụng",
+  null
+ ],
+ "a.restricted.drawn": [
+  "Allow restricted settings",
+  "Cho phép các chế độ cài đặt bị hạn chế",
+  null
+ ],
+ "a.restricted.unlock": [
+  "Your PIN or fingerprint",
+  "Mã PIN hoặc vân tay của bạn",
+  null
+ ],
+ "a.restricted.not": [
+  "It wasn’t blocked",
+  "Máy không chặn",
+  null
+ ],
  "a.battery.title": [
   "Let it run in the background",
-  "Cho chạy nền khi tắt màn hình",
+  "Cho phép chạy nền",
   null
  ],
  "a.battery.body": [
-  "Otherwise Android may cut the connection to save battery, and your AI can’t reach the phone.",
-  "Không thì Android có thể ngắt kết nối để tiết kiệm pin, và AI không gọi vào máy được.",
+  "Otherwise Android may cut the connection.",
+  "Không thì Android có thể ngắt kết nối.",
+  null
+ ],
+ "a.battery.dialog": [
+  "Let app always run in background?",
+  "Cho phép ứng dụng luôn chạy trong nền?",
   null
  ],
  "a.battery.go": [
@@ -820,18 +1265,13 @@ const COPY = {
   "Để sau",
   null
  ],
- "a.battery.maker": [
-  "Some phone makers add limits of their own. If it still disconnects, see dontkillmyapp.com.",
-  "Một số hãng máy chặn thêm. Nếu vẫn bị ngắt, xem dontkillmyapp.com.",
-  null
- ],
  "a.service.about": [
   "Lets the AI you connect see your screen and use this phone for you. Turn it off here or in the app to stop at once.",
   "Cho phép AI của bạn xem màn hình và thao tác thay bạn. Tắt công tắc trong app để dừng ngay.",
   null
  ],
  "home.live.ios": [
-  "Your AI can use this iPhone",
+  "AI can use this iPhone",
   "AI dùng được iPhone này",
   null
  ],
@@ -847,7 +1287,7 @@ const COPY = {
  ],
  "home.paused": [
   "Control is off",
-  "Đang tắt điều khiển",
+  "Điều khiển đang tắt",
   null
  ],
  "home.closed": [
@@ -916,8 +1356,8 @@ const COPY = {
   null
  ],
  "home.address.warn": [
-  "Anyone who has this address can use your phone. Don’t post it or send it to anyone.",
-  "Ai có địa chỉ này cũng dùng được điện thoại của bạn. Đừng đăng lên đâu hoặc gửi cho người khác.",
+  "Anyone with this address can use your phone.",
+  "Ai có địa chỉ này cũng dùng được máy của bạn.",
   null
  ],
  "home.guide": [
@@ -926,7 +1366,7 @@ const COPY = {
   null
  ],
  "home.test": [
-  "Test the connection",
+  "Check the connection",
   "Kiểm tra kết nối",
   null
  ],
@@ -936,8 +1376,8 @@ const COPY = {
   null
  ],
  "home.talk.body": [
-  "Opens ChatGPT Voice, then goes back to the home screen.",
-  "Mở ChatGPT Voice rồi về màn hình chính.",
+  "Opens ChatGPT Voice",
+  "Mở ChatGPT Voice",
   null
  ],
  "home.talk.setup": [
@@ -950,9 +1390,29 @@ const COPY = {
   "Làm nốt phần cài đặt",
   null
  ],
+ "home.finish.ios": [
+  "Finish setting up",
+  "Làm nốt phần thiết lập",
+  null
+ ],
  "home.finish.body": [
   "Next: {step}",
   "Tiếp theo: {step}",
+  null
+ ],
+ "home.finish.test": [
+  "check this phone",
+  "kiểm tra máy",
+  null
+ ],
+ "home.finish.connect": [
+  "connect your AI",
+  "nối với AI",
+  null
+ ],
+ "home.finish.try": [
+  "make the first request",
+  "nhờ AI việc đầu tiên",
   null
  ],
  "home.recent": [
@@ -961,8 +1421,8 @@ const COPY = {
   null
  ],
  "home.recent.empty": [
-  "Each conversation in which an AI uses this phone shows up here.",
-  "Mỗi cuộc trò chuyện với AI có dùng máy này sẽ hiện ở đây.",
+  "What your AI does here shows up in this list.",
+  "AI làm gì trên máy này sẽ hiện ở đây.",
   null
  ],
  "home.recent.all": [
@@ -975,14 +1435,49 @@ const COPY = {
   "Cài đặt",
   null
  ],
+ "home.live.ai.ios": [
+  "{ai} is using it now",
+  "{ai} đang dùng máy",
+  null
+ ],
+ "home.finish.go": [
+  "Connect your AI",
+  "Kết nối AI của bạn",
+  null
+ ],
+ "home.last": [
+  "{ai} used it {when}",
+  "{ai} dùng {when}",
+  null
+ ],
+ "home.last.now": [
+  "just now",
+  "vừa xong",
+  null
+ ],
+ "home.last.title": [
+  "Last request",
+  "Yêu cầu gần nhất",
+  null
+ ],
+ "home.notYet": [
+  "AI can’t use it yet",
+  "AI chưa dùng được máy",
+  null
+ ],
+ "home.cannot": [
+  "AI can’t use this iPhone",
+  "AI không dùng được máy",
+  null
+ ],
  "control.off": [
   "Off",
   "Đang tắt",
   null
  ],
  "control.off.body": [
-  "Nothing on this phone can be read or tapped.",
-  "Không đọc hay bấm được gì trên máy này.",
+  "Nothing here can be read or tapped.",
+  "AI không đọc hay bấm được gì.",
   null
  ],
  "control.problem": [
@@ -993,6 +1488,11 @@ const COPY = {
  "control.loading": [
   "Loading Apple’s control package",
   "Đang nạp gói điều khiển của Apple",
+  null
+ ],
+ "control.loading.ios": [
+  "Loading Apple’s tools",
+  "Đang nạp công cụ của Apple",
   null
  ],
  "control.loading.body": [
@@ -1006,8 +1506,8 @@ const COPY = {
   null
  ],
  "control.asking": [
-  "If iPhone asks to add a VPN configuration, choose Allow. This VPN only leads the phone back to itself.",
-  "iPhone hỏi thêm cấu hình VPN thì chọn Cho phép. VPN này chỉ dẫn điện thoại về chính nó.",
+  "Choose Allow when iPhone asks about the VPN.",
+  "iPhone hỏi về VPN thì chọn Cho phép.",
   null
  ],
  "control.ready": [
@@ -1015,24 +1515,19 @@ const COPY = {
   "Sẵn sàng",
   null
  ],
- "control.ready.body.ios": [
-  "Keeps working in other apps. Closing this app turns everything off, including the VPN.",
-  "Sang app khác vẫn chạy. Đóng hẳn app này là tắt hết, kể cả VPN.",
-  null
- ],
- "control.ready.body.android": [
-  "Keeps working while you use other apps.",
-  "Sang app khác vẫn chạy.",
-  null
- ],
  "control.airplane": [
   "Control is open",
   "Đã mở được phần điều khiển",
   null
  ],
+ "control.airplane.ios": [
+  "Connected to this iPhone",
+  "Đã nối được với iPhone",
+  null
+ ],
  "control.airplane.body": [
-  "Now turn off Airplane Mode, or reconnect, and you’re set.",
-  "Giờ tắt Chế độ máy bay, hoặc nối mạng lại, là dùng được.",
+  "Now turn off Airplane Mode.",
+  "Giờ tắt Chế độ máy bay.",
   null
  ],
  "control.wifi": [
@@ -1056,13 +1551,58 @@ const COPY = {
   null
  ],
  "control.access.body": [
-  "Without it, no AI can see or tap anything.",
-  "Chưa bật thì AI không xem hay bấm được gì.",
+  "Your AI can’t see or tap anything.",
+  "AI chưa xem hay bấm được gì.",
   null
  ],
  "control.battery": [
   "Android may stop it in the background",
   "Android có thể tự tắt app khi chạy nền",
+  null
+ ],
+ "control.keep": [
+  "Works in other apps too. Swiping this app closed turns it off.",
+  "Vẫn chạy khi bạn dùng app khác. Vuốt đóng app này là tắt.",
+  null
+ ],
+ "control.live.body": [
+  "Turn off Allow control to stop it at once.",
+  "Tắt Cho phép điều khiển là AI dừng ngay.",
+  null
+ ],
+ "control.inUse": [
+  "In use",
+  "Đang dùng",
+  null
+ ],
+ "fail.download": [
+  "Apple’s tools didn’t download",
+  "Chưa tải được công cụ của Apple",
+  null
+ ],
+ "fail.restart": [
+  "Restart your iPhone",
+  "Khởi động lại iPhone",
+  null
+ ],
+ "fail.relay": [
+  "Unhand’s server doesn’t answer",
+  "Máy chủ Unhand không trả lời",
+  null
+ ],
+ "fail.missed": [
+  "The test tap missed",
+  "Bấm thử bị trượt",
+  null
+ ],
+ "fail.vpn": [
+  "The VPN didn’t start",
+  "VPN chưa bật được",
+  null
+ ],
+ "fail.vpnRefused": [
+  "The VPN isn’t allowed yet",
+  "VPN chưa được cho phép",
   null
  ],
  "mcp.off": [
@@ -1071,8 +1611,13 @@ const COPY = {
   null
  ],
  "mcp.off.body": [
-  "AIs can’t call in. ChatGPT keeps its link to this address, so it works again as soon as you turn this on, on mobile data too.",
-  "AI không gọi vào được. ChatGPT vẫn giữ kết nối với địa chỉ này, bật lại là dùng được ngay, kể cả khi đang dùng 4G.",
+  "Your AI keeps the address. Turn this on to use it again.",
+  "AI vẫn giữ địa chỉ. Bật lại là dùng được.",
+  null
+ ],
+ "mcp.off.body.ios": [
+  "The AIs you connected stay in the list.",
+  "Những AI đã kết nối vẫn còn trong danh sách.",
   null
  ],
  "mcp.waitControl": [
@@ -1090,44 +1635,74 @@ const COPY = {
   "Đang nối máy chủ trung gian",
   null
  ],
+ "mcp.connecting.ios": [
+  "Connecting to Unhand’s server",
+  "Đang nối với máy chủ Unhand",
+  null
+ ],
  "mcp.on": [
   "Open",
   "Đang bật",
   null
  ],
- "mcp.on.body": [
-  "Any AI with this address can call in, also while you use other apps.",
-  "AI có địa chỉ này gọi vào được, kể cả khi bạn đang ở app khác.",
+ "mcp.waitNetwork.body": [
+  "It connects by itself when the network is back.",
+  "Có mạng lại là tự nối.",
+  null
+ ],
+ "mcp.connecting.body": [
+  "It keeps trying by itself.",
+  "App đang tự thử lại.",
+  null
+ ],
+ "mcp.again": [
+  "Connect again",
+  "Kết nối lại",
+  null
+ ],
+ "mcp.isOff": [
+  "AIs are kept out",
+  "Đang không cho AI kết nối",
+  null
+ ],
+ "mcp.turnOn": [
+  "Turn on MCP",
+  "Bật MCP",
+  null
+ ],
+ "mcp.allow": [
+  "Let AIs connect",
+  "Cho AI kết nối",
   null
  ],
  "why.unpaired": [
-  "Open PhoneConnector and pair first.",
-  "Mở PhoneConnector rồi ghép đôi trước.",
+  "Open Unhand and pair first.",
+  "Mở Unhand rồi ghép đôi trước.",
   null
  ],
  "why.stopped": [
-  "Pairing didn’t finish. Tap Start pairing to try again.",
-  "Chưa ghép đôi xong. Bấm Ghép đôi để làm lại.",
+  "Pairing didn’t finish. Try again.",
+  "Chưa ghép đôi xong. Thử lại nhé.",
   null
  ],
  "why.no-wifi": [
-  "Pairing needs Wi-Fi. Connect to Wi-Fi and try again.",
-  "Ghép đôi cần Wi-Fi. Nối Wi-Fi rồi thử lại.",
+  "Connect to Wi-Fi first.",
+  "Nối Wi-Fi trước đã.",
   null
  ],
  "why.local-network": [
-  "PhoneConnector isn’t allowed on your local network. Open Settings › Apps › PhoneConnector, turn on Local Network, then try again.",
-  "iPhone chưa cho PhoneConnector dùng Mạng cục bộ. Mở Cài đặt › Ứng dụng › PhoneConnector, bật Mạng cục bộ rồi thử lại.",
+  "Turn on Local Network in Settings › Apps › Unhand.",
+  "Bật Mạng cục bộ trong Cài đặt › Ứng dụng › Unhand.",
   null
  ],
  "why.vpn-refused": [
-  "PhoneConnector needs to add a VPN configuration. Tap Try again, then choose Allow. This VPN only leads the phone back to itself; your other apps’ traffic doesn’t go through it.",
-  "PhoneConnector cần thêm một cấu hình VPN. Bấm Thử lại rồi chọn Cho phép. VPN này chỉ dẫn điện thoại về chính nó, mạng của các app khác không đi qua đây.",
+  "iPhone needs your Allow. Your internet doesn’t go through this VPN.",
+  "Cần bạn chọn Cho phép. Mạng của bạn không đi qua VPN này.",
   null
  ],
  "why.vpn": [
-  "The VPN didn’t start. iPhone runs one VPN at a time: if you use another one, turn it off first.",
-  "Chưa bật được VPN. iPhone chỉ chạy một VPN mỗi lúc: nếu đang dùng VPN khác thì tắt nó trước.",
+  "Turn off your other VPN first. iPhone runs one at a time.",
+  "Tắt VPN khác trước. iPhone chỉ chạy một VPN mỗi lúc.",
   null
  ],
  "why.pairing-rejected": [
@@ -1136,23 +1711,43 @@ const COPY = {
   null
  ],
  "why.mobile-data": [
-  "Mobile data works, but starting up needs Wi-Fi. Connect to Wi-Fi and come back here. No Wi-Fi around? Turn on Airplane Mode, wait until it says control is open, then turn it off. No need to pair again.",
-  "Dùng 4G vẫn được, chỉ lúc mới bật là cần Wi-Fi. Nối Wi-Fi rồi quay lại đây là chạy. Đang ở ngoài thì bật Chế độ máy bay, đợi ở đây báo mở được rồi tắt. Không cần ghép đôi lại.",
+  "Starting needs Wi-Fi. No Wi-Fi? Turn on Airplane Mode until control is open, then turn it off.",
+  "Lúc mới bật cần Wi-Fi. Không có thì bật Chế độ máy bay tới khi mở được điều khiển, rồi tắt đi.",
+  null
+ ],
+ "why.mobile-data.ios": [
+  "Control starts by itself once there is Wi-Fi. No Wi-Fi? Turn on Airplane Mode until the app says Connected, then turn it off.",
+  "Có Wi-Fi là tự chạy tiếp. Không có? Bật Chế độ máy bay tới khi app báo đã nối được, rồi tắt đi.",
   null
  ],
  "why.pairing-service-not-found": [
-  "iPhone hasn’t opened its control service. Tap Try again. If that doesn’t help, restart the iPhone. No need to pair again.",
-  "iPhone chưa mở phần điều khiển. Bấm Thử lại. Vẫn vậy thì khởi động lại iPhone, không cần ghép đôi lại.",
+  "Try again. If that doesn’t help, restart the iPhone.",
+  "Thử lại. Vẫn vậy thì khởi động lại iPhone.",
   null
  ],
  "why.restart-needed": [
-  "iPhone still holds an older control package. Restart it, then open this app.",
-  "iPhone còn giữ gói điều khiển cũ. Khởi động lại iPhone rồi mở app này.",
+  "Restart the iPhone, then open this app.",
+  "Khởi động lại iPhone rồi mở app này.",
   null
  ],
  "why.download": [
-  "Couldn’t download Apple’s control package. Check your connection and try again.",
-  "Chưa tải được gói điều khiển của Apple. Kiểm tra mạng rồi thử lại.",
+  "Couldn’t download Apple’s control package. Check your connection.",
+  "Chưa tải được gói điều khiển của Apple. Kiểm tra mạng.",
+  null
+ ],
+ "why.network": [
+  "Check your connection, then try again.",
+  "Kiểm tra mạng rồi thử lại.",
+  null
+ ],
+ "why.restart": [
+  "iPhone needs it to load Apple’s tools. Then open this app again.",
+  "iPhone cần vậy để nạp công cụ của Apple. Xong thì mở lại app này.",
+  null
+ ],
+ "why.missed": [
+  "Try again, and keep your hands off the screen.",
+  "Thử lại, và đừng chạm vào màn hình.",
   null
  ],
  "history.title": [
@@ -1245,6 +1840,66 @@ const COPY = {
   "Trả về (lỗi)",
   null
  ],
+ "history.steps": [
+  "{n} steps",
+  "{n} bước",
+  "{n} step"
+ ],
+ "history.onPhone.ios": [
+  "Kept only on this iPhone.",
+  "Chỉ lưu trên iPhone này.",
+  null
+ ],
+ "pics.rule": [
+  "Screenshots older than {keep} are deleted when this app is open.",
+  "Ảnh màn hình quá {keep} tự xoá khi app này đang mở.",
+  null
+ ],
+ "pics.change": [
+  "Change",
+  "Đổi",
+  null
+ ],
+ "pics.title": [
+  "Keep screenshots for",
+  "Giữ ảnh màn hình",
+  null
+ ],
+ "pics.body": [
+  "The steps stay. Only the screenshots go.",
+  "Các bước vẫn còn, chỉ ảnh bị xoá.",
+  null
+ ],
+ "pics.24h": [
+  "24 hours",
+  "24 giờ",
+  null
+ ],
+ "pics.7d": [
+  "7 days",
+  "7 ngày",
+  null
+ ],
+ "pics.30d": [
+  "30 days",
+  "30 ngày",
+  null
+ ],
+ "pic.gone": [
+  "Screenshot deleted after {keep}",
+  "Ảnh đã tự xoá sau {keep}",
+  null
+ ],
+ "step.details": [
+  "Technical details",
+  "Chi tiết kỹ thuật",
+  null
+ ],
+ "history.empty": [
+  "Nothing yet",
+  "Chưa có gì",
+  null
+ ],
  "did.read": [
   "Read the screen",
   "Đọc màn hình",
@@ -1313,6 +1968,11 @@ const COPY = {
  "did.tapOn": [
   "Tapped “{name}”",
   "Chạm “{name}”",
+  null
+ ],
+ "did.tapOn.ios": [
+  "Tapped “{name}”",
+  "Bấm “{name}”",
   null
  ],
  "did.doubleTap": [
@@ -1430,6 +2090,11 @@ const COPY = {
   "Địa chỉ cũ ngừng dùng được ngay. Bạn cần thêm địa chỉ mới vào từng AI đang dùng.",
   null
  ],
+ "settings.signIns": [
+  "AIs that signed in",
+  "AI đã đăng nhập",
+  null
+ ],
  "settings.pairAgain": [
   "Pair again",
   "Ghép đôi lại",
@@ -1438,6 +2103,11 @@ const COPY = {
  "settings.setup": [
   "Setup guide",
   "Xem lại hướng dẫn cài đặt",
+  null
+ ],
+ "settings.setup.ios": [
+  "Setup guide",
+  "Xem lại hướng dẫn thiết lập",
   null
  ],
  "settings.general": [
@@ -1515,6 +2185,11 @@ const COPY = {
   "Nội dung màn hình đi tới AI đã gọi, qua máy chủ {host}. Máy chủ này chỉ chuyển tiếp, không lưu lại.",
   null
  ],
+ "settings.privacy.screen.ios": [
+  "What’s on the screen goes to the AI that asked for it, through Unhand’s server, {host}. The server passes it on and stores none of it.",
+  "Nội dung màn hình đi tới AI đã gọi, qua máy chủ Unhand là {host}. Máy chủ này chỉ chuyển tiếp, không lưu lại.",
+  null
+ ],
  "settings.privacy.history": [
   "History and screenshots stay on this phone.",
   "Lịch sử và ảnh màn hình chỉ nằm trên máy này.",
@@ -1525,9 +2200,219 @@ const COPY = {
   "Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn, và máy đang bật hay tắt.",
   null
  ],
+ "settings.privacy.relay.ios": [
+  "The server keeps hashed keys, to check that an address is yours, and whether the phone is switched off.",
+  "Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn, và máy đang bật hay tắt.",
+  null
+ ],
  "settings.version": [
   "Version",
   "Phiên bản",
+  null
+ ],
+ "set.phone": [
+  "This iPhone",
+  "iPhone này",
+  null
+ ],
+ "privacy.history": [
+  "History stays on this iPhone. A screenshot is deleted once it is {keep} old and the app is open.",
+  "Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá {keep} sẽ bị xoá khi app đang mở.",
+  null
+ ],
+ "lang.note": [
+  "iPhone’s own questions and Siri stay in the iPhone’s language.",
+  "Câu hỏi của iPhone và Siri vẫn theo ngôn ngữ của iPhone.",
+  null
+ ],
+ "signin.ask.title": [
+  "{ai} wants to use this iPhone",
+  "{ai} muốn dùng iPhone này",
+  null
+ ],
+ "signin.ask.body": [
+  "Tap the number that its sign-in page shows.",
+  "Bấm số đang hiện trên trang đăng nhập của nó.",
+  null
+ ],
+ "signin.ask.sure": [
+  "The access goes to {host}.",
+  "Quyền này cấp cho {host}.",
+  null
+ ],
+ "signin.ask.unsure": [
+  "The access goes to {host}. It calls itself {ai}; nobody has checked that.",
+  "Quyền này cấp cho {host}. Tên {ai} là do nó tự khai, chưa ai kiểm tra.",
+  null
+ ],
+ "signin.ask.local": [
+  "The access goes to a program on a computer. It calls itself {ai}; nobody has checked that.",
+  "Quyền này cấp cho một chương trình trên máy tính. Tên {ai} là do nó tự khai, chưa ai kiểm tra.",
+  null
+ ],
+ "signin.ask.notYou": [
+  "Not adding an AI right now? Tap Don’t Allow.",
+  "Bạn không đang thêm AI nào? Bấm Không cho phép.",
+  null
+ ],
+ "signin.ask.deny": [
+  "Don’t Allow",
+  "Không cho phép",
+  null
+ ],
+ "signin.address.title": [
+  "Address with sign-in",
+  "Địa chỉ có đăng nhập",
+  null
+ ],
+ "signin.address.body": [
+  "A trial. This address is no secret: an AI that gets it has to ask you here first.",
+  "Bản thử. Địa chỉ này không cần giữ kín: AI nhận được nó phải hỏi bạn ở đây trước.",
+  null
+ ],
+ "signin.list.title": [
+  "Signed in",
+  "Đã đăng nhập",
+  null
+ ],
+ "signin.list.none": [
+  "No AI has signed in yet.",
+  "Chưa có AI nào đăng nhập.",
+  null
+ ],
+ "signin.list.since": [
+  "{host} · since {date}",
+  "{host} · từ {date}",
+  null
+ ],
+ "signin.list.local": [
+  "A program on a computer",
+  "Một chương trình trên máy tính",
+  null
+ ],
+ "signin.remove": [
+  "Remove access",
+  "Gỡ quyền truy cập",
+  null
+ ],
+ "signin.remove.ask": [
+  "Remove {ai}’s access?",
+  "Gỡ quyền truy cập của {ai}?",
+  null
+ ],
+ "signin.remove.body": [
+  "It has to sign in again before it can use this iPhone.",
+  "Nó phải đăng nhập lại mới dùng được iPhone này.",
+  null
+ ],
+ "signin.remove.go": [
+  "Remove",
+  "Gỡ",
+  null
+ ],
+ "ai.used": [
+  "Used this iPhone",
+  "Đã dùng iPhone này",
+  null
+ ],
+ "ai.none": [
+  "No AI has used this iPhone yet.",
+  "Chưa có AI nào dùng iPhone này.",
+  null
+ ],
+ "ai.addMore": [
+  "Connect another AI",
+  "Kết nối AI khác",
+  null
+ ],
+ "ai.can": [
+  "Have access",
+  "Đã được cấp quyền",
+  null
+ ],
+ "ai.goes": [
+  "Access goes to",
+  "Cấp quyền cho",
+  null
+ ],
+ "ai.since": [
+  "Signed in",
+  "Đăng nhập từ",
+  null
+ ],
+ "ai.lastUsed": [
+  "Last used",
+  "Dùng lần cuối",
+  null
+ ],
+ "ai.how": [
+  "Got in with",
+  "Vào bằng",
+  null
+ ],
+ "ai.keyAddress": [
+  "Address with the key",
+  "Địa chỉ kèm chìa khoá",
+  null
+ ],
+ "ai.history": [
+  "What it did",
+  "Xem nó đã làm gì",
+  null
+ ],
+ "ai.key.cut": [
+  "To cut it off, change the address. Every AI that has the address then needs the new one.",
+  "Muốn chặn thì đổi địa chỉ. Khi đó mọi AI đang giữ địa chỉ cũ đều phải thêm địa chỉ mới.",
+  null
+ ],
+ "key.noAsk": [
+  "With it, the iPhone doesn’t ask.",
+  "Dùng địa chỉ này thì iPhone không hỏi.",
+  null
+ ],
+ "key.how": [
+  "Paste it as the server address and choose No authentication.",
+  "Dán vào ô địa chỉ server và chọn No authentication.",
+  null
+ ],
+ "ask.wrong": [
+  "That wasn’t the number",
+  "Không phải số đó",
+  null
+ ],
+ "ask.wrong.body": [
+  "{ai} was not let in. To try again, start from its page.",
+  "{ai} chưa vào được. Muốn thử lại, hãy bắt đầu lại từ trang của nó.",
+  null
+ ],
+ "ask.late": [
+  "The question ran out",
+  "Hết thời gian trả lời",
+  null
+ ],
+ "ask.late.body": [
+  "It waits two minutes. {ai} was not let in. To try again, start from its page.",
+  "Câu hỏi chỉ chờ hai phút. {ai} chưa vào được. Muốn thử lại, hãy bắt đầu lại từ trang của nó.",
+  null
+ ],
+ "ask.ok": [
+  "OK",
+  "OK",
+  null
+ ],
+ "ask.body": [
+  "Tap the number its page shows. It will then see this screen and tap for you.",
+  "Bấm số đang hiện trên trang của nó. Sau đó nó xem được màn hình và bấm thay bạn.",
+  null
+ ],
+ "ask.notYou": [
+  "Not connecting an AI right now? Tap Don’t Allow.",
+  "Bạn không đang kết nối AI nào? Bấm Không cho phép.",
+  null
+ ],
+ "ai.key.too": [
+  "Anyone who has it gets in too",
+  "Ai có địa chỉ này cũng vào được",
   null
  ],
  "talk.title": [
@@ -1585,9 +2470,139 @@ const COPY = {
   "Dừng",
   null
  ],
+ "talk.ways": [
+  "Without opening this app",
+  "Không cần mở app này",
+  null
+ ],
+ "setup.go": [
+  "Set it up for me",
+  "Thiết lập giúp tôi",
+  null
+ ],
+ "setup.hint": [
+  "The app taps in Settings by itself, for about a minute. Don’t touch the screen.",
+  "App sẽ tự bấm trong Cài đặt, khoảng một phút. Đừng chạm vào màn hình.",
+  null
+ ],
+ "setup.title": [
+  "Setting up Back Tap",
+  "Đang thiết lập Back Tap",
+  null
+ ],
+ "setup.1": [
+  "Make a shortcut with “Talk to AI”",
+  "Tạo phím tắt “Nói chuyện với AI”",
+  null
+ ],
+ "setup.2": [
+  "Open Back Tap in Settings",
+  "Mở Back Tap trong Cài đặt",
+  null
+ ],
+ "setup.3": [
+  "Choose Double Tap, then the shortcut",
+  "Chọn Double Tap, rồi chọn phím tắt",
+  null
+ ],
+ "setup.4": [
+  "Come back here",
+  "Quay lại đây",
+  null
+ ],
+ "setup.hands": [
+  "Don’t touch the screen. Touching it stops the setup.",
+  "Đừng chạm vào màn hình. Chạm là dừng.",
+  null
+ ],
+ "setup.away": [
+  "Settings is in front now. The app is tapping by itself.",
+  "Lúc này Cài đặt đang mở. App đang tự bấm.",
+  null
+ ],
+ "setup.done": [
+  "Back Tap is set",
+  "Đã thiết lập xong Back Tap",
+  null
+ ],
+ "setup.done.body": [
+  "Tap the back of the iPhone twice to try it.",
+  "Gõ 2 lần vào lưng máy để thử.",
+  null
+ ],
+ "setup.stopped": [
+  "It stopped before the end",
+  "Đã dừng giữa chừng",
+  null
+ ],
+ "setup.stopped.body": [
+  "It couldn’t find the next row. If you touched the screen, try again.",
+  "App không tìm thấy dòng tiếp theo. Nếu bạn vừa chạm màn hình, hãy thử lại.",
+  null
+ ],
+ "setup.self": [
+  "I’ll do it myself",
+  "Tôi tự làm",
+  null
+ ],
+ "setup.on": [
+  "On",
+  "Đang bật",
+  null
+ ],
+ "manual.title": [
+  "Set up Back Tap yourself",
+  "Tự thiết lập Back Tap",
+  null
+ ],
+ "manual.1": [
+  "In Shortcuts, tap +, then add “Talk to AI”",
+  "Trong Phím tắt, bấm +, rồi thêm “Nói chuyện với AI”",
+  null
+ ],
+ "manual.2": [
+  "In Settings, open Accessibility › Touch › Back Tap",
+  "Trong Cài đặt, mở Trợ năng › Cảm ứng › Back Tap",
+  null
+ ],
+ "manual.3": [
+  "Tap Double Tap and choose the shortcut",
+  "Bấm Double Tap rồi chọn phím tắt đó",
+  null
+ ],
+ "vocal.title": [
+  "Want your own phrase?",
+  "Muốn dùng câu gọi riêng?",
+  null
+ ],
+ "vocal.body": [
+  "iPhone can listen for a phrase without “Siri”. It keeps the microphone on, which uses battery. The app opens the page; then you say your phrase.",
+  "iPhone nghe được một câu gọi riêng, không cần “Siri”. Cách này giữ micro luôn mở nên tốn pin. App mở sẵn trang, rồi bạn đọc câu gọi.",
+  null
+ ],
+ "vocal.go": [
+  "Open Vocal Shortcuts for me",
+  "Mở giúp trang Vocal Shortcuts",
+  null
+ ],
+ "talk.help": [
+  "It doesn’t answer?",
+  "AI không trả lời?",
+  null
+ ],
+ "talk.help.body": [
+  "ChatGPT needs Unhand added, with its Permission set to Allow all tools. Keep the iPhone unlocked.",
+  "ChatGPT phải thêm Unhand rồi, và Permission đặt là Allow all tools. Để iPhone mở khoá.",
+  null
+ ],
+ "manual.go": [
+  "Show me how",
+  "Xem cách làm",
+  null
+ ],
  "sys.localNetwork": [
-  "Lets this iPhone pair with itself, so the AI you choose can control it.",
-  "Để iPhone này ghép đôi với chính nó, nhờ vậy AI bạn chọn mới điều khiển được.",
+  "Unhand uses it to reach this iPhone itself, so your AI can control it.",
+  "Unhand dùng nó để nối với chính iPhone này, nhờ vậy AI mới điều khiển được máy.",
   null
  ],
  "sys.vpnServer": [

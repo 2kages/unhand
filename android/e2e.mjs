@@ -13,7 +13,7 @@ const adb = (...args) => execFileSync(existsSync(sdk) ? `${sdk}/platform-tools/a
 const shell = (command) => adb("shell", command);
 if (!/^emulator-\d+$/.test(serial) || !adb("emu", "avd", "name").startsWith("pc-")) throw new Error("Only for an emulator called pc-…: node e2e.mjs emulator-5554");
 
-const APP = "com.twokages.phoneconnector";
+const APP = "com.twokages.unhand";
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const step = (name) => console.log(`ok  ${name}`);
 async function until(what, isTrue, seconds = 5) {

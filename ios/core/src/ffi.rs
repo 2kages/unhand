@@ -13,6 +13,7 @@ use crate::{
     pair::Offer,
     phone::Phone,
     relay::{Account, Line, Network, thread},
+    signin::SignIns,
 };
 
 static LINE: Mutex<Option<Arc<Line>>> = Mutex::new(None);
@@ -48,20 +49,26 @@ fn run(a: &Value) -> Result<Value> {
     let line = || LINE.lock().unwrap().clone().ok_or("not started".to_string());
     match text("do")?.as_str() {
         // In the extension: operate the phone for whoever calls at the account's address, if they may (`open`). `history`: a folder.
+        // `signins`: the file with the AIs that signed in.
         "start" => {
             let (route, history) = (Route::Loopback { pairing: data("pairing")?, port: 0 }, History(text("history")?.into()));
+            let sign_ins = SignIns::open(text("signins")?.into());
             let opener = Opener::new(text("passcode").ok(), history.0.with_file_name("unlocking"));
-            *LINE.lock().unwrap() = Some(Line::start(account()?, route, history, network()?, a["open"] == true, opener).map_err(|e| e.to_string())?);
+            *LINE.lock().unwrap() = Some(Line::start(account()?, route, history, sign_ins, network()?, a["open"] == true, opener).map_err(|e| e.to_string())?);
         }
         "stop" => line()?.close(),
         "account" => line()?.change(account()?),
         // The owner typed the passcode anew; without one: took it away.
         "passcode" => line()?.opener.set(text("passcode").ok()),
+        "private" => line()?.keep_private(),
         "let_in" => line()?.let_in(a["open"] == true),
         "status" => return Ok(line()?.status()),
         "idle" => return Ok(json!({ "seconds": line()?.idle().as_secs() })),
         "woke" => line()?.moved(None),
         "talk" => line()?.siri(),
+        // The owner's answer to an AI that asks to sign in: the `number` they tapped, or none for a no. `right`: it let the AI in.
+        "tap" => return Ok(json!({ "right": line()?.tap(a["number"].as_str()) })),
+        "remove" => line()?.remove(&text("grant")?),
         "network" => line()?.moved(Some(network()?)),
         // In the app: pair the phone with itself.
         "offer" => {

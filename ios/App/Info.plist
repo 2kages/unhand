@@ -11,7 +11,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>PhoneConnector</string>
+	<string>Unhand</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -41,9 +41,9 @@
 		</dict>
 		<dict>
 			<key>INAlternativeAppName</key>
-			<string>Phone Connector</string>
+			<string>Unhand</string>
 			<key>INAlternativeAppNamePronunciationHint</key>
-			<string>phone connector</string>
+			<string>un hand</string>
 		</dict>
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
@@ -54,7 +54,7 @@
 		<string>_remotepairing._tcp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Lets this iPhone pair with itself, so the AI you choose can control it.</string>
+	<string>Unhand uses it to reach this iPhone itself, so your AI can control it.</string>
 	<key>RelayHost</key>
 	<string>$(RELAY_HOST)</string>
 	<key>UIAppFonts</key>

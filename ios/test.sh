@@ -7,5 +7,5 @@ cargo test --manifest-path core/Cargo.toml
 name=$1; shift
 IPHONEOS_DEPLOYMENT_TARGET=26.0 cargo build --release --lib --manifest-path core/Cargo.toml --target aarch64-apple-ios-sim
 xcodegen generate --quiet
-xcodebuild test -quiet -project PhoneConnector.xcodeproj -scheme PhoneConnector -destination "platform=iOS Simulator,name=$name" \
+xcodebuild test -quiet -project Unhand.xcodeproj -scheme Unhand -destination "platform=iOS Simulator,name=$name" \
   -derivedDataPath build CODE_SIGNING_ALLOWED=NO "$@"

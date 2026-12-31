@@ -1,25 +1,24 @@
 import SwiftUI
 
+/// What it is for. The only thing that is checked before the owner starts is iOS.
 struct WelcomeStep: View {
+    let model: AppModel
     let flow: SetupFlow
+    @State private var isListOpen = Demo.shows("ob-which")
+    @State private var isLanguageOpen = Demo.shows("ob-welcome-lang")
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Layout.cardGap) {
-                Example()
-                Intro(title: .obWelcomeTitle, text: .obWelcomeBody)
+        let canPair = model.services.canPair
+        StagePage(title: canPair ? .obWelcomeTitle : .obOldTitle,
+                  text: canPair ? .obWelcomeBodyIos : .obOldBody(version: Demo.version ?? UIDevice.current.systemVersion)) {
+            Example(calls: calls)
+        } dock: {
+            if canPair {
+                Button { flow.next() } label: { Text(.obWelcomeStartIos) }.buttonStyle(.primary)
+                Button { isListOpen = true } label: { Text(.obWelcomeWhichIos) }.buttonStyle(.plainInk)
+            } else {
+                Button { SettingsApp.open() } label: { Text(.commonOpenSettings) }.buttonStyle(.primary)
             }
-            .padding(EdgeInsets(top: 4, leading: Layout.margin, bottom: 24, trailing: Layout.margin))
-        }
-        .defaultScrollAnchor(.bottom, for: .alignment)
-        .scrollBounceBehavior(.basedOnSize)
-        .background(Color.page)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            VStack(spacing: 12) {
-                Button { flow.next() } label: { Text(.obWelcomeStart) }.buttonStyle(.primary)
-                Text(.obWelcomeFacts).type(.detail).foregroundStyle(.ink3).multilineTextAlignment(.center)
-            }
-            .padding(EdgeInsets(top: 4, leading: Layout.margin, bottom: 0, trailing: Layout.margin))
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -28,39 +27,52 @@ struct WelcomeStep: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: flow.close) { Label { Text(.commonClose) } icon: { Image(systemName: "xmark") } }
                 }
-            }
-        }
-    }
-}
-
-/// What an AI does with one request, as History shows it.
-private struct Example: View {
-    private let calls: [(what: LocalizedStringResource, seconds: Double)] = [
-        (.didOpen(app: String(localized: .obDemoApp)), 0.9), (.didTapOn(name: String(localized: .obDemoSearch)), 0.6),
-        (.didType(text: String(localized: .obDemoTyped)), 1.2), (.didScroll, 0.5), (.didTapOn(name: String(localized: .obDemoFilter)), 0.7),
-    ]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(String(localized: .obDoesAsk1).trimmingCharacters(in: ["“", "”"])).type(.body).foregroundStyle(.ink)
-                .padding(.horizontal, 16).padding(.vertical, 11)
-                .background(.raised, in: UnevenRoundedRectangle(topLeadingRadius: 20, bottomLeadingRadius: 6, bottomTrailingRadius: 20, topTrailingRadius: 20))
-            VStack(spacing: 0) {
-                ForEach(calls.indices, id: \.self) { index in
-                    let isLast = index == calls.count - 1
-                    LinePart(above: .live, below: isLast ? .none : .live, order: index, top: isLast ? 14 : 20, nodeHeight: isLast ? 24 : 12) {
-                        if isLast { Node(mark: .live) } else { Circle().fill(.liveFill).frame(width: 8, height: 8) }
-                    } content: {
-                        HStack {
-                            Text(calls[index].what).type(.body).foregroundStyle(.ink)
-                            Spacer()
-                            Text(.callSeconds(n: CallView.seconds(calls[index].seconds))).type(.stamp).foregroundStyle(.ink3)
+            } else {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { isLanguageOpen = true } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "globe").font(.system(size: 15, weight: .medium)).foregroundStyle(.ink2)
+                            Text(verbatim: Language.now.name).type(.button)
                         }
+                        .fixedSize()
                     }
+                    .accessibilityLabel(Text("\(Text(.settingsLanguage)), \(Language.now.name)"))
                 }
             }
         }
-        .padding(EdgeInsets(top: 30, leading: 6, bottom: 14, trailing: 6))
-        .accessibilityHidden(true)
+        .sheet(isPresented: $isListOpen) {
+            SheetPage(.whichTitle) {
+                Card(inset: 16) {
+                    ForEach(Assistant.allCases) { Row(title: $0.name, isStrong: true, value: say($0.tag)) {} }
+                }
+                Text(.whichChatgpt).type(.detail).foregroundStyle(.ink2)
+                Button { if let page = Assistant.chatGPT.pageInBrowser { UIApplication.shared.open(page) } } label: { Text(.whichCheck) }.buttonStyle(.secondary)
+            }
+        }
+        .sheet(isPresented: $isLanguageOpen) { LanguageSheet() }
+    }
+
+    /// What an AI does with one request, as History shows it. The times of a tap and of typing are measured.
+    private var calls: [(title: String, seconds: Double)] {
+        [
+            (say(.didOpen(app: say(.obDemoApp))), 2.0), (say(.didTapOnIos(name: say(.obDemoSearch))), 1.8),
+            (say(.didType(text: say(.obDemoTyped))), 5.8), (say(.didScroll), 1.5),
+            (say(.didTapOnIos(name: say(.obDemoFilter))), 1.8),
+        ]
+    }
+}
+
+private struct Example: View {
+    let calls: [(title: String, seconds: Double)]
+    @Environment(\.zoom) private var zoom
+
+    var body: some View {
+        VStack(spacing: 0) {
+            DrawnRequest(text: .obDemoAsk)
+            DrawnCalls(calls: calls, isWhole: true)
+        }
+        .environment(\.zoom, 1.3 * zoom)
+        .accessibilityElement(children: .combine)
+        .modifier(StagePanel())
     }
 }

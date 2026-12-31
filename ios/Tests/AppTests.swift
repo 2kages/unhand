@@ -1,10 +1,10 @@
 import Foundation
 import Testing
 import UIKit
-@testable import PhoneConnector
+@testable import Unhand
 
 /// What the owner reads in every state, without a phone behind it. The states are those of the demo.
-@MainActor struct ConditionTests {
+@Suite(.serialized) @MainActor struct ConditionTests {
     private func model(_ state: String) async throws -> (AppModel, DemoTunnel) {
         let model = AppModel(Demo.services(for: state)), tunnel = try #require(model.services.tunnel as? DemoTunnel)
         return (model, tunnel)
@@ -18,18 +18,20 @@ import UIKit
     }
 
     @Test(arguments: [
-        ("home-ready", Mark.live, Mark.live, "home.live.ios"),
-        ("home-paused", .off, .off, "home.paused"),
-        ("home-mcp-off", .live, .off, "home.closed"),
-        ("home-asking", .busy, .off, "home.starting"),
-        ("home-loading", .busy, .off, "home.starting"),
-        ("home-relay", .live, .busy, "home.relay"),
-        ("home-offline", .live, .busy, "home.offline"),
-        ("home-wifi", .wait, .off, "home.action"),
-        ("home-pair-again", .wait, .off, "home.action"),
-        ("home-vpn", .fail, .off, "home.action"),
-        ("home-download", .fail, .off, "home.action"),
-        ("home-service", .fail, .off, "home.action"),
+        ("ctl-ready", Mark.live, Mark.live, "home.live.ios"),
+        ("ctl-off", .off, .off, "home.cannot"),
+        ("ctl-mcp-off", .live, .off, "home.cannot"),
+        ("ctl-asking", .busy, .off, "home.notYet"),
+        ("ctl-loading", .busy, .off, "home.notYet"),
+        ("ctl-relay", .live, .busy, "home.notYet"),
+        ("ctl-offline", .live, .busy, "home.notYet"),
+        ("ctl-airplane", .live, .busy, "home.notYet"),
+        ("ctl-wifi", .wait, .off, "home.cannot"),
+        ("ctl-pair", .wait, .off, "home.cannot"),
+        ("ctl-restart", .wait, .off, "home.cannot"),
+        ("ctl-vpn", .fail, .off, "home.cannot"),
+        ("ctl-download", .fail, .off, "home.cannot"),
+        ("ctl-service", .fail, .off, "home.cannot"),
     ])
     func states(_ state: String, _ control: Mark, _ mcp: Mark, _ sentence: String) async throws {
         let (model, _) = try await model(state)
@@ -37,6 +39,17 @@ import UIKit
         #expect(model.control.mark == control)
         #expect(model.mcp.mark == mcp)
         #expect(model.sentence.key == sentence)
+    }
+
+    /// What is broken has its own name, and a button only if a tap helps.
+    @Test(arguments: [
+        ("vpn-refused", "fail.vpnRefused", .retry), ("vpn", "fail.vpn", .retry), ("download", "fail.download", .retry), ("restart-needed", "fail.restart", nil),
+        ("mobile-data", "control.wifi", nil), ("pairing-rejected", "control.pairAgain", .pairAgain), ("pairing-service-not-found", "control.unreachable", .retry),
+    ] as [(String, String, Condition.Fix?)])
+    func namesWhatIsBroken(_ why: String, _ title: String, _ fix: Condition.Fix?) {
+        let fault = Condition.fault(why)
+        #expect(fault.title.key == title && fault.fix == fix)
+        #expect(fault.detail?.isEmpty == false)
     }
 
     /// iOS asks about the VPN after we have said what it is for, not before.
@@ -51,9 +64,116 @@ import UIKit
         #expect(tunnel.starts == 1)
     }
 
+    /// An AI asks to sign in. The core says at once whether it was the right number.
+    @Test(arguments: [("47", SignIn.Stage.connected), ("31", .wrong)])
+    func answersAnAiThatAsksToSignIn(_ number: String, _ end: SignIn.Stage) async throws {
+        let (model, _) = try await model("ask")
+        await settle(model) { model.signIn != nil }
+        #expect(model.signIn?.asking.numbers == ["31", "47", "76"])
+        await model.answer(number)
+        #expect(model.signIn?.stage == end)
+        model.closeSignIn()
+        #expect(model.signIn == nil && model.connections == (end == .connected ? 1 : 0))
+    }
+
+    @Test func refusesAnAi() async throws {
+        let (model, _) = try await model("ask")
+        await settle(model) { model.signIn != nil }
+        await model.answer(nil)
+        #expect(model.signIn == nil && model.status?.asking == nil)
+    }
+
+    /// The question is gone while the app shows it.
+    @Test func saysThatTheQuestionRanOut() async throws {
+        let (model, _) = try await model("ask-late")
+        await settle(model) { model.signIn?.stage == .late }
+        #expect(model.signIn?.stage == .late)
+    }
+
+    /// Added outside of the setup, it is a step of the setup all the same.
+    @Test func connectingAnAiIsAStepOfTheSetup() async throws {
+        let (model, tunnel) = try await model("ctl-finish")
+        #expect(model.setup == .add && model.isSetupLater)
+        tunnel.status.asking = Status.Asking(name: "ChatGPT", host: "chatgpt.com", sure: true, numbers: ["31", "47", "76"])
+        await settle(model) { model.signIn != nil }
+        await model.answer("47")
+        model.closeSignIn()
+        #expect(model.setup == .try && model.isSetupLater)
+        model.finishIfUsed()
+        #expect(model.setup == .done && !model.isSetupLater)
+    }
+
+    @Test func takesAnAisAccessAway() async throws {
+        let (model, _) = try await model("ai")
+        await settle(model) { model.status?.grants != nil }
+        let grant = try #require(model.status?.grants?.first)
+        #expect(grant.name == "ChatGPT")
+        await model.remove(grant)
+        #expect(model.status?.grants?.isEmpty == true)
+        #expect(User.all(grants: [], history: await model.services.history.all(), cut: model.cut).map(\.name) == ["Claude Code", "Codex"])
+        // Every AI that has the address with the key.
+        await model.changeAddress()
+        #expect(User.all(grants: [], history: await model.services.history.all(), cut: model.cut).isEmpty)
+    }
+
+    /// Only what is older than the owner wants goes, and the steps stay.
+    @Test func deletesOldScreenshots() async throws {
+        let folder = URL.temporaryDirectory.appending(path: "keep-\(UUID())"), talk = folder.appending(path: "1-a")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try FileManager.default.createDirectory(at: talk, withIntermediateDirectories: true)
+        let taken = { (days: Double) in "\(Int((Date.now.timeIntervalSince1970 - days * 86400) * 1000)).jpg" }
+        let (new, old, older) = (taken(0.5), taken(3), taken(10))
+        for name in [new, old, older, "calls.jsonl"] { try Data([1]).write(to: talk.appending(path: name)) }
+        let left = { Set(try FileManager.default.contentsOfDirectory(atPath: talk.path)) }
+        var services = Demo.services(for: "ctl-ready")
+        services.history = History(folder: folder)
+        let model = AppModel(services)
+        #expect(model.keep == .day)
+        await model.keep(.week)
+        #expect(try left() == [new, old, "calls.jsonl"])
+        #expect(AppModel(services).keep == .week)
+        await model.keep(.day)
+        #expect(try left() == [new, "calls.jsonl"])
+    }
+
+    /// The app speaks another language at once.
+    @Test func changesItsLanguage() {
+        let before = UserDefaults.standard.object(forKey: "AppleLanguages"), language = Language.now
+        defer {
+            Language.choose(language)
+            UserDefaults.standard.set(before, forKey: "AppleLanguages")
+        }
+        Language.choose(.vi)
+        #expect(say(.homePaused) == "Điều khiển đang tắt" && say(.historySteps(n: 3)) == "3 bước")
+        Language.choose(.en)
+        #expect(say(.homePaused) == "Control is off")
+    }
+
+    /// The pictures of Settings are in the language of the phone, whatever the app speaks.
+    @Test(arguments: [
+        (["en-US"], true, ["vi", "en-US"], .en), (["vi-VN", "en"], true, ["en"], .vi), (["fr-FR", "en"], false, ["fr-FR"], nil),
+        (nil, false, ["vi-VN"], .vi), (nil, true, ["vi"], nil),
+    ] as [([String]?, Bool, [String], Language?)])
+    func knowsTheLanguageOfThePhone(_ global: [String]?, _ isChosenHere: Bool, _ preferred: [String], _ language: Language?) {
+        #expect(Language.ofPhone(global: global, isChosenHere: isChosenHere, preferred: preferred) == language)
+    }
+
+    /// What the core says (`status` in core/src/relay.rs), also the one of an older tunnel that is still running.
+    @Test func readsTheStatusOfTheCore() throws {
+        let read = { (json: String) in try JSONDecoder().decode(Status.self, from: Data(json.utf8)) }
+        let now = try read(#"{"relay":"ready","phone":"ready","calls":3,"hellos":1,"network":"wifi","asking":{"name":"Claude","host":"claude.ai","sure":true,"numbers":["41","76","93"]},"grants":[{"grant":"0f","name":"Claude Code","host":"localhost","sure":false,"since":1798650000}]}"#)
+        #expect(now.asking == Status.Asking(name: "Claude", host: "claude.ai", sure: true, numbers: ["41", "76", "93"]))
+        #expect(now.grants == [Status.Grant(grant: "0f", name: "Claude Code", host: "localhost", sure: false, since: 1_798_650_000)])
+        let quiet = try read(#"{"relay":"ready","phone":"ready","calls":0,"hellos":0,"network":"wifi","asking":null,"grants":[]}"#)
+        #expect(quiet.asking == nil && quiet.grants == [])
+        let old = try read(#"{"relay":"ready","phone":"ready","calls":0,"network":"wifi"}"#)
+        #expect(old.asking == nil && old.grants == nil && old.right == nil)
+        #expect(try read(#"{"relay":"ready","phone":"ready","calls":0,"network":"wifi","right":false}"#).right == false)
+    }
+
     /// Home, Siri and `run` may want one at the same moment.
     @Test func startsOneTunnel() async throws {
-        let (model, tunnel) = try await model("home-ready")
+        let (model, tunnel) = try await model("ctl-ready")
         async let first: Void = model.talk()
         async let second: Void = model.talk()
         _ = try await (first, second)
@@ -62,15 +182,183 @@ import UIKit
 }
 
 struct SetupTests {
+    private func resumed(_ stored: String?, isPaired: Bool = false, hasOffered: Bool = true, isDeveloperModeOn: Bool? = nil) -> Setup {
+        Setup.resumed(from: stored, isPaired: isPaired, hasOffered: hasOffered, isDeveloperModeOn: isDeveloperModeOn)
+    }
+
+    /// Also with what older versions stored.
     @Test(arguments: [
-        (nil, false, Setup.welcome), (nil, true, .done), ("test", true, .test), ("test", false, .pair), ("check", false, .check), ("done", false, .pair),
-    ])
-    func resumes(_ stored: String?, _ isPaired: Bool, _ step: Setup) {
-        #expect(Setup.resumed(from: stored, isPaired: isPaired) == step)
+        (nil, .done), ("start", .start), ("test", .start), ("connect", .add), ("add", .add), ("try", .try), ("voice", .done), ("last", .done), ("done", .done), ("something new", .done),
+    ] as [(String?, Setup)])
+    func resumesPaired(_ stored: String?, _ step: Setup) { #expect(resumed(stored, isPaired: true) == step) }
+
+    @Test(arguments: [
+        (nil, true, nil, .welcome), ("welcome", true, true, .welcome),
+        // The question about the local network comes first, whatever was stored.
+        ("local", false, true, .local), ("pair", false, nil, .local), ("check", false, nil, .local), ("done", false, true, .local),
+        // Then Developer Mode, if it isn't on.
+        ("local", true, nil, .developer), ("local", true, true, .pair), ("developer", true, nil, .developer), ("developer", true, true, .pair), ("about", true, nil, .developer),
+        // After the restart, unless iOS says that it is still off.
+        ("pair", true, nil, .pair), ("pair", true, true, .pair), ("pair", true, false, .developer), ("done", true, nil, .pair),
+    ] as [(String?, Bool, Bool?, Setup)])
+    func resumesWithoutPairing(_ stored: String?, _ hasOffered: Bool, _ isOn: Bool?, _ step: Setup) {
+        #expect(resumed(stored, hasOffered: hasOffered, isDeveloperModeOn: isOn) == step)
+    }
+
+    @Test func goesFromThePhoneToTheAI() {
+        #expect(Setup.allCases == [.welcome, .local, .developer, .pair, .vpn, .start, .add, .try, .done])
+        #expect(Setup.allCases.map(\.number) == [nil, 1, 1, 2, 3, 3, 4, 5, nil])
+        #expect(Setup.done.next == .done)
+    }
+
+    /// Turning on Developer Mode restarts the phone, and the app has to open on the step after it.
+    @MainActor @Test func opensOnPairingAfterTheRestart() {
+        var services = Demo.services(for: "ob-dev")
+        let before = AppModel(services)
+        #expect(before.setup == .developer)
+        before.leaveForDeveloperMode()
+        #expect(before.setup == .developer) // it is still on the screen
+        services.isDeveloperModeOn = { nil }
+        #expect(AppModel(services).setup == .pair)
+        services.isDeveloperModeOn = { false }
+        #expect(AppModel(services).setup == .developer)
+    }
+
+    @MainActor @Test func leavesOutWhatIsDone() {
+        let new = AppModel(Demo.services(for: "ob-local"))
+        #expect(!new.isNeedless(.local) && !new.isNeedless(.developer))
+        var services = Demo.services(for: "ob-pair")
+        services.isDeveloperModeOn = { true }
+        let later = AppModel(services)
+        #expect(later.isNeedless(.local) && later.isNeedless(.developer) && later.isNeedless(.vpn) && !later.isNeedless(.start))
     }
 }
 
-struct CallTitleTests {
+/// The offer to pair, which outlives the page that starts it.
+@MainActor struct OfferTests {
+    /// Settings shows the app at once. The pairing comes, or fails, when the test says so.
+    private func model(_ name: String = "ob-local") -> (AppModel, finish: (Result<Data, Error>) -> Void) {
+        var services = Demo.services(for: name)
+        let (answers, tell) = AsyncStream<Result<Data, Error>>.makeStream()
+        services.pair = { onOffer in
+            onOffer()
+            for await answer in answers { return try answer.get() }
+            throw CancellationError()
+        }
+        services.cancelPairing = { tell.yield(.failure(Core.Failure(why: "stopped"))) }
+        return (AppModel(services), { tell.yield($0) })
+    }
+
+    private func wait(until isRight: () -> Bool) async { for _ in 0..<60 where !isRight() { try? await Task.sleep(for: .milliseconds(20)) } }
+
+    @Test func pairsOnce() async {
+        let (model, finish) = model()
+        var count = 0
+        #expect(await model.offer { count += 1 })
+        #expect(model.hasOffered && model.isOffering)
+        #expect(await model.offer { count += 10 }) // the next page asks too, and joins the same offer
+        finish(.success(Data([1])))
+        await wait { model.isPaired && !model.isOffering }
+        #expect(count == 1)
+        #expect(model.isPaired && model.pairingProblem == nil)
+    }
+
+    /// The back arrow is no failure, four minutes without an answer are one.
+    @Test func saysWhyItEnded() async {
+        let (model, finish) = model()
+        _ = await model.offer {}
+        model.cancelPairing()
+        await wait { !model.isOffering }
+        #expect(!model.isOffering && model.pairingProblem == nil && !model.isPaired)
+        _ = await model.offer {}
+        finish(.failure(Core.Failure(why: "stopped")))
+        await wait { !model.isOffering }
+        #expect(model.pairingProblem == "stopped")
+    }
+
+    @Test func refused() async {
+        let model = AppModel(Demo.services(for: "ob-local-refused"))
+        #expect(await !model.offer {})
+        #expect(model.pairingProblem == "local-network" && !model.hasOffered)
+    }
+}
+
+struct DeveloperModeTests {
+    /// A name that iOS doesn't have is answered like one that it keeps to itself.
+    @Test func unknownIsNotOff() { #expect(DeveloperMode.read("security.mac.amfi.no_such_name") == nil) }
+
+    @Test func readsOnAndOff() {
+        #expect(DeveloperMode.read("hw.physicalcpu") == true)
+        #expect(DeveloperMode.read("kern.singleuser") == false)
+    }
+
+    /// Longer or shorter than a number: not the value that we know.
+    @Test func otherSizesAreUnknown() { #expect(DeveloperMode.read("kern.osversion") == nil) }
+}
+
+struct AssistantTests {
+    /// What the versions in the field have stored.
+    @Test(arguments: [("ChatGPT", .chatGPT), ("Claude Code", .claudeCode), ("Claude", .chatGPT), ("Gemini", .chatGPT), (nil, .chatGPT), ("gone", .chatGPT)] as [(String?, Assistant)])
+    @MainActor func readsTheStoredOne(_ stored: String?, _ assistant: Assistant) {
+        let services = Demo.services(for: "ctl-ready")
+        services.defaults.set(stored, forKey: "assistant")
+        #expect(AppModel(services).assistant == assistant)
+    }
+
+    @Test func commands() {
+        let address = "https://example.com/mcp/abc123"
+        #expect(Assistant.claudeCode.command?(address) == "claude mcp add --transport http --scope user phone https://example.com/mcp/abc123")
+        #expect(Assistant.codex.command?(address) == "codex mcp add phone --url https://example.com/mcp/abc123")
+        for assistant in [Assistant.chatGPT, .other] { #expect(assistant.command == nil) }
+    }
+
+    /// The page that takes the address is a web page, and the app of that AI must not take its link.
+    @Test func opensThePageInTheBrowser() {
+        #expect(Assistant.chatGPT.pageInBrowser?.absoluteString == "https://chatgpt.com/plugins#no_universal_links")
+        #expect(Assistant.codex.pageInBrowser == nil)
+    }
+}
+
+/// What counts as the first request of an AI.
+struct FirstRequestTests {
+    private let folder = URL.temporaryDirectory.appending(path: "first-\(UUID())")
+
+    private func write(_ name: String, _ calls: [(client: String, at: Double, isFailed: Bool)]) throws {
+        let place = folder.appending(path: name)
+        try FileManager.default.createDirectory(at: place, withIntermediateDirectories: true)
+        let lines = try calls.map { call in
+            try JSONSerialization.data(withJSONObject: ["at": call.at, "client": call.client, "tool": "phone_touch", "args": ["action": "tap", "why": "Test"], "did": "Tapped", "error": call.isFailed])
+        }
+        try Data(lines.joined(separator: [10])).write(to: place.appending(path: "calls.jsonl"))
+        // The core writes a call when it was made.
+        try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSince1970: calls.map(\.at).max() ?? 0)], ofItemAtPath: place.appending(path: "calls.jsonl").path)
+    }
+
+    @Test func isNotOurOwn() async throws {
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let history = History(folder: folder)
+        #expect(await history.latest(since: .distantPast)?.client == nil)
+        try write("900-a", [(AddressCall.formerClient, 899, false), (AddressCall.client, 900, false)])
+        try write("901-b", [("Siri", 901, false)])
+        try write("902-c", [("Codex", 902, true)])
+        #expect(await history.latest(since: .distantPast)?.client == nil)
+
+        // An old conversation that goes on, and a newer one that has ended.
+        try write("100-d", [("ChatGPT", 100, false), ("ChatGPT", 910, false), ("ChatGPT", 911, false), ("ChatGPT", 912, true), ("ChatGPT", 913, false)])
+        try write("500-e", [("Claude", 500, false)])
+        let all = try #require(await history.latest(since: .distantPast))
+        #expect(all.client == "ChatGPT")
+        #expect(all.calls.map(\.at.timeIntervalSince1970) == [910, 911, 913])
+        let late = try #require(await history.latest(since: Date(timeIntervalSince1970: 911)))
+        #expect(late.calls.map(\.at.timeIntervalSince1970) == [911, 913])
+        #expect(await history.latest(since: Date(timeIntervalSince1970: 914))?.client == nil)
+    }
+
+    /// iOS made this name out of the app's own before `AddressCall` gave it.
+    @Test func hasOneName() { #expect(Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String == AddressCall.client) }
+}
+
+@MainActor struct CallTitleTests {
     private func title(_ tool: String, _ with: [String: Any], _ did: String) -> String { CallTitle.of(tool, with, did: did) }
 
     /// The app runs in English here. Calls from before it did are in Vietnamese.
@@ -86,6 +374,22 @@ struct CallTitleTests {
 }
 
 struct AppTests {
+    /// The tunnel counts the hellos of AIs only since a certain version of the core.
+    @Test func readsTheStatusOfTheCore() throws {
+        let new = try JSONDecoder().decode(Status.self, from: Data(#"{"relay":"ready","phone":"ready","calls":3,"hellos":2,"network":"wifi"}"#.utf8))
+        #expect(new.hellos == 2 && new.calls == 3)
+        #expect(try JSONDecoder().decode(Status.self, from: Data(#"{"relay":"ready","phone":"ready","calls":3,"network":"wifi"}"#.utf8)).hellos == nil)
+    }
+
+    /// Every string of the app in the other language, plurals too: they once came in English.
+    @Test func vietnameseIsWhole() throws {
+        let folder = try #require(Bundle.main.path(forResource: "vi", ofType: "lproj")), vietnamese = try #require(Bundle(path: folder))
+        #expect(String(format: vietnamese.localizedString(forKey: "history.deleteAll.body", value: nil, table: nil), locale: Locale(identifier: "vi"), 3).hasPrefix("3 cuộc"))
+        let plurals = { (language: String) in Bundle.main.path(forResource: "Localizable", ofType: "stringsdict", inDirectory: nil, forLocalization: language).flatMap(NSDictionary.init(contentsOfFile:))?.allKeys as? [String] ?? [] }
+        #expect(Set(plurals("en")) == Set(plurals("vi")))
+        #expect(!plurals("vi").isEmpty)
+    }
+
     @Test func relayHearsTheVersion() {
         let account = Secrets().account
         #expect((account["version"] as? String)?.firstMatch(of: /^\d+\.\d+\+[\d.]+$/) != nil)
@@ -103,7 +407,13 @@ struct AppTests {
         for name in ["Geist-Regular", "Geist-Medium", "Geist-SemiBold", "GeistMono-Regular", "GeistMono-Medium"] { #expect(UIFont(name: name, size: 16) != nil) }
     }
 
+    /// App Store Connect refuses an app for iPad that is only upright.
+    @Test func isForIPhoneOnly() {
+        #expect(Bundle.main.object(forInfoDictionaryKey: "UIDeviceFamily") as? [Int] == [1])
+    }
+
     @Test func licencesAreThere() {
+        #expect(Licence.mobileDive.text.contains("Copyright 2026 PallavAg"))
         for licence in Licence.allCases { #expect(licence.text.count > 500, "\(licence)") }
     }
 

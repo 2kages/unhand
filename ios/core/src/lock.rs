@@ -17,10 +17,10 @@ use crate::{
     screen::Screen,
 };
 
-const LOCKED: &str = "The iPhone is locked, and its owner has not allowed PhoneConnector to unlock it. Ask the user to unlock it, then try again.";
-const STOPPED: &str = "The iPhone is locked. PhoneConnector tried its saved passcode once without success and will not try again. Ask the user to unlock the iPhone and to save the passcode again in the PhoneConnector app.";
+const LOCKED: &str = "The iPhone is locked, and its owner has not allowed Unhand to unlock it. Ask the user to unlock it, then try again.";
+const STOPPED: &str = "The iPhone is locked. Unhand tried its saved passcode once without success and will not try again. Ask the user to unlock the iPhone and to save the passcode again in the Unhand app.";
 const NO_KEYPAD: &str = "The iPhone is locked and did not show its passcode keypad. No digit was entered. It may lie on its side while charging (StandBy), or say that it is unavailable for some minutes. Ask the user to unlock it.";
-const OTHER_LENGTH: &str = "The iPhone is locked and asks for a passcode of another length than the saved one. No digit was entered. Ask the user to unlock it and to save the new passcode in the PhoneConnector app.";
+const OTHER_LENGTH: &str = "The iPhone is locked and asks for a passcode of another length than the saved one. No digit was entered. Ask the user to unlock it and to save the new passcode in the Unhand app.";
 const IN_A_CALL: &str = "The iPhone is locked and in a call, so it was left alone. Try again after the call.";
 const DIGIT_LOST: &str = "The iPhone is locked. It did not take every digit, so the passcode was not completed; this is no failed try. Try again, or ask the user to unlock it.";
 const LEFT_OVER: &str = "The iPhone is locked, and digits that someone typed are left on its keypad. Nothing was added to them. Ask the user to unlock it.";
@@ -467,10 +467,11 @@ impl Phone {
         all.iter().any(|(pid, file)| *pid == front && file.contains("/InCallService"))
     }
 
-    /// Whether the app that the last command left in front still is. If not, someone uses the phone.
+    /// Whether the app that the last command left in front still is. If not, someone uses the phone. Not known: nobody does, as
+    /// a phone locked for no reason is better than one that lies open.
     pub async fn left_alone(&mut self) -> bool {
-        let Some(last) = self.last.as_ref().map(|s| s.pid) else { return true };
-        self.front().await.is_ok_and(|now| now == last)
+        let Some(left) = self.left else { return true };
+        self.front().await.map_or(true, |now| now == left)
     }
 
     /// Wakes the phone and swipes up until iOS shows its keypad. None: it did not come. Nothing is typed on it.

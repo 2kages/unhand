@@ -1,6 +1,6 @@
 //! What an element is (its XCUIElementType name) and where it is on the screen.
 //!
-//! Trimmed for Phone Connector: upstream goes on to build `ictl_ui`'s element tree from this; only the type names and
+//! Trimmed for Unhand: upstream goes on to build `ictl_ui`'s element tree from this; only the type names and
 //! [`place`] are kept.
 //!
 //! Elements of other processes (a keyboard, an extension, a remote view) come with frames relative to the view

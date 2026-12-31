@@ -1,4 +1,4 @@
-PhoneConnector is open source. It is made with:
+Unhand is open source. It is made with:
 
 Kotlin and kotlinx.coroutines, Copyright JetBrains s.r.o. and contributors
 AndroidX and Jetpack Compose, Copyright The Android Open Source Project

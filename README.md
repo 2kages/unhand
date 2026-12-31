@@ -1,12 +1,12 @@
 <!-- HERO:START — the lead fills this block: hero section, demo videos, tagline. Everything below it is the technical README. -->
-# PhoneConnector
+# Unhand
 
 Let an AI you already use, such as ChatGPT, read your phone's screen and operate it for you, over
 [MCP](https://modelcontextprotocol.io).
 <!-- HERO:END -->
 
 - **It works on the phone itself.** No computer has to stay connected, no jailbreak, no root.
-- **You bring the AI.** PhoneConnector has no model and no account of its own. It gives your AI an MCP address with ten tools.
+- **You bring the AI.** Unhand has no model and no account of its own. It gives your AI an MCP address with ten tools.
 - **Works with** ChatGPT, proven on a real iPhone, and with Claude Code, Codex CLI and Antigravity CLI, proven with a simulated phone. The
   Claude app should work by its documentation; we have not tried it. The Gemini app is limited: USA and English only, not tried, and it asks
   before every action that changes something. Details and steps: [`docs/clients.md`](docs/clients.md).
@@ -27,7 +27,7 @@ Your AI, such as ChatGPT or Claude Code
 relay   (relay/, Cloudflare Worker)     passes commands on, stores none of them
    ▲
    │   WebSocket, opened by the phone, so it works on Wi-Fi and on mobile data
-PhoneConnector on your phone
+Unhand on your phone
    │
    ├─ iPhone    a VPN that leads only back to the phone itself, where Apple's own developer services
    │            (the ones Xcode uses) read the screen, touch, type and open apps
@@ -57,7 +57,8 @@ never to enter passwords or codes. That is an instruction to the AI, not a lock:
 
 **iPhone**
 - iOS 27. Pairing happens once, in Settings › Developer Mode, over Wi-Fi.
-- The phone has to be **unlocked** while the AI uses it.
+- The phone has to be **unlocked** while the AI uses it, or you save its passcode in the app, which then unlocks it for the AI.
+  Off by default, for passcodes of digits only, and not right after a restart. [What that means](SECURITY.md#what-protects-your-phone).
 - It runs as a VPN, and iOS allows only one VPN at a time. Only traffic from the phone to itself goes through it.
 - iOS opens its control services only on **Wi-Fi** or in Airplane Mode. Once open, they keep working on mobile data until you close
   the app.

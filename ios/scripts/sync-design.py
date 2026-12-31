@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the String Catalogs, the colours, the icon and the wordmark of the app from ../design. Run it after a change there:
+"""Writes the String Catalogs, the colours, the pictures, the icon and the wordmark of the app from ../design. Run it after a change there:
 
     python3 scripts/sync-design.py            writes App/Resources and App/Assets.xcassets
     python3 scripts/sync-design.py --unused   also lists the strings that no Swift file uses
@@ -13,18 +13,16 @@ IOS = pathlib.Path(__file__).resolve().parent.parent
 DESIGN, OUT = IOS.parent / "design", IOS / "App/Resources"
 
 # Of the values in {braces}, those that are whole numbers. All others are text.
-NUMBERS = {("common.step", "n"), ("common.step", "total"), ("home.recent.all", "n"), ("history.deleteAll.body", "n"), ("history.calls", "n"), ("history.failed", "n")}
+NUMBERS = {("common.step", "n"), ("common.step", "total"), ("home.recent.all", "n"), ("history.deleteAll.body", "n"), ("history.calls", "n"), ("history.steps", "n"), ("history.failed", "n")}
 
 
 def rows():
     """What the iPhone app may say: not the strings for Android."""
-    every = [row for section in json.loads((DESIGN / "copy.json").read_text()) for row in section["rows"]]
-    keys = {row["key"] for row in every}
-    for row in every:
-        key = row["key"]
-        # A note may also say how Android words it. Then that has a key of its own.
-        is_android = row.get("note", "").startswith("Android") and key + ".android" not in keys
-        if not (key.startswith("a.") or key.endswith(".android") or is_android):
+    for row in (row for section in json.loads((DESIGN / "copy.json").read_text()) for row in section["rows"]):
+        key, note = row["key"], row.get("note", "")
+        # "Android: …" says how Android does it. Without the colon it is there only.
+        is_android = note.startswith("Android") and not note.startswith("Android:")
+        if not (key.startswith(("a.", "shot.a.")) or key.endswith(".android") or key == "ob.needs.ai.title" or is_android):
             yield row
 
 
@@ -56,9 +54,11 @@ def texts():
         if row.get("note"):
             entry["comment"] = row["note"]
         for language in ("en", "vi"):
-            text = filled(key, row[language])
-            one = row.get(f"{language}One")
-            entry["localizations"][language] = {"variations": {"plural": {"one": unit(filled(key, one)), "other": unit(text)}}} if one else unit(text)
+            text, one = unit(filled(key, row[language])), row.get(f"{language}One")
+            # If one language has a plural, all need one: else iOS takes the English text in Vietnamese too.
+            has_plural = "enOne" in row or "viOne" in row
+            plural = {"other": text} | ({"one": unit(filled(key, one))} if one else {})
+            entry["localizations"][language] = {"variations": {"plural": plural}} if has_plural else text
         app[key] = entry
     write(OUT / "Localizable.xcstrings", catalog(app))
 
@@ -104,6 +104,14 @@ def brand():
     })
 
 
+def shots():
+    """What the owner will see in Settings and on ChatGPT's page. `rebuilt-*` are stand-ins until somebody takes the real ones."""
+    folder = IOS / "shots"
+    shutil.rmtree(folder, ignore_errors=True)
+    for part in ("ios", "web"):
+        shutil.copytree(DESIGN / "mockups/shots" / part, folder / part)
+
+
 def unused():
     swift = "\n".join(p.read_text() for d in ("App", "Shared") for p in (IOS / d).rglob("*.swift"))
     used = {name.lower() for name in re.findall(r"\.([A-Za-z_]\w*)", swift)}
@@ -114,6 +122,7 @@ def unused():
 
 texts()
 colours()
+shots()
 brand()
 if "--unused" in sys.argv:
     unused()

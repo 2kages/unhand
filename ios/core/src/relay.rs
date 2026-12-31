@@ -19,9 +19,11 @@ use tokio_tungstenite::{
     tungstenite::{Message, client::IntoClientRequest, protocol::{CloseFrame, frame::coding::CloseCode}},
 };
 
-use crate::{history::{self, History}, link::{ON_MOBILE, Result, Route}, lock::Opener, phone::Phone, tools::{self, Reply}};
+use crate::{history::{self, History}, link::{ON_MOBILE, Result, Route}, lock::Opener, phone::Phone, signin::SignIns, tools::{self, Reply}};
 
 const PING: Duration = Duration::from_secs(25);
+/// How long a private page stays so without a new word from the app.
+const PRIVATE: Duration = Duration::from_secs(4);
 const PONG: Duration = Duration::from_secs(10);
 /// So long after the last command finger and keyboard are let go.
 const REST: Duration = Duration::from_secs(60);
@@ -73,6 +75,8 @@ struct State {
     phone: Option<Result<()>>,
     /// How many commands were done, and whether there is one right now.
     calls: u64,
+    /// How often an AI connected to the address. An older relay doesn't tell, and it can get lost.
+    hellos: u64,
     busy: bool,
     /// When the last one was done, or else this started.
     used: SystemTime,
@@ -90,7 +94,13 @@ pub struct Line {
     /// Look whether the phone can be reached. However often that is asked for meanwhile, it is done once more.
     look: Notify,
     jobs: UnboundedSender<Job>,
+    /// What goes to the relay: the id of a command with its answer, or an answer about a sign-in.
+    answers: UnboundedSender<(String, String)>,
+    /// The AIs that signed in, and the one that asks to.
+    sign_ins: Mutex<SignIns>,
     pub opener: Arc<Opener>,
+    /// Until when the owner types something that no AI may see. The app says so again and again, so that it ends with the app.
+    private: watch::Sender<Instant>,
 }
 
 type Socket = WebSocketStream<MaybeTlsStream<TcpStream>>;
@@ -100,16 +110,16 @@ type Taken = VecDeque<(String, Option<String>)>;
 
 impl Line {
     /// Starts to answer calls, on a thread of its own. `open`: as in [`Line::let_in`].
-    pub fn start(account: Account, route: Route, history: History, network: Network, open: bool, opener: Opener) -> std::io::Result<Arc<Self>> {
+    pub fn start(account: Account, route: Route, history: History, sign_ins: SignIns, network: Network, open: bool, opener: Opener) -> std::io::Result<Arc<Self>> {
         let (jobs, todo) = mpsc::unbounded_channel();
         let (answers, done) = mpsc::unbounded_channel();
-        let state = State { relay: Err("connecting".into()), phone: None, calls: 0, busy: false, used: SystemTime::now(), network, heard: UNIX_EPOCH };
-        let line = Arc::new(Self { account: Mutex::new(account), open: watch::Sender::new(open), state: Mutex::new(state), kick: Notify::new(), look: Notify::new(), jobs, opener: Arc::new(opener) });
+        let state = State { relay: Err("connecting".into()), phone: None, calls: 0, hellos: 0, busy: false, used: SystemTime::now(), network, heard: UNIX_EPOCH };
+        let line = Arc::new(Self { account: Mutex::new(account), open: watch::Sender::new(open), state: Mutex::new(state), kick: Notify::new(), look: Notify::new(), jobs, answers, sign_ins: Mutex::new(sign_ins), opener: Arc::new(opener), private: watch::Sender::new(Instant::now()) });
         line.look.notify_one();
         let own = line.clone();
         let mut phone = Phone::new(route);
         phone.opener = Some(line.opener.clone());
-        thread(move || async move { tokio::join!(own.work(phone, history, todo, answers), own.talk(done)) })?;
+        thread(move || async move { tokio::join!(own.work(phone, history, todo), own.talk(done)) })?;
         Ok(line)
     }
 
@@ -137,6 +147,29 @@ impl Line {
         if self.open.send_replace(open) != open {
             self.kick.notify_one();
         }
+    }
+
+    /// The owner's answer to the AI that asks to sign in: the number they tapped, or none for a no. Whether that let the AI
+    /// in: not after a no or another number, and not when nobody asks any more.
+    pub fn tap(&self, number: Option<&str>) -> bool {
+        let Some(answer) = self.sign_ins.lock().unwrap().tap(number) else { return false };
+        let right = serde_json::from_str::<Value>(&answer).is_ok_and(|a| a["code"].is_string());
+        let _ = self.answers.send((String::new(), answer));
+        right
+    }
+
+    /// The owner takes away the access of an AI that signed in. Its next command is refused.
+    pub fn remove(&self, grant: &str) {
+        self.sign_ins.lock().unwrap().remove(grant);
+    }
+
+    /// The owner is about to type the passcode: nothing runs for a moment, and what runs already stops.
+    pub fn keep_private(&self) {
+        self.private.send_replace(Instant::now() + PRIVATE);
+    }
+
+    async fn is_private(&self) {
+        let _ = self.private.subscribe().wait_for(|until| *until > Instant::now()).await;
     }
 
     async fn turned(&self, open: bool) {
@@ -178,11 +211,14 @@ impl Line {
             Network::Wifi => "wifi",
             Network::Mobile => "mobile",
         };
-        json!({ "relay": word(&state.relay), "phone": state.phone.as_ref().map_or("checking".into(), word), "calls": state.calls, "network": network, "unlock": self.opener.state() })
+        let mut status = json!({ "relay": word(&state.relay), "phone": state.phone.as_ref().map_or("checking".into(), word), "calls": state.calls, "hellos": state.hellos, "network": network, "unlock": self.opener.state() });
+        let shown = self.sign_ins.lock().unwrap().shown();
+        (status["asking"], status["grants"]) = (shown["asking"].clone(), shown["grants"].clone());
+        status
     }
 
     /// One command after the other: the phone has one screen.
-    async fn work(&self, mut phone: Phone, history: History, mut todo: UnboundedReceiver<Job>, answers: UnboundedSender<(String, String)>) {
+    async fn work(&self, mut phone: Phone, history: History, mut todo: UnboundedReceiver<Job>) {
         // When to look again for a way to the phone, and when to let its services rest.
         let (mut again, mut rest) = (None, None);
         // How often in vain, on this network.
@@ -195,9 +231,9 @@ impl Line {
                 job = todo.recv() => job,
                 _ = until(again) => None,
                 _ = until(rest) => {
-                    // No AI has used it for a while: what was opened for one is closed again. Not if another app is in front by
-                    // now: then its owner has taken it up.
-                    if std::mem::take(&mut phone.opened) && phone.is_locked().await == Ok(false) {
+                    // No AI has used it for a while: what was opened for one is closed again. Not if another app is surely in
+                    // front by now: then its owner has taken it up.
+                    if std::mem::take(&mut phone.opened) && phone.is_locked().await != Ok(true) {
                         if phone.left_alone().await {
                             let _ = phone.lock().await;
                         }
@@ -244,18 +280,24 @@ impl Line {
                     biased;
                     _ = self.turned(false) => {
                         phone.rest(); // lifts a finger that is still down
-                        Reply::failed("stopped, because the user has just turned off \"MCP on\" or \"Allow control\", or closed the PhoneConnector app.")
+                        Reply::failed("stopped, because the user has just turned off \"MCP on\" or \"Allow control\", or closed the Unhand app.")
+                    }
+                    _ = self.is_private() => {
+                        phone.rest();
+                        Reply::failed("not done, because the user is typing something private in the Unhand app. Try again in a minute.")
                     }
                     reply = tools::call(&mut phone, &tool, &args) => reply,
                 }
             };
+            // Who is in front now is not the owner's doing. After a failure it may still change.
+            phone.left = if phone.opened && !reply.error { phone.front().await.ok() } else { None };
             phone.unread().await;
             rest = Some(Instant::now() + REST);
             if reply.error {
                 again = Some(Instant::now());
             }
             let image = reply.image.as_ref().map(|i| STANDARD.encode(i));
-            let _ = answers.send((id.clone(), json!({ "id": id, "text": reply.text, "image": image, "error": reply.error }).to_string()));
+            let _ = self.answers.send((id.clone(), json!({ "id": id, "text": reply.text, "image": image, "error": reply.error }).to_string()));
             let call = history::call(&tool, &args, &phone.did, start.elapsed(), reply.error, &reply.text);
             if let Err(why) = history.add(&from, at, call, reply.image.as_deref()) {
                 eprintln!("history: {why}");
@@ -349,10 +391,26 @@ impl Line {
         }
     }
 
-    /// Passes a command on. For one that is finished already: its answer.
+    /// Passes a command on. The answer, where there is one at once: for a command that is finished already, for a question
+    /// about a sign-in, and for an AI whose access the owner took away.
     fn take(&self, taken: &mut Taken, message: &str) -> Option<String> {
         let mut message: Value = serde_json::from_str(message).ok()?;
+        if message["hello"].is_object() {
+            self.state.lock().unwrap().hellos += 1;
+            return None;
+        }
+        if message["auth"].is_string() {
+            return self.sign_ins.lock().unwrap().ask(&message);
+        }
         let id = message["id"].as_str()?.to_string();
+        // An AI that signed in: the owner may have taken that away since. Its name is the one it signed in with.
+        if let Some(grant) = message["from"]["grant"].as_str() {
+            let Some(name) = self.sign_ins.lock().unwrap().who(grant).map(String::from) else {
+                let text = "ERROR: This AI may no longer use the phone: its owner took that away in the Unhand app. Tell the user so.";
+                return Some(json!({ "id": id, "text": text, "image": null, "error": true }).to_string());
+            };
+            message["from"]["client"] = name.into();
+        }
         if let Some((_, answer)) = taken.iter().find(|t| t.0 == id) {
             return answer.clone();
         }
@@ -392,7 +450,7 @@ async fn until(moment: Option<Instant>) {
 async fn call_in(account: &Account) -> Result<Socket> {
     let mut request = format!("{}/phone/{}", account.relay, account.id).into_client_request().map_err(|e| e.to_string())?;
     let key: String = ring::digest::digest(&ring::digest::SHA256, account.key.as_bytes()).as_ref().iter().map(|b| format!("{b:02x}")).collect();
-    for (name, value) in [("Authorization", format!("Bearer {}", account.secret)), ("X-Address-Key", key), ("X-Platform", "ios".into()), ("X-App-Version", account.version.clone())] {
+    for (name, value) in [("Authorization", format!("Bearer {}", account.secret)), ("X-Address-Key", key), ("X-Platform", "ios".into()), ("X-App-Version", account.version.clone()), ("X-Hello", "1".into()), ("X-Sign-In", "1".into())] {
         request.headers_mut().insert(name, value.parse().map_err(|_| "bad account")?);
     }
     match timeout(Duration::from_secs(15), connect_async(request)).await {
@@ -424,8 +482,84 @@ mod tests {
         assert!(answer.is_err());
         assert!(request.starts_with("get /phone/me "));
         // SHA-256 of "k"
-        for line in ["authorization: bearer s", "x-address-key: 8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a", "x-platform: ios", "x-app-version: 1.0+45"] { // gitleaks:allow
+        for line in ["authorization: bearer s", "x-address-key: 8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a", "x-platform: ios", "x-app-version: 1.0+45", "x-hello: 1", "x-sign-in: 1"] { // gitleaks:allow
             assert!(request.contains(&format!("{line}\r\n")), "{line} not in {request}");
         }
+    }
+
+    /// A line that nobody listens on, what it would do, and what it would say to the relay.
+    fn line(name: &str) -> (Line, UnboundedReceiver<Job>, UnboundedReceiver<(String, String)>) {
+        let account = Account { relay: "ws://x".into(), id: "me".into(), secret: "s".into(), key: "k".into(), version: "1".into() };
+        let (jobs, todo) = mpsc::unbounded_channel();
+        let (answers, done) = mpsc::unbounded_channel();
+        let state = State { relay: Ok(()), phone: None, calls: 0, hellos: 0, busy: false, used: SystemTime::now(), network: Network::Wifi, heard: UNIX_EPOCH };
+        let file = std::env::temp_dir().join(format!("unhand-line-{name}-{}.json", std::process::id()));
+        let _ = std::fs::remove_file(&file);
+        let line = Line { account: Mutex::new(account), open: watch::Sender::new(true), state: Mutex::new(state), kick: Notify::new(), look: Notify::new(), jobs, answers, sign_ins: Mutex::new(SignIns::open(file)), opener: Arc::new(Opener::new(None, std::env::temp_dir().join("unhand-no-mark"))), private: watch::Sender::new(Instant::now()) };
+        (line, todo, done)
+    }
+
+    /// Nothing starts while the owner types, what runs stops, and it is over when the app says no more.
+    #[tokio::test(start_paused = true)]
+    async fn holds_back_while_the_owner_types() {
+        let (line, _todo, _done) = line("private");
+        let soon = Duration::from_millis(100);
+        assert!(tokio::time::timeout(soon, line.is_private()).await.is_err());
+        let ((), stopped) = tokio::join!(async { sleep(soon).await; line.keep_private() }, tokio::time::timeout(PRIVATE, line.is_private()));
+        assert!(stopped.is_ok(), "a command that runs hears of it");
+        assert!(tokio::time::timeout(soon, line.is_private()).await.is_ok(), "a new one as well");
+        sleep(PRIVATE).await;
+        assert!(tokio::time::timeout(soon, line.is_private()).await.is_err());
+    }
+
+    #[test]
+    fn counts_the_ais_that_connect() {
+        let (line, mut todo, _done) = line("hello");
+        let mut taken = Taken::new();
+        for _ in 0..2 {
+            assert_eq!(line.take(&mut taken, r#"{"hello":{"client":"Claude"}}"#), None);
+        }
+        assert_eq!((line.status()["hellos"].as_u64(), line.status()["calls"].as_u64()), (Some(2), Some(0)));
+        assert!(taken.is_empty() && todo.try_recv().is_err(), "a hello is not a command");
+    }
+
+    /// An AI signs in by the owner's tap, and its commands run under the name it signed in with, until the owner takes that away.
+    #[test]
+    fn runs_what_a_signed_in_ai_asks_until_the_owner_says_no() {
+        let (line, mut todo, mut done) = line("signed");
+        let mut taken = Taken::new();
+        let verifier = "a-verifier-of-at-least-forty-three-characters";
+        let challenge = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(ring::digest::digest(&ring::digest::SHA256, verifier.as_bytes()));
+        let approve = json!({ "id": "a", "auth": "approve", "number": "76", "left": 120_000, "redirect": "https://claude.ai/back", "challenge": challenge,
+            "client": { "id": "https://claude.ai/client", "name": "Claude", "host": "claude.ai", "sure": true } });
+        assert_eq!(line.take(&mut taken, &approve.to_string()), None);
+        assert_eq!(line.status()["asking"]["name"], "Claude");
+        assert!(line.tap(Some("76")), "the number of the page lets the AI in");
+        let answer: Value = serde_json::from_str(&done.try_recv().unwrap().1).unwrap();
+        assert!(line.status()["asking"].is_null());
+        assert!(!line.tap(Some("76")), "nobody asks any more");
+        for wrong in [Some("41"), None] {
+            assert_eq!(line.take(&mut taken, &approve.to_string()), None);
+            assert!(!line.tap(wrong), "another number, or a no");
+            assert!(done.try_recv().unwrap().1.contains(r#""error":true"#), "the relay still hears the no");
+        }
+        let trade = json!({ "id": "t", "auth": "token", "code": answer["code"], "verifier": verifier, "client": "https://claude.ai/client", "redirect": "https://claude.ai/back" });
+        let answer: Value = serde_json::from_str(&line.take(&mut taken, &trade.to_string()).unwrap()).unwrap();
+        let grant: String = ring::digest::digest(&ring::digest::SHA256, answer["token"].as_str().unwrap().as_bytes()).as_ref().iter().map(|b| format!("{b:02x}")).collect();
+        assert_eq!(line.status()["grants"][0]["grant"], grant.as_str());
+
+        let command = |id: &str, grant: &str| json!({ "id": id, "tool": "phone_read", "args": {}, "left": 50_000, "from": { "client": "whatever it says", "session": "s", "lasting": false, "grant": grant } }).to_string();
+        assert_eq!(line.take(&mut taken, &command("1", &grant)), None);
+        assert_eq!(todo.try_recv().unwrap().from["client"], "Claude");
+        // Somebody the owner never let in, and then the same AI after the owner took its access away.
+        let refused = line.take(&mut taken, &command("2", &"0".repeat(64))).unwrap();
+        assert!(refused.contains(r#""error":true"#) && refused.contains("may no longer use the phone"), "{refused}");
+        line.remove(&grant);
+        assert!(line.take(&mut taken, &command("3", &grant)).unwrap().contains(r#""error":true"#));
+        assert!(todo.try_recv().is_err(), "nothing of it runs");
+        // The address with the key works beside it, as before.
+        assert_eq!(line.take(&mut taken, r#"{"id":"4","tool":"phone_read","args":{},"left":50000,"from":{"client":"ChatGPT","session":"c","lasting":true}}"#), None);
+        assert_eq!(todo.try_recv().unwrap().from["client"], "ChatGPT");
+        let _ = std::fs::remove_file(std::env::temp_dir().join(format!("unhand-line-signed-{}.json", std::process::id())));
     }
 }

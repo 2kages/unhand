@@ -1,6 +1,6 @@
 // What makes a build yours. To change it, put your values into Config.local.xcconfig next to this file, which Git ignores:
 //
-//   APP_ID = com.example.phoneconnector
+//   APP_ID = com.example.unhand
 //   RELAY_HOST = relay.example.com
 //   DEVELOPMENT_TEAM = <your team ID>
 
@@ -9,7 +9,7 @@ APP_ID = com.twokages.phoneconnector
 // What the app and its tunnel share: a folder, the settings and the Keychain.
 APP_GROUP = group.$(APP_ID)
 // The relay (../relay) that the AIs call and this phone connects to. Without "https://".
-RELAY_HOST = phoneconnector.kiennt.com
+RELAY_HOST = mcp.unhand.dev
 // Signing: a paid Apple developer account, since the app has a VPN.
 DEVELOPMENT_TEAM =
 

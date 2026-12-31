@@ -10,19 +10,15 @@ func explain(_ why: String) -> String {
     case "vpn-refused": .whyVpnRefused
     case "vpn", "tunnel-off": .whyVpn
     case "pairing-rejected": .whyPairingRejected
-    case "mobile-data": .whyMobileData
+    case "mobile-data": .whyMobileDataIos
     case "pairing-service-not-found": .whyPairingServiceNotFound
     case "restart-needed": .whyRestartNeeded
     case "download": .whyDownload
     default: nil
     }
-    return text.map { String(localized: $0) } ?? why
+    return text.map(say) ?? why
 }
 
-/// The page of Settings where to pair, in the language that Settings has on this phone, which may not be this app's. No link
-/// leads to it, and it is far down in Privacy & Security, but the search of Settings finds it.
-let developerModePage: String = {
-    let phone = UserDefaults.standard.persistentDomain(forName: UserDefaults.globalDomain)?["AppleLanguages"] as? [String]
-    let languages = Demo.isOn ? Locale.preferredLanguages : phone ?? Locale.preferredLanguages
-    return languages.first?.hasPrefix("vi") == true ? "Chế độ nhà phát triển" : "Developer Mode"
-}()
+/// The page of Settings where to pair, in the language that Settings has on this phone. No link leads to it, and it is far down in
+/// Privacy & Security, but the search of Settings finds it.
+let developerModePage = Language.ofPhone == .vi ? "Chế độ nhà phát triển" : "Developer Mode"

@@ -42,11 +42,11 @@ impl Reply {
 /// What went wrong, in words the AI can pass on to the owner.
 pub fn explain(why: &str) -> String {
     match why {
-        NOT_PAIRED => "The iPhone no longer accepts its pairing. Ask the user to open the PhoneConnector app and pair again.".into(),
-        NO_SERVICE => "The iPhone has not opened its control service. Ask the user to open the PhoneConnector app and tap Try again.".into(),
-        ON_MOBILE => "PhoneConnector was started while the iPhone was on mobile data, so it cannot control the phone yet. Ask the user to connect to Wi-Fi and open that app once, or to turn on Airplane Mode for about 10 seconds and then turn it off. Once control is open, mobile data works too.".into(),
-        NO_TUNNEL => "The VPN of PhoneConnector is off. Ask the user to open the PhoneConnector app and turn on \"Allow control\".".into(),
-        NO_IMAGE => "The iPhone lacks Apple's control package. Ask the user to open the PhoneConnector app once to load it.".into(),
+        NOT_PAIRED => "The iPhone no longer accepts its pairing. Ask the user to open the Unhand app and pair again.".into(),
+        NO_SERVICE => "The iPhone has not opened its control service. Ask the user to open the Unhand app and tap Try again.".into(),
+        ON_MOBILE => "Unhand was started while the iPhone was on mobile data, so it cannot control the phone yet. Ask the user to connect to Wi-Fi and open that app once, or to turn on Airplane Mode for about 10 seconds and then turn it off. Once control is open, mobile data works too.".into(),
+        NO_TUNNEL => "The VPN of Unhand is off. Ask the user to open the Unhand app and turn on \"Allow control\".".into(),
+        NO_IMAGE => "The iPhone lacks Apple's control package. Ask the user to open the Unhand app once to load it.".into(),
         why if why.contains("nothing read") => "The screen could not be read. The iPhone may be locked, or its screen off: ask the user to unlock it, then try again.".into(),
         why => why.into(),
     }
@@ -58,7 +58,7 @@ pub async fn call(phone: &mut Phone, tool: &str, a: &Value) -> Reply {
         let was_locked = needs_open(tool, a) && phone.let_in().await?;
         let mut reply = run(phone, tool, a).await?;
         if was_locked {
-            reply.text.insert_str(0, "(The iPhone was locked. PhoneConnector unlocked it with the passcode its owner saved.)\n");
+            reply.text.insert_str(0, "(The iPhone was locked. Unhand unlocked it with the passcode its owner saved.)\n");
         }
         Ok(reply)
     };

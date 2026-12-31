@@ -17,14 +17,14 @@ The app makes three random values when it is first used, from a secure random so
 
 | Value | Length | Who knows it | What for |
 |---|---|---|---|
-| `id` | exactly 20 | app, relay, AI | which phone |
+| `id` | exactly 10 | app, relay, AI | which phone |
 | `secret` | at least 32 (the iPhone app: 40) | app only; the relay keeps its SHA-256 | proves that this is the phone with that `id` |
-| `key` | exactly 32 | app and AI; the relay keeps its SHA-256 | the right to use the phone |
+| `key` | exactly 16 | app and AI; the relay keeps its SHA-256 | the right to use the phone |
 
 Keep them where no other app and no backup can read them. The **MCP address** is what the owner gives to an AI:
 
 ```
-https://<relay>/mcp/<id><key>        52 characters after /mcp/, nothing between id and key
+https://<relay>/mcp/<id><key>        26 characters after /mcp/, nothing between id and key
 ```
 
 Whoever has it can use the phone.
@@ -37,12 +37,14 @@ Upgrade: websocket
 Authorization: Bearer <secret>
 X-Address-Key: <SHA-256 of key, as 64 lower-case hex digits>
 X-Platform: android
+X-Hello: 1
 ```
 
-`X-Address-Key` is the hash of the 32 characters of `key` as ASCII text, not of any decoded bytes.
+`X-Address-Key` is the hash of the 16 characters of `key` as ASCII text, not of any decoded bytes.
 `X-Platform` is `ios` or `android`. Without the header the phone counts as `ios`, because the first iPhone builds do not
 send it. The relay remembers it and words its tools, instructions and errors for that device.
 Newer iPhone builds also send `X-App-Version`. It is optional, and the relay ignores it.
+`X-Hello: 1` is optional too: with it the phone gets the message [`hello`](#hello-relay--phone).
 
 | Answer | Meaning |
 |---|---|
@@ -97,6 +99,23 @@ the order they came.
 | `image` | a JPEG as Base64 (no `data:` prefix), or `null` |
 | `error` | `true`: the tool failed, and `text` says why |
 
+### Hello, relay → phone
+
+```json
+{ "hello": { "client": "Claude" } }
+```
+
+An AI has connected to the phone's address: an MCP client sent `initialize`. The app can use it to move on from "add this address to your
+AI". Only a phone that called in with `X-Hello: 1` gets it.
+
+- `client` is `ChatGPT`, `Claude`, `Gemini`, `Codex`, `Antigravity`, or the name the client gives itself, up to 40 characters. It is only
+  what the client says.
+- There is no `id` and no `tool`, and nothing to answer.
+- It can come many times, as clients say hello again whenever they reconnect.
+- It is not stored and not repeated: a phone that is not connected at that moment never hears of it.
+
+An app must not depend on it, because an older relay never sends it. Keep a button such as "I've added it" next to it.
+
 ### Ping
 
 The phone sends the text `ping`, and the relay answers with the text `pong`. This is a plain text frame, not a WebSocket
@@ -147,6 +166,84 @@ What the phone must do:
 connection. The relay keeps no MCP sessions; the `Mcp-Session-Id` it hands out holds only the client's name and a random
 number, for `from`.
 
+## Signing in (a trial)
+
+A second address, `https://<relay>/mcp/<id>`, without the key. It is no secret: an AI that calls it is sent to sign in
+(OAuth 2.1 as MCP asks for it), the owner says yes in the app, and the AI gets a token of its own. Nothing is typed. **The phone
+keeps everything**: who is asking, the tokens and the list of AIs. The relay stores nothing of it and only passes on; its side is
+`relay/src/signin.js`. The iPhone app does the phone's side in `ios/core/src/signin.rs`; the Android app does not yet.
+`relay/pretend.mjs` is a pretended phone that does the same, for the relay's tests.
+
+A phone takes part by calling in with one more header:
+
+```
+X-Sign-In: 1
+```
+
+The relay marks the connection with it and stores nothing. Without it `/mcp/<id>` answers `404`, as long as that phone is
+connected. The address with the key works as before, next to it.
+
+### Questions, relay → phone
+
+They carry an `id` like commands, `auth` instead of `tool`, and `left`: the milliseconds the relay waits for the answer, which
+goes back with the same `id`. That is 8 seconds, and 2 minutes for `approve`, which waits for the owner. They are never
+sent a second time; if the phone calls in anew meanwhile, the sign-in page says to try again.
+
+| `auth` | With | The phone answers |
+|---|---|---|
+| `approve` | `number`: the two digits on the sign-in page. `client`: `{ id, name, host, sure }`. `redirect`, `challenge`: to be kept with the code. | when the owner has answered: `{ "code": "…" }`, or `{ "error": true }` |
+| `token` | `code`, `verifier`, `client` (its id), `redirect` | `{ "token": "…" }`, or `{ "error": true }` |
+| `check` | `grant`: the SHA-256 of a token, as 64 hex digits | `{ "ok": true }` or `{ "ok": false }` |
+
+`client.host` is where the AI's maker takes the code: `claude.ai`, `chatgpt.com`, or `localhost` for a program on the owner's
+computer. `client.sure` is `true` when `name` is the relay's name for that host (`Claude`, `ChatGPT`, `Gemini`); otherwise
+`name` is only what the client calls itself, and the app must show it as that.
+
+What the phone must do:
+
+- **`approve`**: show the owner who asks (`client.name`, `client.host`, and whether the name is `sure`), with `number` among
+  other numbers to tap, and a way to say no. The sign-in page tells them to open the app and tap the number it shows; the
+  phone may also notify them. Whoever taps the right number has that page before them, and not a request that somebody else
+  started with the same address. The right number: make a random `code`, keep its SHA-256 with `client`, `redirect` and
+  `challenge` for 60 seconds, and answer with it. Any other number, a no, or nothing within `left`: `error`. One request at
+  a time: a newer one takes the place of the one before, which gets `error`.
+- **`token`**: the code must be known, not used and not too old; `client` and `redirect` must be the ones it was made for; and
+  the SHA-256 of `verifier`, as base64url without padding, must equal `challenge`. Then make a random token of 32 to 64
+  characters `a-z0-9`, keep its SHA-256 with `client`, and answer with it. A code that comes a second time may be stolen:
+  refuse, and take away the token it gave. A code that fails any check is spent.
+- **`check`**: whether that grant is in its list.
+- **Every command** that has `from.grant` came from an AI that signed in. Look the grant up before running it: unknown or
+  taken away, refuse with `error: true` and a `text` that says so. Its `client` is who is calling, whatever `from.client`
+  says. A command without `from.grant` came by the address with the key.
+
+The tokens do not run out and there are no refresh tokens, so the phone never has to be there for a renewal. The owner takes
+an AI's access away in the app; from the next call on, the relay answers that AI with `401` and it asks to sign in again.
+
+### The AI's side
+
+| Path | |
+|---|---|
+| `POST /mcp/<id>` | `401` with `WWW-Authenticate: Bearer resource_metadata="…"` without a token, or when the phone says no to it. While the phone is away nobody can tell: `initialize` and `tools/list` are answered, and a command fails with "not connected". |
+| `GET /.well-known/oauth-protected-resource/mcp/<id>` | which authorization server: the relay itself (RFC 9728) |
+| `GET /.well-known/oauth-authorization-server` | the same for every phone (RFC 8414). Which phone is meant is in `resource`, which MCP clients must send. |
+| `POST /register` | for clients that register themselves (RFC 7591). Nothing is stored: the `client_id` it returns holds the registration. |
+| `GET`, `POST /authorize` | the page that names the AI, shows the number and sends the owner to the app. It sends itself off at once, and the relay holds that request until the phone has answered, also while the phone is only just being opened. A `client_id` that is an `https` address is a Client ID Metadata Document, fetched each time. The code goes only to a `redirect_uri` the client registered. |
+| `POST /token` | passes the code on to the phone. `503` while the phone is away. |
+
+Tried on 30 December 2026 with a pretended phone: Claude Code 2.1.354, and Claude on claude.ai (a Max account). Both use the
+document on `claude.ai` as their client, send `resource`, and take a token that does not run out. With the phone away Claude
+keeps the connector and reports the error; after the phone took the access away, Claude shows "Reconnect". The page that
+waits for a tap was tried with Claude on claude.ai in a real browser. The iPhone app's core was tried on a Mac, without a phone
+behind it, with the MCP SDK's client against a relay on the same Mac.
+
+Tried on 31 December 2026 with a pretended phone, in a real browser: ChatGPT on chatgpt.com (a Plus account), at **Plugins ›
+Add › Add custom MCP server** with **Authentication** left on **OAuth**. ChatGPT finds the sign-in by itself, uses the document
+`https://chatgpt.com/oauth/client.json` as its client, sends `resource`, and takes the code at
+`https://chatgpt.com/connector_platform_oauth_redirect`, so the phone is asked by "ChatGPT" with `sure`. After **Create as a
+plugin** it shows one more button, **Continue to <name>**, which opens the page with the number in the same tab. After the tap
+the plugin is listed as connected, and a chat called `phone_read` under the name ChatGPT. Not tried with ChatGPT: the phone
+away, and access taken away on the phone. Not tried at all: Gemini, the app on a real iPhone.
+
 ## Tools
 
 The same ten names on both platforms. Every tool also takes `why` (string, optional): a few words on what this step is
@@ -177,7 +274,7 @@ What they do:
 - **`phone_open`** brings an app to the front, found by its name without regard to case and accents, or opens an `http(s)`
   link in the browser. With both, the link goes to that app.
 - **`phone_close`** ends an app on an iPhone. Android lets no app end another one, so there it swipes the app out of the recent apps,
-  and parts of it may go on in the background. It refuses to end PhoneConnector itself.
+  and parts of it may go on in the background. It refuses to end Unhand itself.
 - **`phone_touch`**: the place is `el`, else the one thing on the screen that shows `text`, else `x,y`. `swipe` and `drag` go on
   to `x2,y2`. `scroll` names the side whose content should come into view, `down` if left out. `zoom_*` without a place
   uses the middle of the screen.

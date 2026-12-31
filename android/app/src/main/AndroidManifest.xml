@@ -14,7 +14,7 @@
     </queries>
 
     <application
-        android:name=".PhoneConnectorApp"
+        android:name=".Main"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/nothing_leaves"
         android:enableOnBackInvokedCallback="true"

@@ -2,8 +2,10 @@ import SwiftUI
 
 /// A capsule. `primary`: one on each screen. `small`: inside a card.
 struct CapsuleButtonStyle: ButtonStyle {
-    enum Kind { case primary, secondary, small, onNote, plain }
+    enum Kind { case primary, secondary, small, onNote, plain, bad }
     let kind: Kind
+    /// In a card, where there is less room.
+    var isLow = false
     var isBusy = false
     @Environment(\.isEnabled) private var isEnabled
 
@@ -20,20 +22,21 @@ struct CapsuleButtonStyle: ButtonStyle {
             .background(fill, in: .capsule)
             .contentShape(.capsule)
             .compositingGroup() // fades as one
-            .scaleEffect(configuration.isPressed && kind != .plain ? 0.98 : 1)
-            .opacity(!isEnabled && !isBusy ? 0.35 : configuration.isPressed ? (kind == .plain ? 0.6 : 0.88) : 1)
+            .scaleEffect(configuration.isPressed && !isPlain ? 0.98 : 1)
+            .opacity(!isEnabled && !isBusy ? 0.35 : configuration.isPressed ? (isPlain ? 0.6 : 0.88) : 1)
             .animation(Motion.tap, value: configuration.isPressed)
     }
 
     private var isSmall: Bool { kind == .small || kind == .onNote }
-    private var height: CGFloat { isSmall ? 40 : kind == .plain ? 44 : 52 }
-    private var text: Color { kind == .primary ? .onInk : .ink }
+    private var isPlain: Bool { kind == .plain || kind == .bad }
+    private var height: CGFloat { isSmall ? 40 : isPlain ? 44 : isLow ? 48 : 52 }
+    private var text: Color { kind == .primary ? .onInk : kind == .bad ? .fail : .ink }
     private var fill: Color {
         switch kind {
         case .primary: .ink
         case .secondary, .small: .raised
         case .onNote: .surface
-        case .plain: .clear
+        case .plain, .bad: .clear
         }
     }
 }
@@ -45,6 +48,9 @@ extension ButtonStyle where Self == CapsuleButtonStyle {
     static var small: Self { Self(kind: .small) }
     static var onNote: Self { Self(kind: .onNote) }
     static var plainInk: Self { Self(kind: .plain) }
+    /// It takes something away.
+    static var plainBad: Self { Self(kind: .bad) }
+    static func inCard(isPrimary: Bool) -> Self { Self(kind: isPrimary ? .primary : .secondary, isLow: true) }
 }
 
 private struct TightLabelStyle: LabelStyle {
