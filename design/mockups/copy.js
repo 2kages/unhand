@@ -2215,6 +2215,66 @@ const COPY = {
   "iPhone này",
   null
  ],
+ "set.unlock": [
+  "Use while locked",
+  "Dùng khi máy khoá",
+  null
+ ],
+ "set.unlock.off": [
+  "Off",
+  "Tắt",
+  null
+ ],
+ "set.unlock.on": [
+  "On",
+  "Bật",
+  null
+ ],
+ "set.unlock.stopped": [
+  "Stopped",
+  "Đã dừng",
+  null
+ ],
+ "unlock.body": [
+  "Save your iPhone’s passcode, and the AIs you gave access can use it while it is locked. The passcode stays on this iPhone. No AI sees it.",
+  "Lưu mật mã iPhone thì AI đã được cấp quyền dùng được cả khi máy khoá. Mật mã chỉ nằm trên iPhone này. AI không thấy.",
+  null
+ ],
+ "unlock.risk": [
+  "While an AI works, the iPhone lies unlocked for anyone near it, until it locks again. Whoever has the address with the key can open it too.",
+  "Khi AI đang làm, máy mở khoá cho cả người ở gần, tới lúc khoá lại. Ai có địa chỉ kèm chìa khoá cũng mở được máy.",
+  null
+ ],
+ "unlock.field": [
+  "Passcode, digits only",
+  "Mật mã, chỉ gồm số",
+  null
+ ],
+ "unlock.save": [
+  "Save passcode",
+  "Lưu mật mã",
+  null
+ ],
+ "unlock.digits": [
+  "Only a passcode of 4 or more digits works. With letters in it, you unlock the iPhone yourself.",
+  "Chỉ dùng được mật mã từ 4 chữ số trở lên. Mật mã có chữ cái thì bạn tự mở khoá.",
+  null
+ ],
+ "unlock.stopped": [
+  "The saved passcode didn’t open the iPhone. Unhand doesn’t try twice, because iPhone locks you out after a few wrong ones. Save it again.",
+  "Mật mã đã lưu không mở được máy. Unhand không thử lần hai, vì sai vài lần là iPhone chặn luôn cả bạn. Hãy lưu lại.",
+  null
+ ],
+ "unlock.remove": [
+  "Turn off and delete passcode",
+  "Tắt và xoá mật mã",
+  null
+ ],
+ "privacy.passcode": [
+  "The passcode you saved lies in the Keychain of this iPhone and goes to nobody. Turning off “Use while locked” deletes it.",
+  "Mật mã bạn lưu nằm trong Keychain của iPhone này, không gửi cho ai. Tắt “Dùng khi máy khoá” là xoá luôn.",
+  null
+ ],
  "privacy.history": [
   "History stays on this iPhone. A screenshot is deleted once it is {keep} old and the app is open.",
   "Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá {keep} sẽ bị xoá khi app đang mở.",

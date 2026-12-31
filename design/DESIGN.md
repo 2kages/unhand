@@ -368,7 +368,7 @@ Four tabs. Every state, with what the owner needs there, is in the mockups (name
 | **Control** (`ctl-*`) | One sentence; one card with *Allow control*, its state and *Check the connection*; the last request | The one thing used every day. Nothing else is on it |
 | **History** (`his`, `conv`, `step`) | Conversations, their steps, the screenshots | Looked at often, and it grows |
 | **AI** (`ai-*`, `add-*`, `talk`) | The AIs that can get in, *Connect another AI*, *Talk to AI*, *Let AIs connect* (the MCP switch), the address with the key | Everything about the other end. Rare, but it must be easy to find when an AI can't get in |
-| **Settings** (`set-*`) | Language, how long screenshots stay · *Pair again*, *Setup guide* · about | What is left |
+| **Settings** (`set-*`) | Language, how long screenshots stay · *Pair again*, *Use while locked*, *Setup guide* · about | What is left |
 
 The first page of a tab has a large title and no bar.
 
@@ -410,6 +410,8 @@ If setup was left before its end, *Finish setting up* is the heading, and a card
 **AI.** Each AI that can get in is a row, a tap opens its sheet. One that signed in: where the access goes, since when, last used, *What it did*, *Remove access*. One that has the address with the key can't be cut off alone, and the sheet says why. Connecting one is step 4 of the setup (section 10), on the same page. *Talk to AI* shows only once an AI can get in: one main button, Siri, and Back Tap, whose three steps open as a sheet (*Show me how*).
 
 **Plain words.** On iPhone the relay is *Unhand's server*, the MCP switch is *Let AIs connect*, Apple's package is *Apple's tools*, and an AI is always *connected*. In Vietnamese *thiết lập* is the setup, *Cài đặt* only the Settings.
+
+**Use while locked** (`set-unlock*`) lets AIs open the locked iPhone with a passcode that the owner saves. Off until then, never part of the setup, never suggested by the app. The sheet says what it means before the field: while an AI works, the phone lies open for whoever is near it. One wrong try and it stops, and the row says *Stopped*: iPhone locks its owner out after a few. Turning it off deletes the passcode. It is shown nowhere, also not to the owner. *Siri, AI* and Back Tap never open a locked phone: whoever holds it can speak to it.
 
 **Language** is chosen in the app, in Settings and on the first page of the setup. The app changes at once. iOS's own questions and Siri stay in the language of the iPhone, and the sheet says so.
 
@@ -1195,6 +1197,18 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `settings.privacy.relay.ios` | The server keeps hashed keys, to check that an address is yours, and whether the phone is switched off. | Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn, và máy đang bật hay tắt. | iPhone. Android keeps settings.privacy.relay |
 | `settings.version` | Version | Phiên bản |  |
 | `set.phone` | This iPhone | iPhone này |  |
+| `set.unlock` | Use while locked | Dùng khi máy khoá | iPhone. Settings › This iPhone, below Pair again. Off until the owner saves the passcode. unlock.*: its sheet |
+| `set.unlock.off` | Off | Tắt |  |
+| `set.unlock.on` | On | Bật |  |
+| `set.unlock.stopped` | Stopped | Đã dừng | After a try that failed |
+| `unlock.body` | Save your iPhone’s passcode, and the AIs you gave access can use it while it is locked. The passcode stays on this iPhone. No AI sees it. | Lưu mật mã iPhone thì AI đã được cấp quyền dùng được cả khi máy khoá. Mật mã chỉ nằm trên iPhone này. AI không thấy. | The title of the sheet is set.unlock |
+| `unlock.risk` | While an AI works, the iPhone lies unlocked for anyone near it, until it locks again. Whoever has the address with the key can open it too. | Khi AI đang làm, máy mở khoá cho cả người ở gần, tới lúc khoá lại. Ai có địa chỉ kèm chìa khoá cũng mở được máy. | In the amber note, above the field and also while it is on |
+| `unlock.field` | Passcode, digits only | Mật mã, chỉ gồm số | In the empty field |
+| `unlock.save` | Save passcode | Lưu mật mã |  |
+| `unlock.digits` | Only a passcode of 4 or more digits works. With letters in it, you unlock the iPhone yourself. | Chỉ dùng được mật mã từ 4 chữ số trở lên. Mật mã có chữ cái thì bạn tự mở khoá. | Under the field, after an attempt to save another one |
+| `unlock.stopped` | The saved passcode didn’t open the iPhone. Unhand doesn’t try twice, because iPhone locks you out after a few wrong ones. Save it again. | Mật mã đã lưu không mở được máy. Unhand không thử lần hai, vì sai vài lần là iPhone chặn luôn cả bạn. Hãy lưu lại. | In the red note, in place of unlock.body |
+| `unlock.remove` | Turn off and delete passcode | Tắt và xoá mật mã |  |
+| `privacy.passcode` | The passcode you saved lies in the Keychain of this iPhone and goes to nobody. Turning off “Use while locked” deletes it. | Mật mã bạn lưu nằm trong Keychain của iPhone này, không gửi cho ai. Tắt “Dùng khi máy khoá” là xoá luôn. | Where your data goes. Only while a passcode is saved |
 | `privacy.history` | History stays on this iPhone. A screenshot is deleted once it is {keep} old and the app is open. | Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá {keep} sẽ bị xoá khi app đang mở. | Where your data goes. {keep} as in pics.rule. Deleting by age runs only while the app is open |
 | `lang.note` | iPhone’s own questions and Siri stay in the iPhone’s language. | Câu hỏi của iPhone và Siri vẫn theo ngôn ngữ của iPhone. | Under the list of languages, which is chosen in the app |
 

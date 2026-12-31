@@ -6,7 +6,7 @@
 <link rel="icon" href="../../brand/icon.svg">
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../mockup.css">
-<link rel="stylesheet" href="ios.css">
+<link rel="stylesheet" href="ios.css"><link rel="stylesheet" href="less.css">
 
 <button id="menu" aria-label="All states"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <aside id="side">
@@ -19,11 +19,11 @@
 </aside>
 <main id="stage"><div id="device"></div><div id="notes"></div></main>
 
-<script src="../copy.js"></script><script src="../icons.js"></script><script src="screens.js"></script><script src="setup.js"></script><script src="states.js"></script>
+<script src="../copy.js"></script><script src="../icons.js"></script><script src="screens.js"></script><script src="setup.js"></script><script src="states.js"></script><script src="less.js"></script>
 <script>
   // What is shown: ?lang=vi&mode=dark&size=small&bare=1#state
   const query = new URLSearchParams(location.search);
-  const look = { lang: query.get("lang") ?? "en", mode: query.get("mode") ?? "light", size: query.get("size") ?? "normal" };
+  const look = { lang: query.get("lang") ?? "en", mode: query.get("mode") ?? "light", size: query.get("size") ?? "normal", words: query.get("words") ?? "now" };
   const bare = query.has("bare"), every = query.has("all");
   const START = "ob-welcome";
   const device = document.querySelector("#device"), notes = document.querySelector("#notes"), list = document.querySelector("#list");
@@ -31,7 +31,7 @@
   const left = { control: "ctl-ready", history: "his", ai: "ai", settings: "set" };
   let timer, tapped = false;
 
-  const CHOICES = { lang: [["en", "English"], ["vi", "Tiếng Việt"]], mode: [["light", "Light"], ["dark", "Dark"]], size: [["normal", "402 × 874"], ["small", "375 × 667"]] };
+  const CHOICES = { lang: [["en", "English"], ["vi", "Tiếng Việt"]], mode: [["light", "Light"], ["dark", "Dark"]], size: [["normal", "402 × 874"], ["small", "375 × 667"]], words: [["now", "As built"], ["less", "Draft: fewer words"]] };
   function controls() {
     document.querySelector("#controls").innerHTML = Object.entries(CHOICES).map(([key, options]) =>
       `<div class="choice">${options.map(([value, label]) => `<button data-key="${key}" data-value="${value}" aria-pressed="${look[key] === value}">${label}</button>`).join("")}</div>`).join("");
@@ -54,7 +54,7 @@
   function sheetOfAll() {
     const link = new URLSearchParams(look);
     document.querySelector("#stage").innerHTML = SCREENS.map(([group, screens]) => `<section><h2>${group}</h2><div class="grid">${screens.filter(([, label]) => label).map(([key, label, draw]) =>
-      `<a href="?${link}#${key}"><div class="mini"><div class="phone ios">${draw()}</div></div><span>${label}</span></a>`).join("")}</div></section>`).join("");
+      `<a href="?${link}#${key}"><div class="mini"><div class="phone ios">${((look.words === "less" && LESS[key]) || draw)()}</div></div><span>${label}</span></a>`).join("")}</div></section>`).join("");
     list.innerHTML = SCREENS.map(([group]) => `<h2>${group}</h2>`).join("");
     document.querySelector("#every").textContent = "One state at a time";
     document.querySelector("#every").href = `?${link}`;
@@ -64,7 +64,8 @@
     clearTimeout(timer);
     let id = location.hash.slice(1);
     if (!screen(id)) id = START;
-    const [, name, draw, about] = screen(id);
+    const [, name, built, about] = screen(id), less = look.words === "less";
+    const draw = (less && LESS[id]) || built, auto = (less && LESS_AUTO[id]) || about.auto;
     lang = look.lang === "vi" ? 1 : 0;
     document.documentElement.dataset.theme = look.mode;
     document.documentElement.lang = look.lang;
@@ -84,7 +85,7 @@
     notes.innerHTML = `<h3>${name || id}</h3><dl>${line("What the owner needs here", about.need)}${line("The one main action", about.act)}</dl>
       <p class="tools"><a href="?${new URLSearchParams({ ...look, bare: 1 })}#${id}" target="_blank">The phone alone</a><a href="../../DESIGN.md" target="_blank">DESIGN.md</a></p>`;
     // A state that passes by itself does so only on the way through, not when it was picked from the list.
-    if (about.auto && tapped) timer = setTimeout(() => go(about.auto[0]), about.auto[1]);
+    if (auto && tapped) timer = setTimeout(() => go(auto[0]), auto[1]);
     tapped = false;
     document.body.classList.remove("list");
   }
@@ -95,7 +96,7 @@
     const reel = device.querySelector(".reel");
     if (!reel || reel.children.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     film = setInterval(() => next(reel, reel.children[Math.round(reel.scrollLeft / reel.clientWidth) + 1] ?? reel.firstElementChild), 4000);
-    device.querySelector(".shots").addEventListener("pointerdown", () => clearInterval(film), { once: true });
+    reel.parentElement.addEventListener("pointerdown", () => clearInterval(film), { once: true });
   }
   const next = (reel, to) => reel.scrollTo({ left: to.offsetLeft - reel.firstElementChild.offsetLeft, behavior: "smooth" });
   function go(id) { tapped = true; if (location.hash.slice(1) === id) show(); else location.hash = id; }
