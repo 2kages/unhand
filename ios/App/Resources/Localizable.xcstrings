@@ -2311,24 +2311,6 @@
         }
       }
     },
-    "guide.claude.3.ios" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Leave OAuth, tap Add"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Để nguyên OAuth, bấm Add"
-          }
-        }
-      },
-      "comment" : "iPhone: the address signs in. Then guide.other.3"
-    },
     "guide.gemini.1" : {
       "extractionState" : "manual",
       "localizations" : {
