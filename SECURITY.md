@@ -18,7 +18,7 @@ which is no secret, and the phone lets it in or asks you (see below). Whoever is
 
 So treat the address with the key like a password. It stands in the settings of your AI, and that company has it too.
 
-**Signing in, from the next iPhone beta on.** For 15 minutes after you take the address in the app, the AI you chose there is let in without
+**Signing in, on the iPhone.** For 15 minutes after you take the address in the app, the AI you chose there is let in without
 a question, and only once. At any other time, and for any other AI, the phone asks you, and nobody gets in unless you tap *Allow*. What this
 does not stop:
 

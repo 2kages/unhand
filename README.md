@@ -5,7 +5,7 @@ Let an AI you already use, such as ChatGPT, read your phone's screen and operate
 
 - **It works on the phone itself.** No computer has to stay connected, no jailbreak, no root.
 - **You bring the AI.** Unhand has no model and no account of its own. It gives your AI an MCP address with ten tools.
-- **You let each AI in** (iPhone, from the next beta on): choose it in the app, and it connects without a question or a number to type.
+- **You let each AI in** (iPhone): choose it in the app, and it connects without a question or a number to type.
   At any other time your iPhone asks first. An AI that can't sign in, and every AI on Android, gets an address with a key in it instead.
 - **Works with** ChatGPT, proven on a real iPhone with the key. Signing in is proven with a pretended phone only, not yet on a real
   iPhone: with ChatGPT and Claude on the web, Claude Code and Codex CLI. Antigravity CLI is proven with the key and a pretended
@@ -78,7 +78,7 @@ never to enter passwords or codes. That is an instruction to the AI, not a lock:
 
 An AI gets in one of two ways, and can then see and operate the phone while both switches in the app are on:
 
-- **It signs in** (iPhone, from the next beta on). Its address is no secret. For 15 minutes after you take the address in the app,
+- **It signs in** (iPhone). Its address is no secret. For 15 minutes after you take the address in the app,
   the AI you chose there is let in without a question, once. At any other time, and for any other AI, your iPhone asks you. If you chose
   "Another AI", the first one that signs in is let in. You can take each one's access away in the app.
 - **By the address with the key** (iPhone and Android). **That address is the key to your phone**: there is no other password, and

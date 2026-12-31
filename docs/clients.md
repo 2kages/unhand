@@ -11,7 +11,7 @@ Last checked: 31 December 2026. These products change every few weeks; if a step
 | Is it a secret? | no: only the AI you are adding gets in with it, for any other the iPhone asks you first ([more](#signing-in)) | **yes: whoever has it can use your phone**, and the phone doesn't ask |
 | In the AI | **OAuth** | **No authentication** |
 | Taking it away | one AI at a time: **AI** › the AI › **Remove access** | **AI** › **Address with the key** › **Change address**: ends it for every AI that has it |
-| iPhone app, from the next beta on | the main way: the page of each AI gives this one | the second way: **?** › **Not connecting?** › **Use the key**, also at **AI** › **Address with the key** |
+| iPhone app | the main way: the page of each AI gives this one | the second way: **?** › **Not connecting?** › **Use the key**, also at **AI** › **Address with the key** |
 | Android app | not yet | the only way |
 
 ### Signing in
@@ -26,8 +26,7 @@ At any other time, and for any other AI, the iPhone asks: "… wants to use this
 - Unhand sees that it is ChatGPT, Claude or Gemini, but not whose account it is. If one is in the list at **AI** that you didn't add, tap it,
   then **Remove access**.
 
-**In the iPhone app this comes with the next beta.** The app in the open beta today has only the address with the key, so until then
-use the second way.
+The iPhone app does this since build 261231.1532, which is in the open beta. If yours is older, update it in TestFlight first.
 
 ## What is proven
 
@@ -54,7 +53,7 @@ with the key, never add it to a project's settings that you share or commit.
 
 ## ChatGPT
 
-**The AI signs in** (iPhone, from the next beta on):
+**The AI signs in** (iPhone):
 
 1. In Unhand, choose ChatGPT and tap **Open chatgpt.com**. It copies the address and opens [chatgpt.com/plugins](https://chatgpt.com/plugins)
    in the browser. To do it on a computer: **?** › **On computer** sends the address and that page there.
@@ -64,9 +63,9 @@ with the key, never add it to a project's settings that you share or commit.
 5. Choose **Continue to Unhand**. A page says that it is connecting. If you took more than 15 minutes, open Unhand on the iPhone and tap
    **Allow**.
 
-**With the key** (Android, the open beta of today, or when signing in doesn't work):
+**With the key** (Android, or when signing in doesn't work):
 
-1. Copy the address with the key. On the iPhone, from the next beta on: **?** › **Not connecting?** › **Use the key** ›
+1. Copy the address with the key. On the iPhone: **?** › **Not connecting?** › **Use the key** ›
    **Copy address**. Before that, the address the app gives you is the one with the key.
 2. The same steps 2 to 4 as above, but change **Authentication** to **No authentication**.
 3. Install the plugin. The phone doesn't ask you anything.
@@ -93,7 +92,7 @@ claude mcp add --transport http --scope user phone <address>
 claude mcp login phone    # only for the address that signs in: opens the sign-in page
 ```
 
-Where the address comes from: in the iPhone app, from the next beta on, choose **Another AI** and tap **Copy address**; that is the one
+Where the address comes from: in the iPhone app, choose **Another AI** and tap **Copy address**; that is the one
 that signs in. The Android app gives you the first command with its address, the one with the key, already in it.
 
 Then ask: "Read my phone's screen." Claude Code asks before it uses a tool for the first time. For a run without questions:
@@ -161,7 +160,7 @@ Good to know:
 - **Plans**: all, also Free, which is limited to one custom connector. On Team and Enterprise an owner has to add it.
 - **Mobile**: the page counts the mobile apps among those that use connectors. It doesn't say whether you can add one there, but the
   iPhone app of Claude [says that it opens the link](https://claude.ai/.well-known/apple-app-site-association) to the form for a custom
-  connector. From the next beta on, **Open Claude** in Unhand copies the address and opens that link. Not tried on a real iPhone yet.
+  connector. **Open Claude** in Unhand copies the address and opens that link. Not tried on a real iPhone yet.
 - **Voice**: ["Claude can use the tools you've connected"](https://support.claude.com/en/articles/11101966-using-voice-mode) in voice
   mode. The page doesn't mention custom connectors.
 - **Your own relay** has to be public, with HTTPS on port 443: Anthropic's servers call it, not your computer.
