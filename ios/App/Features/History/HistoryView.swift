@@ -25,7 +25,7 @@ struct HistoryView: View {
                 }
             } footer: {
                 if conversations?.isEmpty == false {
-                    KeepLine(before: .historyOnPhoneIos, keep: model.keep) { isKeepOpen = true }
+                    KeepLine(before: .historyOnPhoneIos, keep: model.keep) { isKeepOpen = true }.listRowInsets(EdgeInsets())
                 }
             }
             .listSectionMargins(.horizontal, Layout.margin)

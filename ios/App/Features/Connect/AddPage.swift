@@ -59,7 +59,7 @@ struct AddPage: View {
         func body(content: Content) -> some View {
             if let flow {
                 content
-                    .safeAreaInset(edge: .top, spacing: 8) { picker }
+                    .safeAreaInset(edge: .top, spacing: 0) { picker.padding(.bottom, 8).frame(maxWidth: .infinity).background(Color.page) }
                     .stepBar(flow, back: { flow.go(.start) }, later: flow.later)
             } else {
                 content

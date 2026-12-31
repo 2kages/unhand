@@ -34,7 +34,7 @@ struct DeveloperStep: View {
     @Environment(\.scenePhase) private var phase
 
     var body: some View {
-        StagePage(title: .obDevTitle(page: developerModePage), text: isAway ? nil : .obDevBody, waiting: isAway ? .obPairWaiting : nil,
+        StagePage(title: .obDevTitle(page: developerModePage.replacing("Developer Mode", with: "Developer\u{A0}Mode")), text: isAway ? nil : .obDevBody, waiting: isAway ? .obPairWaiting : nil,
                   question: isAway ? .init(.obPairMissingTitle, .obPairMissingBody) : .init(.obDevWhyTitle, .obDevWhyBody)) {
             Shots(steps: Shot.developerMode)
         } dock: {
