@@ -197,6 +197,7 @@ u[data-go] { text-underline-offset: 3px; color: var(--ink); font-weight: 500; }
 .bridge { flex-direction: row; align-items: center; gap: 0; }
 .bridge span { width: 72px; height: 72px; border-radius: 36px; background: var(--raised); display: grid; place-items: center; flex: none; }
 .bridge i { width: 64px; border-top: 2px dashed var(--outline); }
+.bridge.held i { border-top: 2px solid var(--live-fill); }
 .scroll.ob > .bridge { flex: 1 1 auto; }
 .scroll.ob > .bridge + .asking { flex: none; padding-top: 0; }
 /* the battery, lying down as iPhone draws it */

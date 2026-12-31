@@ -108,7 +108,7 @@ function add(which = "chatgpt", { menu, help, setup, key, mode } = {}) {
 // ---------- step 5: the first request, and the end ----------
 /** Connected and the first request are one page: the check stands above what to ask. It waits until the AI has really called, and then it is the end. */
 function firstRequest({ which = "chatgpt", help, passed } = {}) {
-  if (passed) return ob({ step: 6, art: bigMark(), title: t("ob.try.done"), body: t("ob.done.keep.ios"), dock: main(t("ob.done.home"), "ctl-ready") });
+  if (passed) return ob({ step: 6, art: bigMark(), title: t("ob.try.done"), body: t("ob.done.keep.ios"), dock: main(t("common.continue"), "ob-away") }); // without the page about Wi-Fi: ob.done.home, to Control
   const other = which === "other", values = { ai: AIS[which][0] || t("ai.other") };
   return ob({ step: 5, back: "ob-add", later: "ctl-ready",
     art: `<div class="drawn ob-art fill"><div class="won">${node("passed")}<span>${t("add.done", values)}</span></div><p class="ask">${t("ob.try.prompt.ios")}</p></div>`,
@@ -116,6 +116,16 @@ function firstRequest({ which = "chatgpt", help, passed } = {}) {
     dock: act(main(t(other ? "common.copy" : "guide.open.ios", values), "ob-try-done", "content_copy"), "ob-try-help"),
     over: help ? helpSheet("ob-try", [[t("ob.try.help"), `${t(`ob.try.help.${{ claude: "plus", other: "other" }[which] ?? "at"}`)} ${t("ob.try.help.unlocked")}`]]) : "" });
 }
+
+// ---------- after the end, optional: the shortcut that reconnects away from Wi-Fi ----------
+// Only on an iPhone that can use mobile data. It comes last: the owner has just seen what is worth keeping, and nobody is sent to another
+// app right before the step with the AI. Shortcuts doesn't come back by itself, and iOS doesn't say whether the shortcut was added.
+/** From Wi-Fi to mobile data, and the line between them holds. */
+const onward = () => `<div class="ob-art fill bridge held"><span>${icon("wifi", 30)}</span><i></i><span>${icon("signal_cellular_alt", 30)}</span></div>`;
+/** `back`: after Shortcuts was opened. */
+const leaveWifi = ({ back, help } = {}) => ob({ step: 6, later: back ? undefined : "ctl-ready", art: onward(), title: t("ob.away.title"), body: t(back ? "ob.away.back" : "ob.away.body"),
+  dock: back ? main(t("common.done"), "ctl-ready") + quiet(t("reconnect.add"), "ob-away-back") : act(main(t("reconnect.add"), "ob-away-back"), "ob-away-help"),
+  over: help ? helpSheet("ob-away", [[t("ob.away.help"), t("ob.away.help.body")], [t("ob.away.later"), t("ob.away.later.body")]]) : "" });
 
 // ---------- the moment an AI connects ----------
 /** The line, cut: the AI on one side, this iPhone on the other, and nothing between them until the owner answers. */
