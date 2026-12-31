@@ -39,7 +39,7 @@ Then `sh site/og.sh`.
 The film and the three photos of a page show the same person.
 
 **A phone is about 15 cm tall:** as long as a hand, about one and a half mugs, at most three quarters of a 13-inch laptop screen's height, smaller than a
-cooking pot's width. Measure it in pixels against an object at the same distance before a photo is used. The screen need not be readable; never enlarge
+cooking pot's width. Measure it in pixels against an object at the same distance before a photo is used: over 17 cm, it is not. The screen need not be readable; never enlarge
 the phone.
 
 ## Change the name
