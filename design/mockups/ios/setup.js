@@ -66,7 +66,7 @@ function pair({ waits, on, problem, again, help } = {}) {
 
 // ---------- step 3: the VPN, then getting ready ----------
 const vpn = ({ problem, prompt, other } = {}) => ob({ step: 3, back: "ob-pair", art: problem ? bigMark("fail", "vpn_key") : emblem("vpn_key"),
-  title: t(problem === "why.vpn" ? "fail.vpn" : "ob.vpn.title"), body: t(problem ?? "ob.vpn.body"), extra: problem ? "" : closed(t("ob.vpn.other.title"), `<p>${t("ob.vpn.other.body")}</p>`, other),
+  title: t({ "why.vpn": "fail.vpn", "why.vpn-refused": "fail.vpnRefused" }[problem] ?? "ob.vpn.title"), body: t(problem ?? "ob.vpn.body"), extra: problem ? "" : closed(t("ob.vpn.other.title"), `<p>${t("ob.vpn.other.body")}</p>`, other),
   dock: prompt ? busyMain() : main(t(problem ? "common.retry" : "ob.vpn.go"), "ob-vpn-prompt"),
   over: prompt ? alertBox(t("ob.vpn.ask"), t("ob.vpn.ask.body"), [[t("ob.ask.deny"), "", "ob-vpn-refused"], [t("ob.ask.allow"), "", "ob-start"]], { system: true }) : "" });
 /** The first start and the check on one page, with nothing to tap. `at`: the leg going on or broken; past the last one it is ready.

@@ -321,7 +321,7 @@ The picture takes the room that is left between the bar and the title, so title 
 
 52 high at least, icon 20, title `body`, optional second line `detail`/`ink2`, chevron. Separators `hairline`, starting at the text.
 
-**Conversation:** title (two lines at most) `body` 500; below, `detail`/`ink2`: `ChatGPT · yesterday · 14 steps` (Android still says *calls*); `2 failed` in `fail`. Swipe either way: Delete. On Android a long press also offers Delete.
+**Conversation:** title (two lines at most) `body` 500; below, `detail`/`ink2`: `ChatGPT · yesterday · 14 steps` (Android still says *calls*); `2 failed` in `fail` on Android; on iPhone it has the colour of the line, and only the step itself is red. Swipe either way: Delete. On Android a long press also offers Delete.
 
 **Step** (a call of the AI): time in `stamp`/`ink3`, node of 8 pt on the line (`liveFill` or `fail`), what it did in `body`, why in `detail`/`ink2`, an error in `detail`/`fail` with two lines at most. On iPhone a step that took a screenshot shows it right there; once it is deleted, one grey line says so (`pic.gone`) and the step stays.
 
