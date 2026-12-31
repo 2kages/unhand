@@ -1,11 +1,9 @@
 package com.twokages.unhand.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -55,51 +53,37 @@ fun LazyListScope.choice(go: (Route) -> Unit, choose: (Ai) -> Unit) {
 @Composable
 fun Adding(ai: Ai, account: Account, bar: @Composable () -> Unit, added: (() -> Unit)?) {
     val context = LocalContext.current
-    val command = ai.command(account.address)
     // The button has done its part. Now the owner says when the address is in.
     var hasGone by rememberSaveable { mutableStateOf(false) }
     val first: @Composable (Look) -> Unit = { look ->
         val wide = Modifier.fillMaxWidth()
-        when {
-            command != null -> BigButton(stringResource(R.string.guide_command_send), wide, look) {
-                context.shareText(command)
-                hasGone = true
-            }
-            ai.page == null -> CopyButton(stringResource(R.string.home_address_copy), account.address, wide, look, isSecret = true, icon = null) { hasGone = true }
-            else -> CopyButton(stringResource(R.string.guide_go, ai.label), account.address, wide, look, isSecret = true, icon = null) {
-                context.browse(ai.page)
-                hasGone = true
-            }
+        if (ai.page == null) CopyButton(stringResource(R.string.home_address_copy), account.address, wide, look, isSecret = true, icon = null) { hasGone = true }
+        else CopyButton(stringResource(R.string.guide_go, ai.label), account.address, wide, look, isSecret = true, icon = null) {
+            context.browse(ai.page)
+            hasGone = true
         }
     }
     SetupPage(
-        bar, if (command != null) stringResource(R.string.guide_command_title) else if (ai.title == null) stringResource(R.string.guide_title) else stringResource(R.string.guide_add, ai.title),
-        stringResource(R.string.guide_secret), extra = { More(stringResource(if (command != null) R.string.guide_more else R.string.guide_help), stringResource(ai.note)) },
+        bar, if (ai.title == null) stringResource(R.string.guide_title) else stringResource(R.string.guide_add, ai.title),
+        stringResource(R.string.guide_secret), extra = { More(stringResource(R.string.guide_help), stringResource(ai.note)) },
         dock = {
             if (hasGone && added != null) {
                 BigButton(stringResource(R.string.ob_connect_added), Modifier.fillMaxWidth(), onClick = added)
                 first(Look.PLAIN)
             } else {
                 first(Look.PRIMARY)
-                if (command != null) CopyButton(stringResource(R.string.guide_command_copy), command, Modifier.fillMaxWidth(), Look.PLAIN, isSecret = true, icon = null) { hasGone = true }
-                else BigButton(stringResource(R.string.guide_computer), Modifier.fillMaxWidth(), Look.PLAIN) {
+                BigButton(stringResource(R.string.guide_computer), Modifier.fillMaxWidth(), Look.PLAIN) {
                     context.shareText(listOfNotNull(ai.page, account.address).joinToString("\n"))
                     hasGone = true
                 }
             }
         },
-    ) { shrink ->
-        // The command without most of the key, which nobody has to read.
-        if (command != null) Zoom(shrink) {
-            Text(ai.command(account.shown)!!, Modifier.fillMaxWidth().background(colors.surface, RoundedCornerShape(14.dp)).padding(horizontal = 16.dp, vertical = 14.dp), style = Type.code)
-        } else Pieces(ai.seen(), shrink)
-    }
+    ) { shrink -> Pieces(ai.seen(), shrink) }
 }
 
 /**
  * What the owner finds on the page where [this] takes the address, in the words of that page: they are not translated.
- * The dot marks where the address goes, and what has to be chosen. ChatGPT's and Claude's pages we have seen; Gemini's
- * names come from Google's help page. `docs/clients.md` has the facts.
+ * The dot marks where the address goes, and what has to be chosen. `docs/clients.md` has the facts.
  */
 @Composable
 private fun Ai.seen(): List<Drawn> {
@@ -129,15 +113,7 @@ private fun Ai.seen(): List<Drawn> {
                 Keys("Add")
             },
         )
-        Ai.GEMINI -> listOf(
-            at, piece { Keys("Settings", "Connected Apps") },
-            piece {
-                Text("Custom apps", Modifier.padding(horizontal = 4.dp), style = Type.label, color = colors.ink2)
-                Bare(R.drawable.ic_language, host)
-                Keys("Next")
-            },
-        )
-        else -> {
+        Ai.OTHER -> {
             val (field, auth, none) = Triple(stringResource(R.string.guide_other_field), stringResource(R.string.guide_other_auth), stringResource(R.string.guide_other_none))
             listOf(piece { Field(field, host, isTapped = true) }, piece { Field(auth, none) })
         }

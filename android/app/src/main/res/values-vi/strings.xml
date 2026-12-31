@@ -29,9 +29,6 @@
     <string name="ob_connect_sees">AI bạn chọn sẽ thấy màn hình máy này.</string>
     <string name="ai_chatgpt">Tuỳ tài khoản</string>
     <string name="ai_claude">Chưa thử</string>
-    <string name="ai_claudecode">Trên máy tính</string>
-    <string name="ai_codex">Trên máy tính</string>
-    <string name="ai_gemini">Chỉ ở Mỹ, chưa thử</string>
     <string name="ai_other">AI khác</string>
     <string name="ai_other_body">Nếu thêm được MCP</string>
     <string name="guide_title">Thêm vào AI</string>
@@ -42,16 +39,9 @@
     <string name="guide_at">Ở trang vừa mở ra</string>
     <string name="guide_chatgpt_install">Rồi cài plugin đó</string>
     <string name="ob_connect_added">Tôi thêm xong rồi</string>
-    <string name="guide_command_title">Chạy lệnh này trên máy tính</string>
-    <string name="guide_command_send">Gửi sang máy tính</string>
-    <string name="guide_command_copy">Sao chép lệnh</string>
     <string name="guide_help">Không thấy mục này?</string>
-    <string name="guide_more">Nên biết</string>
     <string name="guide_chatgpt_note">Không có “Add custom MCP server”? Tài khoản của bạn chưa thêm được. OpenAI chỉ hứa cho gói Business, Enterprise và Edu.</string>
     <string name="guide_claude_note">Gói Free thêm được một connector. Gói Team và Enterprise phải do chủ nhóm thêm. Chúng tôi chưa tự thử với Claude.</string>
-    <string name="guide_claudecode_note">Claude Code hỏi trước mỗi công cụ mới. Địa chỉ được lưu dạng chữ thường trên máy tính đó.</string>
-    <string name="guide_codex_note">Codex hỏi trước mỗi thay đổi. Địa chỉ được lưu dạng chữ thường trên máy tính đó.</string>
-    <string name="guide_gemini_note">Tìm trong Personal Intelligence. Google chỉ mở ở Mỹ, bằng tiếng Anh, từ 18 tuổi. Chúng tôi chưa thử.</string>
     <string name="guide_other_note">AI đó phải nhận MCP server từ xa (Streamable HTTP) không cần đăng nhập. Nhiều app chưa nhận.</string>
     <string name="guide_other_field">MCP server riêng</string>
     <string name="guide_other_auth">Đăng nhập</string>
@@ -73,7 +63,6 @@
     <string name="ob_try_title">Nhờ %1$s việc này</string>
     <string name="ob_try_title_other">Nhờ AI việc này</string>
     <string name="ob_try_body">Trong cuộc chat mới. Rồi cứ để yên mà xem.</string>
-    <string name="ob_try_body_computer">Trên máy tính. Rồi nhìn máy này.</string>
     <string name="ob_try_prompt">Dùng Unhand mở Bản đồ và tìm quán cà phê gần tôi.</string>
     <string name="ob_try_go">Sao chép, mở %1$s</string>
     <string name="ob_try_copy">Sao chép</string>
@@ -82,7 +71,6 @@
     <string name="ob_try_help">Không thấy gì?</string>
     <string name="ob_try_help_at">Gõ @ trong khung chat rồi chọn Unhand.</string>
     <string name="ob_try_help_plus">Trong khung chat, bấm + › Connectors rồi bật nó lên.</string>
-    <string name="ob_try_help_command">Mở lại %1$s.</string>
     <string name="ob_try_help_other">Bật nó trong cuộc chat này.</string>
     <string name="ob_try_help_unlocked">Để máy này mở khoá.</string>
     <string name="ob_try_done">Chạy được rồi</string>

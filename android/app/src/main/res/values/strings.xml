@@ -29,9 +29,6 @@
     <string name="ob_connect_sees">The AI you choose sees this phone’s screen.</string>
     <string name="ai_chatgpt">Not every account</string>
     <string name="ai_claude">Not tried yet</string>
-    <string name="ai_claudecode">On a computer</string>
-    <string name="ai_codex">On a computer</string>
-    <string name="ai_gemini">USA only, not tried</string>
     <string name="ai_other">Another AI</string>
     <string name="ai_other_body">If it takes MCP servers</string>
     <string name="guide_title">Add to your AI</string>
@@ -42,16 +39,9 @@
     <string name="guide_at">On the page that opens</string>
     <string name="guide_chatgpt_install">Then install the plugin</string>
     <string name="ob_connect_added">I’ve added it</string>
-    <string name="guide_command_title">Run this on your computer</string>
-    <string name="guide_command_send">Send to my computer</string>
-    <string name="guide_command_copy">Copy command</string>
     <string name="guide_help">Don’t see this?</string>
-    <string name="guide_more">Good to know</string>
     <string name="guide_chatgpt_note">No “Add custom MCP server”? Then your account can’t add it yet. OpenAI promises it for Business, Enterprise and Edu.</string>
     <string name="guide_claude_note">Free takes one connector. On Team and Enterprise, an owner has to add it. We haven’t tried Claude ourselves.</string>
-    <string name="guide_claudecode_note">It asks before each new tool. Your address is saved as plain text on that computer.</string>
-    <string name="guide_codex_note">It asks before each change. Your address is saved as plain text on that computer.</string>
-    <string name="guide_gemini_note">Look under Personal Intelligence. Google offers this only in the USA, in English, from age 18. We haven’t tried it.</string>
     <string name="guide_other_note">It has to take a remote MCP server (Streamable HTTP) without a sign-in. Many AI apps don’t.</string>
     <string name="guide_other_field">Custom MCP server</string>
     <string name="guide_other_auth">Sign-in</string>
@@ -73,7 +63,6 @@
     <string name="ob_try_title">Ask %1$s this</string>
     <string name="ob_try_title_other">Ask your AI this</string>
     <string name="ob_try_body">In a new chat. Then just watch.</string>
-    <string name="ob_try_body_computer">On your computer. Then watch this phone.</string>
     <string name="ob_try_prompt">Use Unhand to open Maps and find a café near me.</string>
     <string name="ob_try_go">Copy, open %1$s</string>
     <string name="ob_try_copy">Copy</string>
@@ -82,7 +71,6 @@
     <string name="ob_try_help">Nothing happens?</string>
     <string name="ob_try_help_at">Type @ in the chat and choose Unhand.</string>
     <string name="ob_try_help_plus">In the chat, choose + › Connectors and turn it on.</string>
-    <string name="ob_try_help_command">Start %1$s again.</string>
     <string name="ob_try_help_other">Turn it on for this chat.</string>
     <string name="ob_try_help_unlocked">Keep this phone unlocked.</string>
     <string name="ob_try_done">It works</string>
