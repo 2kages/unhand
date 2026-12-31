@@ -2087,6 +2087,129 @@
             "value" : "Xong"
           }
         }
+      },
+      "comment" : "common.continue if ob.away comes next"
+    },
+    "ob.away.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use it away from Wi-Fi"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dùng cả khi rời Wi-Fi"
+          }
+        }
+      },
+      "comment" : "Only on an iPhone with mobile data. Button: reconnect.add"
+    },
+    "ob.away.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shortcuts opens. Tap Add Shortcut there."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Phím tắt mở ra, bấm Thêm phím tắt."
+          }
+        }
+      },
+      "comment" : "“Add Shortcut” as iOS writes it"
+    },
+    "ob.away.back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shortcut added? Then you’re done."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thêm phím tắt rồi là xong."
+          }
+        }
+      },
+      "comment" : "After Shortcuts was opened: iOS doesn’t say whether it was added. Buttons: common.done, and below it reconnect.add"
+    },
+    "ob.away.help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What does it do?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để làm gì?"
+          }
+        }
+      }
+    },
+    "ob.away.help.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After you leave Wi-Fi, it turns Airplane Mode on for 10 seconds to reconnect."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi rời Wi-Fi, nó bật Chế độ máy bay 10 giây để nối lại."
+          }
+        }
+      }
+    },
+    "ob.away.later" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not now?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa cần?"
+          }
+        }
+      }
+    },
+    "ob.away.later.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Control offers it when you need it."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi cần, tab Điều khiển sẽ nhắc."
+          }
+        }
       }
     },
     "voice.title" : {

@@ -4,8 +4,9 @@ import Foundation
 /// is on the AI's side. The raw value is stored.
 enum Setup: String, CaseIterable, Comparable {
     /// `local`: iOS asks about the local network, without which Settings doesn't show Developer Mode. `start` is the first start and the
-    /// test. `add` gives the address to an AI, `try` waits for its first command.
-    case welcome, local, developer, pair, vpn, start, add, `try`, done
+    /// test. `add` gives the address to an AI, `try` waits for its first command. `away` comes when all of it works, and may be left out:
+    /// the shortcut that reconnects on mobile data.
+    case welcome, local, developer, pair, vpn, start, add, `try`, away, done
 
     static func < (a: Setup, b: Setup) -> Bool { a.index < b.index }
     var next: Setup { self == .done ? .done : Self.allCases[index + 1] }
@@ -18,7 +19,7 @@ enum Setup: String, CaseIterable, Comparable {
         case .pair: 2
         case .vpn, .start: 3
         case .add: 4
-        case .try: 5
+        case .try, .away: 5
         case .welcome, .done: nil
         }
     }

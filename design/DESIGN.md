@@ -499,7 +499,9 @@ Welcome → **1 Developer Mode** (first the local network) → **2 Pair** → **
 | 4 `ob-add` | the page of the AI, which is chosen in the title. ChatGPT, one at a time: *Add custom MCP server* · name and address · *Create as a plugin* · *Continue to Unhand*. An AI without pictures: lines | `guide.connect`, the sentence of the picture | *Open chatgpt.com*, which copies the address first · "?": *Can't find "Add custom"?*, *No number shows?* | an AI signs in → the question (8.12) |
 | 4 `ob-ask` | the three numbers | `ask.*` | a number, or *Don't Allow* | the right number → 5 |
 | 5 `ob-try` | one page: it is connected, and the sentence to send | `add.done`, `ob.try.prompt.ios`; behind "?" *Nothing happens?* | *Open ChatGPT*, which copies the sentence first | a real call arrives → the end |
-| End `ob-try-done` | who called and its latest three calls | `ob.try.done`, `ob.done.keep.ios` | *Done* → Control | |
+| End `ob-try-done` | who called and its latest three calls | `ob.try.done`, `ob.done.keep.ios` | *Done* → Control; *Continue* if the next page comes | |
+| Optional `ob-away` | Wi-Fi and mobile data, and the line between them holds | `ob.away.title`, `.body` | *Add shortcut*, *Later* at the top · "?": *What does it do?*, *Not now?* | only on an iPhone with mobile data whose shortcut hasn't run yet, in a build that has the shortcut |
+| `ob-away-back` | the same | `ob.away.title`, `.back` | *Done* → Control, below it *Add shortcut* | after Shortcuts was opened |
 
 - **The local network comes first, on its own page.** Apple shows the Developer Mode page only once pairing was started (or the iPhone was paired with a Mac before), and starting our offer makes iOS ask about the local network. So *Start* on Welcome starts the offer, and the question comes right there. It needs Wi-Fi: without it the page says only that (`ob.wifi.*`) and goes on by itself. The page for pairing does the same. The page shows until one offer of ours has been up: iOS has no way to tell whether the question was answered. After a reinstall iOS may not ask again; then the setup just goes on.
 - **Step 1 counts as done** when *Open Settings* was tapped with our offer up, not before. The offer stays up while the owner is in Settings.
@@ -900,7 +902,19 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `ob.try.done` | It works | Chạy được rồi |  |
 | `ob.done.keep.ios` | Don’t swipe this app closed. | Đừng vuốt đóng app này. | The one line under the title |
 | `ob.done.keep.android` | The switch on the next page stops your AI. | Muốn AI dừng, gạt công tắc ở trang sau. |  |
-| `ob.done.home` | Done | Xong |  |
+| `ob.done.home` | Done | Xong | common.continue if ob.away comes next |
+
+### Onboarding · After the end: away from Wi-Fi (iPhone, optional)
+
+| Key | English | Vietnamese | Note |
+| --- | --- | --- | --- |
+| `ob.away.title` | Use it away from Wi-Fi | Dùng cả khi rời Wi-Fi | Only on an iPhone with mobile data. Button: reconnect.add |
+| `ob.away.body` | Shortcuts opens. Tap Add Shortcut there. | App Phím tắt mở ra, bấm Thêm phím tắt. | “Add Shortcut” as iOS writes it |
+| `ob.away.back` | Shortcut added? Then you’re done. | Thêm phím tắt rồi là xong. | After Shortcuts was opened: iOS doesn’t say whether it was added. Buttons: common.done, and below it reconnect.add |
+| `ob.away.help` | What does it do? | Để làm gì? |  |
+| `ob.away.help.body` | After you leave Wi-Fi, it turns Airplane Mode on for 10 seconds to reconnect. | Khi rời Wi-Fi, nó bật Chế độ máy bay 10 giây để nối lại. |  |
+| `ob.away.later` | Not now? | Chưa cần? |  |
+| `ob.away.later.body` | Control offers it when you need it. | Khi cần, tab Điều khiển sẽ nhắc. |  |
 
 ### Voice (iOS)
 

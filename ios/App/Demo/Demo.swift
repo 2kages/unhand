@@ -71,6 +71,7 @@ enum Demo {
         case let name where name.hasPrefix("ob-start") || name.hasPrefix("ob-test"): .start
         case let name where name.hasPrefix("ob-add") || name.hasPrefix("ob-ask") || name == "ctl-finish": .add
         case let name where name.hasPrefix("ob-try"): .try
+        case let name where name.hasPrefix("ob-away"): .away
         default: .done
         }
         defaults.set(setup.rawValue, forKey: "setup")
@@ -78,7 +79,7 @@ enum Demo {
         if !name.contains("find") { defaults.set(assistant(in: name).rawValue, forKey: "assistant") }
         defaults.set(name == "ctl-finish", forKey: "setupLater")
         defaults.set(name == "ctl-off", forKey: "paused")
-        if name.hasPrefix("ctl-wifi-go") { defaults.set("offered", forKey: "shortcut") }
+        if name.hasPrefix("ctl-wifi-go") || name == "ob-away-back" { defaults.set("offered", forKey: "shortcut") }
 
         var secrets = Secrets.sample
         let isPaired = setup > .pair || name == "ob-pair-on"
@@ -110,7 +111,7 @@ enum Demo {
             },
             history: History(folder: ["his-empty", "ctl-finish", "ai-none"].contains(name) ? .temporaryDirectory.appending(path: "none")
                 : ["ob-try", "ob-add", "ob-ask"].contains(where: name.hasPrefix) ? firstFolder(isDone: name.hasSuffix("done")) : samplesFolder),
-            reconnect: name.contains("wifi-") ? Reconnect(page: URL(string: "https://example.com")!, open: { UIApplication.shared.open($0) }, isInCall: { name.hasSuffix("call") }) : nil,
+            reconnect: name.contains("wifi-") || name.contains("away") ? Reconnect(page: URL(string: "https://example.com")!, isInCall: { name.hasSuffix("call") }, hasMobileData: { name.contains("away") }) : nil,
             setNotice: { _ in },
             wifi: { AsyncStream { $0.yield(!["ob-local-wifi", "ob-pair-wifi"].contains(name)) } },
             canPair: name != "ob-welcome-old",

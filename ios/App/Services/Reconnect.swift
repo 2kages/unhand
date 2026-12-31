@@ -1,4 +1,5 @@
 import CallKit
+import CoreTelephony
 import UIKit
 
 /// On mobile data iOS lets nobody in to control the phone, but in Airplane Mode it does. No app can turn that on. A shortcut can: the
@@ -9,7 +10,10 @@ struct Reconnect {
     var open: (URL) -> Void = { UIApplication.shared.open($0) }
     /// Airplane Mode would end a call.
     var isInCall: () -> Bool = { calls.calls.contains { !$0.hasEnded } }
+    /// Whether this iPhone has mobile data, so that it can leave Wi-Fi at all.
+    var hasMobileData: () -> Bool = { telephony.serviceCurrentRadioAccessTechnology?.isEmpty == false }
     private static let calls = CXCallObserver()
+    private static let telephony = CTTelephonyNetworkInfo()
 
     /// What the app knows of the shortcut, as iOS doesn't say which ones there are. The raw value is stored.
     enum Known: String {

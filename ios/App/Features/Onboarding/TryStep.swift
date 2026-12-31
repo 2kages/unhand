@@ -29,7 +29,7 @@ struct TryStep: View {
         let assistant = model.assistant
         if isDone {
             StagePage(title: .obTryDone, text: .obDoneKeepIos) { BigMark() } dock: {
-                Button { flow.next() } label: { Text(.obDoneHome) }.buttonStyle(.primary)
+                Button { flow.next() } label: { Text(model.isNeedless(.away) ? .obDoneHome : .commonContinue) }.buttonStyle(.primary)
             }
         } else {
             StagePage(title: assistant.tryTitle, text: .obTryBodyIos) {

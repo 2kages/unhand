@@ -415,6 +415,7 @@ final class AppModel {
         case .local: isPaired || hasOffered
         case .developer: services.isDeveloperModeOn() == true
         case .vpn: !tunnel.isNew
+        case .away: shortcut == .works || services.reconnect?.hasMobileData() != true
         default: false
         }
     }

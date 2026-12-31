@@ -208,7 +208,16 @@
   {"key": "ob.try.done", "en": "It works", "vi": "Chạy được rồi"},
   {"key": "ob.done.keep.ios", "en": "Don’t swipe this app closed.", "vi": "Đừng vuốt đóng app này.", "note": "The one line under the title"},
   {"key": "ob.done.keep.android", "en": "The switch on the next page stops your AI.", "vi": "Muốn AI dừng, gạt công tắc ở trang sau."},
-  {"key": "ob.done.home", "en": "Done", "vi": "Xong"}
+  {"key": "ob.done.home", "en": "Done", "vi": "Xong", "note": "common.continue if ob.away comes next"}
+]},
+{"id":"ob.away","title":"Onboarding · After the end: away from Wi-Fi (iPhone, optional)","rows":[
+  {"key": "ob.away.title", "en": "Use it away from Wi-Fi", "vi": "Dùng cả khi rời Wi-Fi", "note": "Only on an iPhone with mobile data. Button: reconnect.add"},
+  {"key": "ob.away.body", "en": "Shortcuts opens. Tap Add Shortcut there.", "vi": "App Phím tắt mở ra, bấm Thêm phím tắt.", "note": "“Add Shortcut” as iOS writes it"},
+  {"key": "ob.away.back", "en": "Shortcut added? Then you’re done.", "vi": "Thêm phím tắt rồi là xong.", "note": "After Shortcuts was opened: iOS doesn’t say whether it was added. Buttons: common.done, and below it reconnect.add"},
+  {"key": "ob.away.help", "en": "What does it do?", "vi": "Để làm gì?"},
+  {"key": "ob.away.help.body", "en": "After you leave Wi-Fi, it turns Airplane Mode on for 10 seconds to reconnect.", "vi": "Khi rời Wi-Fi, nó bật Chế độ máy bay 10 giây để nối lại."},
+  {"key": "ob.away.later", "en": "Not now?", "vi": "Chưa cần?"},
+  {"key": "ob.away.later.body", "en": "Control offers it when you need it.", "vi": "Khi cần, tab Điều khiển sẽ nhắc."}
 ]},
 {"id":"voice","title":"Voice (iOS)","rows":[
   {"key": "voice.title", "en": "Start it with your voice", "vi": "Gọi AI bằng giọng nói"},

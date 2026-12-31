@@ -40,7 +40,7 @@ struct SignInRequest: View {
         return GeometryReader { room in
             ScrollView {
                 VStack(alignment: .leading, spacing: Layout.isSmall ? 14 : 20) {
-                    Bridge()
+                    Bridge(from: "bubble.left.and.text.bubble.right", to: "iphone")
                     words(asking, isWaiting)
                 }
                 .padding(.horizontal, Layout.margin)
@@ -83,26 +83,6 @@ struct SignInRequest: View {
             // Still here: the tunnel didn't hear it.
             isAnswered = false
         }
-    }
-}
-
-/// The line between the AI and this iPhone, still cut. It takes the room that is left.
-private struct Bridge: View {
-    var body: some View {
-        HStack(spacing: 0) {
-            side("bubble.left.and.text.bubble.right")
-            Path { $0.move(to: CGPoint(x: 0, y: 1)); $0.addLine(to: CGPoint(x: 64, y: 1)) }
-                .stroke(.outline, style: StrokeStyle(lineWidth: 2, dash: [4, 4])).frame(width: 64, height: 2)
-            side("iphone")
-        }
-        .frame(maxWidth: .infinity, minHeight: Layout.isSmall ? 64 : 88, maxHeight: .infinity)
-        .accessibilityHidden(true)
-    }
-
-    private let size: CGFloat = Layout.isSmall ? 62 : 72
-
-    private func side(_ symbol: String) -> some View {
-        Image(systemName: symbol).font(.system(size: 28, weight: .medium)).foregroundStyle(.ink).frame(width: size, height: size).background(.raised, in: .circle)
     }
 }
 

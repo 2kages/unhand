@@ -27,6 +27,7 @@ struct SetupView: View {
             if isVpn { VpnStep(model: model, flow: flow) } else { ReadyStep(model: model, flow: flow) }
         case .add: AddPage(model: model, flow: flow) { flow.next() }
         case .try: TryStep(model: model, flow: flow)
+        case .away: AwayStep(model: model, flow: flow)
         case .done: EmptyView()
         }
     }

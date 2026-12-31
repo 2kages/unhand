@@ -955,6 +955,41 @@ const COPY = {
   "Xong",
   null
  ],
+ "ob.away.title": [
+  "Use it away from Wi-Fi",
+  "Dùng cả khi rời Wi-Fi",
+  null
+ ],
+ "ob.away.body": [
+  "Shortcuts opens. Tap Add Shortcut there.",
+  "App Phím tắt mở ra, bấm Thêm phím tắt.",
+  null
+ ],
+ "ob.away.back": [
+  "Shortcut added? Then you’re done.",
+  "Thêm phím tắt rồi là xong.",
+  null
+ ],
+ "ob.away.help": [
+  "What does it do?",
+  "Để làm gì?",
+  null
+ ],
+ "ob.away.help.body": [
+  "After you leave Wi-Fi, it turns Airplane Mode on for 10 seconds to reconnect.",
+  "Khi rời Wi-Fi, nó bật Chế độ máy bay 10 giây để nối lại.",
+  null
+ ],
+ "ob.away.later": [
+  "Not now?",
+  "Chưa cần?",
+  null
+ ],
+ "ob.away.later.body": [
+  "Control offers it when you need it.",
+  "Khi cần, tab Điều khiển sẽ nhắc.",
+  null
+ ],
  "voice.title": [
   "Start it with your voice",
   "Gọi AI bằng giọng nói",

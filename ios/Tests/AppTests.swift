@@ -232,6 +232,23 @@ import UIKit
         #expect(next.shortcut == .works)
     }
 
+    /// The setup ends with the shortcut where it is of use: the build has one, the iPhone has mobile data, and it hasn't run yet.
+    @Test func offersTheShortcutInTheSetup() {
+        var services = Demo.services(for: "ob-away"), hasMobileData = true
+        services.reconnect = Reconnect(page: URL(string: "https://example.com")!, open: { _ in }, isInCall: { false }, hasMobileData: { hasMobileData })
+        let model = AppModel(services)
+        #expect(model.setup == .away && !model.isNeedless(.away))
+        model.addShortcut()
+        #expect(model.shortcut == .offered && !model.isNeedless(.away))
+        hasMobileData = false
+        #expect(model.isNeedless(.away))
+        hasMobileData = true
+        model.opened(URL(string: "\(Reconnect.scheme)://done")!)
+        #expect(model.isNeedless(.away))
+        services.reconnect = nil
+        #expect(AppModel(services).isNeedless(.away))
+    }
+
     /// Any time reads well, and those that can be chosen hold the usual ones.
     @Test func namesHowLongScreenshotsStay() {
         #expect([1, 11, 24, 47, 48, 90 * 24].map { String(localized: Keep(hours: $0).name) } == ["1 hour", "11 hours", "24 hours", "47 hours", "2 days", "90 days"])
@@ -301,7 +318,7 @@ struct SetupTests {
 
     /// Also with what older versions stored.
     @Test(arguments: [
-        (nil, .done), ("start", .start), ("test", .start), ("connect", .add), ("add", .add), ("try", .try), ("voice", .done), ("last", .done), ("done", .done), ("something new", .done),
+        (nil, .done), ("start", .start), ("test", .start), ("connect", .add), ("add", .add), ("try", .try), ("away", .away), ("voice", .done), ("last", .done), ("done", .done), ("something new", .done),
     ] as [(String?, Setup)])
     func resumesPaired(_ stored: String?, _ step: Setup) { #expect(resumed(stored, isPaired: true) == step) }
 
@@ -319,8 +336,8 @@ struct SetupTests {
     }
 
     @Test func goesFromThePhoneToTheAI() {
-        #expect(Setup.allCases == [.welcome, .local, .developer, .pair, .vpn, .start, .add, .try, .done])
-        #expect(Setup.allCases.map(\.number) == [nil, 1, 1, 2, 3, 3, 4, 5, nil])
+        #expect(Setup.allCases == [.welcome, .local, .developer, .pair, .vpn, .start, .add, .try, .away, .done])
+        #expect(Setup.allCases.map(\.number) == [nil, 1, 1, 2, 3, 3, 4, 5, 5, nil])
         #expect(Setup.done.next == .done)
     }
 
