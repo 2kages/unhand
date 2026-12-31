@@ -41,10 +41,10 @@ enum Demo {
     static var checks: Bool { name?.hasPrefix("ctl-check") == true }
     static var isKeyOpen: Bool { name?.contains("add") == true && name?.hasSuffix("-key") == true }
 
-    /// The names have it in small letters: `ob-try-claudecode`.
+    /// The names have it in small letters: `ob-try-claude`.
     private static func assistant(in name: String) -> Assistant {
         let words = name.split(separator: "-")
-        return Assistant.allCases.first { words.contains(Substring($0.rawValue.lowercased().replacing(" ", with: ""))) } ?? .chatGPT
+        return Assistant.allCases.first { words.contains(Substring($0.rawValue.lowercased())) } ?? .chatGPT
     }
     static var version: String? { name.map { $0 == "ob-welcome-old" ? "26.4" : "27.2" } }
     /// Nothing presses the button of the test here.

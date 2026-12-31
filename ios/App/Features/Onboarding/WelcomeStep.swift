@@ -81,7 +81,6 @@ struct WelcomeStep: View {
 
 /// What the app does, in one picture: a wish, and the phone that carries it out. No words of an app in it.
 private struct Wish: View {
-    @Environment(\.zoom) private var zoom
     @Environment(\.colorScheme) private var scheme
     /// The map is drawn for a whole iPhone, and shown at this size.
     private let scale: CGFloat = 0.5

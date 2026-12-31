@@ -64,50 +64,6 @@ private struct StretchView: View {
     }
 }
 
-/// Steps or legs down the line, in a card.
-struct StepsCard: View {
-    struct Step {
-        let mark: Mark
-        let title: String
-        var detail: String?
-        /// It says all in one sentence, and is no title.
-        var isSentence = false
-        var fix: (title: LocalizedStringResource, action: () -> Void)?
-        var drawing: AnyView?
-        /// What the step needs, with buttons in it.
-        var controls: AnyView?
-    }
-    let steps: [Step]
-    /// What the line is like where it isn't passed.
-    var rest = Stretch.plain
-    var titleStyle: TextStyle?
-
-    var body: some View {
-        let isTitled = steps.contains { $0.detail != nil || $0.drawing != nil || $0.controls != nil }
-        VStack(spacing: 0) {
-            ForEach(steps.indices, id: \.self) { index in
-                let step = steps[index]
-                LinePart(above: index == 0 ? .none : stretch(after: index - 1), below: index == steps.count - 1 ? .none : stretch(after: index), order: index) {
-                    Node(mark: step.mark)
-                } content: {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(step.title).type(titleStyle ?? (isTitled && !step.isSentence ? .headline : .body)).foregroundStyle(.ink)
-                        if let detail = step.detail { Text(detail).type(.detail).foregroundStyle(.ink2) }
-                        if let drawing = step.drawing { drawing.padding(.top, 8) }
-                        if let controls = step.controls { controls.padding(.top, 8) }
-                        if let fix = step.fix { Button(action: fix.action) { Text(fix.title) }.buttonStyle(.small).padding(.top, 8) }
-                    }
-                    .accessibilityElement(children: step.fix == nil && step.controls == nil ? .combine : .contain)
-                }
-            }
-        }
-        .padding(EdgeInsets(top: 4, leading: 16, bottom: 12, trailing: 16))
-        .modifier(CardSurface())
-    }
-
-    private func stretch(after index: Int) -> Stretch { steps[index].mark == .passed ? .live : rest }
-}
-
 /// A card for something that is not rows.
 struct CardSurface: ViewModifier {
     func body(content: Content) -> some View { Card { content } }

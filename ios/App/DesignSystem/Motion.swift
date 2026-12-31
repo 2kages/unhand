@@ -11,7 +11,7 @@ enum Motion {
 }
 
 enum Layout {
-    static let margin: CGFloat = 20, cardPadding: CGFloat = 16, cardGap: CGFloat = 12, rail: CGFloat = 24, railGap: CGFloat = 14
+    static let margin: CGFloat = 20, cardGap: CGFloat = 12, rail: CGFloat = 24, railGap: CGFloat = 14
     /// The corners that the system gives the cards of a list.
     static let card: CGFloat = 26
     static let inner: CGFloat = 14
