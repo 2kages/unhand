@@ -36,9 +36,9 @@
 </main>
 <footer class="foot-of-page"><div class="wrap">
   <a class="logo" href="/" aria-label="{{ site.name }}, main page">{{ wordmark }}</a>
-  <nav aria-label="More"><a href="/details/">Good to know</a><a href="{{ site.clients }}">Which AI works</a><a href="{{ site.repo }}/blob/main/SECURITY.md">Security</a><a href="{{ site.repo }}/blob/main/LICENSE">MIT licence</a><a href="{{ site.repo }}/blob/main/NOTICE.md">Notices</a></nav>
+  <nav aria-label="More"><a href="/details/">Good to know</a><a href="{{ site.clients }}">Which AI works</a><a href="{{ site.repo }}/blob/main/SECURITY.md">Security</a><a href="{{ site.repo }}/blob/main/NOTICE.md">Notices</a></nav>
   <p>Not affiliated with Apple, Google, OpenAI or Anthropic. iPhone, iOS, Siri, Safari and TestFlight are trademarks of Apple Inc.</p>
 </div></footer>
-{{ meta.description && path !== "/details/" ? `<div class="stick"><p><b>Free beta for iPhone</b><span>No account</span></p><a class="press" href="${site.testflight}">Get it</a></div>` : "" }}
+{{ meta.description && path !== "/details/" ? `<div class="stick"><p><b>Free beta for iPhone</b><span>No new account</span></p><a class="press" href="${site.testflight}">Get it</a></div>` : "" }}
 </body>
 </html>
