@@ -685,6 +685,11 @@ const COPY = {
   "Bấm + Add, rồi Add custom connector",
   null
  ],
+ "guide.claude.1.ios": [
+  "Tap Add custom connector",
+  "Bấm Add custom connector",
+  null
+ ],
  "guide.claude.2": [
   "Paste the address, tap Continue",
   "Dán địa chỉ, bấm Continue",
@@ -703,6 +708,11 @@ const COPY = {
  "guide.gemini.1": [
   "Open Settings, then Connected Apps",
   "Mở Settings, rồi Connected Apps",
+  null
+ ],
+ "guide.gemini.1.ios": [
+  "On a computer: Settings › Connected Apps",
+  "Máy tính: Settings › Connected Apps",
   null
  ],
  "guide.gemini.2": [
@@ -796,13 +806,18 @@ const COPY = {
   null
  ],
  "guide.claude.note.ios": [
-  "Free takes one connector. On Team and Enterprise, an owner has to add it.",
-  "Gói Free thêm được một connector. Gói Team và Enterprise phải do chủ nhóm thêm.",
+  "Free: one connector. Team: an owner adds it.",
+  "Free: 1 connector. Team: chủ nhóm thêm.",
   null
  ],
  "guide.gemini.note": [
   "Look under Personal Intelligence. Google offers this only in the USA, in English, from age 18. We haven’t tried it.",
   "Tìm trong Personal Intelligence. Google chỉ mở ở Mỹ, bằng tiếng Anh, từ 18 tuổi. Chúng tôi chưa thử.",
+  null
+ ],
+ "guide.gemini.note.ios": [
+  "USA only, in English, from age 18. Not tried yet.",
+  "Chỉ ở Mỹ, bằng tiếng Anh, từ 18 tuổi. Chưa thử.",
   null
  ],
  "guide.other.note": [
@@ -841,8 +856,8 @@ const COPY = {
   null
  ],
  "guide.other.note.ios": [
-  "It has to take a remote MCP server that signs in (OAuth).",
-  "AI đó phải nhận MCP server từ xa có đăng nhập (OAuth).",
+  "It must take MCP servers with OAuth.",
+  "Phải nhận MCP server có OAuth.",
   null
  ],
  "guide.asks": [

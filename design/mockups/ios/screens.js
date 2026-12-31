@@ -31,6 +31,11 @@ const row = (glyph, title, { sub, value, go, more = "chevron_right", cls = "" } 
 const card = (inside, cls = "") => `<div class="card ${cls}">${inside}</div>`;
 const section = (key) => `<div class="section">${t(key)}</div>`;
 const closed = (title, body, open) => `<details class="more" ${open ? "open" : ""}><summary>${title}${icon("chevron_right", 18)}</summary>${body}</details>`;
+const helpBtn = (go) => `<button class="round q" data-go="${go}" aria-label="${t("common.help")}">?</button>`;
+/** The main button, and "?" beside it where there is something to ask. */
+const act = (button, help) => (help ? `<div class="act">${button}${helpBtn(help)}</div>` : button);
+/** What "?" opens: questions only; a tap opens the answer and closes the one before. `more`: a button for what somebody came here to do. */
+const helpSheet = (shut, items, more = "") => sheet(`<div class="qas">${items.map(([title, body]) => `<details class="more" name="q"><summary>${title}${icon("chevron_right", 18)}</summary><p>${body}</p></details>`).join("")}</div>${more}`, shut);
 const waiting = (text) => `<div class="waiting">${node("busy")}<p>${text}</p></div>`;
 const lines = (...keys) => `<div class="ob-art lines"><ol>${keys.map((key, i) => `<li><i>${i + 1}</i><span>${t(key)}</span></li>`).join("")}</ol></div>`;
 const toggle = (isOn, go) => `<span class="switch ${isOn ? "on" : ""}" data-go="${go}"></span>`;
@@ -67,8 +72,8 @@ const legs = (list) => `<div class="legs">${list.map(([kind, why], i) => part(i 
 function control({ on = true, kind = "live", state = "control.ready", body, stamp, fix, check, broken, top = "", last, badge, over, h1 } = {}) {
   h1 ??= check || (on && kind === "live" && state === "control.ready") ? "home.live.ios" // while a check runs nothing has changed yet
     : on && ["busy", "live"].includes(kind) ? "home.notYet" : "home.cannot"; // on its way, or off or broken
-  const zone = check === "idle" ? btn(t("home.test"), { go: "ctl-checking", kind: "zone" })
-    : check ? `<button class="btn zone aim ${check === "hit" ? "hit" : ""}"><i></i>${t(check === "hit" ? "test.pressed" : "test.target")}</button>` : "";
+  const zone = check === "idle" ? btn(t("home.test.ios"), { go: "ctl-checking", kind: "zone" })
+    : check ? `<button class="btn zone aim ${check === "hit" ? "hit" : ""}"><i></i>${t(check === "hit" ? "test.pressed" : "test.target.ios")}</button>` : "";
   const hero = `<div class="hero-head">${t("home.control")}${toggle(on, on ? "ctl-off" : "ctl-ready")}</div>
     <div class="hero-state">${node(kind)}<p class="state ${kind === "passed" ? "live" : kind}">${t(state)}</p>${stamp ? `<span class="stamp">${t(stamp)}</span>` : ""}</div>
     ${body ? `<p class="say ${body === "control.keep" || check ? "two" : on && !fix ? "do" : ""}">${t(body)}</p>` : ""}${broken ? legs(broken) : ""}
@@ -81,11 +86,11 @@ const finishCard = () => card(`<p>${t("ai.none")}</p>${btn(t("home.finish.go"), 
 // ---------- 2 · History: conversations, their steps, and the screenshots in them ----------
 const TALKS = () => [
   [say("Find a café that’s open now", "Tìm quán cà phê đang mở cửa"), "ChatGPT", say("5 minutes ago", "5 phút trước"), 7, 1],
-  [say("Read the latest notifications", "Đọc các thông báo mới nhất"), "Claude Code", say("yesterday", "hôm qua"), 6, 0],
+  [say("Read the latest notifications", "Đọc các thông báo mới nhất"), "Claude", say("yesterday", "hôm qua"), 6, 0],
   [say("Turn on dark mode", "Bật giao diện tối"), "ChatGPT", say("yesterday", "hôm qua"), 4, 0],
-  [say("Look up train times to the airport for tomorrow morning", "Xem giờ tàu ra sân bay sáng mai"), "Codex", say("2 days ago", "2 ngày trước"), 19, 0],
+  [say("Look up train times to the airport for tomorrow morning", "Xem giờ tàu ra sân bay sáng mai"), "Gemini", say("2 days ago", "2 ngày trước"), 19, 0],
   [say("Check the weather for Saturday", "Xem thời tiết thứ Bảy"), "ChatGPT", say("3 days ago", "3 ngày trước"), 5, 0],
-  [say("Add milk to the shopping list", "Thêm sữa vào danh sách mua đồ"), "Claude Code", say("last week", "tuần trước"), 8, 0],
+  [say("Add milk to the shopping list", "Thêm sữa vào danh sách mua đồ"), "Claude", say("last week", "tuần trước"), 8, 0],
 ];
 const talkRow = ([title, client, when, n, failed], i) => `<button class="row bare" data-go="${i ? "conv-gone" : "conv"}"><div><b class="two">${title}</b><p>${client} · ${when} · ${t("history.steps", { n })}${failed ? ` · ${t("history.failed", { n: failed })}` : ""}</p></div><span class="more">${icon("chevron_right", 20)}</span></button>`;
 /** Where the screenshots are, the rule about them stands, with the way to change it. */
@@ -141,17 +146,18 @@ function stepSheet(mode) {
 }
 
 // ---------- 3 · AI: which AI can get in, adding one, talking to it, and the connection ----------
-/** What to do in another app: every step as a line, all in view, because the button leads away from here; above them one real screenshot, that of the step in bold.
-    The pictures go on by themselves every four seconds until the owner touches them (not with Reduce Motion); a tap on a line or a swipe brings the picture of that step.
-    A step without a file has no picture: it stands in the list only.
-    [kind, file, the step, frame around what to tap as left, top, right, bottom in % of the whole picture per language, top of the cut in %].
-    The picture is always as wide as the page and never shrinks. Where there is less room it is cut shorter, around what to tap
+/** A real picture of a screen that isn't ours, or a few to swipe, in a soft panel. Each holds one thing to tap and is cut close around it.
+    [kind, file, the sentence below (copy key), frame around what to tap as left, top, right, bottom in % of the whole picture per language, top of the cut in %].
+    `span`: how much of the screenshot's height is in view, in %. Where there is less room it is cut shorter, around what to tap
     (`--ar`: its width by its height, `--mid`: the middle of the frame, as a part of its height). */
-const SHOT = { ios: 2556 / 1178, web: 844 / 390 }, SPAN = 34;
-const shots = (...list) => `<div class="ob-art shots" style="--ar:${100 / (SHOT[list[0][0]] * SPAN)};--steps:${list.length}"><div class="reel">${list.filter(([, file]) => file).map(([kind, file, , mark, from = 0]) => {
-  const [x, y, x2, y2] = mark[lang ? "vi" : "en"] ?? mark.en, ratio = SHOT[kind];
-  return `<figure><div class="cut"><div class="pic" style="--mid:${((y + y2) / 2 - from) / SPAN}"><img src="${SHOTS}${kind}/${kind === "web" ? "" : lang ? "vi/" : "en/"}${file}.webp" style="margin-top:${-from * ratio}%" alt=""><i class="mark" style="left:${x}%;top:${((y - from) / SPAN) * 100}%;width:${x2 - x}%;height:${((y2 - y) / SPAN) * 100}%"></i></div></div></figure>`;
-}).join("")}</div><ol class="todo-list">${list.map(([, file, step], i) => `<li class="${i ? "" : "on"}" ${file ? `data-step="${i}"` : ""}><i>${i + 1}</i><span>${t(step)}</span></li>`).join("")}</ol></div>`;
+const SHOT = { ios: 2556 / 1178, web: 844 / 390 };
+const photo = (span, ...list) => `<div class="ob-art single" style="--ar:${100 / (SHOT[list[0][0]] * span)}"><div class="reel">${list.map(([kind, file, , mark, start = 0]) => {
+  const from = start[lang ? "vi" : "en"] ?? start;
+  const [x, y, x2, y2] = mark[lang ? "vi" : "en"] ?? mark.en, ratio = SHOT[kind], top = Math.max(0, Math.min(from, 100 - span));
+  return `<figure><div class="cut"><div class="pic" style="--mid:${((y + y2) / 2 - top) / span}"><img src="${SHOTS}${kind}/${kind === "web" ? "" : lang ? "vi/" : "en/"}${file}.webp" style="margin-top:${-top * ratio}%" alt=""><i class="mark" style="left:${x}%;top:${((y - top) / span) * 100}%;width:${x2 - x}%;height:${((y2 - y) / span) * 100}%"></i></div></div></figure>`;
+}).join("")}</div>${list.length > 1 ? `<div class="dots">${list.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}</div>`;
+/** The sentence of each picture; only that of the one in view shows. */
+const said = (...texts) => `<div class="said">${texts.map((text) => `<p class="lead">${text}</p>`).join("")}</div>`;
 /** What came of it, large: it worked, it did not, or something is needed first. */
 const bigMark = (kind = "passed", glyph = { passed: "check", fail: "close" }[kind]) => `<div class="ob-art fill mark-stage"><span class="bigmark ${kind}">${icon(glyph, 52)}</span></div>`;
 const pairRow = (key, value) => `<div class="row bare"><div class="kv"><span>${t(key)}</span><span>${value}</span></div></div>`;
@@ -159,7 +165,7 @@ const pairRow = (key, value) => `<div class="row bare"><div class="kv"><span>${t
 // Who can get in. Signed in: the phone holds its token and can take it away. With the key: it holds the address, like everyone who has it.
 const USERS = () => [
   ["chatgpt", "ChatGPT", say("5 minutes ago", "5 phút trước"), "chatgpt.com", say("30 Dec 2026", "30 thg 12, 2026")],
-  ["claudecode", "Claude Code", say("yesterday", "hôm qua")],
+  ["key", "DeskHelper", say("yesterday", "hôm qua")],
 ];
 /** One AI, on a sheet: where its access goes, and the one way to take it away. */
 function userSheet(who) {
@@ -170,14 +176,14 @@ function userSheet(who) {
     ${btn(t("ai.history"), { glyph: "history", go: "his" })}
     <button class="btn plain bad" data-go="${host ? "ai-leave" : "ai-change"}">${t(host ? "signin.remove" : "settings.changeAddress")}</button>`, "ai");
 }
-/** The address with the key: the same sheet and the same words wherever it opens. `rest`: what only the AI tab offers. */
-const keySheet = (go, shut, copied, rest = "") => sheet(`<h2>${t("ai.keyAddress")}</h2><div class="address">${KEYED}</div>${trouble("wait", "error", `${t("home.address.warn")} ${t("key.noAsk")}`)}<p class="lead small">${t("key.how")}</p>
-  ${main(copied ? t("common.copied") : t("home.address.copy"), go, copied ? "check" : "content_copy")}${rest}`, shut);
+/** The address with the key: the same sheet wherever it opens. `rest`: what only the AI tab offers. */
+const keySheet = (go, shut, copied, rest = "") => sheet(`<h2>${t("ai.keyAddress")}</h2><div class="address">${KEYED}</div><p class="lead">${t("key.how")}</p>${trouble("wait", "error", t("key.warn"))}
+  ${main(copied ? t("common.copied") : t("home.address.copy.ios"), go, copied ? "check" : "content_copy")}${rest}`, shut);
 function ai({ none, off, relay, address, copied, ask, badge, who, leave, gone } = {}) {
   const over = ask ? alertBox(t("settings.changeAddress.ask"), t("settings.changeAddress.body"), [[t("common.cancel"), "", "ai-address"], [t("settings.changeAddress"), "bad", "ai"]])
     : leave ? alertBox(t("signin.remove.ask", { ai: "ChatGPT" }), t("signin.remove.body"), [[t("common.cancel"), "", "ai-chatgpt"], [t("signin.remove.go"), "bad", "ai-removed"]])
     : who ? userSheet(who)
-    : address ? keySheet("ai-address-copied", "ai", copied, `${btn(t("home.address.share"), { glyph: "share" })}<button class="btn plain bad" data-go="ai-change">${t("settings.changeAddress")}</button>`) : "";
+    : address ? keySheet("ai-address-copied", "ai", copied, `${btn(t("home.address.share.ios"), { glyph: "share" })}<button class="btn plain bad" data-go="ai-change">${t("settings.changeAddress")}</button>`) : "";
   const line = off ? ["", "", "mcp.off.body.ios"] : relay ? ["busy", "mcp.connecting.ios", "mcp.connecting.body"] : []; // off: the switch says it
   return root("ai", t("home.node.ai"), `
     ${none ? `<div class="blank left"><p>${t("ai.none")}</p>${main(t("home.finish.go"), "add")}</div>`
@@ -187,44 +193,6 @@ function ai({ none, off, relay, address, copied, ask, badge, who, leave, gone } 
     ${card(`<div class="row"><div><b>${t("mcp.allow")}</b>${line[1] ? `<p class="state ${line[0]}">${t(line[1])}</p>` : ""}${line[2] ? `<p>${t(line[2])}</p>` : ""}</div>${toggle(!off, off ? "ai" : "ai-off")}</div>${relay ? `<div class="row-fix">${btn(t("mcp.again"), { small: true, go: "ai" })}</div>` : ""}`
       + row("", t("ai.keyAddress"), { sub: t("ai.key.too"), go: "ai-address" }))}`, { over, badge });
 }
-// Which AIs are named: only those with a run we can point to (docs/clients.md). [name, the page or the command, the tag in the menu]
-const AIS = {
-  chatgpt: ["ChatGPT", "chatgpt.com/plugins", "ai.chatgpt"],
-  claudecode: ["Claude Code", `claude mcp add --transport http --scope user phone ${SIGNIN}`, "ai.computer"],
-  codex: ["Codex", `codex mcp add phone --url ${SIGNIN}`, "ai.computer"],
-  other: ["", "", "ai.other.body"],
-};
-/** Real screenshots of ChatGPT's page. With sign-in its "Authentication" stays as it is, so the picture of that field is not shown. */
-const GPT = [["web", "add-menu", "shot.gpt.add", { en: [40, 16.6, 94, 21] }, 0], ["web", "form", "shot.gpt.url.ios", { en: [8.5, 48.2, 91.5, 52.8] }, 23.6], ["web", "form-bottom", "shot.gpt.create", { en: [51, 90.6, 92, 95.5] }, 66], ["web", "continue", "shot.gpt.go", { en: [13.5, 34, 85.5, 39.5] }, 10.4]];
-const stepsBar = (now) => `<div class="steps">${[1, 2, 3, 4, 5].map((n) => `${n > 1 ? `<u class="${n <= now ? "done" : ""}"></u>` : ""}<i class="${n < now ? "done" : n === now ? "now" : ""}"></i>`).join("")}</div>`;
-/**
- * Add to your AI: one page. The AI is chosen in the bar (the last one used is already there), the button does what the app can do,
- * and the page goes on by itself: the AI asks to get in, the owner answers on this phone (setup.js, `asking`), and it is connected.
- * `setup`: the same page as step 4 of the setup. `key`: the way without a question, for an AI that cannot sign in.
- */
-function add(which = "chatgpt", { mode, menu, help, setup, key } = {}) {
-  const [name, command, tag] = AIS[which], chat = which === "chatgpt", other = which === "other", values = { ai: name };
-  const here = setup ? "ob-add" : "add", id = (k) => (k === "chatgpt" ? here : `${here}-${k}`);
-  const pick = `<button class="pick" data-go="${menu ? id(which) : `${id(which)}-menu`}">${name || t("ai.other")}${icon("updown", 18)}</button>`;
-  const done = mode === "done", wait = mode === "waiting";
-  // Once it is in there is nothing left to choose or to put off.
-  const top = done ? `<div class="bar"><span class="gap"></span>${setup ? stepsBar(4) : `<div class="mid"></div>`}<span class="gap"></span></div>`
-    : `<div class="bar">${backBtn(setup ? "ob-test-passed" : "ai")}${setup ? stepsBar(4) : `<div class="mid">${pick}</div>`}${setup ? `<button class="pill" data-go="ctl-finish">${t("common.later")}</button>` : `<span class="gap"></span>`}</div>${setup ? `<div class="pickrow">${pick}</div>` : ""}`;
-  const art = done ? bigMark() : chat ? shots(...GPT) : other ? `<div class="ob-art fill">${lines("guide.other.1", "guide.other.2", "guide.other.3")}</div>` : `<div class="ob-art fill"><div class="cmd boxed">${command.replace(/-/g, "-\u2060").replace(" https", "\nhttps")}</div></div>`; // a flag is not cut in two, the address stands on its own line
-  const words = done ? `<div class="intro"><h1 class="display">${t("add.done", values)}</h1><p class="lead">${t("add.done.body")}</p></div>`
-    : `<div class="intro"><h1 class="display">${chat ? t("guide.connect", values) : other ? t("guide.other.title") : t("guide.command.title")}</h1><p class="lead">${t(other ? "guide.asks.other" : "guide.asks", values)}</p></div>
-      ${wait ? waiting(t(other ? "ob.try.waiting.other" : "ob.try.waiting", values)) : ""}
-      ${closed(t(chat ? "guide.help" : "guide.more"), `<p>${t(other ? "guide.other.note.ios" : chat ? "guide.chatgpt.note" : `guide.${which}.note.ios`)}</p><p>${t("guide.noNumber")} <u data-go="${id(which)}-key">${t("guide.useKey")}</u></p>${chat || other ? `<p><u>${t("guide.computer.ios")}</u></p>` : ""}`, help)}`;
-  const give = chat ? t("guide.go.ios", values) : other ? t("home.address.copy") : t("guide.command.send");
-  const dock = done ? main(t(setup ? "common.continue" : "common.done"), setup ? "ob-try" : "ai")
-    : wait ? btn(give, { glyph: chat ? undefined : other ? "content_copy" : "share" })
-    : main(give, `${id(which)}-waiting`, chat ? undefined : other ? "content_copy" : "share") + (chat || other ? "" : quiet(t("guide.command.copy")));
-  const over = menu ? `<div class="over clear" data-go="${id(which)}"><div class="menu mid-menu ${setup ? "low" : ""}" data-stay>${Object.entries(AIS).map(([k, [n, , note]]) => `<button data-go="${id(k)}"><b>${n || t("ai.other")}</b><span>${k === which ? icon("check", 20) : t(note)}</span></button>`).join("")}</div></div>`
-    : key ? keySheet(`${id(which)}-waiting`, `${id(which)}-help`) : "";
-  return flow(top, `${art}${words}`, dock, { over });
-}
-
-
 // ---------- Talk to AI: start it, and the ways to start it without the app ----------
 const SETUP = ["setup.1", "setup.2", "setup.3", "setup.4"];
 /** The steps the app does by itself, as a line. `at`: the step going on; `broke`: it stopped there. */
@@ -238,7 +206,7 @@ function talk({ state, vocal, help, manual, auto = !!state && state !== "vocal-w
     : manual ? sheet(`<h2>${t("manual.title")}</h2>${lines("manual.1", "manual.2", "manual.3")}${main(t("voice.shortcut.open"), "talk")}`, "talk") : "";
   return inner("ai", bar("", { to: "ai" }), `
     <div class="head2"><h1>${t("voice.title")}</h1><p class="lead">${t("voice.body")}</p></div>
-    ${main(t("home.talk"), undefined, "graphic_eq")}
+    ${main(t("talk.go"), undefined, "graphic_eq")}
     ${section("talk.ways")}
     ${card(`<div class="row top">${icon("record_voice_over")}<div><b>${t("voice.siri.say")}</b><p>${t("voice.siri.body")}</p></div><span class="tick">${icon("check", 22)}</span></div>
       <div class="row top">${icon("vibration")}<div><b>${t("voice.back")}</b><p>${t("voice.back.body")}. ${t("voice.back.cost")}.</p>${!auto ? `<div class="fix">${btn(t("manual.go"), { small: true, go: "talk-manual" })}</div>` : set ? "" : `<div class="fix">${btn(t("setup.go"), { small: true, go: "talk-run" })}</div><p class="hint">${t("setup.hint")}</p>`}</div>${set ? `<span class="tick">${icon("check", 22)}</span>` : ""}</div>`)}
@@ -254,13 +222,12 @@ const languageSheet = (back) => sheet(`<h2>${t("settings.language")}</h2>
   ${card([["en", "English"], ["vi", "Tiếng Việt"]].map(([code, name]) => `<button class="row bare" data-lang="${code}" data-go="${back}"><div>${name}</div>${code === (lang ? "vi" : "en") ? `<span class="tick">${icon("check", 22)}</span>` : ""}</button>`).join(""))}
   <p class="lead small">${t("lang.note")}</p>`, back);
 /** The passcode for AIs. `is`: off, on, stopped (one try failed) or wrong (what was typed can't be used). At most 20 words in view, the rest behind "?". */
-const unlockSheet = (is, help) => sheet(help ? ["where", "who", "wrong"].map((k, i) => `<details class="more" name="unlock" ${i ? "" : "open"}><summary>${t(`unlock.help.${k}`)}${icon("chevron_right", 18)}</summary><p>${t(`unlock.help.${k}.body`)}</p></details>`).join("")
-  : `<div class="sheet-head"><h2>${t("set.unlock")}</h2><button class="round" data-go="set-unlock-help">?</button></div>
-  ${is === "on" ? "" : is === "stopped" ? trouble("fail", "error", t("unlock.stopped")) : trouble("wait", "error", t("unlock.risk"))}
+const unlockSheet = (is, help) => help ? helpSheet("set-unlock", ["where", "who", "wrong"].map((k) => [t(`unlock.help.${k}`), t(`unlock.help.${k}.body`)])) : sheet(`<div class="sheet-head"><h2>${t("set.unlock")}</h2>${helpBtn("set-unlock-help")}</div>
+  ${is === "on" ? "" : is === "stopped" ? trouble("fail", "error", t("unlock.stopped")) : trouble("", "lock", t("unlock.risk"))}
   ${is === "on" ? "" : `<div class="secret">${is === "wrong" ? "•••" : t("unlock.field")}</div>`}
   ${is === "stopped" ? "" : `<p class="lead small ${is === "wrong" ? "bad" : ""}">${t(is === "wrong" ? "unlock.digits" : "unlock.body")}</p>`}
   ${is === "on" ? "" : is === "off" ? btn(t("unlock.save"), { kind: "primary off" }) : main(t("unlock.save"), "set-unlocks")}
-  ${is === "on" || is === "stopped" ? `<button class="btn plain bad" data-go="set">${t("unlock.remove")}</button>` : ""}`, help ? "set-unlock" : is === "on" ? "set-unlocks" : "set");
+  ${is === "on" || is === "stopped" ? `<button class="btn plain bad" data-go="set">${t("unlock.remove")}</button>` : ""}`, is === "on" ? "set-unlocks" : "set");
 function settings({ keep, kept = "24h", langs, unlock, unlocks = "off", help } = {}) {
   return root("settings", t("settings.title"), `
     ${section("settings.general")}

@@ -542,7 +542,7 @@ Welcome → **1 Accessibility** → **2 Background** → **3 Getting ready** (th
 - **The phone first, then the AI.** The test needs no AI. With it done, whatever fails later is on the AI's side.
 - **Goes on by itself** only forward and only once. When the owner went *back* to such a page, *Continue* stands there as its only button (`ob-pair-on`, `ob-access-on`, `ob-battery-on`).
 - **Which AI.** Android: a tap on a row opens the page for that one. iPhone: chosen in the bar of the page, the last one is already there. The choice is stored: the first request, Voice and *Add to your AI* use it. They are not equals, and the tag at the end of each row says so (`ai.*`). Below the list: the chosen AI sees the screen, with a link to *Where your data goes*.
-- **Add it.** One button copies the address and opens the page of the AI; the picture starts on that page. The iPhone app names ChatGPT, Claude, Gemini and *Another AI*. Claude Code and Codex are for people who read [`docs/clients.md`](../docs/clients.md), not for the app. Only ChatGPT has pictures, the others have lines. Google takes the address on a computer only, so there the main button sends it to one. Gemini has not been run yet. *Use my computer* shares the address. Claude Code and Codex get a ready command: `claude mcp add --transport http --scope user phone <address>` and `codex mcp add phone --url <address>`; *Send to my computer* shares it. A command is as secret as the address: same clipboard rules, never in a log. What an account can't do stands behind *Don't see this?*.
+- **Add it.** One button copies the address and opens the page of the AI; the picture starts on that page. The iPhone app names ChatGPT, Claude, Gemini and *Another AI*. Claude Code and Codex are for people who read [`docs/clients.md`](../docs/clients.md), not for the app. Only ChatGPT has pictures, the others have three short lines: where to go, paste the address, tap its number here. What the page asks for by itself is not told. Google takes the address on a computer only, so there the main button sends it to one. Gemini has not been run yet. *Use my computer* shares the address. Claude Code and Codex get a ready command: `claude mcp add --transport http --scope user phone <address>` and `codex mcp add phone --url <address>`; *Send to my computer* shares it. A command is as secret as the address: same clipboard rules, never in a log. What an account can't do stands behind *Don't see this?*.
 - **An AI says hello** (the address with the key; Android). A relay that knows `hello` tells the phone when an AI connects to its address (`relay/README.md`, "Protocol note: hello"; the app asks for it). One that arrives while the page of an AI is open moves the setup on to step 5; an earlier one doesn't count, because clients say hello again whenever they reconnect. It means *connected*, not *works*: step 5 keeps its back arrow, and *It works* still waits for a real call. It can be missed (an older relay, the phone offline at that second, an AI that says hello only when first used), so *I've added it* stays the main button. No sentence is built on the name in it: it is only what the client says about itself.
 - **First request.** One sentence to send. The page waits for a call in the history that is not the app's own test, and then is the end. In onboarding any earlier call counts; when the guide is opened again, only one made since the page appeared. It looks when the app comes to the front and whenever `calls` goes up.
 - **Resume.** Store the step reached (`setup` in `UserDefaults` / `SharedPreferences`), and open there. Facts beat the stored value: no pairing → Pair; accessibility off → Accessibility.
@@ -836,10 +836,12 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `shot.gpt.auth` | Change OAuth to No authentication | Đổi OAuth thành No authentication |  |
 | `shot.gpt.create` | Tick the box, tap Create as a plugin | Đánh dấu ô, bấm Create as a plugin |  |
 | `guide.claude.1` | Tap + Add, then Add custom connector | Bấm + Add, rồi Add custom connector | guide.<ai>.1–3: the lines for an AI whose page nobody has shot. Its own words stay in English |
+| `guide.claude.1.ios` | Tap Add custom connector | Bấm Add custom connector | iPhone: three short lines, then guide.other.2 and .3. What the page asks for by itself is not told |
 | `guide.claude.2` | Paste the address, tap Continue | Dán địa chỉ, bấm Continue |  |
 | `guide.claude.3` | Choose No sign-in, tap Add | Chọn No sign-in, bấm Add |  |
 | `guide.claude.3.ios` | Leave OAuth, tap Add | Để nguyên OAuth, bấm Add | iPhone: the address signs in. Then guide.other.3 |
 | `guide.gemini.1` | Open Settings, then Connected Apps | Mở Settings, rồi Connected Apps |  |
+| `guide.gemini.1.ios` | On a computer: Settings › Connected Apps | Máy tính: Settings › Connected Apps | iPhone, as guide.claude.1.ios |
 | `guide.gemini.2` | Under Custom apps, paste the address | Ở mục Custom apps, dán địa chỉ |  |
 | `guide.gemini.3` | Tap Next | Bấm Next |  |
 | `guide.other.1` | Find “Custom MCP server” | Tìm “Custom MCP server” | Its page may use other words |
@@ -858,8 +860,9 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `guide.claude.note` | Free takes one connector. On Team and Enterprise, an owner has to add it. We haven’t tried Claude ourselves. | Gói Free thêm được một connector. Gói Team và Enterprise phải do chủ nhóm thêm. Chúng tôi chưa tự thử với Claude. |  |
 | `guide.claudecode.note` | It asks before each new tool. Your address is saved as plain text on that computer. | Claude Code hỏi trước mỗi công cụ mới. Địa chỉ được lưu dạng chữ thường trên máy tính đó. |  |
 | `guide.codex.note` | It asks before each change. Your address is saved as plain text on that computer. | Codex hỏi trước mỗi thay đổi. Địa chỉ được lưu dạng chữ thường trên máy tính đó. |  |
-| `guide.claude.note.ios` | Free takes one connector. On Team and Enterprise, an owner has to add it. | Gói Free thêm được một connector. Gói Team và Enterprise phải do chủ nhóm thêm. | Tried on the web, see docs/clients.md |
+| `guide.claude.note.ios` | Free: one connector. Team: an owner adds it. | Free: 1 connector. Team: chủ nhóm thêm. | Tried on the web, see docs/clients.md |
 | `guide.gemini.note` | Look under Personal Intelligence. Google offers this only in the USA, in English, from age 18. We haven’t tried it. | Tìm trong Personal Intelligence. Google chỉ mở ở Mỹ, bằng tiếng Anh, từ 18 tuổi. Chúng tôi chưa thử. |  |
+| `guide.gemini.note.ios` | USA only, in English, from age 18. Not tried yet. | Chỉ ở Mỹ, bằng tiếng Anh, từ 18 tuổi. Chưa thử. | iPhone, behind “?” |
 | `guide.other.note` | It has to take a remote MCP server (Streamable HTTP) without a sign-in. Many AI apps don’t. | AI đó phải nhận MCP server từ xa (Streamable HTTP) không cần đăng nhập. Nhiều app chưa nhận. |  |
 | `guide.other.field` | Custom MCP server | MCP server riêng | guide.other.*: the drawing for another AI. Its page may use other words |
 | `guide.other.auth` | Sign-in | Đăng nhập |  |
@@ -867,7 +870,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `add.done` | {ai} is connected | Đã kết nối {ai} |  |
 | `add.done.body` | Ask it something in a new chat. | Giờ nhờ nó một việc trong cuộc chat mới. |  |
 | `guide.other.title` | Connect another AI | Kết nối AI khác |  |
-| `guide.other.note.ios` | It has to take a remote MCP server that signs in (OAuth). | AI đó phải nhận MCP server từ xa có đăng nhập (OAuth). | *.note.ios: the notes for the address that signs in. Android has no sign-in yet and keeps the notes without .ios |
+| `guide.other.note.ios` | It must take MCP servers with OAuth. | Phải nhận MCP server có OAuth. | *.note.ios: the notes for the address that signs in. Android has no sign-in yet and keeps the notes without .ios |
 | `guide.asks` | When {ai} shows a number, come back here and tap the same one. | Khi {ai} hiện một con số, quay lại đây và bấm đúng số đó. | The one sentence of Add to your AI with the sign-in address |
 | `guide.asks.other` | Your iPhone asks you before the AI gets in. | iPhone sẽ hỏi bạn trước khi AI đó vào được. |  |
 | `guide.noNumber` | No number shows? | Không hiện số? |  |
