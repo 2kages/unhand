@@ -6,6 +6,7 @@ struct SettingsView: View {
     let pairAgain: () -> Void
     @State private var isKeepOpen = Demo.shows("set-keep")
     @State private var isLanguageOpen = Demo.shows("set-lang")
+    @State private var isLookOpen = Demo.shows("set-look")
     @State private var isUnlockOpen = ["set-unlock", "set-unlock-wrong", "set-unlock-on", "set-unlock-stopped", "set-unlock-help"].contains(where: Demo.shows)
     @State private var isSettingUp = false
 
@@ -15,6 +16,7 @@ struct SettingsView: View {
             SectionTitle(.settingsGeneral)
             Card {
                 Button { isLanguageOpen = true } label: { Row("globe", .settingsLanguage, value: Language.now.name, end: .choice) }
+                Button { isLookOpen = true } label: { Row("circle.lefthalf.filled", .lookTitle, value: say(Look.now.name), end: .choice) }
                 Button { isKeepOpen = true } label: { Row("photo", .picsTitle, value: say(model.keep.name), end: .choice) }
             }
             SectionTitle(.setPhone)
@@ -33,6 +35,9 @@ struct SettingsView: View {
         .buttonStyle(.row)
         .sheet(isPresented: $isKeepOpen) { KeepSheet(model: model) }
         .sheet(isPresented: $isLanguageOpen) { LanguageSheet() }
+        .sheet(isPresented: $isLookOpen) {
+            SheetPage(.lookTitle) { Choices(all: Look.allCases, now: .now, name: { say($0.name) }, choose: Look.choose) }
+        }
         .sheet(isPresented: $isUnlockOpen) { UnlockSheet(model: model) }
         .fullScreenCover(isPresented: $isSettingUp) { SetupView(model: model, isGuide: true) }
     }

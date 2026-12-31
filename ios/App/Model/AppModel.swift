@@ -60,9 +60,10 @@ final class AppModel {
     @ObservationIgnored private var cleaned = Date.distantPast
     /// Since when the relay doesn't answer.
     @ObservationIgnored private var lost: Date?
+    @ObservationIgnored private var hasAskedForApps = false
     private var tunnel: TunnelControl { services.tunnel }
 
-    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered", keep = "keepPictures", cut = "cut", unlocks = "unlocks" }
+    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered", keep = "keepPictures", cut = "cut", unlocks = "unlocks", apps = "apps" }
 
     init(_ services: Services) {
         self.services = services
@@ -143,6 +144,7 @@ final class AppModel {
             try await tunnel.turnOn()
         }
         status = await tunnel.ask(isOpen ? "open" : "closed")
+        await findApps()
         if status?.phone == "mobile-data" { needsAirplaneMode = true } else if status?.network != "none" { needsAirplaneMode = false }
         // iOS ties a tunnel to the network the phone is on, and at times misses that Wi-Fi came after mobile data. Only a new
         // tunnel helps then, and should that not help, it is not done over and over.
@@ -156,6 +158,19 @@ final class AppModel {
         try await services.mountDeveloperImage(pairing)
         isImageLoaded = true
         status = await tunnel.ask("woke")
+    }
+
+    /// Looks which AIs have their app on this phone, once and never again, and begins with the first of them.
+    private func findApps() async {
+        guard services.defaults.array(forKey: Key.apps) == nil, status?.phone == "ready" else { return }
+        if let found = status?.apps {
+            services.defaults.set(found, forKey: Key.apps)
+            let first = Assistant.allCases.first { $0.app.map(found.contains) == true }
+            if let first, services.defaults.string(forKey: Key.assistant) == nil { assistant = first }
+        } else if !hasAskedForApps {
+            hasAskedForApps = true
+            _ = await tunnel.ask("apps", with: Assistant.allCases.compactMap(\.app).joined(separator: ","))
+        }
     }
 
     /// Looks again. If it did not work, everything starts anew, as when switched off and on.

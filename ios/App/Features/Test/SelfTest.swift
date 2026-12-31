@@ -39,7 +39,7 @@ final class SelfTest {
         for _ in 0..<40 where model.isStarting { try? await Task.sleep(for: .milliseconds(250)) }
         // Right after the first start the relay may be a moment behind.
         for _ in 0..<20 where model.status?.relay != "ready" { try? await Task.sleep(for: .milliseconds(250)) }
-        why = await model.press(say(.testTarget))
+        why = await model.press(say(.testTargetIos))
         guard !Task.isCancelled else { return }
         // With one of the others broken this one can't work, and says nothing new.
         if model.status?.relay != "ready" || model.status?.phone != "ready", why != nil { why = say(.testBlocked) }
@@ -86,7 +86,7 @@ struct TestTarget: View {
                     if test.isPressed { Circle().fill(.liveFill) }
                 }
                 .frame(width: 18, height: 18).accessibilityHidden(true)
-                Text(test.hasPassed ? .testPressed : .testTarget).type(.button).foregroundStyle(test.hasPassed ? .live : .ink)
+                Text(test.hasPassed ? .testPressed : .testTargetIos).type(.button).foregroundStyle(test.hasPassed ? .live : .ink)
             }
             .frame(maxWidth: .infinity, minHeight: 48)
             .overlay { Capsule().strokeBorder(test.isPressed ? .liveFill : .outline, lineWidth: 2) }
@@ -107,7 +107,7 @@ struct LargeTestTarget: View {
                 Circle().strokeBorder(test.isPressed ? .liveFill : .outline, lineWidth: 4).frame(width: 96, height: 96)
                     .overlay { if test.isPressed { Circle().fill(.liveFill).frame(width: 44, height: 44) } }
                     .accessibilityHidden(true)
-                Text(test.hasPassed ? .testPressed : .testTarget).type(.headline).foregroundStyle(test.hasPassed ? .live : .ink)
+                Text(test.hasPassed ? .testPressed : .testTargetIos).type(.headline).foregroundStyle(test.hasPassed ? .live : .ink)
             }
             .padding(.horizontal, 16)
             .contentShape(.rect)

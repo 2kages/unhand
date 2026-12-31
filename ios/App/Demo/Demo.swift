@@ -37,7 +37,7 @@ enum Demo {
     /// The step of the conversation that is open.
     static var step: Int? { ["step": 6, "step-first": 1, "step-failed": 4][name ?? ""] }
     /// The AI whose sheet is open.
-    static var user: String? { ["ai-chatgpt": "ChatGPT", "ai-leave": "ChatGPT", "ai-claudecode": "Claude Code"][name ?? ""] }
+    static var user: String? { ["ai-chatgpt": "ChatGPT", "ai-leave": "ChatGPT", "ai-key": "Claude Code"][name ?? ""] }
     static var checks: Bool { name?.hasPrefix("ctl-check") == true }
     static var isKeyOpen: Bool { name?.contains("add") == true && name?.hasSuffix("-key") == true }
 
@@ -48,8 +48,10 @@ enum Demo {
     }
     static var version: String? { name.map { $0 == "ob-welcome-old" ? "26.4" : "27.2" } }
     /// Nothing presses the button of the test here.
-    static var isPressed: Bool { ["ctl-checked", "ob-test-passed"].contains(name) }
-    /// The closed question of a page is open.
+    static var isPressed: Bool { ["ctl-checked", "ob-test-passed", "ob-test-next"].contains(name) }
+    /// For a picture of a page that goes on by itself.
+    static var stays: Bool { name == "ob-test-passed" }
+    /// The sheet behind "?" is open.
     static var isAnswerOpen: Bool { name?.hasSuffix("-help") == true || name == "ob-dev-why" }
     /// The owner was sent to Settings.
     static var isAway: Bool { name?.contains("-waiting") == true }
@@ -72,8 +74,8 @@ enum Demo {
         default: .done
         }
         defaults.set(setup.rawValue, forKey: "setup")
-        defaults.set(setup != .local, forKey: "offered")
-        defaults.set(assistant(in: name).rawValue, forKey: "assistant")
+        defaults.set(setup != .local && name != "ob-welcome-new", forKey: "offered")
+        if !name.contains("find") { defaults.set(assistant(in: name).rawValue, forKey: "assistant") }
         defaults.set(name == "ctl-finish", forKey: "setupLater")
         defaults.set(name == "ctl-off", forKey: "paused")
 
@@ -89,9 +91,9 @@ enum Demo {
             secrets: secrets, save: { _ in }, defaults: defaults,
             isOpen: !["ctl-mcp-off", "ai-off"].contains(name), setOpen: { _ in }, tunnel: tunnel,
             pair: { onOffer in
-                let problems = ["ob-local-refused": "local-network", "ob-pair-local": "local-network", "ob-pair-stopped": "stopped"]
+                let problems = ["ob-local-wifi": "no-wifi", "ob-local-refused": "local-network", "ob-pair-local": "local-network", "ob-pair-stopped": "stopped"]
                 if let why = problems[name] { throw Core.Failure(why: why) }
-                if name != "ob-local-prompt" { onOffer() }
+                if !["ob-local", "ob-local-prompt"].contains(name) { onOffer() }
                 try await Task.sleep(for: .seconds(3600))
                 return Data()
             },
@@ -117,8 +119,9 @@ enum Demo {
     /// Steps that only a tap leads to.
     @MainActor static func start(_ model: AppModel) {
         guard let name else { return }
+        if name.hasPrefix("ob-local") { model.reach(.local) }
         if ["ob-vpn-prompt", "ob-vpn-refused", "ob-vpn-other"].contains(name) { Task { try await Task.sleep(for: .milliseconds(300)); model.addVpn() } }
-        if ["ob-local-prompt", "ob-local-refused", "ob-pair-waiting", "ob-pair-waiting-help", "ob-pair-local", "ob-pair-stopped"].contains(name) {
+        if ["ob-pair-local", "ob-pair-stopped"].contains(name) {
             Task { _ = await model.offer {} }
         }
         // The owner taps a number, the right one or another.
@@ -259,7 +262,7 @@ final class DemoTunnel: TunnelControl {
         status.unlock = name == "set-unlock-stopped" ? "stopped" : nil
         status.grants = []
         if name.contains("ask") && name != "ctl-asking" || ["add-done", "ob-add-done", "ctl-connected"].contains(name) {
-            let (ai, host) = name.contains("claudecode") ? ("Claude Code", "localhost") : name.contains("unknown") ? ("PhoneHelper", "phonehelper.app") : ("ChatGPT", "chatgpt.com")
+            let (ai, host) = name.contains("computer") ? ("DeskHelper", "localhost") : name.contains("unknown") ? ("PhoneHelper", "phonehelper.app") : ("ChatGPT", "chatgpt.com")
             status.asking = .init(name: ai, host: host, sure: ai == "ChatGPT", numbers: ["31", Self.number, "76"])
         } else if ["ai", "talk", "set", "his", "ctl"].contains(where: name.hasPrefix), !["ai-none", "ctl-finish"].contains(name) {
             status.grants = [.init(grant: "a", name: "ChatGPT", host: "chatgpt.com", sure: true, since: Date.now.timeIntervalSince1970 - 86400)]
@@ -285,6 +288,7 @@ final class DemoTunnel: TunnelControl {
         if name.hasSuffix("airplane"), asks > 1 { set(relay: "connecting", network: "none") }
         if name == "ask-late", asks > 2 { status.asking = nil }
         if name == "set-ask", asks < 6 { return Status(relay: "ready", phone: "ready", calls: 12, network: "wifi") } // time to open a sheet
+        if what == "apps" { status.apps = with?.split(separator: ",").map(String.init).filter { name.contains("find-claude") ? $0.contains("claude") : $0.contains("openai") } }
         if what == "remove" { status.grants?.removeAll { $0.grant == with } }
         guard what == "tap", let asking = status.asking else { return status }
         status.asking = nil
@@ -318,6 +322,7 @@ enum Demo {
     static var isKeyOpen: Bool { false }
     static var version: String? { nil }
     static var isPressed: Bool { false }
+    static var stays: Bool { false }
     static var isAnswerOpen: Bool { false }
     static var isAway: Bool { false }
     static func start(_ model: AppModel) {}

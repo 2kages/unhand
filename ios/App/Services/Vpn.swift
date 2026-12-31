@@ -69,6 +69,9 @@ struct Status: Codable, Equatable {
     /// Only in the answer to "tap": whether it was the number on the AI's page.
     var right: Bool?
 
+    /// Which of the apps that this one asked about are on the phone. Nil: not looked.
+    var apps: [String]?
+
     /// Who an AI is. `host`: where its maker takes the access, or "localhost" for a program on a computer. `sure`: `name` is the
     /// relay's name for that host. Else it is only what the AI calls itself.
     struct Asking: Codable, Equatable, Identifiable {

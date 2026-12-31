@@ -38,5 +38,6 @@ struct Styled<Content: View>: View {
             .tint(.ink)
             .symbolRenderingMode(.monochrome)
             .environment(\.locale, Language.now.locale)
+            .background { Look.Setter(look: .now).accessibilityHidden(true) }
     }
 }

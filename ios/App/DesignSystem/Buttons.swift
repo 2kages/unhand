@@ -12,7 +12,7 @@ struct CapsuleButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .type(isSmall ? .smallButton : .button)
-            .multilineTextAlignment(.center)
+            .lineLimit(1).minimumScaleFactor(0.8)
             .labelStyle(TightLabelStyle())
             .opacity(isBusy ? 0 : 1)
             .overlay { if isBusy { ProgressView().tint(text) } }
@@ -51,6 +51,13 @@ extension ButtonStyle where Self == CapsuleButtonStyle {
     /// It takes something away.
     static var plainBad: Self { Self(kind: .bad) }
     static func inCard(isPrimary: Bool) -> Self { Self(kind: isPrimary ? .primary : .secondary, isLow: true) }
+}
+
+/// The button copies something before it does what it says.
+struct CopyLabel: View {
+    let text: LocalizedStringResource
+
+    var body: some View { Label { Text(text) } icon: { Image(systemName: "doc.on.doc") } }
 }
 
 private struct TightLabelStyle: LabelStyle {

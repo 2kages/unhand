@@ -15,7 +15,9 @@ struct SignInRequest: View {
                 let ai = signIn.asking.name
                 switch signIn.stage {
                 case .asking, .waiting: question(signIn)
-                case .connected: end(isGood: true, .addDone(ai: ai), .addDoneBody, model.isSettingUp ? .commonContinue : .commonDone)
+                // The next page of the setup says so, above the first request.
+                case .connected where model.isSettingUp: Color.clear.onAppear { model.closeSignIn() }
+                case .connected: end(isGood: true, .addDone(ai: ai), nil, .commonDone)
                 case .wrong: end(isGood: false, .askWrong, .askWrongBody(ai: ai), .askOk)
                 case .late: end(isGood: false, .askLate, .askLateBody(ai: ai), .askOk)
                 }
@@ -51,7 +53,6 @@ struct SignInRequest: View {
             if isWaiting {
                 WaitingLine(text: .obTryWaiting(ai: asking.name)).frame(minHeight: 82)
             } else {
-                Text(.askNotYou).type(.bodyMedium).foregroundStyle(.ink).multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.bottom, 10)
                 Button { tap(nil) } label: { Text(.signinAskDeny) }.buttonStyle(.secondary).disabled(isAnswered)
             }
         }
@@ -65,19 +66,14 @@ struct SignInRequest: View {
             }
         }
         .opacity(isWaiting ? 0.35 : 1)
-        Note(asking.sure ? .neutral : .wait, asking.sure ? "info.circle" : "exclamationmark.circle", source(asking))
+        // A name that the relay has checked needs no address. Of any other one it is the only thing that tells a stranger.
+        if !asking.sure { Note(.wait, "exclamationmark.circle", asking.host == "localhost" ? .signinAskLocal : .signinAskUnsure(host: asking.host)) }
     }
 
-    private func end(isGood: Bool, _ title: LocalizedStringResource, _ text: LocalizedStringResource, _ button: LocalizedStringResource) -> some View {
+    private func end(isGood: Bool, _ title: LocalizedStringResource, _ text: LocalizedStringResource?, _ button: LocalizedStringResource) -> some View {
         StagePage(title: title, text: text) { BigMark(mark: isGood ? .passed : .fail) } dock: {
             Button { model.closeSignIn() } label: { Text(button) }.buttonStyle(.primary)
         }
-    }
-
-    /// Where the access goes says who gets in, whatever name the AI gives itself.
-    private func source(_ asking: Status.Asking) -> LocalizedStringResource {
-        if asking.host == "localhost" { return .signinAskLocal(ai: asking.name) }
-        return asking.sure ? .signinAskSure(host: asking.host) : .signinAskUnsure(host: asking.host, ai: asking.name)
     }
 
     private func tap(_ number: String?) {

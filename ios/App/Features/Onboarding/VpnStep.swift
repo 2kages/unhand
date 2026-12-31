@@ -10,9 +10,10 @@ struct VpnStep: View {
             if let problem = model.problem {
                 FaultPage(fault: .fault(problem)) { Button { Task { await model.retry() } } label: { Text(.commonRetry) }.buttonStyle(.primary) }
             } else {
-                StagePage(title: .obVpnTitle, text: .obVpnBody, question: .init(.obVpnOtherTitle, .obVpnOtherBody)) { Emblem(symbol: "key") } dock: {
+                StagePage(title: .obVpnTitle, text: .obVpnBody) { Emblem(symbol: "key") } dock: {
                     Button { flow.isGuide ? flow.next() : model.addVpn() } label: { Text(.obVpnGo) }
                         .buttonStyle(.primary(isBusy: model.isAsking)).disabled(model.isAsking)
+                        .help([.init(.obVpnOtherTitle, .obVpnOtherBody), .init(.obVpnWarnsTitle, .obVpnWarnsBody)])
                 }
             }
         }

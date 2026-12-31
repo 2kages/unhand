@@ -17,10 +17,9 @@ struct UnlockSheet: View {
                 Text(.setUnlock).type(.title).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 0)
                 Button { isHelpOpen = true } label: {
-                    Image(systemName: "questionmark").font(.system(size: 15, weight: .semibold)).foregroundStyle(.ink)
-                        .frame(width: 34, height: 34).background(.raised, in: .circle).padding(5).contentShape(.circle)
+                    QuestionMark(size: 44)
                 }
-                .buttonStyle(.plain).padding(-5)
+                .buttonStyle(.plain).padding(.vertical, -6)
             }
             if state != .on {
                 Note(kind: state == .stopped ? .fail : .neutral, icon: state == .stopped ? "exclamationmark.circle" : "lock", text: say(state == .stopped ? .unlockStopped : .unlockRisk)) {}
@@ -37,7 +36,9 @@ struct UnlockSheet: View {
             if state != .off { Button { set(nil) } label: { Text(.unlockRemove) }.buttonStyle(.plainBad) }
         }
         .onChange(of: passcode) { isRefused = false }
-        .sheet(isPresented: $isHelpOpen) { UnlockHelp() }
+        .sheet(isPresented: $isHelpOpen) { HelpSheet(questions: [
+                .init(.unlockHelpWhere, .unlockHelpWhereBody), .init(.unlockHelpWho, .unlockHelpWhoBody), .init(.unlockHelpWrong, .unlockHelpWrongBody),
+            ]) }
     }
 
     /// Said again and again, as it ends by itself should the app go away.
@@ -58,22 +59,6 @@ struct UnlockSheet: View {
         Task {
             await model.setPasscode(new)
             dismiss()
-        }
-    }
-}
-
-/// What only some people ask, one answer at a time.
-private struct UnlockHelp: View {
-    @State private var open: Int? = 0
-
-    var body: some View {
-        let all: [(LocalizedStringResource, LocalizedStringResource)] = [
-            (.unlockHelpWhere, .unlockHelpWhereBody), (.unlockHelpWho, .unlockHelpWhoBody), (.unlockHelpWrong, .unlockHelpWrongBody),
-        ]
-        SheetPage {
-            ForEach(all.indices, id: \.self) { index in
-                Disclosure(title: all[index].0, shared: Binding { open == index } set: { open = $0 ? index : nil }) { Text(all[index].1) }
-            }
         }
     }
 }

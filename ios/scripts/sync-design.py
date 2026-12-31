@@ -83,7 +83,10 @@ def colours():
         parts = [int(value[i:i + 2], 16) / 255 for i in range(1, len(value), 2)] + [1.0]
         return {"color": {"color-space": "srgb", "components": dict(zip(("red", "green", "blue", "alpha"), (f"{p:.3f}" for p in parts)))}, "idiom": "universal"}
 
-    for role, value in json.loads((DESIGN / "tokens.json").read_text())["color"].items():
+    roles = json.loads((DESIGN / "tokens.json").read_text())["color"]
+    # The app is light until the owner chooses otherwise, and iOS draws the launch screen without asking it.
+    write(folder / "launch.colorset/Contents.json", {"colors": [colour(roles["page"]["light"])], "info": info})
+    for role, value in roles.items():
         dark = {"appearances": [{"appearance": "luminosity", "value": "dark"}]}
         write(folder / f"{role}.colorset/Contents.json", {"colors": [colour(value["light"]), dark | colour(value["dark"])], "info": info})
 

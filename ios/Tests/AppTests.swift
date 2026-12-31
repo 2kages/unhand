@@ -84,6 +84,24 @@ import UIKit
         #expect(await model.holdBack() && tunnel.heard.last == "private")
     }
 
+    /// The core looks for the words that stand on the button, in the language of the app.
+    @Test(arguments: [(Language.en, "Test button"), (.vi, "Nút thử")])
+    func testLooksForItsButton(_ language: Language, _ words: String) async {
+        let before = UserDefaults.standard.object(forKey: "AppleLanguages"), old = Language.now
+        defer {
+            Language.choose(old)
+            UserDefaults.standard.set(before, forKey: "AppleLanguages")
+        }
+        Language.choose(language)
+        var services = Demo.services(for: "ob-start"), asked: [String] = []
+        services.press = { word, _ in
+            asked.append(word)
+            return nil
+        }
+        await SelfTest(AppModel(services)).run()
+        #expect(asked == [words] && say(.testTargetIos) == words)
+    }
+
     /// iOS asks about the VPN after we have said what it is for, not before.
     @Test func vpnWaitsForTheOwner() async throws {
         let (model, tunnel) = try await model("ob-vpn")
@@ -181,6 +199,17 @@ import UIKit
         #expect(say(.homePaused) == "Control is off")
     }
 
+    /// Light until the owner chooses, also on a phone that is dark.
+    @Test func isLightAtFirst() throws {
+        let name = "look-\(UUID())", defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        #expect(Look.stored(in: defaults) == .light && Look.light.style == .light)
+        defaults.set("system", forKey: Look.key)
+        #expect(Look.stored(in: defaults) == .system && Look.system.style == .unspecified)
+        defaults.set("dark", forKey: Look.key)
+        #expect(Look.stored(in: defaults) == .dark)
+    }
+
     /// The pictures of Settings are in the language of the phone, whatever the app speaks.
     @Test(arguments: [
         (["en-US"], true, ["vi", "en-US"], .en), (["vi-VN", "en"], true, ["en"], .vi), (["fr-FR", "en"], false, ["fr-FR"], nil),
@@ -226,8 +255,8 @@ struct SetupTests {
 
     @Test(arguments: [
         (nil, true, nil, .welcome), ("welcome", true, true, .welcome),
-        // The question about the local network comes first, whatever was stored.
-        ("local", false, true, .local), ("pair", false, nil, .local), ("check", false, nil, .local), ("done", false, true, .local),
+        // The question about the local network comes first, whatever was stored: the button of Welcome brings it.
+        ("local", false, true, .welcome), ("pair", false, nil, .welcome), ("check", false, nil, .welcome), ("done", false, true, .welcome),
         // Then Developer Mode, if it isn't on.
         ("local", true, nil, .developer), ("local", true, true, .pair), ("developer", true, nil, .developer), ("developer", true, true, .pair), ("about", true, nil, .developer),
         // After the restart, unless iOS says that it is still off.
@@ -341,14 +370,37 @@ struct AssistantTests {
     @Test func offersFour() {
         #expect(Assistant.allCases == [.chatGPT, .claude, .gemini, .other])
         #expect(Assistant.allCases.filter(\.isAddedOnComputer) == [.gemini])
-        for assistant in Assistant.allCases { #expect(assistant.lines.isEmpty == (assistant == .chatGPT)) }
+        for assistant in Assistant.allCases { #expect(assistant.lines.count == (assistant == .chatGPT ? 0 : 3)) }
     }
 
-    /// The page that takes the address is a web page, and the app of that AI must not take its link.
-    @Test func opensThePageInTheBrowser() {
-        #expect(Assistant.chatGPT.pageInBrowser?.absoluteString == "https://chatgpt.com/plugins#no_universal_links")
-        #expect(Assistant.claude.pageInBrowser?.absoluteString == "https://claude.ai/customize/connectors#no_universal_links")
-        #expect(Assistant.other.pageInBrowser == nil)
+    /// Links that the apps take, but not where the app can't add a server.
+    @Test func opensTheAppWhereItCan() {
+        #expect(Assistant.chatGPT.pageToOpen?.absoluteString == "https://chatgpt.com/plugins#no_universal_links")
+        #expect(Assistant.claude.pageToOpen?.absoluteString == "https://claude.ai/customize/connectors?modal=add-custom-connector")
+        #expect(Assistant.other.pageToOpen == nil)
+        #expect(Assistant.allCases.map(\.chat?.absoluteString) == ["https://chatgpt.com/#native", "https://claude.ai/new", "https://gemini.google.com/chat", nil])
+    }
+
+    /// Looks for the apps of the AIs once, and begins with the one that is there, unless the owner has chosen.
+    @MainActor @Test func beginsWithTheAppThatIsThere() async throws {
+        let services = Demo.services(for: "ctl-find-claude"), tunnel = try #require(services.tunnel as? DemoTunnel), model = AppModel(services)
+        func run(_ model: AppModel, until isRight: () -> Bool) async {
+            let run = Task { await model.run() }
+            for _ in 0..<80 where !isRight() { try? await Task.sleep(for: .milliseconds(50)) }
+            run.cancel()
+        }
+        #expect(model.assistant == .chatGPT)
+        await run(model) { model.assistant == .claude }
+        #expect(model.assistant == .claude)
+        let next = AppModel(services)
+        await run(next) { tunnel.heard.count > 6 }
+        #expect(tunnel.heard.filter { $0 == "apps" }.count == 1, "never again")
+
+        let chosen = Demo.services(for: "ctl-find-claude")
+        chosen.defaults.set("Gemini", forKey: "assistant")
+        let other = AppModel(chosen)
+        await run(other) { chosen.defaults.array(forKey: "apps") != nil }
+        #expect(other.assistant == .gemini && chosen.defaults.array(forKey: "apps") as? [String] == ["com.anthropic.claude"])
     }
 }
 

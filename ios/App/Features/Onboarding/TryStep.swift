@@ -5,7 +5,7 @@ import SwiftUI
 struct TryStep: View {
     let model: AppModel
     let flow: SetupFlow
-    @State private var done: (client: String, calls: [Call])?
+    @State private var isDone = false
     @State private var isCopied = false
     /// When the guide is opened again, what was done before doesn't count.
     @State private var start = Date.now
@@ -13,7 +13,7 @@ struct TryStep: View {
 
     var body: some View {
         page
-            .stepBar(flow, isDone: done != nil, back: done == nil ? { flow.go(.add) } : nil, later: done == nil ? flow.later : nil)
+            .stepBar(flow, isDone: isDone, back: isDone ? nil : { flow.go(.add) }, later: isDone ? nil : flow.later)
             // The AI may have been at work while this app was not on the screen.
             .task(id: phase) { await look() }
             .task(id: model.status?.calls) { await look() }
@@ -22,54 +22,45 @@ struct TryStep: View {
                 isCopied = false
             }
             .sensoryFeedback(.success, trigger: isCopied) { $1 }
-            .sensoryFeedback(.success, trigger: done != nil) { $1 }
+            .sensoryFeedback(.success, trigger: isDone) { $1 }
     }
 
     @ViewBuilder private var page: some View {
         let assistant = model.assistant
-        if let done {
-            StagePage(title: .obTryDone, text: .obDoneKeepIos) {
-                Won(client: done.client, calls: done.calls.map { ($0.title, Double($0.milliseconds) / 1000) })
-            } dock: {
+        if isDone {
+            StagePage(title: .obTryDone, text: .obDoneKeepIos) { BigMark() } dock: {
                 Button { flow.next() } label: { Text(.obDoneHome) }.buttonStyle(.primary)
             }
         } else {
-            StagePage(title: assistant.tryTitle, text: .obTryBody,
-                      question: .init(.obTryHelp, assistant.help, .obTryHelpUnlocked)) {
-                VStack(alignment: .leading, spacing: 10) {
-                    DrawnRequest(text: .obTryPrompt)
-                    WaitingLine(text: assistant == .other ? .obTryWaitingOther : .obTryWaiting(ai: assistant.name)).padding(.horizontal, 4)
+            StagePage(title: assistant.tryTitle, text: .obTryBodyIos) {
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack(spacing: 12) {
+                        Node(mark: .passed)
+                        Text(.addDone(ai: connected)).type(.headline).foregroundStyle(.ink)
+                    }
+                    .padding(.horizontal, 4)
+                    DrawnRequest(text: .obTryPromptIos)
                 }
                 .modifier(StagePanel())
             } dock: {
                 Button {
-                    UIPasteboard.general.string = say(.obTryPrompt)
+                    UIPasteboard.general.string = say(.obTryPromptIos)
                     isCopied = true
                     if let chat = assistant.chat { UIApplication.shared.open(chat) }
-                } label: { Text(assistant.chat != nil ? .obTryGo(ai: assistant.name) : isCopied ? .commonCopied : .obTryCopy) }.buttonStyle(.primary)
+                } label: { CopyLabel(text: assistant.chat != nil ? .guideOpenIos(ai: assistant.name) : isCopied ? .commonCopied : .commonCopy) }
+                    .buttonStyle(.primary)
+                    .help([.init(.obTryHelp, assistant.help, .obTryHelpUnlocked)])
             }
         }
+    }
+
+    /// Under the name that it gave when it signed in, if the owner didn't pick one of those we know.
+    private var connected: String {
+        guard model.assistant == .other else { return model.assistant.name }
+        return model.status?.grants?.max { $0.since < $1.since }?.name ?? model.assistant.name
     }
 
     private func look() async {
-        if let latest = await model.services.history.latest(since: flow.isGuide ? start : .distantPast) { done = latest }
-    }
-}
-
-/// Who called, and its latest calls.
-private struct Won: View {
-    let client: String, calls: [(title: String, seconds: Double)]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 10) {
-                Node(mark: .live)
-                Text(verbatim: client).type(.headline).foregroundStyle(.ink)
-            }
-            .padding(.horizontal, 4)
-            DrawnCalls(calls: calls).padding(.horizontal, 14).padding(.vertical, 4).background(.surface, in: .rect(cornerRadius: 16))
-        }
-        .accessibilityElement(children: .combine)
-        .modifier(StagePanel())
+        if await model.services.history.latest(since: flow.isGuide ? start : .distantPast) != nil { isDone = true }
     }
 }

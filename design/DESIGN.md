@@ -1243,6 +1243,10 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `unlock.help.wrong.body` | It tries once, then stops. | Thử một lần rồi dừng. |  |
 | `privacy.passcode` | The passcode you saved lies in the Keychain of this iPhone and goes to nobody. Turning off “Use while locked” deletes it. | Mật mã bạn lưu nằm trong Keychain của iPhone này, không gửi cho ai. Tắt “Dùng khi máy khoá” là xoá luôn. | Where your data goes. Only while a passcode is saved |
 | `privacy.history` | History stays on this iPhone. A screenshot is deleted once it is {keep} old and the app is open. | Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá {keep} sẽ bị xoá khi app đang mở. | Where your data goes. {keep} as in pics.rule. Deleting by age runs only while the app is open |
+| `look.title` | Appearance | Giao diện | iPhone. Settings, below Language. Light until the owner chooses |
+| `look.light` | Light | Sáng | iPhone |
+| `look.dark` | Dark | Tối | iPhone |
+| `look.system` | System | Theo máy | iPhone. As the phone is set |
 | `lang.note` | iPhone’s own questions and Siri stay in the iPhone’s language. | Câu hỏi của iPhone và Siri vẫn theo ngôn ngữ của iPhone. | Under the list of languages, which is chosen in the app |
 
 ### Signing in (iOS, a trial)

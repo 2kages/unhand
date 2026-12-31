@@ -30,18 +30,23 @@ struct ReadyStep: View {
             } else if !isDone, model.isInAirplaneMode {
                 StagePage(title: .controlAirplaneIos, text: .controlAirplaneBody, waiting: .mcpWaitNetwork) { BigMark() } dock: {}
             } else {
-                StagePage(title: isDone ? .obStartReadyIos : .obStartTitle, text: isDone ? .obStartReadyBody : nil, waiting: isDone ? nil : leg) {
+                StagePage(title: isDone ? .obStartReadyIos : .obStartTitle, waiting: isDone ? nil : leg) {
                     // A real button, not a drawing: the test finds it the way VoiceOver does.
                     LargeTestTarget(test: test).modifier(StagePanel())
-                } dock: {
-                    if isDone { Button { flow.next() } label: { Text(.commonContinue) }.buttonStyle(.primary) }
-                }
+                } dock: {}
             }
         }
-        .stepBar(flow, later: flow.later)
+        .stepBar(flow, later: isDone ? nil : flow.later)
         // The test needs the relay, and so a network.
         .onChange(of: model.control.mark == .live && model.status?.network != "none", initial: true) { _, isReady in if isReady, round == nil { round = 0 } }
         .onChange(of: test.hasPassed) { if $1 { isDone = true } }
+        // Nothing to decide here, so it goes on by itself.
+        .task(id: isDone) {
+            guard isDone, !Demo.stays else { return }
+            AccessibilityNotification.Announcement(say(.obStartReadyIos)).post()
+            guard (try? await Task.sleep(for: .seconds(1.8))) != nil else { return }
+            flow.next()
+        }
         .task(id: round) { if round != nil { await test.run() } }
         .sensoryFeedback(trigger: fault != nil) { $1 ? .error : nil }
         .sensoryFeedback(.success, trigger: isDone) { $1 }

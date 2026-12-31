@@ -5,8 +5,6 @@ enum TextStyle {
     case display, title, headline, body, bodyMedium, button, smallButton, detail, detailMedium, label, code, stamp
     /// What the owner says to the AI, in a drawing.
     case request
-    /// What to do in another app; `stepNow`: that of the picture.
-    case step, stepNow
 
     @MainActor private var values: (font: String, size: CGFloat, line: CGFloat, tracking: CGFloat) {
         switch self {
@@ -23,8 +21,6 @@ enum TextStyle {
         case .code: ("GeistMono-Regular", 14, 20, 0)
         case .stamp: ("GeistMono-Regular", 12, 16, 0)
         case .request: ("Geist-Medium", 20, 28, 0)
-        case .step: ("Geist-Regular", Layout.isSmall ? 14 : 15, 24, 0)
-        case .stepNow: ("Geist-SemiBold", Layout.isSmall ? 14 : 15, 24, 0)
         }
     }
     @MainActor func font(_ zoom: CGFloat) -> Font { .custom(values.font, fixedSize: values.size * zoom) }

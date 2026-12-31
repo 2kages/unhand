@@ -123,18 +123,18 @@ struct KeyAddressSheet: View {
             Text(verbatim: "\(address.prefix(through: address.lastIndex(of: "/") ?? address.startIndex).trimmingPrefix("https://"))…\(address.suffix(4))")
                 .type(.code).foregroundStyle(.ink).frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 14).padding(.vertical, 11).background(.raised, in: .rect(cornerRadius: Layout.inner))
-            Note(kind: .wait, icon: "exclamationmark.circle", text: "\(say(.homeAddressWarn)) \(say(.keyNoAsk))") {}
-            Text(.keyHow).type(.detail).foregroundStyle(.ink2)
+            Text(.keyHow).type(.body).foregroundStyle(.ink2)
+            Note(.wait, "exclamationmark.circle", .keyWarn)
             Button {
                 UIPasteboard.general.copySecret(address)
                 isCopied = true
                 guard let copied else { return }
                 copied()
                 dismiss()
-            } label: { Label { Text(isCopied ? .commonCopied : .homeAddressCopy) } icon: { Image(systemName: isCopied ? "checkmark" : "doc.on.doc") } }
+            } label: { Label { Text(isCopied ? .commonCopied : .homeAddressCopyIos) } icon: { Image(systemName: isCopied ? "checkmark" : "doc.on.doc") } }
                 .buttonStyle(.primary)
             if copied == nil {
-                ShareLink(item: address) { Label { Text(.homeAddressShare) } icon: { Image(systemName: "square.and.arrow.up") } }.buttonStyle(.secondary)
+                ShareLink(item: address) { Label { Text(.homeAddressShareIos) } icon: { Image(systemName: "square.and.arrow.up") } }.buttonStyle(.secondary)
                 Button { isAsking = true } label: { Text(.settingsChangeAddress) }.buttonStyle(.plainBad)
             }
         }

@@ -81,6 +81,8 @@ struct State {
     /// When the last one was done, or else this started.
     used: SystemTime,
     network: Network,
+    /// Which of the apps the owner's app asked about are there; None: not looked.
+    apps: Option<Vec<String>>,
     /// When the relay was last heard of. The clock on the wall: others stand still while the phone sleeps.
     heard: SystemTime,
 }
@@ -99,6 +101,8 @@ pub struct Line {
     /// The AIs that signed in, and the one that asks to.
     sign_ins: Mutex<SignIns>,
     pub opener: Arc<Opener>,
+    /// The apps to look for once the phone can be reached.
+    wanted: Mutex<Option<Vec<String>>>,
     /// Until when the owner types something that no AI may see. The app says so again and again, so that it ends with the app.
     private: watch::Sender<Instant>,
 }
@@ -113,8 +117,8 @@ impl Line {
     pub fn start(account: Account, route: Route, history: History, sign_ins: SignIns, network: Network, open: bool, opener: Opener) -> std::io::Result<Arc<Self>> {
         let (jobs, todo) = mpsc::unbounded_channel();
         let (answers, done) = mpsc::unbounded_channel();
-        let state = State { relay: Err("connecting".into()), phone: None, calls: 0, hellos: 0, busy: false, used: SystemTime::now(), network, heard: UNIX_EPOCH };
-        let line = Arc::new(Self { account: Mutex::new(account), open: watch::Sender::new(open), state: Mutex::new(state), kick: Notify::new(), look: Notify::new(), jobs, answers, sign_ins: Mutex::new(sign_ins), opener: Arc::new(opener), private: watch::Sender::new(Instant::now()) });
+        let state = State { relay: Err("connecting".into()), phone: None, calls: 0, hellos: 0, busy: false, used: SystemTime::now(), network, apps: None, heard: UNIX_EPOCH };
+        let line = Arc::new(Self { account: Mutex::new(account), open: watch::Sender::new(open), state: Mutex::new(state), kick: Notify::new(), look: Notify::new(), jobs, answers, sign_ins: Mutex::new(sign_ins), opener: Arc::new(opener), private: watch::Sender::new(Instant::now()), wanted: Mutex::default() });
         line.look.notify_one();
         let own = line.clone();
         let mut phone = Phone::new(route);
@@ -147,6 +151,12 @@ impl Line {
         if self.open.send_replace(open) != open {
             self.kick.notify_one();
         }
+    }
+
+    /// Looks once which of these apps, by their ids, are on the phone. The status says so then, to nobody but the owner's app.
+    pub fn find_apps(&self, ids: Vec<String>) {
+        *self.wanted.lock().unwrap() = Some(ids);
+        self.look.notify_one();
     }
 
     /// The owner's answer to the AI that asks to sign in: the number they tapped, or none for a no. Whether that let the AI
@@ -211,7 +221,7 @@ impl Line {
             Network::Wifi => "wifi",
             Network::Mobile => "mobile",
         };
-        let mut status = json!({ "relay": word(&state.relay), "phone": state.phone.as_ref().map_or("checking".into(), word), "calls": state.calls, "hellos": state.hellos, "network": network, "unlock": self.opener.state() });
+        let mut status = json!({ "relay": word(&state.relay), "phone": state.phone.as_ref().map_or("checking".into(), word), "calls": state.calls, "hellos": state.hellos, "network": network, "unlock": self.opener.state(), "apps": state.apps });
         let shown = self.sign_ins.lock().unwrap().shown();
         (status["asking"], status["grants"]) = (shown["asking"].clone(), shown["grants"].clone());
         status
@@ -249,6 +259,13 @@ impl Line {
             phone.search = Duration::from_secs(if network == Network::None { 1 } else { 20 });
             let Some(Job { id, tool, args, from, end }) = job else {
                 let found = phone.check().await;
+                let wanted = self.wanted.lock().unwrap().clone();
+                if let (Ok(()), Some(ids)) = (&found, wanted)
+                    && phone.load_apps().await.is_ok()
+                {
+                    self.state.lock().unwrap().apps = Some(phone.installed(ids));
+                    *self.wanted.lock().unwrap() = None;
+                }
                 phone.unread().await;
                 tries = if found.is_ok() || network != on { 0 } else { tries };
                 on = network;
@@ -492,10 +509,10 @@ mod tests {
         let account = Account { relay: "ws://x".into(), id: "me".into(), secret: "s".into(), key: "k".into(), version: "1".into() };
         let (jobs, todo) = mpsc::unbounded_channel();
         let (answers, done) = mpsc::unbounded_channel();
-        let state = State { relay: Ok(()), phone: None, calls: 0, hellos: 0, busy: false, used: SystemTime::now(), network: Network::Wifi, heard: UNIX_EPOCH };
+        let state = State { relay: Ok(()), phone: None, calls: 0, hellos: 0, busy: false, used: SystemTime::now(), network: Network::Wifi, apps: None, heard: UNIX_EPOCH };
         let file = std::env::temp_dir().join(format!("unhand-line-{name}-{}.json", std::process::id()));
         let _ = std::fs::remove_file(&file);
-        let line = Line { account: Mutex::new(account), open: watch::Sender::new(true), state: Mutex::new(state), kick: Notify::new(), look: Notify::new(), jobs, answers, sign_ins: Mutex::new(SignIns::open(file)), opener: Arc::new(Opener::new(None, std::env::temp_dir().join("unhand-no-mark"))), private: watch::Sender::new(Instant::now()) };
+        let line = Line { account: Mutex::new(account), open: watch::Sender::new(true), state: Mutex::new(state), kick: Notify::new(), look: Notify::new(), jobs, answers, sign_ins: Mutex::new(SignIns::open(file)), opener: Arc::new(Opener::new(None, std::env::temp_dir().join("unhand-no-mark"))), private: watch::Sender::new(Instant::now()), wanted: Mutex::default() };
         (line, todo, done)
     }
 

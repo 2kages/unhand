@@ -20,22 +20,17 @@ struct AddPage: View {
 
     var body: some View {
         let assistant = model.assistant
-        StagePage(title: assistant.addTitle, text: assistant == .other ? .guideAsksOther : .guideAsks(ai: assistant.name),
-                  waiting: given == nil ? nil : assistant.waiting,
-                  question: .init(assistant == .chatGPT ? .guideHelp : .guideMore, assistant.note, links: links)) {
-            art
-        } dock: {
-            switch given {
-            case nil:
-                Button(action: first) { Text(title) }.buttonStyle(.primary)
-                if assistant.isAddedOnComputer { Button(action: copy) { Text(isCopied ? .commonCopied : .homeAddressCopy) }.buttonStyle(.plainInk) }
-            case .signIn: Button(action: first) { Text(title) }.buttonStyle(.secondary)
-            // With the key the phone isn't asked, so only the owner knows.
-            case .key: Button(action: done) { Text(.obConnectAdded) }.buttonStyle(.primary)
+        Group {
+            if assistant == .chatGPT {
+                ShotsPage(title: assistant.addTitle, shots: Shot.chatGPT, choices: AnyView(choices)) { dock }
+            } else {
+                StagePage(title: assistant.addTitle, choices: AnyView(choices)) {
+                    NumberedLines(lines: assistant.lines).padding(.horizontal, 4).modifier(StagePanel())
+                } dock: { dock }
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .modifier(Bar(flow: flow, picker: picker))
+        .modifier(Bar(flow: flow))
         .sheet(isPresented: $isKeyOpen) { KeyAddressSheet(model: model) { (given, hellos) = (.key, model.status?.hellos) } }
         .onChange(of: model.connections) { done() }
         .onChange(of: model.status?.hellos) { _, now in
@@ -51,64 +46,61 @@ struct AddPage: View {
 
     // MARK: which AI
 
-    /// In the setup the bar has the line of steps, so it stands below.
-    private struct Bar<Picker: View>: ViewModifier {
+    private struct Bar: ViewModifier {
         let flow: SetupFlow?
-        let picker: Picker
 
         func body(content: Content) -> some View {
             if let flow {
-                content
-                    .safeAreaInset(edge: .top, spacing: 0) { picker.padding(.bottom, 8).frame(maxWidth: .infinity).background(Color.page) }
-                    .stepBar(flow, back: { flow.go(.start) }, later: flow.later)
+                content.stepBar(flow, back: { flow.go(.start) }, later: flow.later)
             } else {
-                content
-                    .toolbar { ToolbarItem(placement: .principal) { picker } }
-                    .toolbarVisibility(.hidden, for: .tabBar)
+                content.toolbarVisibility(.hidden, for: .tabBar)
             }
         }
     }
 
-    private var picker: some View {
-        Menu {
-            ForEach(Assistant.allCases) { assistant in
-                Toggle(isOn: Binding { assistant == model.assistant } set: { _ in
-                    model.choose(assistant)
-                    (given, isCopied) = (nil, false)
-                }) {
-                    Text(verbatim: assistant.name)
-                    Text(verbatim: say(assistant.tag))
-                }
+    /// The menu of the title.
+    private var choices: some View {
+        ForEach(Assistant.allCases) { assistant in
+            Toggle(isOn: Binding { assistant == model.assistant } set: { _ in
+                model.choose(assistant)
+                (given, isCopied) = (nil, false)
+            }) {
+                Text(verbatim: assistant.name)
+                Text(verbatim: say(assistant.tag))
             }
-        } label: {
-            HStack(spacing: 6) {
-                Text(verbatim: model.assistant.name).type(.button)
-                Image(systemName: "chevron.up.chevron.down").font(.system(size: 12, weight: .semibold)).foregroundStyle(.ink2)
-            }
-            .foregroundStyle(.ink).padding(.horizontal, 16).frame(height: 40).background(.raised, in: .capsule)
         }
     }
 
     // MARK: the buttons
 
-    /// Then the address is sent there first, and copied second.
-    private var isOnComputer: Bool { model.assistant.isAddedOnComputer }
-
-    private var links: [Question.Link] {
-        let key = Question.Link(text: .guideNoNumber, end: .guideUseKey) { isKeyOpen = true }
-        return isOnComputer ? [key] : [key, Question.Link(end: .guideComputerIos, action: share)]
+    @ViewBuilder private var dock: some View {
+        let assistant = model.assistant
+        let questions = [assistant.question, Question(.guideNoNumber, link: .init(text: .guideUseKey) { isKeyOpen = true })]
+        // The way that the main button doesn't take.
+        let more = assistant.isAddedOnComputer ? Question.Link(text: .homeAddressCopyIos, action: copy) : Question.Link(text: .guideComputerIos, action: share)
+        if given == .key {
+            // The phone isn't asked then, so only the owner knows.
+            Button(action: done) { Text(.commonDone) }.buttonStyle(.primary)
+        } else if given == nil {
+            Button(action: first) { label }.buttonStyle(.primary).help(questions, more: more)
+        } else {
+            Button(action: first) { label }.buttonStyle(.secondary).help(questions, more: more)
+        }
     }
 
-    private var title: LocalizedStringResource {
-        if isOnComputer { return .guideCommandSend }
-        if isCopied { return .commonCopied }
-        return model.assistant.page == nil ? .homeAddressCopy : .guideGoIos(ai: model.assistant.name)
+    @ViewBuilder private var label: some View {
+        let assistant = model.assistant
+        if assistant.isAddedOnComputer {
+            Label { Text(.homeAddressShareIos) } icon: { Image(systemName: "square.and.arrow.up") }
+        } else {
+            CopyLabel(text: assistant.page != nil ? .guideOpenIos(ai: assistant.name) : isCopied ? .commonCopied : .homeAddressCopyIos)
+        }
     }
 
     private func first() {
-        if isOnComputer { return share() }
+        if model.assistant.isAddedOnComputer { return share() }
         copy()
-        if let page = model.assistant.pageInBrowser { UIApplication.shared.open(page) }
+        if let page = model.assistant.pageToOpen { UIApplication.shared.open(page) }
     }
 
     /// No secret: whoever has it still has to ask here.
@@ -123,15 +115,6 @@ struct AddPage: View {
     private func share() {
         ShareSheet.show([model.assistant.page?.absoluteString, address].compactMap(\.self).joined(separator: "\n"))
         given = .signIn
-    }
-
-    // MARK: what the owner will see
-
-    @ViewBuilder private var art: some View {
-        switch model.assistant {
-        case .chatGPT: Shots(steps: Shot.chatGPT)
-        default: NumberedLines(lines: model.assistant.lines).padding(.horizontal, 4).frame(maxHeight: .infinity)
-        }
     }
 }
 

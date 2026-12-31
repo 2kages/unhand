@@ -80,6 +80,12 @@ impl Phone {
         Ok(())
     }
 
+    /// Those of `ids` that are in the list.
+    pub fn installed(&self, mut ids: Vec<String>) -> Vec<String> {
+        ids.retain(|id| self.apps.iter().any(|a| a.id == *id));
+        ids
+    }
+
     pub fn app_names(&self) -> Vec<&str> {
         self.apps.iter().map(|a| a.name.as_str()).collect()
     }
@@ -161,6 +167,13 @@ impl Phone {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn knows_which_apps_are_there() {
+        let mut phone = Phone::new(link::Route::Loopback { pairing: Vec::new(), port: 0 });
+        phone.apps = vec![App { name: "Claude".into(), id: "com.anthropic.claude".into(), folder: String::new() }];
+        assert_eq!(phone.installed(vec!["com.openai.chat".into(), "com.anthropic.claude".into()]), ["com.anthropic.claude"]);
+    }
 
     #[test]
     fn finds_an_app_by_its_name() {

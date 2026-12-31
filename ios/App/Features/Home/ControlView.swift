@@ -112,7 +112,7 @@ struct ControlView: View {
             } else if check?.test.hasPassed == false {
                 fix(.commonRetry, isPrimary: true, start)
             } else if state.isGood {
-                fix(.homeTest, isPrimary: false, start)
+                fix(.homeTestIos, isPrimary: false, start)
             } else {
                 switch state.fix {
                 case .retry: fix(.commonRetry, isPrimary: true) { Task { await model.retry() } }

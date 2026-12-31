@@ -71,7 +71,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
 
     /// The app asks for the status, and gets what the core said to its word with it. Before it: "open" or "closed" to let AIs call in or not, "account" when the address is
     /// another one, "passcode" when that is, "private" to run nothing for a few seconds because the owner types it, "woke" to look for the phone again, "talk" to have ChatGPT listen in the background, "tap" with the number
-    /// the owner tapped for an AI that asks to sign in (none: no), "remove" with the AI whose access they take away.
+    /// the owner tapped for an AI that asks to sign in (none: no), "remove" with the AI whose access they take away, "apps" with the ids of apps to look for on this phone.
     override func handleAppMessage(_ message: Data, completionHandler: ((Data?) -> Void)?) {
         queue.async { [self] in
             guard let word = try? JSONDecoder().decode(Word.self, from: message) else {
@@ -88,6 +88,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             case "passcode": _ = Secrets.load().map { try? Core.call("passcode", $0.passcode.map { ["passcode": $0] } ?? [:]) }
             case let what where ["woke", "talk", "private"].contains(what): _ = try? Core.call(what)
             case "tap": said = (try? Core.call("tap", word.with.map { ["number": $0] } ?? [:])) ?? [:]
+            case "apps": _ = try? Core.call("apps", ["ids": word.with ?? ""])
             case "remove": _ = try? Core.call("remove", ["grant": word.with ?? ""])
             default: break
             }

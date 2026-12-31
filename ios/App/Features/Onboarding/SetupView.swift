@@ -10,15 +10,15 @@ struct SetupView: View {
 
     var body: some View {
         NavigationStack {
-            step.id(flow.step).transition(.opacity)
+            // Welcome stays while iOS asks its first question over it.
+            step.id(flow.step == .local ? .welcome : flow.step).transition(.opacity)
         }
         .animation(Motion.change, value: flow.step)
     }
 
     @ViewBuilder private var step: some View {
         switch flow.step {
-        case .welcome: WelcomeStep(model: model, flow: flow)
-        case .local: LocalStep(model: model, flow: flow)
+        case .welcome, .local: WelcomeStep(model: model, flow: flow)
         case .developer: DeveloperStep(model: model, flow: flow)
         case .pair: PairStep(model: model, flow: flow)
         case .vpn, .start:

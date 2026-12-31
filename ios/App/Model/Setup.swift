@@ -3,7 +3,7 @@ import Foundation
 /// The steps before the app is ready, in their order. First the phone, then the AI: the test needs no AI, so what fails after it
 /// is on the AI's side. The raw value is stored.
 enum Setup: String, CaseIterable, Comparable {
-    /// `local` asks for the local network, without which Settings doesn't show Developer Mode. `start` is the first start and the
+    /// `local`: iOS asks about the local network, without which Settings doesn't show Developer Mode. `start` is the first start and the
     /// test. `add` gives the address to an AI, `try` waits for its first command.
     case welcome, local, developer, pair, vpn, start, add, `try`, done
 
@@ -39,7 +39,8 @@ enum Setup: String, CaseIterable, Comparable {
         // Paired by a version of this app that had no steps.
         guard let step else { return isPaired ? .done : .welcome }
         guard !isPaired, step > .welcome else { return step }
-        if !hasOffered { return .local }
+        // Its button brings iOS's question about the local network.
+        if !hasOffered { return .welcome }
         // Stored is `pair` once the owner went to Settings to turn it on: the restart closes the app.
         return isDeveloperModeOn == true || (step >= .pair && isDeveloperModeOn == nil) ? .pair : .developer
     }

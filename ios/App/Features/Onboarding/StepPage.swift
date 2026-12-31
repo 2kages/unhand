@@ -1,35 +1,19 @@
 import SwiftUI
 
-/// What only some people need: closed until they ask. `links`: each a line of its own, and what a tap
-/// on its end does.
-struct Question {
-    struct Link {
-        var text: LocalizedStringResource?
-        let end: LocalizedStringResource
-        let action: () -> Void
-    }
-    let title: LocalizedStringResource, answer: String
-    let links: [Link]
-    init(_ title: LocalizedStringResource, _ answer: LocalizedStringResource..., links: [Link] = []) {
-        (self.title, self.answer, self.links) = (title, answer.map { say($0) }.joined(separator: " "), links)
-    }
-}
-
-/// A page of the setup: a picture, a title and a line, a button. The drawing takes the room that is left, and is drawn smaller where
-/// there is little.
+/// A page of the setup: a picture, a title, at most one sentence, a button. The drawing takes the room that is left, and is drawn
+/// smaller where there is little. What only some people need stands behind "?" (`help`).
 struct StagePage<Art: View, Dock: View>: View {
     let title: LocalizedStringResource
     var text: LocalizedStringResource?
     /// What the page waits for.
     var waiting: LocalizedStringResource?
-    /// Why the last try failed.
-    var problem: String?
-    var question: Question?
+    /// The sentences of the pictures, of which only that of the one in view shows, and which one that is.
+    var sayings: [LocalizedStringResource] = []
+    var said = 0
+    /// The title is a choice: what its menu offers.
+    var choices: AnyView?
     @ViewBuilder let art: Art
     @ViewBuilder let dock: Dock
-    @State private var isOpen = Demo.isAnswerOpen
-    /// The closed page didn't fit.
-    @State private var isTooLong = false
 
     var body: some View {
         ViewThatFits(in: .vertical) {
@@ -39,7 +23,8 @@ struct StagePage<Art: View, Dock: View>: View {
             whole(zoom: 0.9)
             whole(zoom: 0.85)
             whole(zoom: 0.8)
-            scrolling
+            // What lies below the button is the end of the drawing.
+            Scroll { whole(zoom: 1, bottom: 24) }.scrollIndicators(.hidden).defaultScrollAnchor(.bottom)
         }
         .padding(.horizontal, Layout.margin)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -51,49 +36,40 @@ struct StagePage<Art: View, Dock: View>: View {
         VStack(alignment: .leading, spacing: Layout.isSmall ? 12 : 16) {
             art.environment(\.zoom, zoom)
             words
-            more
+            if let waiting { WaitingLine(text: waiting).padding(.horizontal, 6).padding(.vertical, 4) }
         }
         .padding(.bottom, bottom)
-        .onAppear { if !isOpen { isTooLong = false } }
-    }
-
-    /// The title comes first, so that what lies below the button is the end of the drawing. A page that got too long only by its
-    /// answer keeps its order.
-    private var scrolling: some View {
-        Scroll {
-            VStack(alignment: .leading, spacing: Layout.isSmall ? 12 : 16) {
-                if isTooLong { words }
-                art
-                if !isTooLong { words }
-                more
-            }
-            .padding(.bottom, 24)
-        }
-        .scrollIndicators(.hidden)
-        .defaultScrollAnchor(isTooLong ? .top : .bottom)
-        .onAppear { if !isOpen { isTooLong = true } }
     }
 
     private var words: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(title).type(.display).allowsTightening(true).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
+            if let choices {
+                Menu { choices } label: {
+                    HStack(spacing: 8) {
+                        name
+                        Image(systemName: "chevron.up.chevron.down").font(.system(size: 18, weight: .semibold)).foregroundStyle(.ink2)
+                    }
+                    .contentShape(.rect)
+                }
+            } else {
+                name.accessibilityAddTraits(.isHeader)
+            }
             if let text { Text(text).type(.body).foregroundStyle(.ink2) }
+            if !sayings.isEmpty { saying }
         }
         .padding(.horizontal, 4).padding(.top, 4)
     }
 
-    @ViewBuilder private var more: some View {
-        if let problem { Note(problem: problem) }
-        if let waiting { WaitingLine(text: waiting).padding(.horizontal, 6).padding(.vertical, 4) }
-        if let question {
-            Disclosure(title: question.title, shared: $isOpen) {
-                Text(verbatim: question.answer)
-                ForEach(question.links.indices, id: \.self) { index in
-                    let link = question.links[index], end = Text(link.end).underline().foregroundStyle(.ink)
-                    Button(action: link.action) { (link.text.map { Text("\(Text($0)) \(end)") } ?? end).multilineTextAlignment(.leading) }.buttonStyle(.plain)
-                }
-            }
+    private var name: some View { Text(title).type(.display).allowsTightening(true).foregroundStyle(.ink).multilineTextAlignment(.leading) }
+
+    /// All of them take the same place, so nothing jumps. VoiceOver reads them as one, as it doesn't see the pictures go on.
+    private var saying: some View {
+        ZStack(alignment: .topLeading) {
+            ForEach(sayings.indices, id: \.self) { Text(sayings[$0]).type(.body).foregroundStyle(.ink2).opacity($0 == said ? 1 : 0) }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: sayings.map { say($0) }.joined(separator: " ")))
+        .accessibilityIdentifier("saying-\(said + 1)")
     }
 }
 

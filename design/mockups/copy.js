@@ -2445,6 +2445,26 @@ const COPY = {
   "Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá {keep} sẽ bị xoá khi app đang mở.",
   null
  ],
+ "look.title": [
+  "Appearance",
+  "Giao diện",
+  null
+ ],
+ "look.light": [
+  "Light",
+  "Sáng",
+  null
+ ],
+ "look.dark": [
+  "Dark",
+  "Tối",
+  null
+ ],
+ "look.system": [
+  "System",
+  "Theo máy",
+  null
+ ],
  "lang.note": [
   "iPhone’s own questions and Siri stay in the iPhone’s language.",
   "Câu hỏi của iPhone và Siri vẫn theo ngôn ngữ của iPhone.",

@@ -20,7 +20,7 @@ struct TalkView: View {
                     if await model.talkFromApp() { openURL(Talk.voice) }
                     why = model.problem
                 }
-            } label: { Label { Text(.homeTalk) } icon: { Image(systemName: "waveform") } }
+            } label: { Label { Text(.talkGo) } icon: { Image(systemName: "waveform") } }
                 .buttonStyle(.primary(isBusy: isStarting)).disabled(isStarting)
             SectionTitle(.talkWays)
             Card {
