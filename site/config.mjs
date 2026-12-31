@@ -16,7 +16,7 @@ export const site = {
 export const pages = {
   index: {
     title: `${name}: the ultimate replacement for Siri`,
-    description: "The AI you already use can now use your iPhone: it reads the screen, taps, types and opens apps for you. Free and open source.",
+    description: "The AI you already use can now use your iPhone: it reads the screen, taps, types and opens apps for you. Free.",
     headline: "The ultimate replacement for Siri.",
     picture: "index",
   },

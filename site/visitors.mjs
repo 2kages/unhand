@@ -15,7 +15,7 @@ export const asked = {
     "<b>Gemini.</b> Google lets you add it in the USA, in English, if you’re 18 or over. We haven’t tried it yet, so tell us how it goes.",
     `<b>Another AI?</b> If it lets you add an “MCP server” by its address, it can work, too. <a href="${site.clients}">How to add each one</a>`]],
   meanwhile: ["What do I do while it works?", "Whatever you like. It goes step by step, a few seconds for each, and tells you when it’s done. That is the idea: the tapping is no longer your job."],
-  cost: ["What does it cost?", `Nothing. ${site.name} is free and open source, and it works with the AI plan you have.`],
+  cost: ["What does it cost?", `Nothing. ${site.name} is free, and it works with the AI plan you have.`],
   pictures: ["Are the pictures real?", "They show everyday moments, not real customers. The photos are made with AI, and the phone screens are drawings with made-up data."],
 };
 
@@ -219,6 +219,6 @@ export default {
     pic: ["The woman sits back with folded arms. Her phone stands in the middle of the table and a spot on its map is tapped by itself. Her friends lean in, amazed.", "“Find a café and note it down.”", "The phone does it by itself.", "Now they have questions."] },
   steps: [["Put the phone on the table.", "Do Not Disturb on, private apps closed."], ["Type one sentence.", "“Find a café near here and put the first two in a note.”"], ["Then show how.", "Every step is in a list, with its reason and its picture."]],
   know: ["Try your sentence twice before they come.", "Then you know how it goes. If a tap misses, it looks at the screen again and can try another way. That is fun to watch, too."],
-  faq: [["What if they ask how it works?", "The AI gets the screen as text, with a number on every button. It says “tap 12”, and the app taps. No jailbreak. All the code is on GitHub."], ["What is a good first demo?", "One sentence, two apps, nothing private. Leave out orders, payments and messages to real people."]],
+  faq: [["What if they ask how it works?", "The AI gets the screen as text, with a number on every button. It says “tap 12”, and the app taps. No jailbreak."], ["What is a good first demo?", "One sentence, two apps, nothing private. Leave out orders, payments and messages to real people."]],
   close: ["Don’t explain it. Show it.", "Put your phone on the table."] },
 };

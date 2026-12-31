@@ -142,7 +142,6 @@ mark { background: linear-gradient(transparent 58%, var(--yellow) 58%); color: i
 .close h2 { color: #fff; }
 .close p { margin: 12px 0 24px; font-size: 20px; }
 .close .press { background: #fff; color: var(--green); box-shadow: 0 2px 0 #0000002E; }
-.close .fine { color: #FFFFFFE6; margin: 16px 0 0; font-size: 15px; }
 
 .details h1 { font-size: clamp(40px, 5vw, 64px); }
 .details h2 { font-size: clamp(26px, 2.6vw, 34px); margin-top: 48px; }
