@@ -1,9 +1,7 @@
-<!-- HERO:START — the lead fills this block: hero section, demo videos, tagline. Everything below it is the technical README. -->
 # Unhand
 
 Let an AI you already use, such as ChatGPT, read your phone's screen and operate it for you, over
 [MCP](https://modelcontextprotocol.io).
-<!-- HERO:END -->
 
 - **It works on the phone itself.** No computer has to stay connected, no jailbreak, no root.
 - **You bring the AI.** Unhand has no model and no account of its own. It gives your AI an MCP address with ten tools.

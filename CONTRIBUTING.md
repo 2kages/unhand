@@ -12,6 +12,9 @@ won't be taken in.
 | `ios/` | the iPhone app (SwiftUI) and its tunnel | [`ios/README.md`](ios/README.md) |
 | `android/` | the Android app | [`android/README.md`](android/README.md) |
 | `docs/protocol.md` | what phone and relay say to each other | |
+| `docs/clients.md` | which AI works, how to add the phone to it, and what is proven | |
+| `design/` | the design, and every text of the apps: change them here, not in the apps | [`design/DESIGN.md`](design/DESIGN.md) |
+| `site/` | the website | [`site/README.md`](site/README.md) |
 
 The tests need no phone. If you changed what happens on a phone, try it on a real one and say in the pull request which model
 and system version.

@@ -7,7 +7,8 @@ What the project is and how the parts fit together: [the main README](../README.
 
 ## Install
 
-1. Get the APK from the [releases](../../../releases), open it on the phone, and allow your browser to install apps if Android asks.
+1. There is no ready-made APK yet: [build it](#build-it), or take `unhand-debug` from a run of the [`android`
+   workflow](../../../actions/workflows/android.yml). Open it on the phone, and allow the app you open it with to install apps if Android asks.
    Google Play Protect may say *App scan recommended*, as it has not seen the app before. *Scan app* sends the APK to Google;
    *More details › Install without scanning* installs it as it is.
 2. Open Unhand and follow the setup. It asks you to turn on its **accessibility service**: the only way Android lets an app

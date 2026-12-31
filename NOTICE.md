@@ -30,6 +30,15 @@ Apple's developer image is not part of this repository. The iPhone app downloads
 [Geist and Geist Mono](https://github.com/vercel/geist-font), Copyright 2026 The Geist Project Authors, under the
 [SIL Open Font License 1.1](ios/licenses/Geist-OFL.txt). They are in both apps, the website and the design mockups.
 
+[Fraunces](https://github.com/undercasetype/Fraunces), Copyright 2018 The Fraunces Project Authors, and
+[Nunito](https://github.com/googlefonts/nunito), Copyright 2014 The Nunito Project Authors, under the
+[same licence](site/fonts/OFL.txt). They are on the website.
+
+## Icons
+
+[Material Symbols](https://github.com/google/material-design-icons), Copyright Google LLC, under the
+[Apache License 2.0](ios/licenses/Apache-2.0.txt). They are in the Android app and the design mockups.
+
 ## In the relay
 
 [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) and [Zod](https://github.com/colinhacks/zod), installed
