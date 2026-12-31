@@ -1644,6 +1644,24 @@
         }
       }
     },
+    "ai.claude.ios" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free: one connector"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gói Free: 1 connector"
+          }
+        }
+      },
+      "comment" : "The iPhone offers ChatGPT, Claude, Gemini and Another AI, no more (the owner, 2026-12-31)"
+    },
     "ai.claudecode" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2081,6 +2099,24 @@
         }
       }
     },
+    "guide.claude.3.ios" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave OAuth, tap Add"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để nguyên OAuth, bấm Add"
+          }
+        }
+      },
+      "comment" : "iPhone: the address signs in. Then guide.other.3"
+    },
     "guide.gemini.1" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2395,6 +2431,24 @@
           }
         }
       }
+    },
+    "guide.claude.note.ios" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free takes one connector. On Team and Enterprise, an owner has to add it."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gói Free thêm được một connector. Gói Team và Enterprise phải do chủ nhóm thêm."
+          }
+        }
+      },
+      "comment" : "Tried on the web, see docs/clients.md"
     },
     "guide.gemini.note" : {
       "extractionState" : "manual",
@@ -7000,17 +7054,17 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "While AI works, anyone nearby can use it."
+            "value" : "Locks again when AI is done."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi AI làm, ai ở gần cũng dùng được."
+            "value" : "AI làm xong, máy tự khoá lại."
           }
         }
       },
-      "comment" : "Always in view while it is off, in the amber note"
+      "comment" : "Always in view while it is off, in a neutral note with a lock. the owner, 2026-12-31: the warning before it sounded unsafe. What it said stands in unlock.help.who.body"
     },
     "unlock.field" : {
       "extractionState" : "manual",
@@ -7159,13 +7213,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AIs with access, or the address with the key."
+            "value" : "Any AI with access. The screen is open meanwhile."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AI có quyền, và người có chìa khoá."
+            "value" : "AI có quyền. Lúc đó màn hình mở."
           }
         }
       }
