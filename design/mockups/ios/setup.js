@@ -86,7 +86,7 @@ const LINES = { claude: "guide.claude.1.ios", gemini: "guide.gemini.1.ios", othe
 const stepsBar = (now) => `<div class="steps">${[1, 2, 3, 4, 5].map((n) => `${n > 1 ? `<u class="${n <= now ? "done" : ""}"></u>` : ""}<i class="${n < now ? "done" : n === now ? "now" : ""}"></i>`).join("")}</div>`;
 /**
  * One page. Its title is the choice of the AI (the last one used is already there), the button does what the app can do, and the page
- * goes on by itself: for 15 minutes after the button the next AI that signs in is let in without a question.
+ * goes on by itself: for 15 minutes after the button the AI that was chosen is let in without a question. Any other one asks (`asking`).
  * `setup`: the same page as step 4 of the setup. `key`: the way without a question, for an AI that cannot sign in.
  */
 function add(which = "chatgpt", { menu, help, setup, key, mode } = {}) {
