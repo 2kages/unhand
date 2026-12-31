@@ -225,23 +225,6 @@
         }
       }
     },
-    "common.ready" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ready"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sẵn sàng"
-          }
-        }
-      }
-    },
     "common.step" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -347,23 +330,6 @@
         }
       }
     },
-    "ob.welcome.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your AI can use your phone."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI của bạn dùng được điện thoại của bạn."
-          }
-        }
-      }
-    },
     "ob.welcome.title.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -381,41 +347,6 @@
         }
       },
       "comment" : "iPhone. Android keeps ob.welcome.title"
-    },
-    "ob.welcome.body.ios" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It sees the screen, taps, types and opens apps for you. Setup has 5 steps and one restart."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI xem màn hình, bấm, gõ và mở app thay bạn. Thiết lập gồm 5 bước, máy khởi động lại một lần."
-          }
-        }
-      }
-    },
-    "ob.demo.ask" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Find a café near me that’s open now."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tìm quán cà phê gần đây còn mở cửa."
-          }
-        }
-      },
-      "comment" : "ob.demo.*: the drawn request and calls, put into did.open, did.tapOn, did.type"
     },
     "ob.demo.ask.ios" : {
       "extractionState" : "manual",
@@ -435,91 +366,6 @@
       },
       "comment" : "iPhone, in the picture of Welcome. Android keeps ob.demo.ask"
     },
-    "ob.demo.app" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Maps"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bản đồ"
-          }
-        }
-      }
-    },
-    "ob.demo.search" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tìm kiếm"
-          }
-        }
-      }
-    },
-    "ob.demo.typed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "café"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "cà phê"
-          }
-        }
-      }
-    },
-    "ob.demo.filter" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open now"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang mở cửa"
-          }
-        }
-      }
-    },
-    "ob.welcome.start" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Set it up"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bắt đầu cài đặt"
-          }
-        }
-      }
-    },
     "ob.welcome.start.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -537,24 +383,6 @@
         }
       },
       "comment" : "iPhone. Android keeps ob.welcome.start"
-    },
-    "ob.welcome.which" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Which AIs work?"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dùng được với AI nào?"
-          }
-        }
-      },
-      "comment" : "Quiet button below. Opens the list of AIs to read, before the owner puts any work in"
     },
     "ob.welcome.which.ios" : {
       "extractionState" : "manual",
@@ -717,41 +545,6 @@
       },
       "comment" : "iOS, the first page of step 1. Shown until one offer to pair of ours has been up"
     },
-    "ob.local.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iPhone asks once: tap Allow. The app uses it to reach this iPhone itself."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iPhone sẽ hỏi một lần: bấm Cho phép. App dùng mạng này để nối với chính iPhone này."
-          }
-        }
-      },
-      "comment" : "The page has no picture: the sentence says what to tap"
-    },
-    "ob.dev.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple requires it to control the screen."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple yêu cầu vậy để điều khiển màn hình."
-          }
-        }
-      }
-    },
     "ob.dev.go" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -770,23 +563,6 @@
       },
       "comment" : "Copies {page}, then opens Settings. The offer to pair is up since the page before"
     },
-    "ob.dev.already" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It’s already on"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang bật sẵn rồi"
-          }
-        }
-      }
-    },
     "ob.dev.already.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -804,76 +580,6 @@
         }
       },
       "comment" : "iPhone. Android keeps ob.dev.already"
-    },
-    "ob.at.settings" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In Settings"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trong Cài đặt"
-          }
-        }
-      },
-      "comment" : "ob.at.*, ob.code: ours, in a drawing: where or when its pieces come"
-    },
-    "ob.at.restart" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "After the restart"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sau khi khởi động lại"
-          }
-        }
-      }
-    },
-    "ob.at.reopen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Then open Unhand again"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rồi mở lại Unhand"
-          }
-        }
-      }
-    },
-    "ob.code" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your iPhone passcode"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mật mã iPhone của bạn"
-          }
-        }
-      },
-      "comment" : "Under the drawn dots"
     },
     "ob.dev.why.title" : {
       "extractionState" : "manual",
@@ -910,131 +616,6 @@
         }
       }
     },
-    "ob.dev.paste" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paste"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dán"
-          }
-        }
-      },
-      "comment" : "ob.dev.paste … ob.dev.turnOn, ob.ask.*, ob.pair.ask, ob.vpn.ask: iOS’s own words, for the drawings. Read from the iOS 26.5 runtime"
-    },
-    "ob.dev.search" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tìm kiếm"
-          }
-        }
-      },
-      "comment" : "The empty search field of Settings"
-    },
-    "ob.dev.autofill" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AutoFill"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tự động điền"
-          }
-        }
-      },
-      "comment" : "Next to Paste in iOS’s edit menu, the bubble above the field"
-    },
-    "ob.dev.restart" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restart"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Khởi động lại"
-          }
-        }
-      },
-      "comment" : "In a floating panel without a title: Restart (red) at the left, Cancel at the right. iOS’s sentence above them is not drawn: at the size of the drawing nobody can read it"
-    },
-    "ob.dev.cancel" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hủy"
-          }
-        }
-      },
-      "comment" : "iOS spells it Hủy"
-    },
-    "ob.dev.turnOn.ask" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn On Developer Mode?"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bật Chế độ nhà phát triển?"
-          }
-        }
-      },
-      "comment" : "After the restart. iOS also holds “Ready to Enable Developer Mode” with Enable; in Vietnamese the button is Bật in both"
-    },
-    "ob.dev.turnOn" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn On"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bật"
-          }
-        }
-      }
-    },
     "ob.wifi.title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1053,23 +634,6 @@
       },
       "comment" : "A page of its own while there is no Wi-Fi"
     },
-    "ob.wifi.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Setup goes on by itself once Wi-Fi is there."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Có Wi-Fi là app tự làm tiếp."
-          }
-        }
-      }
-    },
     "ob.wifi.wait" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1086,60 +650,6 @@
           }
         }
       }
-    },
-    "shot.search.ios" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap Search, then paste “%(page)@”"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bấm Tìm kiếm, dán “%(page)@”"
-          }
-        }
-      },
-      "comment" : "iPhone. Android keeps shot.search"
-    },
-    "shot.pair.row.ios" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap the Unhand row, enter your passcode"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bấm dòng có chữ Unhand, nhập mật mã"
-          }
-        }
-      },
-      "comment" : "iPhone. Android keeps shot.pair.row"
-    },
-    "shot.back" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Unhand again"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở lại Unhand"
-          }
-        }
-      },
-      "comment" : "The last line for Developer Mode and pairing: nothing else brings the owner back"
     },
     "ob.dev.step.paste" : {
       "extractionState" : "manual",
@@ -1211,23 +721,6 @@
       },
       "comment" : "The words of the row in Settings, which iOS shows in English on every iPhone"
     },
-    "ob.pair.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "At the bottom of %(page)@. Only once."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ở cuối trang %(page)@. Chỉ làm một lần."
-          }
-        }
-      }
-    },
     "ob.pair.on" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1245,76 +738,6 @@
         }
       },
       "comment" : "Only when the owner goes back to this page"
-    },
-    "ob.pair.ask" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allow “Unhand” to find devices on local networks?"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cho phép “Unhand” tìm các thiết bị trên mạng cục bộ?"
-          }
-        }
-      },
-      "comment" : "*.ask: the question of the system, drawn before it comes. The words are the system’s"
-    },
-    "ob.ask.allow" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allow"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cho phép"
-          }
-        }
-      },
-      "comment" : "iOS’s buttons. Allow is the marked one"
-    },
-    "ob.ask.deny" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Don’t Allow"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Từ chối"
-          }
-        }
-      }
-    },
-    "ob.pair.waiting" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Waiting for you in Settings"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang chờ bạn bên Cài đặt"
-          }
-        }
-      }
     },
     "ob.pair.missing.title" : {
       "extractionState" : "manual",
@@ -1420,23 +843,6 @@
         }
       }
     },
-    "ob.pair.where" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The row is at the bottom of %(page)@."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dòng đó nằm ở cuối trang %(page)@."
-          }
-        }
-      }
-    },
     "ob.pair.step.paste" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1505,41 +911,6 @@
         }
       },
       "comment" : "The page has no picture: the sentence says what to tap"
-    },
-    "ob.vpn.ask" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“Unhand” Would Like to Add VPN Configurations"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“Unhand” muốn thêm cấu hình VPN"
-          }
-        }
-      }
-    },
-    "ob.vpn.ask.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All network activity on this iPhone may be filtered or monitored when using VPN."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tất cả hoạt động mạng trên iPhone này có thể được lọc hoặc giám sát khi sử dụng VPN."
-          }
-        }
-      },
-      "comment" : "iOS’s second line. Drawn too: it is the sentence that worries people"
     },
     "ob.vpn.go" : {
       "extractionState" : "manual",
@@ -1698,24 +1069,6 @@
       },
       "comment" : "Only if Apple’s control package is missing; the app learns that once it has reached the iPhone"
     },
-    "ob.start.test" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Now it taps by itself"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giờ máy tự bấm thử"
-          }
-        }
-      },
-      "comment" : "While the test runs"
-    },
     "ob.start.test.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1751,58 +1104,6 @@
         }
       }
     },
-    "ob.start.ready.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It pressed the button by itself."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Máy vừa tự bấm nút này."
-          }
-        }
-      }
-    },
-    "ob.connect.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Which AI do you use?"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bạn dùng AI nào?"
-          }
-        }
-      }
-    },
-    "ob.connect.sees" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The AI you choose sees this phone’s screen."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI bạn chọn sẽ thấy màn hình máy này."
-          }
-        }
-      },
-      "comment" : "Below the list, with the row settings.privacy"
-    },
     "ai.chatgpt" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1821,23 +1122,6 @@
       },
       "comment" : "ai.*: the short tag at the end of each row. The names are not translated"
     },
-    "ai.claude" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not tried yet"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chưa thử"
-          }
-        }
-      }
-    },
     "ai.claude.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1855,40 +1139,6 @@
         }
       },
       "comment" : "The iPhone offers ChatGPT, Claude, Gemini and Another AI, no more"
-    },
-    "ai.claudecode" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On a computer"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trên máy tính"
-          }
-        }
-      }
-    },
-    "ai.codex" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On a computer"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trên máy tính"
-          }
-        }
-      }
     },
     "ai.gemini" : {
       "extractionState" : "manual",
@@ -1941,113 +1191,6 @@
         }
       }
     },
-    "guide.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add to your AI"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thêm vào AI"
-          }
-        }
-      }
-    },
-    "guide.add" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add it to %(ai)@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thêm vào %(ai)@"
-          }
-        }
-      },
-      "comment" : "For another AI: guide.title"
-    },
-    "guide.secret" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This address is the key to your phone. You can change it in Settings."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Địa chỉ này là chìa khoá vào máy bạn. Đổi được trong Cài đặt."
-          }
-        }
-      },
-      "comment" : "The one line under the title"
-    },
-    "guide.go" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy address, open %(ai)@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chép địa chỉ, mở %(ai)@"
-          }
-        }
-      },
-      "comment" : "ChatGPT, Claude, Gemini. Opens the page where that AI takes the address. Afterwards ob.connect.added becomes the main button"
-    },
-    "guide.go.ios" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy address, open %(ai)@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sao chép địa chỉ, mở %(ai)@"
-          }
-        }
-      },
-      "comment" : "iPhone. Android keeps guide.go"
-    },
-    "guide.computer" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use my computer"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Làm trên máy tính"
-          }
-        }
-      },
-      "comment" : "Share sheet with the address and the page to open"
-    },
     "guide.computer.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2065,94 +1208,6 @@
         }
       },
       "comment" : "iPhone. Android keeps guide.computer"
-    },
-    "shot.search" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paste into Search"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dán vào ô Tìm kiếm"
-          }
-        }
-      },
-      "comment" : "shot.*: ours, one line under a real screenshot. The app has copied the name of the page"
-    },
-    "shot.dev.restart" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn it on, tap Restart"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bật lên, bấm Khởi động lại"
-          }
-        }
-      }
-    },
-    "shot.dev.turnOn" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "After the restart, tap Turn On"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Khởi động lại xong, bấm Bật"
-          }
-        }
-      }
-    },
-    "shot.pair.row" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap the row with Unhand, then enter your passcode"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bấm dòng có chữ Unhand, rồi nhập mật mã"
-          }
-        }
-      },
-      "comment" : "It names the passcode because iOS may not let anyone take a picture of that page"
-    },
-    "shot.allow" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap Allow"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bấm Cho phép"
-          }
-        }
-      },
-      "comment" : "iOS"
     },
     "shot.gpt.add" : {
       "extractionState" : "manual",
@@ -2172,23 +1227,6 @@
       },
       "comment" : "ChatGPT’s page is in English"
     },
-    "shot.gpt.url" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paste the address into Server URL"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dán địa chỉ vào ô Server URL"
-          }
-        }
-      }
-    },
     "shot.gpt.url.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2207,23 +1245,6 @@
       },
       "comment" : "iPhone. Android keeps shot.gpt.url"
     },
-    "shot.gpt.auth" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Change OAuth to No authentication"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đổi OAuth thành No authentication"
-          }
-        }
-      }
-    },
     "shot.gpt.create" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2240,24 +1261,6 @@
           }
         }
       }
-    },
-    "guide.claude.1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap + Add, then Add custom connector"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bấm + Add, rồi Add custom connector"
-          }
-        }
-      },
-      "comment" : "guide.<ai>.1–3: the lines for an AI whose page nobody has shot. Its own words stay in English"
     },
     "guide.claude.1.ios" : {
       "extractionState" : "manual",
@@ -2277,57 +1280,6 @@
       },
       "comment" : "iPhone: three short lines, then guide.other.2 and .3. What the page asks for by itself is not told"
     },
-    "guide.claude.2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paste the address, tap Continue"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dán địa chỉ, bấm Continue"
-          }
-        }
-      }
-    },
-    "guide.claude.3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose No sign-in, tap Add"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chọn No sign-in, bấm Add"
-          }
-        }
-      }
-    },
-    "guide.gemini.1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Settings, then Connected Apps"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở Settings, rồi Connected Apps"
-          }
-        }
-      }
-    },
     "guide.gemini.1.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2345,40 +1297,6 @@
         }
       },
       "comment" : "iPhone, as guide.claude.1.ios"
-    },
-    "guide.gemini.2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Under Custom apps, paste the address"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ở mục Custom apps, dán địa chỉ"
-          }
-        }
-      }
-    },
-    "guide.gemini.3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap Next"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bấm Next"
-          }
-        }
-      }
     },
     "guide.other.1" : {
       "extractionState" : "manual",
@@ -2433,149 +1351,6 @@
       },
       "comment" : "With the address that signs in"
     },
-    "guide.at" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On the page that opens"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ở trang vừa mở ra"
-          }
-        }
-      },
-      "comment" : "Ours, in the drawing of an AI’s page"
-    },
-    "guide.chatgpt.install" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Then install the plugin"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rồi cài plugin đó"
-          }
-        }
-      },
-      "comment" : "Ours, under the drawing of ChatGPT’s page: one more tap after Create as a plugin (docs/clients.md, step 4). Nobody wrote down what its button says, so no button is drawn"
-    },
-    "ob.connect.added" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I’ve added it"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tôi thêm xong rồi"
-          }
-        }
-      },
-      "comment" : "Main button once the address or the command was copied or shared. It stays with a relay that says hello: a hello can be missed"
-    },
-    "guide.command.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Run this on your computer"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chạy lệnh này trên máy tính"
-          }
-        }
-      },
-      "comment" : "Claude Code, Codex. The command has the address in it"
-    },
-    "guide.command.send" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send to my computer"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gửi sang máy tính"
-          }
-        }
-      },
-      "comment" : "Share sheet"
-    },
-    "guide.command.send.ios" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send command"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gửi lệnh"
-          }
-        }
-      },
-      "comment" : "iPhone. Android keeps guide.command.send"
-    },
-    "guide.command.copy" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy command"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sao chép lệnh"
-          }
-        }
-      }
-    },
-    "guide.help" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Don’t see this?"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Không thấy mục này?"
-          }
-        }
-      },
-      "comment" : "Disclosure: guide.<ai>.note"
-    },
     "guide.more" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2593,74 +1368,6 @@
         }
       },
       "comment" : "The same disclosure for Claude Code and Codex"
-    },
-    "guide.chatgpt.note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No “Add custom MCP server”? Then your account can’t add it yet. OpenAI promises it for Business, Enterprise and Edu."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Không có “Add custom MCP server”? Tài khoản của bạn chưa thêm được. OpenAI chỉ hứa cho gói Business, Enterprise và Edu."
-          }
-        }
-      }
-    },
-    "guide.claude.note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free takes one connector. On Team and Enterprise, an owner has to add it. We haven’t tried Claude ourselves."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gói Free thêm được một connector. Gói Team và Enterprise phải do chủ nhóm thêm. Chúng tôi chưa tự thử với Claude."
-          }
-        }
-      }
-    },
-    "guide.claudecode.note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It asks before each new tool. Your address is saved as plain text on that computer."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Claude Code hỏi trước mỗi công cụ mới. Địa chỉ được lưu dạng chữ thường trên máy tính đó."
-          }
-        }
-      }
-    },
-    "guide.codex.note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It asks before each change. Your address is saved as plain text on that computer."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Codex hỏi trước mỗi thay đổi. Địa chỉ được lưu dạng chữ thường trên máy tính đó."
-          }
-        }
-      }
     },
     "guide.claude.note.ios" : {
       "extractionState" : "manual",
@@ -2680,23 +1387,6 @@
       },
       "comment" : "Tried on the web, see docs/clients.md"
     },
-    "guide.gemini.note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Look under Personal Intelligence. Google offers this only in the USA, in English, from age 18. We haven’t tried it."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tìm trong Personal Intelligence. Google chỉ mở ở Mỹ, bằng tiếng Anh, từ 18 tuổi. Chúng tôi chưa thử."
-          }
-        }
-      }
-    },
     "guide.gemini.note.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2715,75 +1405,6 @@
       },
       "comment" : "iPhone, behind “?”"
     },
-    "guide.other.note" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It has to take a remote MCP server (Streamable HTTP) without a sign-in. Many AI apps don’t."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI đó phải nhận MCP server từ xa (Streamable HTTP) không cần đăng nhập. Nhiều app chưa nhận."
-          }
-        }
-      }
-    },
-    "guide.other.field" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Custom MCP server"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MCP server riêng"
-          }
-        }
-      },
-      "comment" : "guide.other.*: the drawing for another AI. Its page may use other words"
-    },
-    "guide.other.auth" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign-in"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đăng nhập"
-          }
-        }
-      }
-    },
-    "guide.other.none" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "None"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Không"
-          }
-        }
-      }
-    },
     "add.done" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2797,23 +1418,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đã kết nối %(ai)@"
-          }
-        }
-      }
-    },
-    "add.done.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ask it something in a new chat."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giờ nhờ nó một việc trong cuộc chat mới."
           }
         }
       }
@@ -2853,41 +1457,6 @@
       },
       "comment" : "*.note.ios: the notes for the address that signs in. Android has no sign-in yet and keeps the notes without .ios"
     },
-    "guide.asks" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When %(ai)@ shows a number, come back here and tap the same one."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Khi %(ai)@ hiện một con số, quay lại đây và bấm đúng số đó."
-          }
-        }
-      },
-      "comment" : "The one sentence of Add to your AI with the sign-in address"
-    },
-    "guide.asks.other" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your iPhone asks you before the AI gets in."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iPhone sẽ hỏi bạn trước khi AI đó vào được."
-          }
-        }
-      }
-    },
     "guide.noNumber" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2918,57 +1487,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dùng chìa khoá"
-          }
-        }
-      }
-    },
-    "guide.claudecode.note.ios" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Claude Code asks before each new tool."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Claude Code hỏi trước mỗi công cụ mới."
-          }
-        }
-      }
-    },
-    "guide.codex.note.ios" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Codex asks before each change."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Codex hỏi trước mỗi thay đổi."
-          }
-        }
-      }
-    },
-    "ai.computer" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On a computer"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trên máy tính"
           }
         }
       }
@@ -3062,58 +1580,6 @@
         }
       }
     },
-    "test.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Test"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kiểm tra"
-          }
-        }
-      }
-    },
-    "test.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The app calls itself, the way your AI will."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App tự gọi vào chính nó, giống như AI sẽ gọi."
-          }
-        }
-      }
-    },
-    "test.target" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Button for the AI to press"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ô để AI bấm thử"
-          }
-        }
-      },
-      "comment" : "The test looks for exactly these words on the screen: keep them unique, and unchanged until the round ends"
-    },
     "test.target.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3166,23 +1632,6 @@
         }
       },
       "comment" : "iOS only"
-    },
-    "test.leg.relay" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Relay"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Máy chủ trung gian"
-          }
-        }
-      }
     },
     "test.leg.relay.ios" : {
       "extractionState" : "manual",
@@ -3301,23 +1750,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "VPN chưa trả lời."
-          }
-        }
-      }
-    },
-    "test.missed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It tapped, but missed the button."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đã bấm nhưng không trúng nút."
           }
         }
       }
@@ -3462,23 +1894,6 @@
         }
       }
     },
-    "ob.try.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In a new chat. Then just watch."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trong cuộc chat mới. Rồi cứ để yên mà xem."
-          }
-        }
-      }
-    },
     "ob.try.body.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3496,41 +1911,6 @@
         }
       },
       "comment" : "iPhone. Android keeps ob.try.body"
-    },
-    "ob.try.body.computer" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On your computer. Then watch this phone."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trên máy tính. Rồi nhìn máy này."
-          }
-        }
-      },
-      "comment" : "Claude Code, Codex"
-    },
-    "ob.try.prompt" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use Unhand to open Maps and find a café near me."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dùng Unhand mở Bản đồ và tìm quán cà phê gần tôi."
-          }
-        }
-      }
     },
     "ob.try.prompt.ios" : {
       "extractionState" : "manual",
@@ -3550,41 +1930,6 @@
       },
       "comment" : "iPhone. Android keeps ob.try.prompt"
     },
-    "ob.try.go" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy, open %(ai)@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sao chép, mở %(ai)@"
-          }
-        }
-      },
-      "comment" : "ChatGPT, Claude, Gemini. The others: ob.try.copy"
-    },
-    "ob.try.copy" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sao chép"
-          }
-        }
-      }
-    },
     "ob.try.waiting" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3602,23 +1947,6 @@
         }
       },
       "comment" : "For another AI: ob.try.waiting.other"
-    },
-    "ob.try.waiting.other" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Waiting for your AI"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang chờ AI"
-          }
-        }
-      }
     },
     "ob.try.help" : {
       "extractionState" : "manual",
@@ -3673,24 +2001,6 @@
         }
       },
       "comment" : "Claude"
-    },
-    "ob.try.help.command" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start %(ai)@ again."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở lại %(ai)@."
-          }
-        }
-      },
-      "comment" : "Claude Code, Codex"
     },
     "ob.try.help.other" : {
       "extractionState" : "manual",
@@ -3813,23 +2123,6 @@
         }
       }
     },
-    "voice.siri" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Siri"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Siri"
-          }
-        }
-      }
-    },
     "voice.siri.say" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3861,23 +2154,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không cần cài gì"
-          }
-        }
-      }
-    },
-    "voice.siri.cost" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No extra battery use"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Không tốn thêm pin"
           }
         }
       }
@@ -3934,23 +2210,6 @@
         }
       }
     },
-    "voice.vocal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vocal Shortcuts"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vocal Shortcuts"
-          }
-        }
-      }
-    },
     "voice.vocal.body" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3985,41 +2244,6 @@
         }
       }
     },
-    "voice.measured" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Both keep running after you close this app. On an iPhone 14 Plus they took 10–13% of the processor."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hai cách này vẫn chạy khi đã đóng app. Trên iPhone 14 Plus chúng tốn 10–13% CPU."
-          }
-        }
-      },
-      "comment" : "Back Tap and Vocal Shortcuts"
-    },
-    "voice.shortcut" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "To use Back Tap or Vocal Shortcuts"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Để dùng Back Tap hoặc Vocal Shortcuts"
-          }
-        }
-      }
-    },
     "voice.shortcut.body" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4050,74 +2274,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mở Phím tắt"
-          }
-        }
-      }
-    },
-    "voice.needs" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For voice you need"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Muốn dùng giọng nói thì cần"
-          }
-        }
-      }
-    },
-    "voice.needs.1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ChatGPT, with Unhand added"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ChatGPT đã thêm Unhand"
-          }
-        }
-      }
-    },
-    "voice.needs.2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Its Permission set to Allow all tools"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permission đặt là Allow all tools"
-          }
-        }
-      }
-    },
-    "voice.needs.3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "An unlocked phone"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Điện thoại đang mở khoá"
           }
         }
       }
@@ -4158,110 +2314,6 @@
       },
       "comment" : "The heading of Control: all ready"
     },
-    "home.paused" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Control is off"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Điều khiển đang tắt"
-          }
-        }
-      }
-    },
-    "home.closed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AIs can’t call in"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI chưa gọi vào được"
-          }
-        }
-      },
-      "comment" : "MCP off, control ready"
-    },
-    "home.starting" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Starting"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang bật"
-          }
-        }
-      }
-    },
-    "home.offline" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Waiting for a connection"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang chờ có mạng"
-          }
-        }
-      }
-    },
-    "home.relay" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connecting to the relay"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang nối máy chủ trung gian"
-          }
-        }
-      }
-    },
-    "home.action" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Needs your help"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cần bạn xử lý"
-          }
-        }
-      },
-      "comment" : "Something only the owner can fix"
-    },
     "home.control" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4279,42 +2331,6 @@
         }
       },
       "comment" : "The first switch"
-    },
-    "home.mcp" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MCP on"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bật MCP"
-          }
-        }
-      },
-      "comment" : "The second switch"
-    },
-    "home.node.phone.ios" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This iPhone"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iPhone này"
-          }
-        }
-      },
-      "comment" : "The end of the line"
     },
     "home.node.ai" : {
       "extractionState" : "manual",
@@ -4334,40 +2350,6 @@
       },
       "comment" : "The other end of the line"
     },
-    "home.address" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your address"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Địa chỉ của bạn"
-          }
-        }
-      }
-    },
-    "home.address.copy" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy address"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sao chép địa chỉ"
-          }
-        }
-      }
-    },
     "home.address.copy.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4386,23 +2368,6 @@
       },
       "comment" : "iPhone. Android keeps home.address.copy"
     },
-    "home.address.share" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send to another of your devices"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gửi sang máy khác của bạn"
-          }
-        }
-      }
-    },
     "home.address.share.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4420,57 +2385,6 @@
         }
       },
       "comment" : "iPhone. Android keeps home.address.share"
-    },
-    "home.address.warn" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anyone with this address can use your phone."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ai có địa chỉ này cũng dùng được máy của bạn."
-          }
-        }
-      }
-    },
-    "home.guide" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add to your AI"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thêm vào AI của bạn"
-          }
-        }
-      }
-    },
-    "home.test" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Check the connection"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kiểm tra kết nối"
-          }
-        }
-      }
     },
     "home.test.ios" : {
       "extractionState" : "manual",
@@ -4523,42 +2437,6 @@
           }
         }
       }
-    },
-    "home.talk.setup" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Set up Siri, Back Tap and more"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cài Siri, Back Tap và cách khác"
-          }
-        }
-      },
-      "comment" : "iOS"
-    },
-    "home.finish" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Finish setting up"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Làm nốt phần cài đặt"
-          }
-        }
-      },
-      "comment" : "Card while onboarding was left before Connect or Test"
     },
     "home.finish.ios" : {
       "extractionState" : "manual",
@@ -4613,23 +2491,6 @@
       },
       "comment" : "home.finish.*: {step} of home.finish.body"
     },
-    "home.finish.connect" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "connect your AI"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "nối với AI"
-          }
-        }
-      }
-    },
     "home.finish.try" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4643,23 +2504,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "nhờ AI việc đầu tiên"
-          }
-        }
-      }
-    },
-    "home.recent" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "History"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lịch sử"
           }
         }
       }
@@ -4681,59 +2525,6 @@
         }
       }
     },
-    "home.recent.all" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "See all (%(n)lld)"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xem tất cả (%(n)lld)"
-          }
-        }
-      }
-    },
-    "home.settings" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Settings"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cài đặt"
-          }
-        }
-      },
-      "comment" : "Label of the gear"
-    },
-    "home.live.ai.ios" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%(ai)@ is using it now"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%(ai)@ đang dùng máy"
-          }
-        }
-      },
-      "comment" : "While a command runs. Not built: the core doesn’t tell the app"
-    },
     "home.finish.go" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4750,24 +2541,6 @@
           }
         }
       }
-    },
-    "home.last" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%(ai)@ used it %(when)@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%(ai)@ dùng %(when)@"
-          }
-        }
-      },
-      "comment" : "Under the card of Control, read from History. {when}: “5 minutes ago”, or home.last.now"
     },
     "home.last.now" : {
       "extractionState" : "manual",
@@ -4873,42 +2646,6 @@
         }
       }
     },
-    "control.problem" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not running"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chưa chạy được"
-          }
-        }
-      },
-      "comment" : "+ the reason, + Try again"
-    },
-    "control.loading" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Loading Apple’s control package"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang nạp gói điều khiển của Apple"
-          }
-        }
-      },
-      "comment" : "iOS"
-    },
     "control.loading.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4996,24 +2733,6 @@
           }
         }
       }
-    },
-    "control.airplane" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Control is open"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đã mở được phần điều khiển"
-          }
-        }
-      },
-      "comment" : "iOS: ready, no network"
     },
     "control.airplane.ios" : {
       "extractionState" : "manual",
@@ -5104,23 +2823,6 @@
       },
       "comment" : "+ the reason, + Try again"
     },
-    "control.access.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your AI can’t see or tap anything."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI chưa xem hay bấm được gì."
-          }
-        }
-      }
-    },
     "control.keep" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5137,41 +2839,6 @@
           }
         }
       }
-    },
-    "control.live.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn off Allow control to stop it at once."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tắt Cho phép điều khiển là AI dừng ngay."
-          }
-        }
-      }
-    },
-    "control.inUse" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In use"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang dùng"
-          }
-        }
-      },
-      "comment" : "Not built, goes with home.live.ai.ios"
     },
     "fail.download" : {
       "extractionState" : "manual",
@@ -5294,23 +2961,6 @@
         }
       }
     },
-    "mcp.off.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your AI keeps the address. Turn this on to use it again."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI vẫn giữ địa chỉ. Bật lại là dùng được."
-          }
-        }
-      }
-    },
     "mcp.off.body.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5362,24 +3012,6 @@
           }
         }
       }
-    },
-    "mcp.connecting" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connecting to the relay"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang nối máy chủ trung gian"
-          }
-        }
-      },
-      "comment" : "A reason from the core goes in the detail line"
     },
     "mcp.connecting.ios" : {
       "extractionState" : "manual",
@@ -5486,23 +3118,6 @@
         }
       },
       "comment" : "On Control, when MCP was switched off in the AI tab"
-    },
-    "mcp.turnOn" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn on MCP"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bật MCP"
-          }
-        }
-      }
     },
     "mcp.allow" : {
       "extractionState" : "manual",
@@ -5647,24 +3262,6 @@
         }
       },
       "comment" : "pairing-rejected"
-    },
-    "why.mobile-data" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Starting needs Wi-Fi. No Wi-Fi? Turn on Airplane Mode until control is open, then turn it off."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lúc mới bật cần Wi-Fi. Không có thì bật Chế độ máy bay tới khi mở được điều khiển, rồi tắt đi."
-          }
-        }
-      },
-      "comment" : "mobile-data"
     },
     "why.mobile-data.ios" : {
       "extractionState" : "manual",
@@ -5875,41 +3472,6 @@
         }
       }
     },
-    "history.calls" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%(n)lld calls"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%(n)lld call"
-                }
-              }
-            }
-          }
-        },
-        "vi" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%(n)lld lần gọi"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "history.failed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5944,57 +3506,6 @@
         }
       }
     },
-    "history.onPhone" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kept only on this phone. Screenshots take up to 500 MB; the oldest go first."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chỉ lưu trên máy này. Ảnh giữ tối đa 500 MB, ảnh cũ xoá trước."
-          }
-        }
-      }
-    },
-    "call.at" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "At"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lúc"
-          }
-        }
-      }
-    },
-    "call.took" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Took"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mất"
-          }
-        }
-      }
-    },
     "call.seconds" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6008,23 +3519,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%(n)@ giây"
-          }
-        }
-      }
-    },
-    "call.why" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What for"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Để làm gì"
           }
         }
       }
@@ -6059,23 +3553,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chia sẻ ảnh"
-          }
-        }
-      }
-    },
-    "call.picture.gone" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This older screenshot was deleted to make room for new ones."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ảnh cũ đã xoá để có chỗ cho ảnh mới."
           }
         }
       }
@@ -6341,23 +3818,6 @@
         }
       }
     },
-    "history.empty" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing yet"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chưa có gì"
-          }
-        }
-      }
-    },
     "did.read" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6578,24 +4038,6 @@
           }
         }
       }
-    },
-    "did.tapOn" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tapped “%(name)@”"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chạm “%(name)@”"
-          }
-        }
-      },
-      "comment" : "If the core gives the name"
     },
     "did.tapOn.ios" : {
       "extractionState" : "manual",
@@ -6973,24 +4415,6 @@
         }
       }
     },
-    "settings.signIns" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AIs that signed in"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AI đã đăng nhập"
-          }
-        }
-      },
-      "comment" : "iOS. Row in Settings, to the page with the address without a key and the list"
-    },
     "settings.pairAgain" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7008,23 +4432,6 @@
         }
       },
       "comment" : "iOS"
-    },
-    "settings.setup" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Setup guide"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xem lại hướng dẫn cài đặt"
-          }
-        }
-      }
     },
     "settings.setup.ios" : {
       "extractionState" : "manual",
@@ -7061,23 +4468,6 @@
         }
       }
     },
-    "settings.voice" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voice"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giọng nói"
-          }
-        }
-      }
-    },
     "settings.language" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7095,91 +4485,6 @@
         }
       }
     },
-    "settings.language.value" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "English"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tiếng Việt"
-          }
-        }
-      }
-    },
-    "settings.on" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang bật"
-          }
-        }
-      }
-    },
-    "settings.off" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Off"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang tắt"
-          }
-        }
-      }
-    },
-    "settings.allowed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allowed"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đã cho phép"
-          }
-        }
-      }
-    },
-    "settings.notAllowed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not allowed"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chưa cho phép"
-          }
-        }
-      }
-    },
     "settings.about" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7193,23 +4498,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giới thiệu"
-          }
-        }
-      }
-    },
-    "settings.github" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Source code on GitHub"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mã nguồn trên GitHub"
           }
         }
       }
@@ -7248,23 +4536,6 @@
         }
       }
     },
-    "settings.privacy.screen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What’s on the screen goes to the AI that asked for it, through the relay %(host)@. The relay passes it on and stores none of it."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nội dung màn hình đi tới AI đã gọi, qua máy chủ %(host)@. Máy chủ này chỉ chuyển tiếp, không lưu lại."
-          }
-        }
-      }
-    },
     "settings.privacy.screen.ios" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7282,40 +4553,6 @@
         }
       },
       "comment" : "iPhone. Android keeps settings.privacy.screen"
-    },
-    "settings.privacy.history" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "History and screenshots stay on this phone."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lịch sử và ảnh màn hình chỉ nằm trên máy này."
-          }
-        }
-      }
-    },
-    "settings.privacy.relay" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The relay keeps hashed keys, to check that an address is yours, and whether the phone is switched off."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn, và máy đang bật hay tắt."
-          }
-        }
-      }
     },
     "settings.privacy.relay.ios" : {
       "extractionState" : "manual",
@@ -7811,42 +5048,6 @@
       },
       "comment" : "signin.*: iOS, a trial (docs/protocol.md, Signing in). Not drawn yet. Over everything, when an AI asks to sign in"
     },
-    "signin.ask.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap the number that its sign-in page shows."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bấm số đang hiện trên trang đăng nhập của nó."
-          }
-        }
-      },
-      "comment" : "Three numbers follow, one of them the page’s"
-    },
-    "signin.ask.sure" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The access goes to %(host)@."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quyền này cấp cho %(host)@."
-          }
-        }
-      },
-      "comment" : "The relay knows the name for that host: Claude, ChatGPT, Gemini"
-    },
     "signin.ask.unsure" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7882,23 +5083,6 @@
       },
       "comment" : "Claude Code, Codex and the like"
     },
-    "signin.ask.notYou" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not adding an AI right now? Tap Don’t Allow."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bạn không đang thêm AI nào? Bấm Không cho phép."
-          }
-        }
-      }
-    },
     "signin.ask.deny" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7915,93 +5099,6 @@
           }
         }
       }
-    },
-    "signin.address.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Address with sign-in"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Địa chỉ có đăng nhập"
-          }
-        }
-      }
-    },
-    "signin.address.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A trial. This address is no secret: an AI that gets it has to ask you here first."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bản thử. Địa chỉ này không cần giữ kín: AI nhận được nó phải hỏi bạn ở đây trước."
-          }
-        }
-      },
-      "comment" : "Under the address, in place of home.address.warn"
-    },
-    "signin.list.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Signed in"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đã đăng nhập"
-          }
-        }
-      }
-    },
-    "signin.list.none" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No AI has signed in yet."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chưa có AI nào đăng nhập."
-          }
-        }
-      }
-    },
-    "signin.list.since" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%(host)@ · since %(date)@"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%(host)@ · từ %(date)@"
-          }
-        }
-      },
-      "comment" : "Second line of a row: claude.ai · since 30 Dec 2026"
     },
     "signin.list.local" : {
       "extractionState" : "manual",
@@ -8086,23 +5183,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gỡ"
-          }
-        }
-      }
-    },
-    "ai.used" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Used this iPhone"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đã dùng iPhone này"
           }
         }
       }
@@ -8278,23 +5358,6 @@
         }
       }
     },
-    "key.noAsk" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "With it, the iPhone doesn’t ask."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dùng địa chỉ này thì iPhone không hỏi."
-          }
-        }
-      }
-    },
     "key.how" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8416,24 +5479,6 @@
       },
       "comment" : "The question of an AI that signs in"
     },
-    "ask.notYou" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not connecting an AI right now? Tap Don’t Allow."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bạn không đang kết nối AI nào? Bấm Không cho phép."
-          }
-        }
-      },
-      "comment" : "In body size, above Don’t Allow"
-    },
     "ai.key.too" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8505,57 +5550,6 @@
         }
       }
     },
-    "talk.starting" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opening ChatGPT Voice"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang mở ChatGPT Voice"
-          }
-        }
-      }
-    },
-    "talk.assistant.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Then the assistant gesture (hold the power button, or swipe from a corner) starts Talk to AI."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Khi đó giữ nút nguồn hoặc vuốt từ góc màn hình là gọi AI."
-          }
-        }
-      }
-    },
-    "talk.stop" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stop"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dừng"
-          }
-        }
-      }
-    },
     "talk.ways" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8569,262 +5563,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không cần mở app này"
-          }
-        }
-      }
-    },
-    "setup.go" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auto setup"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tự cài đặt"
-          }
-        }
-      },
-      "comment" : "setup.*: the app does the taps for Back Tap itself. Not built; run only in parts, on an iPhone in English"
-    },
-    "setup.hint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The app taps in Settings by itself, for about a minute. Don’t touch the screen."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App sẽ tự bấm trong Cài đặt, khoảng một phút. Đừng chạm vào màn hình."
-          }
-        }
-      }
-    },
-    "setup.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Setting up Back Tap"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang thiết lập Back Tap"
-          }
-        }
-      }
-    },
-    "setup.1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Make a shortcut with “Talk to AI”"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tạo phím tắt “Nói chuyện với AI”"
-          }
-        }
-      }
-    },
-    "setup.2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Back Tap in Settings"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở Back Tap trong Cài đặt"
-          }
-        }
-      }
-    },
-    "setup.3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose Double Tap, then the shortcut"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chọn Double Tap, rồi chọn phím tắt"
-          }
-        }
-      }
-    },
-    "setup.4" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Come back here"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quay lại đây"
-          }
-        }
-      }
-    },
-    "setup.hands" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Don’t touch the screen. Touching it stops the setup."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đừng chạm vào màn hình. Chạm là dừng."
-          }
-        }
-      }
-    },
-    "setup.away" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Settings is in front now. The app is tapping by itself."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lúc này Cài đặt đang mở. App đang tự bấm."
-          }
-        }
-      }
-    },
-    "setup.done" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back Tap is set"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đã thiết lập xong Back Tap"
-          }
-        }
-      }
-    },
-    "setup.done.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap the back of the iPhone twice to try it."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gõ 2 lần vào lưng máy để thử."
-          }
-        }
-      }
-    },
-    "setup.stopped" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It stopped before the end"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đã dừng giữa chừng"
-          }
-        }
-      }
-    },
-    "setup.stopped.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It couldn’t find the next row. If you touched the screen, try again."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App không tìm thấy dòng tiếp theo. Nếu bạn vừa chạm màn hình, hãy thử lại."
-          }
-        }
-      }
-    },
-    "setup.self" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Do manually"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tự làm"
-          }
-        }
-      }
-    },
-    "setup.on" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Đang bật"
           }
         }
       }
@@ -8916,40 +5654,6 @@
       },
       "comment" : "Closed until asked: Vocal Shortcuts keeps the microphone on"
     },
-    "vocal.body" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iPhone can listen for a phrase without “Siri”. It keeps the microphone on, which uses battery. The app opens the page; then you say your phrase."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iPhone nghe được một câu gọi riêng, không cần “Siri”. Cách này giữ micro luôn mở nên tốn pin. App mở sẵn trang, rồi bạn đọc câu gọi."
-          }
-        }
-      }
-    },
-    "vocal.go" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Settings"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở Cài đặt"
-          }
-        }
-      }
-    },
     "talk.help" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9036,23 +5740,6 @@
         }
       },
       "comment" : "NETunnelProviderProtocol.serverAddress"
-    },
-    "home.locked" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlock the phone so the AI can use it."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mở khoá máy thì AI mới dùng được."
-          }
-        }
-      }
     }
   },
   "version" : "1.1"

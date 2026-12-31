@@ -1,29 +1,28 @@
 #!/usr/bin/env python3
-"""Writes the String Catalogs, the colours, the pictures, the icon and the wordmark of the app from ../design. Run it after a change there:
+"""Writes the String Catalogs, the colours, the pictures, the icon and the wordmark of the app from ../design. Run it after a change
+there, and when the app begins or stops to use one of them: only those that a Swift file names are taken over.
 
-    python3 scripts/sync-design.py            writes App/Resources and App/Assets.xcassets
-    python3 scripts/sync-design.py --unused   also lists the strings that no Swift file uses
+    python3 scripts/sync-design.py
 
 Xcode makes a symbol of every key, `home.address.copy` becomes `.homeAddressCopy`, so a string that is missing or takes
 other values doesn't compile.
 """
-import json, pathlib, re, shutil, sys
+import json, pathlib, re, shutil
 
 IOS = pathlib.Path(__file__).resolve().parent.parent
 DESIGN, OUT = IOS.parent / "design", IOS / "App/Resources"
 
+SWIFT = "\n".join(p.read_text() for d in ("App", "Shared") for p in (IOS / d).rglob("*.swift"))
+# By its symbol, or by its key where an App Intent wants a constant.
+NAMED = re.findall(r"\.([A-Za-z_]\w*)", SWIFT) + re.findall(r'LocalizedStringResource\(\s*"([^"]+)"', SWIFT)
+USED = {re.sub(r"\W", "", name).lower() for name in NAMED}
+
 # Of the values in {braces}, those that are whole numbers. All others are text.
-NUMBERS = {("common.step", "n"), ("common.step", "total"), ("home.recent.all", "n"), ("history.deleteAll.body", "n"), ("history.calls", "n"), ("history.steps", "n"), ("history.failed", "n")}
+NUMBERS = {("common.step", "n"), ("common.step", "total"), ("history.deleteAll.body", "n"), ("history.steps", "n"), ("history.failed", "n")}
 
 
 def rows():
-    """What the iPhone app may say: not the strings for Android."""
-    for row in (row for section in json.loads((DESIGN / "copy.json").read_text()) for row in section["rows"]):
-        key, note = row["key"], row.get("note", "")
-        # "Android: …" says how Android does it. Without the colon it is there only.
-        is_android = note.startswith("Android") and not note.startswith("Android:")
-        if not (key.startswith(("a.", "shot.a.")) or key.endswith(".android") or key == "ob.needs.ai.title" or is_android):
-            yield row
+    return (row for section in json.loads((DESIGN / "copy.json").read_text()) for row in section["rows"])
 
 
 def filled(key, text):
@@ -48,7 +47,7 @@ def texts():
     app = {}
     for row in rows():
         key = row["key"]
-        if key.startswith("sys.siri") or key == "sys.localNetwork":
+        if re.sub(r"\W", "", key).lower() not in USED:
             continue
         entry = {"extractionState": "manual", "localizations": {}}
         if row.get("note"):
@@ -87,6 +86,8 @@ def colours():
     # The app is light until the owner chooses otherwise, and iOS draws the launch screen without asking it.
     write(folder / "launch.colorset/Contents.json", {"colors": [colour(roles["page"]["light"])], "info": info})
     for role, value in roles.items():
+        if role.lower() not in USED:
+            continue
         dark = {"appearances": [{"appearance": "luminosity", "value": "dark"}]}
         write(folder / f"{role}.colorset/Contents.json", {"colors": [colour(value["light"]), dark | colour(value["dark"])], "info": info})
 
@@ -112,20 +113,14 @@ def shots():
     folder = IOS / "shots"
     shutil.rmtree(folder, ignore_errors=True)
     for part in ("ios", "web"):
-        shutil.copytree(DESIGN / "mockups/shots" / part, folder / part)
-
-
-def unused():
-    swift = "\n".join(p.read_text() for d in ("App", "Shared") for p in (IOS / d).rglob("*.swift"))
-    used = {name.lower() for name in re.findall(r"\.([A-Za-z_]\w*)", swift)}
-    for key in json.loads((OUT / "Localizable.xcstrings").read_text())["strings"]:
-        if re.sub(r"\W", "", key).lower() not in used:
-            print(key)
+        for shot in (DESIGN / "mockups/shots" / part).rglob("*.webp"):
+            if re.search(rf'["/]{re.escape(shot.stem)}"', SWIFT):
+                copy = folder / shot.relative_to(DESIGN / "mockups/shots")
+                copy.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(shot, copy)
 
 
 texts()
 colours()
 shots()
 brand()
-if "--unused" in sys.argv:
-    unused()
