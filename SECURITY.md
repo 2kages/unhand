@@ -69,12 +69,16 @@ code, which stores nothing of it. It carries no MCP address, no key, no name, an
 address goes along, as with every web request. What Cloudflare keeps about its traffic stands in
 [its privacy policy](https://www.cloudflare.com/privacypolicy/).
 
-**Unhand's own AI (iPhone, builds after 270101.1349).** The app shows it, but it is closed for everybody except a test account. ChatGPT, Claude and the
+**Unhand's own AI (iPhone, builds after 270101.1349).** The app shows it, but it is closed for everybody except those we invited. ChatGPT, Claude and the
 others don't need it, and if you don't sign in, this part doesn't concern you. It has a server of its own, also at Cloudflare, whose code is not in this
 repository.
 
-- **Signing in** is with Apple. The server makes a number from the account with a secret key and keeps that, not a name or an e-mail address. It also keeps
-  fingerprints of the last five sign-ins. *Delete account* in the app removes them.
+- **Signing in** is with Apple. The server makes a number from the account with a secret key and keeps that, not a name. It also keeps
+  fingerprints of the last five sign-ins.
+- **The e-mail address.** If Apple sends it along, confirmed, the server keeps a fingerprint of it, made with a secret key, and whether it is one of
+  Apple's "Hide My Email" addresses. That tells whether you are invited. The address itself is not kept. Only the addresses that people gave us for an
+  invitation stand on a list, as an encrypted secret at Cloudflare.
+- ***Delete account*** in the app removes all of this, except an address on that list: ask us to take it off.
 - **While it is closed,** it runs no task, so it gets nothing of the screen and not the address of the phone.
 - **Once it is open,** it uses the phone over the relay, by its address, as any AI does. Before the first task the app names each company that gets the
   text of the screen, or a picture of it, and asks. What was said and seen is kept for an hour at most, encrypted with a key from the phone that the
