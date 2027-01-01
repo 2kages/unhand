@@ -34,12 +34,16 @@ Unhand is not connected with Vercel. We use the font under its licence and follo
 ## 2. Principles
 
 1. **The line.** The product is a connection: *this phone — control — MCP — your AI*. Where we show it, it is solid where commands can pass and cut where they can't, so one look says where it stops. The same line shows the steps of setup, the parts of the check when one is broken, and the steps of a conversation. It is the one thing people should remember, so nothing else competes with it.
-2. **Colour means state.** Teal: it works. Amber: you have something to do. Red: it failed, or it deletes. Everything else, the main button included, is black, white and grey. Never use teal as decoration.
+2. **Colour means state.** Teal: it works. Amber: you have something to do. Red: it deletes (on Android also: it failed; see 9). Everything else, the main button included, is black, white and grey. Never use teal as decoration.
 3. **Nothing moves unless something happens.** No loops, no idle glow. People watch what an app like this does to their battery. A ring leaves the dot once for each call the AI makes, because that is news.
 4. **Say what is true, where it matters.** What is needed, what it costs and what goes through the relay stand next to the button they concern, not in a policy.
 5. **Every problem has a next step.** A state that is not good always shows the reason in one sentence and the one button that helps.
 6. **One thing per state.** For each state we name the one thing the owner has to do or know there, and build the screen for it. At most one filled button. What isn't needed in a state is shown somewhere else or not at all, never greyed. What isn't built is not shown.
 7. **At most 20 words on a screen, and a button of at most two words on one line.** Counted in both languages (Vietnamese by syllable), with everything in view. What some people need to know stands behind "?". A warning about safety stays in view. Pages of text and lists of what happened are exempt. On iPhone the setup and the connecting keep to it; the tabs are being brought there.
+8. **Whoever comes back has forgotten everything.** Each time the owner leaves the app (Settings, an AI's page, a restart, a call), the page they come back to is read as if it were the first one they ever see. It never points back ("again", "the last step", "still not"), and never starts in the middle. It says what is done, what to do now, and its button leads through the whole way from the first tap. It doesn't ask what they may not remember; where the app can't know, the title says what to do and a second button says *Already on*. Where we have done something for them (a name copied, a page filled in), the page says so at the step where it helps. While they are in another app, a line or a notification of ours says what to tap next and leads back.
+9. **An error is never shown to the owner; what to do is.** No red, no cross, no "failed", no count of errors. The title says the next thing to do ("Turn on Wi-Fi"), the button does what the title says. What went wrong, in our words or the system's, stands only behind *Technical details*. This never hides a fact the owner must decide on: if the key could not be changed, the page says so, calmly. Red stays for deleting.
+
+Principles 8 and 9 were decided on 2027-01-02. They hold for the iPhone from the version after 270102.0012; where a table below still names a fault or uses `fail` for one, they win. Android follows later.
 
 ## 3. Colour
 
@@ -335,7 +339,7 @@ A short remark that belongs to what is above it. Radius `inner`, padding 14, ico
 
 - **Empty** (History): one sentence in `ink2` where the rows would be. No picture.
 - **Loading** under a second: nothing. Longer: a busy node beside the words. The 20 MB download has no percentage in the code, so show a spinner and "About 20 MB, only once", not an invented bar.
-- **Error**: in place, with its reason and Fix button. An alert only before something is deleted or replaced.
+- **Error**: in place. iPhone: what to do and the button that does it, the reason behind *Technical details* (principle 9). Android: with its reason and Fix button. An alert only before something is deleted or replaced.
 
 ### 8.10 Sheets and alerts
 
