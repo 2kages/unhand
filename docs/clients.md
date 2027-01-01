@@ -10,8 +10,8 @@ Last checked: 31 December 2026. These products change every few weeks; if a step
 | The address | `https://mcp.unhand.dev/mcp/` and 26 characters; the key is in it |
 | Is it a secret? | **Yes. Whoever has it can use your phone** while Unhand is switched on, and the phone doesn't ask. Give it only to your own AI |
 | In the AI | **No authentication**, or whatever it calls an address without a sign-in |
-| Where you find it | Choose your AI in the app: the button there copies it. On the iPhone, which calls it your key, also at **AI** › **Your key** |
-| Shutting an AI out | **Change key** on the iPhone at **AI** › **Your key**, **Change address** on Android in **Settings**. The old address stops, for **every** AI that has it. Then add the new one to those you want to keep |
+| Where you find it | Choose your AI in the app: the button there copies it. The iPhone app calls it your key. To get it again there: **AI** › **Add AI** |
+| Shutting an AI out | **Change key** on the iPhone at **AI** › tap one of your AIs, **Change address** on Android in **Settings**. The old address stops, for **every** AI that has it. Then add the new one to those you want to keep |
 
 You can also remove Unhand in the AI's own settings. That AI then stops using it, but the address stays good for anyone who knows it.
 

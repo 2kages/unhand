@@ -13,7 +13,7 @@ export default {
 en: {
   path: "/privacy/", lang: "en", other: ["/privacy/vi/", "vi", "Đọc bằng tiếng Việt"],
   title: "Privacy", description: `What ${site.name} sees, who gets it, what we keep, and how you stop it.`,
-  h1: "Your data,", mark: "in plain words.", lead: `What ${site.name} sees, who gets it, what we keep, and how you stop it. This page is about the ${site.name} app for iPhone, the server it uses, and this website.`, date: "January 1, 2027",
+  h1: "Your data,", mark: "in plain words.", lead: `What ${site.name} sees, who gets it, what we keep, and how you stop it. This page is about the ${site.name} app for iPhone, the server it uses, and this website.`, date: "January 2, 2027",
   dated: "In force since",
   short: ["In short", [
     "<b>Your AI sees your screen while it works.</b> So does the company that makes it. Unhand’s own AI uses several companies, and asks you first.",
@@ -53,7 +53,7 @@ en: {
     { h2: "What stays on your iPhone", items: [
       "<b>The history.</b> Every step your AI did, with screenshots. The screenshots are deleted after 24 hours, or after the time you choose, from 1 hour to 90 days. If Unhand isn’t running then, they go the next time it is. The steps stay until you delete them. <b>To delete it:</b> History › … › Delete all. Or swipe one conversation to the left.",
       "<b>Your passcode,</b> only if you save it. It is in the iPhone’s Keychain, and neither our server nor your AI gets it. <b>To delete it:</b> Settings › Use while locked › Delete passcode.",
-      "<b>Your key, and a second one that proves this is your iPhone.</b> They are in the Keychain, too, and so is what you agreed to, and when. <b>To make the old ones useless:</b> AI › Your key › Change key."],
+      "<b>Your key, and a second one that proves this is your iPhone.</b> They are in the Keychain, too, and so is what you agreed to, and when. <b>To make the old ones useless:</b> AI › tap one of your AIs › Change key."],
       fine: "None of this goes into a backup. If you delete the app, the history is gone, but iOS keeps what is in the Keychain. So delete the passcode and change the key first." },
     { h2: "When you set it up", items: [
       `<b>One question for the country.</b> The app asks once which country your iPhone’s internet address is in: to start in Vietnamese or English, and to know whether to ask for your yes before an AI sees your screen. It does that in Vietnam. Cloudflare answers, and our own code never sees the question. It carries your internet address, as every web request does, but no name, no key and no language.`,
@@ -82,7 +82,7 @@ en: {
 vi: {
   path: "/privacy/vi/", lang: "vi", other: ["/privacy/", "en", "Read it in English"],
   title: "Quyền riêng tư", description: `${site.name} thấy gì, ai nhận được, chúng tôi giữ gì, và bạn dừng lại thế nào.`,
-  h1: "Dữ liệu của bạn,", mark: "nói cho dễ hiểu.", lead: `${site.name} thấy gì, ai nhận được, chúng tôi giữ gì, và bạn dừng lại thế nào. Trang này nói về ứng dụng ${site.name} cho iPhone, máy chủ của nó và trang web này.`, date: "1/1/2027",
+  h1: "Dữ liệu của bạn,", mark: "nói cho dễ hiểu.", lead: `${site.name} thấy gì, ai nhận được, chúng tôi giữ gì, và bạn dừng lại thế nào. Trang này nói về ứng dụng ${site.name} cho iPhone, máy chủ của nó và trang web này.`, date: "2/1/2027",
   dated: "Áp dụng từ",
   short: ["Tóm tắt", [
     "<b>AI thấy màn hình của bạn khi nó làm việc.</b> Công ty làm ra AI đó cũng vậy. AI của Unhand dùng nhiều công ty, và hỏi bạn trước.",
@@ -122,7 +122,7 @@ vi: {
     { h2: "Những gì chỉ nằm trên iPhone", items: [
       "<b>Lịch sử.</b> Mọi bước AI đã làm, kèm ảnh màn hình. Ảnh bị xoá sau 24 giờ, hoặc sau thời gian bạn chọn, từ 1 giờ tới 90 ngày. Nếu lúc đó Unhand không chạy thì ảnh bị xoá ở lần chạy sau. Các bước thì còn tới khi bạn xoá. <b>Cách xoá:</b> Lịch sử › … › Xoá hết. Hoặc vuốt một cuộc trò chuyện sang trái.",
       "<b>Mật mã của bạn,</b> chỉ khi bạn lưu. Nó nằm trong Keychain của iPhone; máy chủ và AI không nhận được. <b>Cách xoá:</b> Cài đặt › Dùng khi máy khoá › Xoá mật mã.",
-      "<b>Chìa khoá của bạn, và một khoá thứ hai để chứng minh đây là iPhone của bạn.</b> Cũng nằm trong Keychain, cùng với những gì bạn đã đồng ý và ngày đồng ý. <b>Cách làm cho chìa khoá cũ hết dùng được:</b> AI › Chìa khoá của bạn › Đổi chìa khoá."],
+      "<b>Chìa khoá của bạn, và một khoá thứ hai để chứng minh đây là iPhone của bạn.</b> Cũng nằm trong Keychain, cùng với những gì bạn đã đồng ý và ngày đồng ý. <b>Cách làm cho chìa khoá cũ hết dùng được:</b> AI › bấm vào một AI › Đổi chìa khoá."],
       fine: "Không thứ nào trong số này vào bản sao lưu. Nếu bạn xoá ứng dụng thì lịch sử mất, nhưng iOS vẫn giữ những gì trong Keychain. Vì vậy hãy xoá mật mã và đổi chìa khoá trước." },
     { h2: "Khi bạn cài đặt", items: [
       `<b>Một câu hỏi về quốc gia.</b> Ứng dụng hỏi một lần xem iPhone đang ở nước nào, dựa vào địa chỉ mạng. Nhờ vậy nó biết nên bắt đầu bằng tiếng Việt hay tiếng Anh, và có cần hỏi bạn trước khi cho AI thấy màn hình không. Ở Việt Nam, ứng dụng có hỏi. Cloudflare trả lời, mã của chúng tôi không thấy câu hỏi đó. Câu hỏi mang theo địa chỉ mạng của bạn, như mọi lượt truy cập web, nhưng không có tên, không có khoá và không có ngôn ngữ.`,

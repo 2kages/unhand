@@ -23,7 +23,7 @@ hears that the owner has to answer. That is a question to the owner, not a lock:
 
 iPhone builds up to 261231.1532 can also let an AI in by signing in. Newer ones can't, so please update.
 
-**Make a new address** when the old one may be known to others. On the iPhone: **AI** › **Your key** › **Change key** (in older builds *Your address* › *Change address*); on Android: **Settings** ›
+**Make a new address** when the old one may be known to others. On the iPhone: **AI** › tap one of your AIs › **Change key** (in older builds **AI** › *Your address* › *Change address*); on Android: **Settings** ›
 **Change address**. The old one stops working as soon as the phone has told the relay, which takes a moment while it is connected. **It shuts out every
 AI that had it.** One AI can't be shut out alone, so give the new address to each one that you want to keep.
 
