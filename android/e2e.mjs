@@ -26,14 +26,15 @@ const front = () => shell("dumpsys activity activities").match(/topResumedActivi
 const heard = [];
 const last = (type) => heard.findLast((it) => it.type === type);
 const page = `<!doctype html><title>Test page</title><meta name=viewport content="width=device-width,user-scalable=no">
-<style>body{font:18px sans-serif;margin:16px;height:3000px}button,input{font:inherit;display:block;margin:8px 0;width:90%;height:44px}#pad{height:160px;background:#ddd;touch-action:none}</style>
-<button id=b>Press me</button><button id=c>Copy</button><button id=l>Show later</button><p id=p></p>
-<form><input id=name placeholder="Your name"><input id=pass type=password placeholder="Password"><button style="display:none"></button></form><div id=pad role=img aria-label=Pad></div>
+<style>body{font:18px sans-serif;margin:16px;height:3000px}button,input{font:inherit;display:block;margin:8px 0;width:90%;height:44px}button.half,input.half{display:inline-block;width:44%}#pad{height:160px;background:#ddd;touch-action:none}</style>
+<button id=b>Press me</button><button id=c class=half>Copy</button><button id=l class=half>Show later</button><p id=p></p>
+<form><input id=name placeholder="Your name"><input id=later class=half placeholder="Second touch"><input id=never class=half placeholder="Out of reach"><input id=pass type=password placeholder="Password"><button style="display:none"></button></form><div id=pad role=img aria-label=Pad></div>
 <script>const tell=(type,data)=>fetch("/heard",{method:"POST",body:JSON.stringify({type,data})});
 b.onclick=()=>tell("tap");b.ondblclick=()=>tell("double");b.oncontextmenu=e=>{e.preventDefault();tell("long")};
 l.onclick=()=>setTimeout(()=>p.textContent="Here it is",2500);
 c.onclick=()=>{const f=document.createElement("textarea");f.value="from the page";document.body.append(f);f.select();document.execCommand("copy");f.remove();tell("copy")};
 document.forms[0].onsubmit=e=>{e.preventDefault();tell("enter",document.getElementById("name").value)};pass.oninput=()=>tell("password",pass.value);
+later.ontouchstart=e=>{if(!later.tries){later.tries=1;e.preventDefault();tell("miss")}};never.ontouchstart=e=>e.preventDefault();
 let t;onscroll=()=>{clearTimeout(t);t=setTimeout(()=>tell("scroll",scrollY),200)};
 let from;const at=e=>[...e.touches].map(t=>({x:t.clientX,y:t.clientY}));
 pad.ontouchmove=e=>{e.preventDefault();from??=at(e);pad.now=at(e)};pad.ontouchend=()=>{if(from)tell("fingers",{from,to:pad.now});from=null};
@@ -102,8 +103,17 @@ try {
   await call("type", { el: +name, text: "Phở & café" });
   await call("type", { text: " 24/7", append: true, enter: true });
   await until("text and Enter", () => last("enter")?.data === "Phở & café 24/7");
-  const pass = (await call("read")).text.match(/\[(\d+)\] .*Password/)[1];
-  assert.match((await call("type", { el: +pass, text: "secret" }, false)).text, /password/);
+  const fields = (await call("read")).text;
+  const [later, never, pass] = ["Second touch", "Out of reach", "Password"].map((hint) => +fields.match(new RegExp(`\\[(\\d+)\\] .*${hint}`))[1]);
+  assert.match((await call("type", { el: later, text: "May 1" })).text, /"Second touch" text field \(value "May 1"/);
+  assert.ok(last("miss"));
+  const count = heard.length;
+  const lost = (await call("type", { el: never, text: "lost", enter: true }, false)).text;
+  assert.match(lost, /nothing was typed/);
+  assert.match(lost, /value "May 1"/);
+  assert.ok(!lost.includes('"lost"') && heard.length === count);
+  step("types only into the wanted field when a touch misses");
+  assert.match((await call("type", { el: pass, text: "secret" }, false)).text, /password/);
   assert.ok(!last("password"));
   step("types into a web page, adds to it, presses Enter, and leaves passwords alone");
 

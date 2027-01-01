@@ -9,7 +9,10 @@ class FakePhone(var windows: List<Window> = emptyList()) : Phone {
     val pressed = mutableListOf<Button>()
     val opened = mutableListOf<Pair<App?, String?>>()
     var written: String? = null
-    var wasEntered = false
+    /** The fields that [written] and Enter went to. */
+    var writtenIn: Any? = null
+    var enteredIn: Any? = null
+    val wasEntered get() = enteredIn != null
     var steps = 0
     var clipboard: String? = null
     var doing: (FakePhone) -> Unit = {}
@@ -31,8 +34,8 @@ class FakePhone(var windows: List<Window> = emptyList()) : Phone {
     override fun apps() = listOf("Máy ảnh", "Ảnh", "Google", "Google Maps", "Điện thoại", "Settings").map { App(it, "id.${plain(it)}") }
     override fun isSelf(app: App) = false
     override fun open(app: App?, url: String?) { opened += app to url; app?.let { this.app = it }; doing(this) }
-    override fun write(field: Item, text: String) { written = text; doing(this) }
-    override fun enter(field: Item) { wasEntered = true }
+    override fun write(field: Item, text: String) { written = text; writtenIn = field.ref; doing(this) }
+    override fun enter(field: Item) { enteredIn = field.ref }
     override suspend fun copied() = clipboard
     override fun copy(text: String) { clipboard = text }
     override fun openVoice() = Unit
@@ -50,3 +53,7 @@ fun text(text: String, top: Int) = Node(Box(0, top, 1080, top + 50), "TextView",
 
 fun field(text: String, top: Int, vararg flags: Flag) =
     Node(Box(0, top, 1080, top + 100), "EditText", text, hint = "Search", flags = setOf(Flag.EDITABLE, CLICKABLE, *flags), ref = "field")
+
+/** A field of a form, with its hint as the name. */
+fun input(hint: String, top: Int, text: String = "", isOpen: Boolean = false, ref: Any = hint) =
+    Node(Box(0, top, 1080, top + 100), "EditText", text, hint = hint, flags = setOfNotNull(Flag.EDITABLE, CLICKABLE, Flag.FOCUSED.takeIf { isOpen }), ref = ref)

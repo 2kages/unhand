@@ -53,6 +53,10 @@ data class Item(
     val ref: Any?,
 ) {
     val isPassword get() = isInput && kind == PASSWORD
+
+    /** The same thing on another screen. A web page may make it anew: then it is the one of this kind, with these words, at this place. */
+    fun isSame(other: Item) = ref != null && ref == other.ref ||
+        kind == other.kind && label == other.label && box.contains(other.box.x, other.box.y) && other.box.contains(box.x, box.y)
 }
 
 private const val PASSWORD = "password field"
@@ -73,6 +77,11 @@ class Screen(
     val isComplete: Boolean,
 ) {
     val scale get() = scale(width, height)
+
+    /** The field that typed text goes into right now. */
+    val typing get() = items.find { it.isTyping }
+
+    operator fun contains(item: Item) = items.any { it.isSame(item) }
 
     /** Whether nothing an owner would notice differs. */
     fun same(other: Screen) = id == other.id && items.size == other.items.size && items.zip(other.items).all { (a, b) ->

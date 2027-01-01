@@ -284,35 +284,57 @@ class Tools(private val phone: Phone, private val clock: TimeSource = TimeSource
 
     private suspend fun type(a: JSONObject): Reply {
         val text = a.optString("text")
-        var screen = last
-        if (a.has("el")) {
-            val wanted = aim(a.getInt("el"))
-            screen = last!!
-            if (!wanted.isTyping) {
-                tap(Point(wanted.box.x, wanted.box.y))
-                screen = settled(screen)
-            }
-        } else {
-            screen = read()
-        }
-        // A touch may open another field than the one that was touched, as search bars do.
-        val field = screen.items.find { it.isTyping }
-            ?: throw Failure("no text field is being edited, nothing was typed. Call again with the el of the field.\n${screen.told()}")
+        val field = if (a.has("el")) edit(aim(a.getInt("el"))) else read().typing ?: throw noField(last!!)
         if (field.isPassword) throw Failure("this is a password field. Ask the user to fill it in themselves.")
-        phone.write(field, if (a.optBoolean("append")) field.value(screen) + text else text)
-        if (!isWritten(field, text)) {
+        val whole = if (a.optBoolean("append")) field.value + text else text
+        phone.write(field, whole)
+        if (!isWritten(field, text, whole)) {
             throw Failure("the text may not have gone in, Enter was not pressed. Look at the screen. If a field does not take text this way, take a screenshot and tap the keys one by one.\n${read().told()}")
         }
-        if (a.optBoolean("enter")) phone.enter(field)
+        if (a.optBoolean("enter")) {
+            // Enter may send what stands in the field: so only in the one that was written into, or what the app has put in its place.
+            val now = last!!
+            val open = now.typing?.takeIf { it.holds(text) && (it.isSame(field) || field !in now) }
+                ?: throw Failure("the text does not stand in the field being edited, so Enter was not pressed. Look at the screen.\n${now.told()}")
+            phone.enter(open)
+        }
         return told(settled(null))
     }
 
-    private suspend fun isWritten(field: Item, text: String): Boolean {
+    /** Touches the field [wanted] unless it is being edited, and returns the one that is then. */
+    private suspend fun edit(wanted: Item): Item {
+        var screen = last!!
+        var at = wanted
+        for (isAgain in listOf(false, true)) {
+            screen.typing?.takeIf { it.isSame(wanted) }?.let { return it }
+            val before = screen.typing
+            tap(Point(at.box.x, at.box.y))
+            screen = settled(screen)
+            val field = screen.typing ?: throw noField(screen)
+            if (isMeant(field, wanted, before, screen)) return field
+            // Once more: what lay over it may be gone by now.
+            if (!isAgain) at = screen.items.find { it.isSame(wanted) } ?: break
+        }
+        throw Failure("another field than the wanted one is being edited, so nothing was typed. Look at the screen, then tap the field and call again.\n${screen.told()}")
+    }
+
+    /** Whether the touch on [wanted] has opened [field]. [before]: the one that was being edited until then. */
+    private fun isMeant(field: Item, wanted: Item, before: Item?, now: Screen) = field.isSame(wanted) ||
+        // Another field is no proof of a miss: search bars and web pages put a new one in place of the one that is touched, often elsewhere
+        // and with other words. But then the old one goes. Only a field can be told by this: a button that opens a search stays.
+        !(before != null && field.isSame(before)) && !(wanted.isInput && wanted in now)
+
+    private fun noField(screen: Screen) =
+        Failure("no text field is being edited, nothing was typed. Call again with the el of the field.\n${screen.told()}")
+
+    /** Waits until [text] stands in the field. [whole]: all that should be in it. */
+    private suspend fun isWritten(field: Item, text: String, whole: String): Boolean {
         repeat(8) {
             delay(150.milliseconds)
-            val now = read().items.let { items -> items.find { it.ref == field.ref } ?: items.find { it.isTyping } }
-            // Fields may put signs of their own in between, as in phone numbers.
-            if (now != null && words(text, digits = true) in words(now.value + now.label, digits = true)) return true
+            val screen = read()
+            val now = screen.items.find { it.isSame(field) } ?: screen.typing
+            // The old text may have had the new one in it all along.
+            if (now != null && now.holds(text) && (now.value != field.value || now.label != field.label || plain(now.value) == plain(whole))) return true
         }
         return false
     }
@@ -339,8 +361,11 @@ class Tools(private val phone: Phone, private val clock: TimeSource = TimeSource
 
     private fun Item.says(text: String) = plain(text).let { it in plain(label) || it in plain(value) }
 
-    /** What is in a field now, and nothing of what stands there while it is empty. */
-    private fun Item.value(screen: Screen) = screen.items.first { it.ref == ref }.value
+    /** Whether this text stands in it. Fields may put signs of their own in between, as in phone numbers. */
+    private fun Item.holds(text: String): Boolean {
+        val wanted = words(text, digits = true)
+        return if (wanted.isEmpty()) plain(text) in plain(value + label) else wanted in words(value + label, digits = true)
+    }
 }
 
 /** The apps meant by a name: the one of exactly this name, or all that are called like it. */

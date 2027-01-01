@@ -115,6 +115,90 @@ class ToolsTest {
         assertNull(phone.written)
     }
 
+    /** Shows the form with [open] being edited. What is written goes into that field. */
+    private fun form(open: String?) =
+        phone.show(*listOf("Name", "Birthday").mapIndexed { i, it -> input(it, 300 + 200 * i, phone.written.takeIf { _ -> phone.writtenIn == it }.orEmpty(), it == open) }.toTypedArray())
+
+    @Test
+    fun `tries once more if the touch misses and the old field stays open`() = test { tools ->
+        form("Name")
+        tools.call(command("phone_read"))
+        phone.doing = { form(if (it.touches.size < 2) "Name" else "Birthday") }
+        val reply = tools.call(command("phone_type", """{"text":"May 1","el":1,"enter":true}"""))
+        assertFalse(reply.text, reply.error)
+        assertEquals(listOf("Birthday", "Birthday"), listOf(phone.writtenIn, phone.enteredIn))
+        assertEquals(listOf(550f, 550f), phone.touches.map { it.single().from.y })
+    }
+
+    @Test
+    fun `types nothing into another field than the wanted one`() = test { tools ->
+        for (before in listOf("Name", null)) { // the old one stays open, or a neighbour is hit
+            phone.touches.clear()
+            form(before)
+            tools.call(command("phone_read"))
+            phone.doing = { form("Name") }
+            val reply = tools.call(command("phone_type", """{"text":"May 1","el":1,"enter":true}"""))
+            assertTrue(reply.text, reply.error && reply.text.contains("nothing was typed") && reply.text.contains(""""Name" text field (typing here)"""))
+            assertEquals(2, phone.touches.size)
+        }
+        assertNull(phone.written)
+        assertFalse(phone.wasEntered)
+    }
+
+    @Test
+    fun `goes along when the app puts another field in place of the touched one`() = test { tools ->
+        phone.show(input("Name", 300, isOpen = true), input("Search", 2000))
+        tools.call(command("phone_read"))
+        phone.doing = { it.show(input("Search or type a web address", 100, it.written.orEmpty(), isOpen = true)) }
+        assertFalse(tools.call(command("phone_type", """{"text":"phở","el":1,"enter":true}""")).error)
+        assertEquals("Search or type a web address", phone.enteredIn)
+        assertEquals(1, phone.touches.size)
+    }
+
+    @Test
+    fun `goes along with a button that opens a field`() = test { tools ->
+        phone.show(button("Find", 300))
+        tools.call(command("phone_read"))
+        phone.doing = { it.show(button("Find", 300), input("Find in page", 100, it.written.orEmpty(), isOpen = true)) }
+        assertFalse(tools.call(command("phone_type", """{"text":"phở","el":0}""")).error)
+        assertEquals("Find in page", phone.writtenIn)
+    }
+
+    @Test
+    fun `types nothing if the touch opens no field`() = test { tools ->
+        form(null)
+        tools.call(command("phone_read"))
+        val reply = tools.call(command("phone_type", """{"text":"Leo","el":0}"""))
+        assertTrue(reply.error && reply.text.contains("nothing was typed"))
+        assertNull(phone.written)
+    }
+
+    @Test
+    fun `presses no Enter while the old text stands in the field`() = test { tools ->
+        for ((old, new) in listOf("Yes, tomorrow at 8" to "Yes", "Yes" to "👍")) {
+            phone.show(input("Message", 300, old, isOpen = true))
+            val reply = tools.call(command("phone_type", """{"text":"$new","enter":true}"""))
+            assertTrue(reply.text, reply.error && reply.text.contains("may not have gone in"))
+        }
+        phone.show(input("Message", 300, "Yes", isOpen = true))
+        assertFalse("it stood there before", tools.call(command("phone_type", """{"text":"Yes"}""")).error)
+        assertFalse(phone.wasEntered)
+    }
+
+    @Test
+    fun `presses Enter only in the field it has written into, or the one in its place`() = test { tools ->
+        phone.show(input("Name", 300, isOpen = true), input("Amount", 500))
+        phone.doing = { it.show(input("Name", 300, "Leo"), input("Amount", 500, isOpen = true)) }
+        val reply = tools.call(command("phone_type", """{"text":"Leo","enter":true}"""))
+        assertTrue(reply.text, reply.error && reply.text.contains("Enter was not pressed"))
+        assertFalse(phone.wasEntered)
+
+        phone.show(input("Find", 300, isOpen = true))
+        phone.doing = { it.show(input("Search", 100, "Leo", isOpen = true)) }
+        assertFalse(tools.call(command("phone_type", """{"text":"Leo","enter":true}""")).error)
+        assertEquals("Search", phone.enteredIn)
+    }
+
     @Test
     fun `waits for a text to come, and to go`() = test { tools ->
         phone.show(text("Loading", 300))
