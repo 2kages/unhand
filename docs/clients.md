@@ -118,19 +118,29 @@ forbid it to read files, it can't see screenshots. The files stay in `~/.gemini/
 
 ## Claude
 
-The steps are from [Anthropic's help page](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
-We have not tried them with this address.
+**From the iPhone app:** choose Claude where you connect an AI. Unhand opens Claude's form with the name and the address filled in.
+Read the warning (Anthropic has not checked Unhand), then **Continue**, **Confirm and add** and **Connect**.
 
-1. Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
-2. Choose **+ Add**, then **Add custom connector**.
-3. Paste the address, then **Continue**. Choose **No sign-in**, then **Add**.
-4. In a chat, turn it on with **+** › **Connectors**.
+**By hand:**
+
+1. Open [claude.ai/plugins](https://claude.ai/plugins).
+2. Choose **Add**, then **Add custom connector**.
+3. Paste the address into **Server URL**, then **Continue**. The name fills itself in. Then **Add**, and **Connect**.
+
+Either way, in a chat, turn it on with **+** › **Connectors**.
+
+We saw both ways in a browser on 1 and 2 January 2027, the one by hand up to **Add**; what comes after it there was not tried. The line
+on the chat is from Anthropic's help. Nobody has tried it with Claude's own app on an iPhone.
+
+Does your page look different? [Anthropic's help page](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+still named [claude.ai/customize/connectors](https://claude.ai/customize/connectors) on 2 January 2027. There it is **+ Add** ›
+**Add custom connector**, and **No sign-in** where it asks how to sign in.
 
 Good to know:
-- **Plans**: all, also Free, which is limited to one custom connector. On Team and Enterprise an owner has to add it.
-- **Mobile**: the page counts the mobile apps among those that use connectors. It doesn't say whether you can add one there, but the
-  iPhone app of Claude [says that it opens the link](https://claude.ai/.well-known/apple-app-site-association) to the form for a custom
-  connector. **Open Claude** in Unhand copies the address and opens that link. Not tried on a real iPhone yet.
+- **Plans**: all, also Free, which is limited to one custom connector. On Team and Enterprise only an owner can add it; for
+  everybody else the menu says "Ask an organization owner".
+- **Mobile**: the help page counts the mobile apps among those that use connectors. It doesn't say whether you can add one there, so
+  add it in a browser.
 - **Voice**: ["Claude can use the tools you've connected"](https://support.claude.com/en/articles/11101966-using-voice-mode) in voice
   mode. The page doesn't mention custom connectors.
 - **Your own relay** has to be public, with HTTPS on port 443: Anthropic's servers call it, not your computer.
