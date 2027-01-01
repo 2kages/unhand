@@ -53,16 +53,16 @@ en: {
     { h2: "What stays on your iPhone", items: [
       "<b>The history.</b> Every step your AI did, with screenshots. The screenshots are deleted after 24 hours, or after the time you choose, from 1 hour to 90 days. If Unhand isn’t running then, they go the next time it is. The steps stay until you delete them. <b>To delete it:</b> History › … › Delete all. Or swipe one conversation to the left.",
       "<b>Your passcode,</b> only if you save it. It is in the iPhone’s Keychain, and neither our server nor your AI gets it. <b>To delete it:</b> Settings › Use while locked › Delete passcode.",
-      "<b>Your key, and a second one that proves this is your iPhone.</b> They are in the Keychain, too. <b>To make the old ones useless:</b> AI › Your key › Change key."],
+      "<b>Your key, and a second one that proves this is your iPhone.</b> They are in the Keychain, too, and so is what you agreed to, and when. <b>To make the old ones useless:</b> AI › Your key › Change key."],
       fine: "None of this goes into a backup. If you delete the app, the history is gone, but iOS keeps what is in the Keychain. So delete the passcode and change the key first." },
     { h2: "When you set it up", items: [
-      `<b>One question for the country.</b> On a new install, an iPhone set to Vietnamese asks once which country its internet address is in, to start in Vietnamese or English. Cloudflare answers, and our own code never sees the question. It carries your internet address, as every web request does, but no name, no key and no language.`,
+      `<b>One question for the country.</b> The app asks once which country your iPhone’s internet address is in: to start in Vietnamese or English, and to know whether to ask for your yes before an AI sees your screen. It does that in Vietnam. Cloudflare answers, and our own code never sees the question. It carries your internet address, as every web request does, but no name, no key and no language.`,
       "<b>Apple’s tools.</b> The app downloads a file from GitHub, or from jsDelivr if that fails. They see your internet address. Then it asks Apple to sign the file for your iPhone. For that, Apple gets the number of your iPhone’s chip.",
       `<b>TestFlight.</b> You get the beta through Apple’s TestFlight. Apple collects crash reports and how the beta is used, and passes them on to us, with any feedback you send. <a href="${policies.apple}">Apple’s rules</a>`] },
     { h2: "This website", items: [
       "<b>No cookies, no trackers, no forms.</b> Cloudflare delivers the pages and sees your internet address for that."] },
     { h2: "Your rights", items: [
-      "<b>Take back your yes.</b> Turn off “Allow control” in the app, and it stops at once. Change the key, and every AI that had it is out. You can also remove Unhand in your AI’s settings.",
+      "<b>Take back your yes.</b> If the app asked you whether an AI may see your screen: Settings › Where your data goes › Withdraw. That changes the key and cuts off every AI. Everywhere: turn off “Allow control” in the app, and it stops at once. Change the key, and every AI that had it is out. You can also remove Unhand in your AI’s settings.",
       "<b>See your data.</b> Your history is in the app. If you want to know what our server keeps for your iPhone, or want a copy, write to us.",
       "<b>Correct it.</b> Change the key, and the new fingerprint takes the place of the old one. If anything else is wrong, write to us.",
       "<b>Delete it.</b> On your iPhone you do it yourself, as shown above. For what our server keeps, write to us. We’ll ask you to tap “Change key” in the app, so that we can see it is yours, and then to delete the app or leave it off: an iPhone that connects again gets a new entry. What your AI’s company has, only that company can delete, so ask it, too.",
@@ -122,16 +122,16 @@ vi: {
     { h2: "Những gì chỉ nằm trên iPhone", items: [
       "<b>Lịch sử.</b> Mọi bước AI đã làm, kèm ảnh màn hình. Ảnh bị xoá sau 24 giờ, hoặc sau thời gian bạn chọn, từ 1 giờ tới 90 ngày. Nếu lúc đó Unhand không chạy thì ảnh bị xoá ở lần chạy sau. Các bước thì còn tới khi bạn xoá. <b>Cách xoá:</b> Lịch sử › … › Xoá hết. Hoặc vuốt một cuộc trò chuyện sang trái.",
       "<b>Mật mã của bạn,</b> chỉ khi bạn lưu. Nó nằm trong Keychain của iPhone; máy chủ và AI không nhận được. <b>Cách xoá:</b> Cài đặt › Dùng khi máy khoá › Xoá mật mã.",
-      "<b>Chìa khoá của bạn, và một khoá thứ hai để chứng minh đây là iPhone của bạn.</b> Cũng nằm trong Keychain. <b>Cách làm cho chìa khoá cũ hết dùng được:</b> AI › Chìa khoá của bạn › Đổi chìa khoá."],
+      "<b>Chìa khoá của bạn, và một khoá thứ hai để chứng minh đây là iPhone của bạn.</b> Cũng nằm trong Keychain, cùng với những gì bạn đã đồng ý và ngày đồng ý. <b>Cách làm cho chìa khoá cũ hết dùng được:</b> AI › Chìa khoá của bạn › Đổi chìa khoá."],
       fine: "Không thứ nào trong số này vào bản sao lưu. Nếu bạn xoá ứng dụng thì lịch sử mất, nhưng iOS vẫn giữ những gì trong Keychain. Vì vậy hãy xoá mật mã và đổi chìa khoá trước." },
     { h2: "Khi bạn cài đặt", items: [
-      `<b>Một câu hỏi về quốc gia.</b> Khi mới cài, iPhone để tiếng Việt sẽ hỏi một lần xem địa chỉ mạng của nó ở nước nào, để bắt đầu bằng tiếng Việt hay tiếng Anh. Cloudflare trả lời, mã của chúng tôi không thấy câu hỏi đó. Câu hỏi mang theo địa chỉ mạng của bạn, như mọi lượt truy cập web, nhưng không có tên, không có khoá và không có ngôn ngữ.`,
+      `<b>Một câu hỏi về quốc gia.</b> Ứng dụng hỏi một lần xem địa chỉ mạng của iPhone ở nước nào: để bắt đầu bằng tiếng Việt hay tiếng Anh, và để biết có cần hỏi bạn đồng ý trước khi AI thấy màn hình hay không. Ở Việt Nam thì ứng dụng có hỏi. Cloudflare trả lời, mã của chúng tôi không thấy câu hỏi đó. Câu hỏi mang theo địa chỉ mạng của bạn, như mọi lượt truy cập web, nhưng không có tên, không có khoá và không có ngôn ngữ.`,
       "<b>Công cụ của Apple.</b> Ứng dụng tải một tệp từ GitHub, hoặc từ jsDelivr nếu không được. Họ thấy địa chỉ mạng của bạn. Sau đó ứng dụng nhờ Apple ký tệp đó cho iPhone của bạn. Để làm việc này, Apple nhận số của con chip trong iPhone.",
       `<b>TestFlight.</b> Bạn nhận bản thử qua TestFlight của Apple. Apple thu thập báo cáo lỗi và cách bản thử được dùng, rồi chuyển cho chúng tôi, cùng với góp ý bạn gửi. <a href="${policies.apple}">Quy định của Apple</a>`] },
     { h2: "Trang web này", items: [
       "<b>Không cookie, không theo dõi, không biểu mẫu.</b> Cloudflare đưa các trang tới bạn và vì thế thấy địa chỉ mạng của bạn."] },
     { h2: "Quyền của bạn", items: [
-      "<b>Rút lại sự đồng ý.</b> Tắt “Điều khiển” trong ứng dụng là dừng ngay. Đổi chìa khoá thì mọi AI có chìa khoá cũ đều bị ngắt. Bạn cũng có thể gỡ Unhand trong phần cài đặt của AI.",
+      "<b>Rút lại sự đồng ý.</b> Nếu ứng dụng đã hỏi bạn có cho AI thấy màn hình không: Cài đặt › Dữ liệu của bạn đi đâu › Rút lại. Chìa khoá sẽ đổi và mọi AI bị ngắt. Ở đâu cũng vậy: tắt “Điều khiển” trong ứng dụng là dừng ngay. Đổi chìa khoá thì mọi AI có chìa khoá cũ đều bị ngắt. Bạn cũng có thể gỡ Unhand trong phần cài đặt của AI.",
       "<b>Xem dữ liệu.</b> Lịch sử nằm trong ứng dụng. Muốn biết máy chủ giữ gì cho iPhone của bạn, hoặc muốn có một bản, hãy viết cho chúng tôi.",
       "<b>Sửa.</b> Đổi chìa khoá thì dấu vân tay mới thay dấu cũ. Nếu có gì khác bị sai, hãy viết cho chúng tôi.",
       "<b>Xoá.</b> Trên iPhone thì bạn tự xoá, như đã chỉ ở trên. Phần máy chủ giữ thì hãy viết cho chúng tôi. Chúng tôi sẽ nhờ bạn bấm “Đổi chìa khoá” trong ứng dụng để thấy đó đúng là của bạn, rồi xoá ứng dụng hoặc cứ để tắt: iPhone nào kết nối lại sẽ có một mục mới. Phần công ty làm ra AI đang có thì chỉ họ xoá được, nên bạn hãy yêu cầu cả họ.",
