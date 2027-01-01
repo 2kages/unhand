@@ -40,7 +40,7 @@ What limits that:
 - It is tried once. If iOS doesn't open, the app stops until you save the passcode again, so it can't use up iOS's tries.
 - A phone that the app unlocked is locked again after a minute without a command, unless another app is surely in front by
   then: that means you took it up.
-- Starting ChatGPT by voice or Back Tap never unlocks the phone.
+- iPhone builds up to 270101.1349 can start ChatGPT by voice or Back Tap. That never unlocks the phone.
 - After a restart, only you can unlock it. If you delete the app and install it again, this is off.
 
 While you type the passcode in Unhand, every command of an AI is refused, so that no screenshot can catch it. Anywhere else, don't
@@ -57,13 +57,25 @@ pretend to be the phone.
 | **Your AI's company** | everything the AI reads from your screen, and every command. Its own privacy rules apply. |
 | **The relay** | the same, on its way through: it is encrypted to the relay and from the relay, not end to end. The relay stores only the SHA-256 of `secret` and `key`, the platform, and whether you switched it off. It writes no logs. Whoever runs a relay could change its code to look, and Cloudflare, where it runs, could too. |
 | **Other apps on the phone** | not the address: it lies where only Unhand can read it. |
-| **Us** | no accounts, no analytics. The relay that the published app uses is run by the maintainers, with the code in `relay/`. |
+| **Us** | no analytics, and no account for using ChatGPT, Claude or another AI of yours. Only Unhand's own AI has a sign-in, see below. The relay that the published app uses is run by the maintainers, with the code in `relay/`. |
 
 **One question at the first start (iPhone).** On a new install, an iPhone set to Vietnamese asks the relay's host once which country its
 internet address is in, to begin in Vietnamese or in English. Cloudflare answers that by itself: the question never reaches the relay's
 code, which stores nothing of it. It carries no MCP address, no key, no name, and neither the language nor a version. The internet
 address goes along, as with every web request. What Cloudflare keeps about its traffic stands in
 [its privacy policy](https://www.cloudflare.com/privacypolicy/).
+
+**Unhand's own AI (iPhone, builds after 270101.1349).** The app shows it, but it is closed for everybody except a test account. ChatGPT, Claude and the
+others don't need it, and if you don't sign in, this part doesn't concern you. It has a server of its own, also at Cloudflare, whose code is not in this
+repository.
+
+- **Signing in** is with Apple. The server makes a number from the account with a secret key and keeps that, not a name or an e-mail address. It also keeps
+  fingerprints of the last five sign-ins. *Delete account* in the app removes them.
+- **While it is closed,** it runs no task, so it gets nothing of the screen and not the address of the phone.
+- **Once it is open,** it uses the phone over the relay, by its address, as any AI does. Before the first task the app names each company that gets the
+  text of the screen, or a picture of it, and asks. What was said and seen is kept for an hour at most, encrypted with a key from the phone that the
+  server has in its memory but never stores.
+- **Deleted is not gone at once:** Cloudflare can restore the storage of this server, and that of the relay, to any moment of the past 30 days.
 
 If you don't want to trust our relay, [run your own](relay/README.md#run-your-own).
 

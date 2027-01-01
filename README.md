@@ -4,7 +4,8 @@ Let an AI you already use, such as ChatGPT, read your phone's screen and operate
 [MCP](https://modelcontextprotocol.io).
 
 - **It works on the phone itself.** No computer has to stay connected, no jailbreak, no root.
-- **You bring the AI.** Unhand has no model and no account of its own. It gives your AI an MCP address with ten tools.
+- **You bring the AI.** You need no account with us for that: Unhand gives your AI an MCP address with ten tools. The iPhone app also shows an AI of its
+  own, which isn't open yet; [what it does with data](SECURITY.md#who-sees-what).
 - **The address is the key.** Whoever has it can use your phone while Unhand is switched on, and the phone doesn't ask. A new address in the app
   shuts every AI out.
 - **Works with** ChatGPT, proven on a real iPhone, and with Claude Code, Codex CLI and Antigravity CLI, proven with a pretended phone. The Claude
