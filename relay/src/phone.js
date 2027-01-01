@@ -119,6 +119,21 @@ export class Phone extends DurableObject {
     });
   }
 
+  /** All that is stored about this phone, and whether it is connected. Null: nothing is. */
+  async entry() {
+    const phone = await this.ctx.storage.get("phone");
+    return phone ? { ...phone, off: !!(await this.ctx.storage.get("off")), connected: !!this.socket() } : null;
+  }
+
+  /** Deletes that, if `key` is still the hash that stands there. Not while the phone is connected: its AIs would be out although its owner
+   *  uses it. A phone that calls in again later begins anew. */
+  async forget(key) {
+    const was = await this.entry();
+    if (!was || was.key !== key || was.connected) return false;
+    await this.ctx.storage.deleteAll();
+    return true;
+  }
+
   webSocketMessage(_socket, data) {
     try {
       const reply = JSON.parse(data);

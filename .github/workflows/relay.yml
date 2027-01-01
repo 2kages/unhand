@@ -30,3 +30,5 @@ jobs:
           npx --yes wrangler@4 dev --port 8787 &
           timeout 90 sh -c 'until curl -s -o /dev/null http://localhost:8787/; do sleep 1; done'
           npm test
+          npm i --no-save --silent wrangler@4
+          node test-forget.mjs

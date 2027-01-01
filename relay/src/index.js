@@ -1,5 +1,6 @@
 // Between an AI and a phone that runs Unhand. The phone keeps a WebSocket open to here, so it needs no
 // address of its own and works on any network. One Durable Object per phone.
+import { WorkerEntrypoint } from "cloudflare:workers";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { admit, signIn } from "./signin.js";
 import { phoneServer } from "./tools.js";
@@ -48,6 +49,14 @@ export default {
     return answer;
   },
 };
+
+/** For whoever runs this relay, when an owner asks what is stored about their phone or wants it deleted: see forget.mjs. No address leads
+ *  here, only a binding of the same Cloudflare account. */
+export class Care extends WorkerEntrypoint {
+  /** As JSON: an object would reach forget.mjs only as a stand-in. */
+  async entry(id) { return JSON.stringify(await this.env.PHONE.get(this.env.PHONE.idFromName(id)).entry()); }
+  forget(id, key) { return this.env.PHONE.get(this.env.PHONE.idFromName(id)).forget(key); }
+}
 
 /** Which conversation a call belongs to: the phone keeps its history by conversation. `lasting`: ChatGPT names the
  *  conversation itself. Others only name their connection, which may serve several, or nothing. */
