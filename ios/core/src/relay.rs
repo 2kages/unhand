@@ -61,7 +61,9 @@ pub enum Network {
 
 /// A command. `from`: who calls.
 struct Job {
-    id: String,
+    /// The relay's name for it. None: the owner's own. No AI asked for that one, so its answer, with what is on the screen,
+    /// never leaves the phone.
+    id: Option<String>,
     tool: String,
     args: Value,
     from: Value,
@@ -140,7 +142,7 @@ impl Line {
     pub fn siri(&self) {
         let from = json!({ "client": "Siri", "session": "siri", "lasting": false });
         let end = Instant::now() + REST;
-        let _ = self.jobs.send(Job { id: String::new(), tool: tools::TALK.into(), args: Value::Null, from, end });
+        let _ = self.jobs.send(Job { id: None, tool: tools::TALK.into(), args: Value::Null, from, end });
     }
 
     /// Lets AIs call in, or not: then they hear so at once, and what they have asked for stops. The way to the phone stays
@@ -297,8 +299,9 @@ impl Line {
             if reply.error {
                 again = Some(Instant::now());
             }
-            let image = reply.image.as_ref().map(|i| STANDARD.encode(i));
-            let _ = self.answers.send((id.clone(), json!({ "id": id, "text": reply.text, "image": image, "error": reply.error }).to_string()));
+            if let Some(id) = id {
+                let _ = self.answers.send((id.clone(), answer(&id, &from, &reply)));
+            }
             let call = history::call(&tool, &args, &phone.did, start.elapsed(), reply.error, &reply.text);
             if let Err(why) = history.add(&from, at, call, reply.image.as_deref()) {
                 eprintln!("history: {why}");
@@ -341,6 +344,10 @@ impl Line {
     async fn listen(&self, account: &Account, mut socket: Socket, taken: &mut Taken, done: &mut UnboundedReceiver<(String, String)>) -> String {
         let mut ping = Instant::now() + PING;
         let mut pong: Option<Instant> = None;
+        // Done while there was no line. The relay asks again for what it still waits for; the rest nobody wants any more.
+        while let Ok((id, answer)) = done.try_recv() {
+            keep(taken, &id, &answer);
+        }
         let off = || Some(CloseFrame { code: CloseCode::from(OFF), reason: "off".into() });
         loop {
             let say = tokio::select! {
@@ -358,9 +365,7 @@ impl Line {
                     }
                 }
                 Some((id, answer)) = done.recv() => {
-                    if let Some(entry) = taken.iter_mut().find(|t| t.0 == id) {
-                        entry.1 = Some(answer.clone());
-                    }
+                    keep(taken, &id, &answer);
                     Some(answer)
                 }
                 _ = sleep_until(pong.unwrap_or(ping)) => {
@@ -408,9 +413,29 @@ impl Line {
             taken.pop_front();
         }
         let left = Duration::from_millis(message["left"].as_u64().unwrap_or(0));
-        let _ = self.jobs.send(Job { id, tool: message["tool"].as_str()?.into(), args: message["args"].take(), from: message["from"].take(), end: Instant::now() + left });
+        let _ = self.jobs.send(Job { id: Some(id), tool: message["tool"].as_str()?.into(), args: message["args"].take(), from: message["from"].take(), end: Instant::now() + left });
         None
     }
+}
+
+fn keep(taken: &mut Taken, id: &str, answer: &str) {
+    if let Some(entry) = taken.iter_mut().find(|t| t.0 == id) {
+        entry.1 = Some(answer.into());
+    }
+}
+
+/// What the relay gets for a command.
+fn answer(id: &str, from: &Value, reply: &Reply) -> String {
+    // The app's own test calls the address like an AI (`AddressCall.swift`), but without a connection that has a name. It
+    // only needs to know whether that worked, and if not, why: the first line. The screen stands in those after it.
+    let is_test = from["client"] == "Unhand" && from["session"] == "Unhand";
+    let text = match is_test {
+        true if reply.error => reply.text.lines().next().unwrap_or_default(),
+        true => "Done.",
+        false => &reply.text,
+    };
+    let image = reply.image.as_ref().filter(|_| !is_test).map(|i| STANDARD.encode(i));
+    json!({ "id": id, "text": text, "image": image, "error": reply.error }).to_string()
 }
 
 /// Runs `work` on a new thread. The phone's protocols need a large stack.
@@ -508,5 +533,79 @@ mod tests {
         }
         assert_eq!((line.status()["hellos"].as_u64(), line.status()["calls"].as_u64()), (Some(2), Some(0)));
         assert!(taken.is_empty() && todo.try_recv().is_err(), "a hello is not a command");
+    }
+
+    /// A relay for a test: what the phone that calls in says to it, and how to say something to the phone.
+    async fn answered(relay: &TcpListener) -> WebSocketStream<TcpStream> {
+        tokio_tungstenite::accept_async(relay.accept().await.unwrap().0).await.unwrap()
+    }
+
+    /// The id of the next answer the phone sends.
+    async fn next_id(phone: &mut WebSocketStream<TcpStream>) -> Value {
+        loop {
+            let said = timeout(Duration::from_secs(20), phone.next()).await.unwrap().unwrap().unwrap();
+            if let Ok(answer) = serde_json::from_str::<Value>(said.to_text().unwrap()) {
+                return answer["id"].clone();
+            }
+        }
+    }
+
+    fn ask(id: &str) -> Message {
+        Message::text(json!({ "id": id, "tool": "phone_read", "args": {}, "from": { "client": "ChatGPT" }, "left": 20_000 }).to_string())
+    }
+
+    /// Without a phone to operate, but all the way from the owner's "Siri, AI" to the relay.
+    #[tokio::test]
+    async fn what_no_ai_asked_for_stays_on_the_phone() {
+        let relay = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let account = Account { relay: format!("ws://{}", relay.local_addr().unwrap()), id: "me".into(), secret: "s".into(), key: "k".into(), version: "1".into() };
+        let place = std::env::temp_dir().join(format!("phonecore-siri-{}", std::process::id()));
+        let route = Route::Loopback { pairing: Vec::new(), port: 0 };
+        let line = Line::start(account, route, History(place.join("history")), Network::None, true, Opener::new(None, place.join("no-mark"))).unwrap();
+        let mut phone = answered(&relay).await;
+        line.siri();
+        // One command after the other: an answer to the owner's would come first.
+        phone.send(ask("an AI's")).await.unwrap();
+        assert_eq!(next_id(&mut phone).await, "an AI's");
+        assert_eq!(std::fs::read_dir(place.join("history")).unwrap().count(), 2, "both stand in the history of the phone");
+        let _ = std::fs::remove_dir_all(place);
+    }
+
+    /// The app's own test hears whether it worked, and nothing of the screen. An AI gets all of it, whatever its name.
+    #[test]
+    fn the_apps_own_test_gets_no_screen() {
+        let said = |client: &str, session: &str, error: bool| {
+            let text = if error { "ERROR: \"Tap\" is not on the screen.\nApp: Mail\n[0] \"Dear\"" } else { "App: Mail\n[0] \"Dear\"" };
+            let reply = Reply { text: text.into(), image: Some(vec![1]), error };
+            let all: Value = serde_json::from_str(&answer("7", &json!({ "client": client, "session": session }), &reply)).unwrap();
+            assert_eq!((all["id"].as_str(), all["error"].as_bool()), (Some("7"), Some(error)));
+            (all["text"].as_str().unwrap().to_string(), all["image"].is_string())
+        };
+        assert_eq!(said("Unhand", "Unhand", false), ("Done.".into(), false));
+        assert_eq!(said("Unhand", "Unhand", true), ("ERROR: \"Tap\" is not on the screen.".into(), false));
+        assert_eq!(said("Unhand", "Unhand~1", false), ("App: Mail\n[0] \"Dear\"".into(), true));
+        assert_eq!(said("ChatGPT", "ChatGPT", false), ("App: Mail\n[0] \"Dear\"".into(), true));
+    }
+
+    /// What was done while the line was down goes out only if the relay still asks for it.
+    #[tokio::test]
+    async fn an_answer_nobody_waits_for_stays_on_the_phone() {
+        let relay = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let account = Account { relay: format!("ws://{}", relay.local_addr().unwrap()), id: "me".into(), secret: "s".into(), key: "k".into(), version: "1".into() };
+        let (line, _todo, mut done) = line();
+        *line.account.lock().unwrap() = account.clone();
+        let mut taken = Taken::from([("given up".into(), None), ("waited for".into(), None)]);
+        for id in ["given up", "waited for"] {
+            line.answers.send((id.into(), json!({ "id": id, "text": "a screen" }).to_string())).unwrap();
+        }
+        let (socket, mut phone) = tokio::join!(call_in(&account), answered(&relay));
+        let hears = async {
+            phone.send(ask("waited for")).await.unwrap();
+            assert_eq!(next_id(&mut phone).await, "waited for");
+            phone.send(ask("waited for")).await.unwrap();
+            assert_eq!(next_id(&mut phone).await, "waited for");
+            phone.close(None).await.unwrap();
+        };
+        tokio::join!(line.listen(&account, socket.unwrap(), &mut taken, &mut done), hears);
     }
 }
