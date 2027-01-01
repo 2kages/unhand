@@ -59,6 +59,12 @@ pretend to be the phone.
 | **Other apps on the phone** | not the address: it lies where only Unhand can read it. |
 | **Us** | no accounts, no analytics. The relay that the published app uses is run by the maintainers, with the code in `relay/`. |
 
+**One question at the first start (iPhone).** On a new install, an iPhone set to Vietnamese asks the relay's host once which country its
+internet address is in, to begin in Vietnamese or in English. Cloudflare answers that by itself: the question never reaches the relay's
+code, which stores nothing of it. It carries no MCP address, no key, no name, and neither the language nor a version. The internet
+address goes along, as with every web request. What Cloudflare keeps about its traffic stands in
+[its privacy policy](https://www.cloudflare.com/privacypolicy/).
+
 If you don't want to trust our relay, [run your own](relay/README.md#run-your-own).
 
 The history, with its pictures, lies only on the phone. It can contain anything that was on the screen.

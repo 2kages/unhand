@@ -60,8 +60,8 @@ never to enter passwords or codes. That is an instruction to the AI, not a lock:
 - The phone has to be **unlocked** while the AI uses it, or you save its passcode in the app, which then unlocks it for the AI.
   Off by default, for passcodes of digits only, and not right after a restart. [What that means](SECURITY.md#what-protects-your-phone).
 - It runs as a VPN, and iOS allows only one VPN at a time. Only traffic from the phone to itself goes through it.
-- iOS opens its control services only on **Wi-Fi** or in Airplane Mode. Once open, they keep working on mobile data until you close
-  the app.
+- Be on **Wi-Fi** for the first set-up. Later too, iOS opens its control services only on Wi-Fi or in Airplane Mode. Once open, they keep
+  working on mobile data until you close the app.
 - Closing the app ends everything: VPN, reading and touching. After a restart of the phone, open the app once.
 - It uses services that Apple made for developers. A future iOS may change them, and the App Store is unlikely to accept
   the app.
