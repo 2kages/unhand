@@ -1,4 +1,4 @@
-// Everything that changes at launch, or when a film is ready, is here. The words of the 13 pages for visitors are in visitors.mjs.
+// Everything that changes at launch, or when a film is ready, is here. The words of the pages for visitors are in visitors.mjs.
 // A new name: change `name`, `url`, `repo` and `testflight` here and the wordmark in design/brand/, then run og.sh.
 const name = "Unhand", repo = "https://github.com/2kages/unhand";
 export const site = {

@@ -29,23 +29,16 @@
   <h2>Which one <mark>is you?</mark></h2>
   <p class="lede">Pick your moment, and see what your iPhone can do for you.</p>
   <ul class="everyone">
-    {{ Object.entries(visitors).map(([name, p]) => `<li><a href="/${name}/">${photo(`${name}-after`, p.turn.pic[0])}<span class="who">You ${p.who[0].toLowerCase()}${p.who.slice(1)}</span><b>${p.h1}</b><span>${p.mark}</span></a></li>`).join("\n    ") }}
+    {{ shown.map(([name, p]) => `<li><a href="/${name}/">${photo(`${name}-after`, p.turn.pic[0])}<span class="who">You ${p.who[0].toLowerCase()}${p.who.slice(1)}</span><b>${p.h1}</b><span>${p.mark}</span></a></li>`).join("\n    ") }}
   </ul>
   <p class="ai">All photos made with AI</p>
-</div></section>
-
-<section class="quote"><div class="wrap narrow">
-  <p class="eyebrow">Start by voice</p>
-  <h2 class="shout">“Siri, AI.”</h2>
-  <p class="kind"><b>The last thing you’ll ever ask Siri.</b> ChatGPT Voice picks up, stays in the background, and does the job while you talk.</p>
-  <a href="/say-it/">How starting by voice works</a>
 </div></section>
 
 <section class="turn" id="how"><div class="wrap">
   <p class="eyebrow">How it works</p>
   <h2>Set it up once. <mark>Then just ask.</mark></h2>
   <p class="lede">No Mac. No cable. No jailbreak.</p>
-  {{ include("wide", { file: "say-it-after", pic: visitors["say-it"].turn.pic }) }}
+  {{ include("wide", { file: "unanswered-after", pic: visitors["unanswered"].turn.pic }) }}
   <ol class="three">
     <li><b>1</b><h3>Your iPhone.</h3><p>Install the app and pair once. The phone pairs with itself.</p></li>
     <li><b>2</b><h3>Your AI.</h3><p>Copy one address into it, once.</p></li>
@@ -90,4 +83,4 @@
 
 {{ include("questions", { questions: [asked.meanwhile, asked.safe, asked.sees, asked.works, asked.cost, hasFilm("index") ? asked.film : asked.pictures] }) }}
 
-{{ include("close", { close: ["Keep Siri for timers.", "And for two words: “Siri, AI.”"] }) }}
+{{ include("close", { close: ["Keep Siri for timers.", "Your AI does the rest."] }) }}

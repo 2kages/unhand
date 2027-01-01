@@ -60,7 +60,9 @@ const photo = (file, alt, eager) => {
 // ---------- templates ----------
 const wordmark = read("../design/brand/wordmark-light.svg").replaceAll("#171717", "currentColor");
 const notes = JSON.parse(read("notes.json"));
-const context = vm.createContext({ site, visitors, asked, wordmark, demo, film, hasFilm, marked, photo });
+/** The pages that are built, and listed on the main page. */
+const shown = Object.entries(visitors).filter(([, p]) => !p.hidden), hidden = Object.keys(visitors).filter((name) => visitors[name].hidden);
+const context = vm.createContext({ site, visitors, shown, asked, wordmark, demo, film, hasFilm, marked, photo });
 const fill = (text) => text.replace(/\{\{([\s\S]+?)\}\}/g, (_, code) => vm.runInContext(`(${code})`, context));
 const include = (file, values = {}) => fill(Object.assign(context, values) && read(`parts/${file}.html`));
 let told;
@@ -94,11 +96,13 @@ const check = (path, html) => {
   if (path !== "/details/" && !html.includes('href="/details/"')) throw new Error(`${path} has no link to /details/`);
   // The cards of the main page share one line.
   const cards = html.match(/<ul class="everyone">[\s\S]*?<\/ul>/)?.[0] ?? "";
-  if (path === "/") for (const name of Object.keys(visitors)) if (!cards.includes(`href="/${name}/"`)) throw new Error(`the main page leaves out /${name}/`);
+  if (path === "/") for (const [name] of shown) if (!cards.includes(`href="/${name}/"`)) throw new Error(`the main page leaves out /${name}/`);
   if (cards && !html.includes(">All photos made with AI<")) throw new Error(`${path}: the cards need their line “All photos made with AI”`);
   const photos = html.replace(cards, "").split('src="/photos/').length - 1;
   if (photos !== html.split(">Photo made with AI<").length - 1) throw new Error(`${path}: every photo needs its line “Photo made with AI”`);
   if ((photos || cards) && !html.includes("<summary>Are the pictures real?</summary>")) throw new Error(`${path}: photos, but no question “Are the pictures real?”`);
+  const dead = hidden.find((name) => html.includes(`href="/${name}/"`));
+  if (dead) throw new Error(`${path} links to /${dead}/, which is hidden`);
   const hole = html.match(/undefined|\{\{|\bNaN\b/);
   if (hole) throw new Error(`${path}: “${html.slice(hole.index - 60, hole.index + 40)}”`);
   return html;
@@ -110,7 +114,8 @@ const page = (path, meta, body) => write(path, check(path, include("page", { css
 told = new Set();
 mkdirSync(DIST, { recursive: true });
 page("/", pages.index, include("../pages/index"));
-for (const [name, p] of Object.entries(visitors)) {
+for (const name of hidden) rmSync(new URL(`${name}/`, DIST), { recursive: true, force: true }); // from an earlier build
+for (const [name, p] of shown) {
   const headline = plain(`${p.h1} ${p.mark}`);
   page(`/${name}/`, { title: `${p.title ?? headline} · ${site.name}`, description: plain(p.lead), headline, picture: name }, include("visitor", { name, p, ai: p.dev ? "your agent" : "ChatGPT" }));
 }
@@ -143,5 +148,6 @@ ${site.launched ? "" : "  X-Robots-Tag: noindex\n"}/fonts/*
 /media/*
   Cache-Control: public, max-age=604800
 `);
+writeFileSync(new URL("_redirects", DIST), hidden.map((name) => `/${name} / 302\n/${name}/ / 302\n`).join(""));
 if (absent.size) console.log(`Drawn phones instead of the films that are not in site/media/: ${[...absent].join(", ")}`);
-console.log(`site/dist: ${Object.keys(visitors).length} pages for visitors, the main page, the details, 404. Styles ${(css.length / 1024).toFixed(0)} KB`);
+console.log(`site/dist: ${shown.length} pages for visitors, the main page, the details, 404. Styles ${(css.length / 1024).toFixed(0)} KB`);

@@ -1,7 +1,7 @@
 # The website
 
-Static pages: the main page, thirteen for one kind of visitor each (`one-thing`, `messy-hands`, `say-it`, …), and *Good to know*. Posts and videos
-link to the thirteen; the menus don't. No framework, no JavaScript, no trackers, nothing loaded from other sites. The look and its rules:
+Static pages: the main page, one for each kind of visitor (`one-thing`, `sore-thumbs`, …), and *Good to know*. Posts and videos
+link to those; the menus don't. A page with `hidden` in `visitors.mjs` is not built, and its address leads to the main page. No framework, no JavaScript, no trackers, nothing loaded from other sites. The look and its rules:
 [`design/DESIGN.md`](../design/DESIGN.md), section 13.
 
 ```sh
@@ -11,7 +11,7 @@ python3 -m http.server 8080 -d site/dist             # look at it
 
 | | |
 |---|---|
-| `visitors.mjs` | the words of the thirteen pages. Its first lines say what each field is |
+| `visitors.mjs` | the words of the pages for visitors. Its first lines say what each field is |
 | `parts/visitor.html` | the frame around them: the headline and the drawn phone, the moment, a quote, what people tried, what the app does, what to know first, questions |
 | `pages/` | the main page, *Good to know*, 404 |
 | `parts/` | what pages share. `{{ … }}` is JavaScript, see `build.mjs` |

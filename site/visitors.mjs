@@ -1,4 +1,6 @@
-// The words of the 13 pages for one kind of visitor each. The frame around them is parts/visitor.html.
+// The words of the pages for one kind of visitor each. The frame around them is parts/visitor.html.
+// hidden: not built, in no list, and its address leads to the main page. So are the two that start by voice: the iPhone app no longer does that, and ChatGPT
+// Voice opened by hand, with the phone then left alone, has not been tried on a real iPhone.
 // Plain words, short sentences, and every claim true as it is worded: there are no footnotes that could take something back.
 // h1 + mark: the headline, `mark` in yellow. lead: also the description for search engines and link previews. `title`: another title for the browser, if h1 + mark is too long.
 // pic: what a photo shows, for those who can't see it, then its labels. The photos: photos/<page>-before, -room and -after.webp.
@@ -35,7 +37,7 @@ export default {
   faq: [["Does it block my apps?", "No, everything stays the way you like it. You just have one reason less to pick up your phone."]],
   close: ["One thing. Not twenty minutes.", "Next time, don’t pick it up. Ask."] },
 
-"say-it": { voice: 1, who: "Talk to ChatGPT every day", h1: "ChatGPT tells you how.", mark: "Now it does it.",
+"say-it": { hidden: 1, voice: 1, who: "Talk to ChatGPT every day", h1: "ChatGPT tells you how.", mark: "Now it does it.",
   lead: "You talk to ChatGPT. Unhand gives it your iPhone. It opens the app, taps and types while you keep going.",
   you: "Put this recipe’s ingredients in my notes.", answer: "Done. Flour, milk and eggs are in your notes.",
   calls: [["18:12:06", "Opened Safari", "Find the pancake recipe"], ["18:12:13", "Read the screen", "The ingredients"], ["18:12:36", "Opened Notes", "Start a list"], ["18:12:43", "Typed “Flour, milk, eggs”", "Put them in"]],
@@ -50,7 +52,7 @@ export default {
   faq: [["Do I still need Siri?", "For two words. “Siri, AI” opens the door, and ChatGPT takes it from there. You can also start with Back Tap."], ["How long can I talk?", "As long as your ChatGPT plan lets you. Each plan has its own time for Voice every day."]],
   close: ["Stop doing the steps.", "Say it once. Your phone does the rest."] },
 
-"messy-hands": { voice: 1, who: "Cook with a recipe on the phone", h1: "Hands in the dough?", mark: "Just say “next step”.",
+"messy-hands": { hidden: 1, voice: 1, who: "Cook with a recipe on the phone", h1: "Hands in the dough?", mark: "Just say “next step”.",
   lead: "Unhand lets ChatGPT use your iPhone. It scrolls the recipe and reads it to you. You don’t touch the screen.",
   you: "What’s the next step?", answer: "Step four: add the coconut milk and stir.",
   calls: [["18:33:38", "Opened Safari", "The curry recipe"], ["18:33:40", "Scrolled down", "Step four is further down"], ["18:33:44", "Read the screen", "Step four, word for word"]],
