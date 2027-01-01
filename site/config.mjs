@@ -7,6 +7,7 @@ export const site = {
   repo,
   testflight: "https://testflight.apple.com/join/jqrFyWqC",
   clients: `${repo}/blob/main/docs/clients.md`, // which AI works
+  bank: `Turn ${name} off before you open your bank or anything with a code, and close that app before you turn it on again.`, // the same sentence is in README.md
   launched: false, // true: search engines may list the site
   apk: false, // true: an Android APK is on GitHub Releases, and the pages say so
 };

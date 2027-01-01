@@ -82,6 +82,8 @@ phone while both switches in the app are on.
 - What the AI sees of your screen goes to the company behind that AI, and passes through the relay on the way. The relay stores and
   logs none of it, but whoever runs a relay could change that. If this matters to you,
   [run your own](relay/README.md#run-your-own).
+- Unhand blocks no app, so the AI can see whatever is on the screen. Turn Unhand off before you open your bank or anything with a code,
+  and close that app before you turn it on again.
 - The history of what was done, with its pictures, stays on your phone.
 - Text on the screen can try to give your AI orders ("prompt injection"). The tools mark it as data, which helps but is no guarantee.
 
