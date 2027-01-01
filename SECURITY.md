@@ -69,6 +69,21 @@ If you don't want to trust our relay, [run your own](relay/README.md#run-your-ow
 
 The history, with its pictures, lies only on the phone. It can contain anything that was on the screen.
 
+## Fixed
+
+**Update to iPhone build 270101.1349 or later.** Up to 270101.1055 the app sent the relay some text that no AI had asked for.
+After "Siri, AI", "Talk to AI" or Back Tap, it was the text on the screen at that moment: normally the Home Screen, with the names
+of apps, what widgets and badges say, and a notification if one was showing. It was never a picture, and it went to no AI: the
+relay drops an answer that nobody waits for. Two smaller cases are fixed with it:
+
+- An answer to an AI, which can hold a screenshot, was still sent after the connection had broken, even if the AI no longer
+  waited. The relay dropped that, too.
+- The app's own test got the text of the screen back through the relay. Now it only hears whether the test worked, and if not,
+  why.
+
+The relay stored and logged none of this: that is how its code was in every version in this repository, and we checked that the
+one we run is the same code, with logs off. We found this by reading the code. The Android app doesn't have it.
+
 ## What this does not protect you from
 
 - **An AI that makes a mistake.** It can tap the wrong button. It is told to ask before it orders, pays, sends, posts or deletes,
