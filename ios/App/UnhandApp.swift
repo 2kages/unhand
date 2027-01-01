@@ -4,10 +4,19 @@ import SwiftUI
 struct UnhandApp: App {
     private let model = AppModel.shared
 
+    init() { Language.begin(isNew: model.isNew) }
+
     var body: some Scene {
         WindowGroup {
-            Styled { RootView(model: model) }
-                .task { Demo.start(model); await model.run() }
+            Styled {
+                // Until the language is known it looks as while iOS starts the app.
+                if Language.isOpen { Color.page.ignoresSafeArea() } else { RootView(model: model) }
+            }
+            .task {
+                await Language.settle()
+                Demo.start(model)
+                await model.run()
+            }
         }
     }
 }

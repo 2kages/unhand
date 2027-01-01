@@ -93,6 +93,14 @@ Each of these was found on a real iPhone.
   find the page in Settings.
 - **The page is called Developer Mode in the language of the phone,** which may differ from the app's (`developerModePage`).
 
+Two things that were not found that way:
+
+- **A failure is not shown at once** (`patience` in `Services.swift`). The core, the VPN, Apple's developer image, the relay and the test get
+  another try for 25 seconds, as the first start fails at times where the second works. Why each try failed is kept on the phone: hold the
+  version in Settings to copy it.
+- **A new app begins in Vietnamese only on a phone that speaks it and is in Vietnam** (`begin` in `Language.swift`). Only such a phone asks
+  the relay's host for the country of its address, once.
+
 ## Limits
 
 - iOS 27, for pairing without a computer. An unlocked phone, or its passcode saved in Settings. One VPN at a time.

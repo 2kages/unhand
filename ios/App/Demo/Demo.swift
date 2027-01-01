@@ -115,7 +115,8 @@ enum Demo {
             wifi: { AsyncStream { $0.yield(!["ob-local-wifi", "ob-pair-wifi"].contains(name)) } },
             canPair: name != "ob-welcome-old",
             isDeveloperModeOn: { setup == .developer ? false : nil },
-            push: 0
+            push: 0,
+            patience: 0
         )
     }
 

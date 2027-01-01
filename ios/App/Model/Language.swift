@@ -24,6 +24,7 @@ enum Language: String, CaseIterable, Identifiable {
     static var now: Self { Store.shared.now }
 
     static func choose(_ language: Self) {
+        UserDefaults.standard.set(true, forKey: settled)
         guard language != now else { return }
         Store.shared.now = language
         UserDefaults.standard.set([language.rawValue], forKey: "AppleLanguages")
@@ -33,6 +34,62 @@ enum Language: String, CaseIterable, Identifiable {
     @Observable fileprivate final class Store: @unchecked Sendable {
         static let shared = Store()
         var now = Bundle.main.preferredLocalizations.first.flatMap(Language.init) ?? .en
+        var isOpen = false
+    }
+
+    // MARK: the first one
+
+    /// Set once the language was chosen, by the owner or for them.
+    private static let settled = "languageSettled"
+
+    /// It is being found out which language to begin with. No words are on the screen until then.
+    static var isOpen: Bool { Store.shared.isOpen }
+
+    /// Before the first words of a new app: Vietnamese for a phone that speaks it and is in Vietnam, English for everybody else. Only a phone
+    /// that speaks Vietnamese has to ask where it is, and `settle` does that.
+    static func begin(isNew: Bool) {
+        let isChosen = Bundle.main.bundleIdentifier.flatMap(UserDefaults.standard.persistentDomain)?["AppleLanguages"] != nil
+        guard !Demo.isOn, mayBegin(isNew: isNew, isSettled: UserDefaults.standard.bool(forKey: settled), isChosenHere: isChosen) else { return }
+        if ofPhone == .vi { Store.shared.isOpen = true } else { choose(.en) }
+    }
+
+    /// Never for someone who has chosen, in the app or in Settings, or who had the app before.
+    static func mayBegin(isNew: Bool, isSettled: Bool, isChosenHere: Bool) -> Bool { isNew && !isSettled && !isChosenHere }
+
+    static func settle() async {
+        guard isOpen else { return }
+        let language = await first(country: country, region: Locale.current.region?.identifier, zone: TimeZone.current.identifier)
+        choose(language)
+        Store.shared.isOpen = false
+    }
+
+    /// For a phone that speaks Vietnamese. Without an answer in time its region and its clock say where it is.
+    static func first(within limit: Duration = .seconds(1), country: @escaping @Sendable () async -> String?, region: String?, zone: String) async -> Self {
+        let answer = await withTaskGroup(of: String?.self) { group in
+            group.addTask { await country() }
+            group.addTask {
+                try? await Task.sleep(for: limit)
+                return nil
+            }
+            defer { group.cancelAll() }
+            return await group.next() ?? nil
+        }
+        if let answer { return answer == "VN" ? .vi : .en }
+        return region == "VN" && ["Asia/Ho_Chi_Minh", "Asia/Saigon"].contains(zone) ? .vi : .en
+    }
+
+    /// The country that the address of this phone belongs to, as Cloudflare in front of our relay sees it. Nothing about the phone goes along.
+    @Sendable private static func country() async -> String? {
+        let session = URLSession(configuration: .ephemeral)
+        defer { session.invalidateAndCancel() }
+        guard let url = URL(string: "https://\(Shared.relayHost)/cdn-cgi/trace"), let (data, _) = try? await session.data(from: url) else { return nil }
+        return country(in: String(decoding: data, as: UTF8.self))
+    }
+
+    /// A line of it is `loc=VN`. `XX`: it isn't known.
+    static func country(in trace: String) -> String? {
+        let found = trace.split(whereSeparator: \.isNewline).first { $0.hasPrefix("loc=") }?.dropFirst(4)
+        return found.flatMap { $0.count == 2 && $0 != "XX" ? String($0) : nil }
     }
 
     /// Of the phone, and so of Settings, which may be another one. Nil: none that this app speaks, or not known.

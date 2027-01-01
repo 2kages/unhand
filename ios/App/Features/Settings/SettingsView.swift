@@ -31,6 +31,12 @@ struct SettingsView: View {
                 Button { open(.licences) } label: { Row("doc.text", .settingsLicences, end: .screen) }
             }
             Text("\(Text(.settingsVersion)) \(version)").type(.detail).foregroundStyle(.ink3).frame(maxWidth: .infinity).padding(.top, 12)
+                // For whoever looks into a start that failed: nobody else gets to see it.
+                .contextMenu {
+                    if !model.tries.isEmpty {
+                        Button { UIPasteboard.general.string = model.tries.joined(separator: "\n") } label: { Text(.commonCopy) }
+                    }
+                }
         }
         .buttonStyle(.row)
         .sheet(isPresented: $isKeepOpen) { KeepSheet(model: model) }

@@ -289,6 +289,57 @@ import UIKit
     }
 }
 
+/// The language of a new app.
+struct FirstLanguageTests {
+    private func first(_ country: String?, region: String? = "VN", zone: String = "Asia/Ho_Chi_Minh") async -> Language {
+        await Language.first(country: { country }, region: region, zone: zone)
+    }
+
+    /// The phone speaks Vietnamese in all of these.
+    @Test func followsTheAddress() async {
+        #expect(await first("VN") == .vi)
+        #expect(await first("VN", region: "US", zone: "America/New_York") == .vi)
+        #expect(await first("US") == .en, "abroad, whatever the phone is set to")
+    }
+
+    @Test(arguments: [("VN", "Asia/Ho_Chi_Minh", .vi), ("VN", "Asia/Saigon", .vi), ("US", "Asia/Ho_Chi_Minh", .en), ("VN", "Europe/Berlin", .en), (nil, "Asia/Ho_Chi_Minh", .en)] as [(String?, String, Language)])
+    func asksThePhoneWithoutAnAnswer(_ region: String?, _ zone: String, _ language: Language) async {
+        #expect(await first(nil, region: region, zone: zone) == language)
+    }
+
+    @Test func waitsForASecondAtMost() async {
+        let clock = ContinuousClock(), start = clock.now
+        let language = await Language.first(country: {
+            try? await Task.sleep(for: .seconds(20))
+            return "US"
+        }, region: "VN", zone: "Asia/Ho_Chi_Minh")
+        #expect(language == .vi && clock.now - start < .seconds(3))
+    }
+
+    @Test func staysWithWhoeverHasOne() {
+        #expect(Language.mayBegin(isNew: true, isSettled: false, isChosenHere: false))
+        #expect(!Language.mayBegin(isNew: false, isSettled: false, isChosenHere: false), "an update")
+        #expect(!Language.mayBegin(isNew: true, isSettled: true, isChosenHere: false), "chosen in the app")
+        #expect(!Language.mayBegin(isNew: true, isSettled: false, isChosenHere: true), "chosen in Settings")
+    }
+
+    @MainActor @Test func isNewOnlyOnce() {
+        let services = Demo.services(for: "ob-welcome")
+        #expect(!AppModel(services).isNew)
+        services.defaults.removeObject(forKey: "setup")
+        services.defaults.removeObject(forKey: "paused")
+        let new = AppModel(services)
+        #expect(new.isNew)
+        new.reach(.local)
+        #expect(!AppModel(services).isNew)
+    }
+
+    @Test func readsTheCountry() {
+        #expect(Language.country(in: "fl=1\nh=mcp.unhand.dev\nip=::1\nloc=VN\ntls=TLSv1.3\n") == "VN")
+        for text in ["", "loc=", "loc=XX\n", "<html>loc=VN</html>"] { #expect(Language.country(in: text) == nil) }
+    }
+}
+
 struct SetupTests {
     private func resumed(_ stored: String?, isPaired: Bool = false, hasOffered: Bool = true, isDeveloperModeOn: Bool? = nil) -> Setup {
         Setup.resumed(from: stored, isPaired: isPaired, hasOffered: hasOffered, isDeveloperModeOn: isDeveloperModeOn)

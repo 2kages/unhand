@@ -36,15 +36,30 @@ final class SelfTest {
         (isRunning, isPressed, why) = (true, false, nil)
         await model.retry()
         try? await Task.sleep(for: .seconds(1)) // for the page to come to rest
-        for _ in 0..<40 where model.isStarting { try? await Task.sleep(for: .milliseconds(250)) }
-        // Right after the first start the relay may be a moment behind.
-        for _ in 0..<20 where model.status?.relay != "ready" { try? await Task.sleep(for: .milliseconds(250)) }
-        why = await model.press(say(.testTargetIos))
-        guard !Task.isCancelled else { return }
+        let patience = model.services.patience
+        await wait(max(10, 2 * patience)) { !model.isStarting }
+        // Right after the first start the relay may be behind: one try to reach it takes up to 15 seconds.
+        await wait(max(5, patience)) { model.status?.relay == "ready" }
+        let start = Date.now
+        var pause = 1.0
+        while true {
+            why = await model.press(say(.testTargetIos))
+            if why == nil { await wait(1) { isPressed } }
+            guard !Task.isCancelled else { return }
+            // The phone's screen reader may have started just now, or something lay over the button for a moment.
+            guard why != nil || !isPressed, model.status?.relay == "ready", model.status?.phone == "ready",
+                  pause - start.timeIntervalSinceNow < patience else { break }
+            try? await Task.sleep(for: .seconds(pause))
+            pause *= 2
+        }
         // With one of the others broken this one can't work, and says nothing new.
         if model.status?.relay != "ready" || model.status?.phone != "ready", why != nil { why = say(.testBlocked) }
         if Demo.isPressed { isPressed = true }
         isRunning = false
+    }
+
+    private func wait(_ seconds: Double, until isDone: () -> Bool) async {
+        for _ in 0..<Int(seconds * 4) where !isDone() && !Task.isCancelled { try? await Task.sleep(for: .milliseconds(250)) }
     }
 
     var legs: [Leg] {

@@ -10,12 +10,14 @@ final class AppModel {
         case on, paused
     }
 
+    /// Nobody has used this app here yet.
+    let isNew: Bool
     private(set) var step: Step
     /// Whether AIs may call in. When not, what `step` stands for goes on.
     private(set) var isOpen: Bool
     private(set) var secrets: Secrets
     /// How the tunnel is doing. Nil: not known yet.
-    private(set) var status: Status?
+    private(set) var status: Status? { didSet { watchPhone() } }
     private(set) var isLoadingImage = false
     /// Apple's developer image was put on the phone since the app started.
     private(set) var isImageLoaded = false
@@ -45,6 +47,8 @@ final class AppModel {
     private(set) var needsAirplaneMode = false
     /// The shortcut that turns Airplane Mode on and off.
     private(set) var shortcut: Reconnect.Known
+    /// Why each try to start failed, and when. It stays on this phone.
+    private(set) var tries: [String]
     /// It would end a call, so the owner is asked first.
     var asksAboutCall = false
 
@@ -53,6 +57,12 @@ final class AppModel {
 
     @ObservationIgnored let services: Services
     @ObservationIgnored private var looking: Task<Void, Error>?
+    /// Since when the phone lets nobody in, for a reason that may pass by itself.
+    @ObservationIgnored private var failing: Date?
+    /// It didn't pass.
+    private var hasFailed = false
+    /// When Apple's developer image was last put on the phone.
+    @ObservationIgnored private var mounted = Date.distantPast
     /// When the tunnel was last started anew for Wi-Fi.
     @ObservationIgnored private var renewed = Date.distantPast
     @ObservationIgnored private var isPairingCancelled = false
@@ -63,16 +73,19 @@ final class AppModel {
     /// Since when the relay doesn't answer.
     @ObservationIgnored private var lost: Date?
     @ObservationIgnored private var hasAskedForApps = false
+    /// The last reason of each part in `tries`.
+    @ObservationIgnored private var noted: [String: String] = [:]
     private var tunnel: TunnelControl { services.tunnel }
 
-    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered", shortcut = "shortcut", cut = "cut", unlocks = "unlocks", apps = "apps" }
+    private enum Key { static let paused = "paused", setup = "setup", isSetupLater = "setupLater", assistant = "assistant", hasOffered = "offered", shortcut = "shortcut", cut = "cut", unlocks = "unlocks", apps = "apps", tries = "tries" }
 
     init(_ services: Services) {
         self.services = services
         // The Keychain outlives a deleted app, but its VPN and what it remembered don't. So a new one starts at the beginning. The address
         // stays, for the AIs that have it. Every version stores `paused` when it pairs, so an update isn't taken for a new app.
         var secrets = services.secrets
-        let isNew = [Key.setup, Key.paused].allSatisfy { services.defaults.object(forKey: $0) == nil }, hasForgotten = isNew && secrets.pairing != nil
+        isNew = [Key.setup, Key.paused].allSatisfy { services.defaults.object(forKey: $0) == nil }
+        let hasForgotten = isNew && secrets.pairing != nil
         if hasForgotten { secrets.pairing = nil }
         // Nobody has agreed to this yet in a new app.
         let isUnasked = secrets.passcode != nil && !services.defaults.bool(forKey: Key.unlocks)
@@ -89,6 +102,7 @@ final class AppModel {
         keep = services.keep
         shortcut = services.defaults.string(forKey: Key.shortcut).flatMap(Reconnect.Known.init) ?? .missing
         cut = services.defaults.object(forKey: Key.cut) as? Date
+        tries = services.defaults.stringArray(forKey: Key.tries) ?? []
         if hasForgotten || isUnasked { try? services.save(secrets) }
     }
 
@@ -103,10 +117,15 @@ final class AppModel {
         guard let status else { return true }
         switch status.phone {
         case "checking", "developer-image-missing": return true
-        case "pairing-service-not-found": return status.network == "none"
+        case "pairing-service-not-found" where status.network == "none": return true
         case "mobile-data": return status.network != "mobile" // iOS needs a moment to notice another network
-        default: return false
+        case let why: return Self.mayPass(why) && !hasFailed // the core goes on trying
         }
+    }
+
+    /// Whether another try may help, without the owner.
+    private static func mayPass(_ why: String) -> Bool {
+        !["ready", "vpn-refused", "pairing-rejected", "mobile-data", "restart-needed"].contains(why) && !why.hasPrefix("Apple: ")
     }
 
     // MARK: the tunnel
@@ -136,6 +155,46 @@ final class AppModel {
         if isStuck != self.isStuck { self.isStuck = isStuck }
     }
 
+    private func watchPhone() {
+        let phone = status?.phone ?? "checking"
+        if phone != "checking" { note("phone", phone) }
+        guard !["checking", "developer-image-missing"].contains(phone), Self.mayPass(phone), status?.network != "none" else {
+            failing = nil
+            if hasFailed { hasFailed = false }
+            return
+        }
+        failing = failing ?? .now
+        if !hasFailed, failing!.timeIntervalSinceNow <= -services.patience { hasFailed = true }
+    }
+
+    /// Keeps why something failed, each reason once in a row. Never the address, and nothing of the screen, which an answer has in the lines
+    /// after the first.
+    private func note(_ part: String, _ why: String) {
+        var why = String(why.prefix { !$0.isNewline }.prefix(160))
+        for secret in [secrets.key, secrets.id, secrets.secret] { why = why.replacing(secret, with: "…") }
+        guard noted[part] != why else { return }
+        noted[part] = why
+        tries = (tries + ["\(Date.now.formatted(.iso8601)) \(part): \(why)"]).suffix(40)
+        services.defaults.set(tries, forKey: Key.tries)
+    }
+
+    /// What may pass by itself is tried again for a while, before the owner hears of it.
+    private func patiently(_ part: String, _ work: () async throws -> Void) async throws {
+        let start = Date.now
+        var pause = 1.0
+        while true {
+            do { return try await work() } catch {
+                let why = reason(error)
+                noted[part] = nil // every try counts here
+                note(part, why)
+                guard Self.mayPass(why), pause - start.timeIntervalSinceNow < services.patience else { throw error }
+                try await Task.sleep(for: .seconds(pause))
+                guard step == .on else { throw CancellationError() } // the owner switched it off
+                pause *= 2
+            }
+        }
+    }
+
     /// One look at a time: Home, Siri and `run` may all want one.
     private func look() async throws {
         if let looking { return try await looking.value }
@@ -147,9 +206,14 @@ final class AppModel {
 
     private func lookNow() async throws {
         if !tunnel.isOn {
-            (status, isAsking) = (nil, tunnel.isNew)
+            status = nil
             defer { isAsking = false }
-            try await tunnel.turnOn()
+            var isFirst = true
+            try await patiently("vpn") {
+                if !isFirst { try await tunnel.turnOff() } // what is left of the start before
+                (isFirst, isAsking) = (false, tunnel.isNew)
+                try await tunnel.turnOn()
+            }
         }
         status = await tunnel.ask(isOpen ? "open" : "closed")
         await findApps()
@@ -160,11 +224,14 @@ final class AppModel {
             renewed = .now
             return try await tunnel.turnOff() // the next look turns it on again
         }
-        guard status?.phone == "developer-image-missing", let pairing = secrets.pairing else { return }
+        // Right after the image came, the core may still say what it saw before.
+        guard status?.phone == "developer-image-missing", mounted.timeIntervalSinceNow < -20, let pairing = secrets.pairing else { return }
         isLoadingImage = true
         defer { isLoadingImage = false }
-        try await services.mountDeveloperImage(pairing)
-        isImageLoaded = true
+        do {
+            try await patiently("image") { try await services.mountDeveloperImage(pairing) }
+            (isImageLoaded, mounted) = (true, .now)
+        } catch let failure as Core.Failure where failure.why == "mobile-data" {} // the core sees it too, and when it is over
         status = await tunnel.ask("woke")
     }
 
@@ -329,7 +396,11 @@ final class AppModel {
     }
 
     /// Has the button called `name` pressed as an AI would do it, by the address. The answer: why it failed.
-    func press(_ name: String) async -> String? { await services.press(name, secrets.address) }
+    func press(_ name: String) async -> String? {
+        let why = await services.press(name, secrets.address)
+        if let why { note("press", why.components(separatedBy: ", nothing was")[0]) } // what follows may name what is on the screen
+        return why
+    }
 
     /// The address before it ends to work.
     func changeAddress() async {
@@ -439,7 +510,7 @@ final class AppModel {
     // MARK: -
 
     private func attempt(_ work: () async throws -> Void) async {
-        do { try await work() } catch { problem = reason(error) }
+        do { try await work() } catch is CancellationError {} catch { problem = reason(error) }
     }
 
     private func reason(_ error: Error) -> String { (error as? Core.Failure)?.why ?? error.localizedDescription }

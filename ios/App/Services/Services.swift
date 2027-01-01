@@ -35,6 +35,10 @@ struct Services {
     var push: TimeInterval = 5
     /// How long the shortcut takes at most, until the app is back.
     var reconnectTime: TimeInterval = 20
+    /// How long something that may pass by itself is tried again before the owner hears of it. One look of the core for the way in takes
+    /// up to 20 seconds, and it begins the next one a second later: so there are at least two. Two starts of the VPN, 15 seconds each,
+    /// and two tries to reach the relay, 15 seconds each, have room in it as well.
+    var patience: TimeInterval = 25
 
     static var live: Services {
         var pairing: Pairing? // a new one each time: it remembers what went wrong
