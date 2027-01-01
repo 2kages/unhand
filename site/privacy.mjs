@@ -131,7 +131,7 @@ vi: {
     { h2: "Trang web này", items: [
       "<b>Không cookie, không theo dõi, không biểu mẫu.</b> Cloudflare đưa các trang tới bạn và vì thế thấy địa chỉ mạng của bạn."] },
     { h2: "Quyền của bạn", items: [
-      "<b>Rút lại sự đồng ý.</b> Tắt “Cho phép điều khiển” trong ứng dụng là dừng ngay. Đổi địa chỉ thì mọi AI có địa chỉ cũ đều bị ngắt. Bạn cũng có thể gỡ Unhand trong phần cài đặt của AI.",
+      "<b>Rút lại sự đồng ý.</b> Tắt “Điều khiển” trong ứng dụng là dừng ngay. Đổi địa chỉ thì mọi AI có địa chỉ cũ đều bị ngắt. Bạn cũng có thể gỡ Unhand trong phần cài đặt của AI.",
       "<b>Xem dữ liệu.</b> Lịch sử nằm trong ứng dụng. Muốn biết máy chủ giữ gì cho iPhone của bạn, hoặc muốn có một bản, hãy viết cho chúng tôi.",
       "<b>Sửa.</b> Đổi địa chỉ thì dấu vân tay mới thay dấu cũ. Nếu có gì khác bị sai, hãy viết cho chúng tôi.",
       "<b>Xoá.</b> Trên iPhone thì bạn tự xoá, như đã chỉ ở trên. Phần máy chủ giữ thì hãy viết cho chúng tôi. Chúng tôi sẽ nhờ bạn bấm “Đổi địa chỉ” trong ứng dụng để thấy đó đúng là của bạn, rồi xoá ứng dụng hoặc cứ để tắt: iPhone nào kết nối lại sẽ có một mục mới. Phần công ty làm ra AI đang có thì chỉ họ xoá được, nên bạn hãy yêu cầu cả họ.",
