@@ -30,14 +30,14 @@ en: {
     { h2: "Who gets it", items: [
       `<b>Our server.</b> It passes everything on between your iPhone and your AI. It runs at Cloudflare, a company in the USA. All of it is encrypted on the way to the server and on the way out, but not end to end: whoever runs the server could change it to look inside, and so could Cloudflare. Our code doesn’t.`,
       `<b>The company that makes your AI.</b> You choose it. For ChatGPT it is OpenAI, for Claude it is Anthropic. What it keeps, for how long, and what it does with it is up to its own rules, not ours: <a href="${policies.openai}">OpenAI</a>, <a href="${policies.anthropic}">Anthropic</a>.`,
-      `<b>Anyone who has your address.</b> The address from the app is the key to your iPhone. Whoever has it can see and use your iPhone while ${site.name} is on. If you give it to another AI, the company behind that one gets your screen, too. Keep it like a password.`,
+      `<b>Anyone who has your key.</b> The key in the app is a web address that leads to your iPhone; older versions call it your address. Whoever has it can see and use your iPhone while ${site.name} is on. If you give it to another AI, the company behind that one gets your screen, too. Keep it like a password.`,
       "<b>Nobody else gets it from us,</b> unless you use Unhand’s own AI. That has its own part below. We don’t sell your data, and we show no ads."],
       fine: "These companies may work with your data outside your country." },
     { h2: "What our server keeps", items: [
-      "<b>Two fingerprints.</b> One of the key in your address, and one of a second key with which your iPhone proves itself. A fingerprint (SHA-256) is enough to check a key, but the key can’t be read from it.",
+      "<b>Two fingerprints.</b> One of your key, and one of a second key with which your iPhone proves itself. A fingerprint (SHA-256) is enough to check a key, but the key can’t be read from it.",
       "<b>The kind of phone,</b> iPhone or Android, and <b>whether you switched it off.</b>",
       "<b>Nothing of your screen, and nothing your AI did.</b> No name, no e-mail, no internet address. Our server writes no logs."],
-      fine: `These few lines stand under your iPhone’s random number, which is the first part of your address. They have no end date: they stay until we delete them, and for 30 days after that they could still be brought back at Cloudflare. Cloudflare sees internet addresses, as with every web request. What it keeps stands in <a href="${policies.cloudflare}">its own rules</a>.` },
+      fine: `These few lines stand under your iPhone’s random number, which is the first part of your key. They have no end date: they stay until we delete them, and for 30 days after that they could still be brought back at Cloudflare. Cloudflare sees internet addresses, as with every web request. What it keeps stands in <a href="${policies.cloudflare}">its own rules</a>.` },
     { h2: "If you use Unhand’s own AI", items: [
       "<b>Only if you want it.</b> It isn’t open to everyone yet. You sign in, the app names the companies that get something, and nothing goes to them before you agree. If you use ChatGPT or Claude instead, this part is not about you.",
       "<b>Signing in.</b> Apple, later also Google, confirms to our second server who you are. With a secret key the server turns that into a number, and keeps the number, not your name.",
@@ -53,8 +53,8 @@ en: {
     { h2: "What stays on your iPhone", items: [
       "<b>The history.</b> Every step your AI did, with screenshots. The screenshots are deleted after 24 hours, or after the time you choose, from 1 hour to 90 days. If Unhand isn’t running then, they go the next time it is. The steps stay until you delete them. <b>To delete it:</b> History › … › Delete all. Or swipe one conversation to the left.",
       "<b>Your passcode,</b> only if you save it. It is in the iPhone’s Keychain, and neither our server nor your AI gets it. <b>To delete it:</b> Settings › Use while locked › Delete passcode.",
-      "<b>Your address and its keys.</b> They are in the Keychain, too. <b>To make the old ones useless:</b> AI › Your address › Change address."],
-      fine: "None of this goes into a backup. If you delete the app, the history is gone, but iOS keeps what is in the Keychain. So delete the passcode and change the address first." },
+      "<b>Your key, and a second one that proves this is your iPhone.</b> They are in the Keychain, too. <b>To make the old ones useless:</b> AI › Your key › Change key."],
+      fine: "None of this goes into a backup. If you delete the app, the history is gone, but iOS keeps what is in the Keychain. So delete the passcode and change the key first." },
     { h2: "When you set it up", items: [
       `<b>One question for the country.</b> On a new install, an iPhone set to Vietnamese asks once which country its internet address is in, to start in Vietnamese or English. Cloudflare answers, and our own code never sees the question. It carries your internet address, as every web request does, but no name, no key and no language.`,
       "<b>Apple’s tools.</b> The app downloads a file from GitHub, or from jsDelivr if that fails. They see your internet address. Then it asks Apple to sign the file for your iPhone. For that, Apple gets the number of your iPhone’s chip.",
@@ -62,17 +62,17 @@ en: {
     { h2: "This website", items: [
       "<b>No cookies, no trackers, no forms.</b> Cloudflare delivers the pages and sees your internet address for that."] },
     { h2: "Your rights", items: [
-      "<b>Take back your yes.</b> Turn off “Allow control” in the app, and it stops at once. Change the address, and every AI that had it is out. You can also remove Unhand in your AI’s settings.",
+      "<b>Take back your yes.</b> Turn off “Allow control” in the app, and it stops at once. Change the key, and every AI that had it is out. You can also remove Unhand in your AI’s settings.",
       "<b>See your data.</b> Your history is in the app. If you want to know what our server keeps for your iPhone, or want a copy, write to us.",
-      "<b>Correct it.</b> Change the address, and the new fingerprint takes the place of the old one. If anything else is wrong, write to us.",
-      "<b>Delete it.</b> On your iPhone you do it yourself, as shown above. For what our server keeps, write to us. We’ll ask you to tap “Change address” in the app, so that we can see it is yours, and then to delete the app or leave it off: an iPhone that connects again gets a new entry. What your AI’s company has, only that company can delete, so ask it, too.",
+      "<b>Correct it.</b> Change the key, and the new fingerprint takes the place of the old one. If anything else is wrong, write to us.",
+      "<b>Delete it.</b> On your iPhone you do it yourself, as shown above. For what our server keeps, write to us. We’ll ask you to tap “Change key” in the app, so that we can see it is yours, and then to delete the app or leave it off: an iPhone that connects again gets a new entry. What your AI’s company has, only that company can delete, so ask it, too.",
       "<b>Limit it, or say no.</b> Use Unhand only when you want to, and keep it off for the rest. Or write to us.",
       "<b>Complain.</b> Tell us first, if you like. You can always go to the authority for data protection in your country. In Vietnam it is the one under the Ministry of Public Security."],
       table: [["What you ask for", "Done within", "If another company has to help"], ["See, correct or copy", "10 days", "15 days"], ["Stop, limit or say no", "15 days", "20 days"], ["Delete", "20 days", "30 days"]],
       fine: "We answer within 2 working days. If something takes longer than in this table, we tell you why." },
     { h2: "How to reach us", items: [
       `<b>Write to us on GitHub,</b> with the <a href="${form}">private form</a>. Only the people who make ${site.name} can read it. You need a free GitHub account. The form is made for security problems, so just put “Privacy” in the title.`,
-      "<b>Don’t send your whole address from the app.</b> It is a key. The first 10 characters behind “/mcp/” are enough to find your entry, and alone they open nothing.",
+      "<b>Don’t send us your whole key.</b> The first 10 characters behind “/mcp/” are enough to find your entry, and alone they open nothing.",
       `<b>Not about your own data?</b> Then ask <a href="${site.repo}/issues">in public</a>, where everybody can read along.`] },
     { h2: "When this page changes", items: [
       "<b>The date at the top changes with it.</b> If it changes what happens with your data, we also say so in the notes of the next beta, before it applies.",
@@ -99,14 +99,14 @@ vi: {
     { h2: "Ai nhận được", items: [
       `<b>Máy chủ của chúng tôi.</b> Nó chuyển mọi thứ qua lại giữa iPhone và AI của bạn. Nó chạy trên Cloudflare, một công ty ở Mỹ. Mọi thứ được mã hoá trên đường tới máy chủ và trên đường đi ra, nhưng không mã hoá đầu cuối: người vận hành máy chủ có thể sửa nó để xem bên trong, Cloudflare cũng vậy. Mã của chúng tôi không làm thế.`,
       `<b>Công ty làm ra AI của bạn.</b> Bạn là người chọn. Với ChatGPT là OpenAI, với Claude là Anthropic. Họ giữ gì, giữ bao lâu và dùng làm gì là theo quy định của họ, không phải của chúng tôi: <a href="${policies.openai}">OpenAI</a>, <a href="${policies.anthropic}">Anthropic</a>.`,
-      `<b>Bất cứ ai có địa chỉ của bạn.</b> Địa chỉ trong ứng dụng là chìa khoá vào iPhone. Ai có nó đều xem và dùng được iPhone của bạn khi ${site.name} đang bật. Nếu bạn đưa nó cho một AI khác, công ty làm ra AI đó cũng nhận được màn hình của bạn. Hãy giữ kín như mật khẩu.`,
+      `<b>Bất cứ ai có chìa khoá của bạn.</b> Chìa khoá trong ứng dụng là một địa chỉ web dẫn tới iPhone của bạn; các bản cũ gọi nó là địa chỉ. Ai có nó đều xem và dùng được iPhone của bạn khi ${site.name} đang bật. Nếu bạn đưa nó cho một AI khác, công ty làm ra AI đó cũng nhận được màn hình của bạn. Hãy giữ kín như mật khẩu.`,
       "<b>Ngoài ra, chúng tôi không đưa cho ai,</b> trừ khi bạn dùng AI của Unhand. AI đó có phần riêng ở dưới. Chúng tôi không bán dữ liệu của bạn và không có quảng cáo."],
       fine: "Các công ty này có thể xử lý dữ liệu của bạn ở ngoài nước bạn." },
     { h2: "Máy chủ của chúng tôi giữ gì", items: [
-      "<b>Hai dấu vân tay của khoá.</b> Một của khoá nằm trong địa chỉ, một của khoá thứ hai mà iPhone dùng để chứng minh đó là nó. Dấu vân tay (SHA-256) đủ để kiểm tra khoá, nhưng không đọc ngược ra khoá được.",
+      "<b>Hai dấu vân tay của khoá.</b> Một của chìa khoá của bạn, một của khoá thứ hai mà iPhone dùng để chứng minh đó là nó. Dấu vân tay (SHA-256) đủ để kiểm tra khoá, nhưng không đọc ngược ra khoá được.",
       "<b>Loại máy,</b> iPhone hay Android, và <b>bạn có đang tắt hay không.</b>",
       "<b>Không giữ gì của màn hình, cũng không giữ việc AI đã làm.</b> Không tên, không e-mail, không địa chỉ mạng. Máy chủ của chúng tôi không ghi nhật ký."],
-      fine: `Mấy dòng này nằm dưới một mã số ngẫu nhiên của iPhone, là phần đầu trong địa chỉ của bạn. Chúng không có ngày hết hạn: chúng còn đó tới khi chúng tôi xoá, và trong 30 ngày sau đó vẫn có thể khôi phục được ở Cloudflare. Cloudflare thấy địa chỉ mạng, như với mọi lượt truy cập web. Họ giữ gì thì xem <a href="${policies.cloudflare}">quy định của họ</a>.` },
+      fine: `Mấy dòng này nằm dưới một mã số ngẫu nhiên của iPhone, là phần đầu trong chìa khoá của bạn. Chúng không có ngày hết hạn: chúng còn đó tới khi chúng tôi xoá, và trong 30 ngày sau đó vẫn có thể khôi phục được ở Cloudflare. Cloudflare thấy địa chỉ mạng, như với mọi lượt truy cập web. Họ giữ gì thì xem <a href="${policies.cloudflare}">quy định của họ</a>.` },
     { h2: "Nếu bạn dùng AI của Unhand", items: [
       "<b>Chỉ khi bạn muốn.</b> AI này chưa mở cho mọi người. Bạn đăng nhập, ứng dụng nêu tên các công ty sẽ nhận dữ liệu, và không gì được gửi cho họ trước khi bạn đồng ý. Nếu bạn dùng ChatGPT hay Claude thì phần này không nói về bạn.",
       "<b>Đăng nhập.</b> Apple, sau này cả Google, xác nhận với máy chủ thứ hai của chúng tôi bạn là ai. Máy chủ dùng một khoá bí mật để biến điều đó thành một con số, và giữ con số, không giữ tên bạn.",
@@ -122,8 +122,8 @@ vi: {
     { h2: "Những gì chỉ nằm trên iPhone", items: [
       "<b>Lịch sử.</b> Mọi bước AI đã làm, kèm ảnh màn hình. Ảnh bị xoá sau 24 giờ, hoặc sau thời gian bạn chọn, từ 1 giờ tới 90 ngày. Nếu lúc đó Unhand không chạy thì ảnh bị xoá ở lần chạy sau. Các bước thì còn tới khi bạn xoá. <b>Cách xoá:</b> Lịch sử › … › Xoá hết. Hoặc vuốt một cuộc trò chuyện sang trái.",
       "<b>Mật mã của bạn,</b> chỉ khi bạn lưu. Nó nằm trong Keychain của iPhone; máy chủ và AI không nhận được. <b>Cách xoá:</b> Cài đặt › Dùng khi máy khoá › Xoá mật mã.",
-      "<b>Địa chỉ của bạn và các khoá của nó.</b> Cũng nằm trong Keychain. <b>Cách làm cho địa chỉ cũ hết dùng được:</b> AI › Địa chỉ của bạn › Đổi địa chỉ."],
-      fine: "Không thứ nào trong số này vào bản sao lưu. Nếu bạn xoá ứng dụng thì lịch sử mất, nhưng iOS vẫn giữ những gì trong Keychain. Vì vậy hãy xoá mật mã và đổi địa chỉ trước." },
+      "<b>Chìa khoá của bạn, và một khoá thứ hai để chứng minh đây là iPhone của bạn.</b> Cũng nằm trong Keychain. <b>Cách làm cho chìa khoá cũ hết dùng được:</b> AI › Chìa khoá của bạn › Đổi chìa khoá."],
+      fine: "Không thứ nào trong số này vào bản sao lưu. Nếu bạn xoá ứng dụng thì lịch sử mất, nhưng iOS vẫn giữ những gì trong Keychain. Vì vậy hãy xoá mật mã và đổi chìa khoá trước." },
     { h2: "Khi bạn cài đặt", items: [
       `<b>Một câu hỏi về quốc gia.</b> Khi mới cài, iPhone để tiếng Việt sẽ hỏi một lần xem địa chỉ mạng của nó ở nước nào, để bắt đầu bằng tiếng Việt hay tiếng Anh. Cloudflare trả lời, mã của chúng tôi không thấy câu hỏi đó. Câu hỏi mang theo địa chỉ mạng của bạn, như mọi lượt truy cập web, nhưng không có tên, không có khoá và không có ngôn ngữ.`,
       "<b>Công cụ của Apple.</b> Ứng dụng tải một tệp từ GitHub, hoặc từ jsDelivr nếu không được. Họ thấy địa chỉ mạng của bạn. Sau đó ứng dụng nhờ Apple ký tệp đó cho iPhone của bạn. Để làm việc này, Apple nhận số của con chip trong iPhone.",
@@ -131,17 +131,17 @@ vi: {
     { h2: "Trang web này", items: [
       "<b>Không cookie, không theo dõi, không biểu mẫu.</b> Cloudflare đưa các trang tới bạn và vì thế thấy địa chỉ mạng của bạn."] },
     { h2: "Quyền của bạn", items: [
-      "<b>Rút lại sự đồng ý.</b> Tắt “Điều khiển” trong ứng dụng là dừng ngay. Đổi địa chỉ thì mọi AI có địa chỉ cũ đều bị ngắt. Bạn cũng có thể gỡ Unhand trong phần cài đặt của AI.",
+      "<b>Rút lại sự đồng ý.</b> Tắt “Điều khiển” trong ứng dụng là dừng ngay. Đổi chìa khoá thì mọi AI có chìa khoá cũ đều bị ngắt. Bạn cũng có thể gỡ Unhand trong phần cài đặt của AI.",
       "<b>Xem dữ liệu.</b> Lịch sử nằm trong ứng dụng. Muốn biết máy chủ giữ gì cho iPhone của bạn, hoặc muốn có một bản, hãy viết cho chúng tôi.",
-      "<b>Sửa.</b> Đổi địa chỉ thì dấu vân tay mới thay dấu cũ. Nếu có gì khác bị sai, hãy viết cho chúng tôi.",
-      "<b>Xoá.</b> Trên iPhone thì bạn tự xoá, như đã chỉ ở trên. Phần máy chủ giữ thì hãy viết cho chúng tôi. Chúng tôi sẽ nhờ bạn bấm “Đổi địa chỉ” trong ứng dụng để thấy đó đúng là của bạn, rồi xoá ứng dụng hoặc cứ để tắt: iPhone nào kết nối lại sẽ có một mục mới. Phần công ty làm ra AI đang có thì chỉ họ xoá được, nên bạn hãy yêu cầu cả họ.",
+      "<b>Sửa.</b> Đổi chìa khoá thì dấu vân tay mới thay dấu cũ. Nếu có gì khác bị sai, hãy viết cho chúng tôi.",
+      "<b>Xoá.</b> Trên iPhone thì bạn tự xoá, như đã chỉ ở trên. Phần máy chủ giữ thì hãy viết cho chúng tôi. Chúng tôi sẽ nhờ bạn bấm “Đổi chìa khoá” trong ứng dụng để thấy đó đúng là của bạn, rồi xoá ứng dụng hoặc cứ để tắt: iPhone nào kết nối lại sẽ có một mục mới. Phần công ty làm ra AI đang có thì chỉ họ xoá được, nên bạn hãy yêu cầu cả họ.",
       "<b>Hạn chế hoặc phản đối.</b> Chỉ bật Unhand khi bạn muốn, còn lại cứ tắt. Hoặc viết cho chúng tôi.",
       "<b>Khiếu nại.</b> Bạn có thể nói với chúng tôi trước. Lúc nào bạn cũng có quyền tới cơ quan bảo vệ dữ liệu cá nhân của nước mình. Ở Việt Nam, đó là cơ quan chuyên trách thuộc Bộ Công an."],
       table: [["Bạn yêu cầu", "Xong trong", "Nếu cần công ty khác cùng làm"], ["Xem, sửa hoặc lấy một bản", "10 ngày", "15 ngày"], ["Dừng, hạn chế hoặc phản đối", "15 ngày", "20 ngày"], ["Xoá", "20 ngày", "30 ngày"]],
       fine: "Chúng tôi trả lời trong 2 ngày làm việc. Nếu việc gì lâu hơn trong bảng này, chúng tôi cho bạn biết lý do." },
     { h2: "Cách liên hệ", items: [
       `<b>Viết cho chúng tôi trên GitHub,</b> bằng <a href="${form}">mẫu thư riêng</a>. Chỉ những người làm ra ${site.name} đọc được. Bạn cần một tài khoản GitHub miễn phí. Mẫu này vốn để báo lỗi bảo mật, nên bạn chỉ cần ghi “Privacy” ở tiêu đề.`,
-      "<b>Đừng gửi cả địa chỉ trong ứng dụng.</b> Nó là chìa khoá. Chỉ cần 10 ký tự đầu sau “/mcp/” là tìm ra phần của bạn, và chỉ chừng đó thì không mở được gì.",
+      "<b>Đừng gửi cả chìa khoá cho chúng tôi.</b> Chỉ cần 10 ký tự đầu sau “/mcp/” là tìm ra phần của bạn, và chỉ chừng đó thì không mở được gì.",
       `<b>Không phải chuyện dữ liệu riêng của bạn?</b> Vậy hãy hỏi <a href="${site.repo}/issues">công khai</a>, ai cũng đọc được.`] },
     { h2: "Khi trang này thay đổi", items: [
       "<b>Ngày ở đầu trang đổi theo.</b> Nếu thay đổi đó ảnh hưởng tới dữ liệu của bạn, chúng tôi cũng báo trong ghi chú của bản thử kế tiếp, trước khi áp dụng.",
