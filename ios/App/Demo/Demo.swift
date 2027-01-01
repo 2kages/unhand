@@ -47,7 +47,7 @@ enum Demo {
     }
     static var version: String? { name.map { $0 == "ob-welcome-old" ? "26.4" : "27.2" } }
     /// Nothing presses the button of the test here.
-    static var isPressed: Bool { ["ctl-checked", "ob-test-passed", "ob-test-next"].contains(name) }
+    static var isPressed: Bool { ["ctl-checked", "ob-test-passed", "ob-test-next", "ob-test-leaves"].contains(name) }
     /// For a picture of a page that goes on by itself.
     static var stays: Bool { name == "ob-test-passed" }
     /// The sheet behind "?" is open.
@@ -274,6 +274,7 @@ final class DemoTunnel: TunnelControl {
         asks += 1
         heard.append(what)
         if name.hasSuffix("airplane"), asks > 1 { set(relay: "connecting", network: "none") }
+        if name == "ob-test-leaves" { (3...7).contains(asks) ? set(phone: "mobile-data", network: "mobile") : set() } // Wi-Fi is gone for a while
         if name == "ob-add-hello", asks > 8 { status.hellos = 1 } // time to take the address
         if what == "apps" { status.apps = with?.split(separator: ",").map(String.init).filter { name.contains("find-claude") ? $0.contains("claude") : $0.contains("openai") } }
         return status

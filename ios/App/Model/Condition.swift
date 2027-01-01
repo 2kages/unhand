@@ -38,8 +38,10 @@ extension AppModel {
         return isInAirplaneMode ? Condition(mark: .live, title: .controlAirplaneIos, detail: say(.controlAirplaneBody)) : Condition(mark: .live, title: .controlReady)
     }
 
-    /// Only Airplane Mode or Wi-Fi helps. The app can do something about it if there is the shortcut.
+    /// Only Airplane Mode or Wi-Fi helps. The app can do something about it if there is the shortcut. In the first setup Apple's tools
+    /// have to be downloaded as well, which takes the internet, so there it is Wi-Fi alone.
     private var onMobile: Condition {
+        guard setup > .start else { return Condition(mark: .wait, title: .obWifiTitle, symbol: "wifi") }
         var condition = Condition.fault("mobile-data")
         guard services.reconnect != nil else { return condition }
         (condition.detail, condition.fix) = shortcut == .missing ? (say(.reconnectAddBody), .addShortcut) : (say(.reconnectGoBody), .reconnect)

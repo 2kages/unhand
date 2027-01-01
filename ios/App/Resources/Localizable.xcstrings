@@ -5172,6 +5172,24 @@
       },
       "comment" : "Where your data goes. {keep} as in pics.rule"
     },
+    "privacy.country" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If your iPhone is in Vietnamese, Unhand asks our server once which country you are in, to choose the language."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu iPhone để tiếng Việt, Unhand hỏi máy chủ của chúng tôi một lần xem bạn ở nước nào để chọn ngôn ngữ."
+          }
+        }
+      },
+      "comment" : "iPhone only. Where your data goes"
+    },
     "look.title" : {
       "extractionState" : "manual",
       "localizations" : {

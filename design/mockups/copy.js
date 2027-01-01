@@ -2175,6 +2175,11 @@ const COPY = {
   "Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá {keep} tự xoá khi Unhand đang chạy.",
   null
  ],
+ "privacy.country": [
+  "If your iPhone is in Vietnamese, Unhand asks our server once which country you are in, to choose the language.",
+  "Nếu iPhone để tiếng Việt, Unhand hỏi máy chủ của chúng tôi một lần xem bạn ở nước nào để chọn ngôn ngữ.",
+  null
+ ],
  "look.title": [
   "Appearance",
   "Giao diện",

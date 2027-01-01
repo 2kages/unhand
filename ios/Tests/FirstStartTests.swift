@@ -143,6 +143,58 @@ import Testing
         #expect(await watch(model, for: 6) { model.control.mark == .live } == [.busy, .wait, .live])
     }
 
+    /// Apple's tools are missing in a first setup, and come over the internet. So Airplane Mode leads nowhere there, and only Wi-Fi is asked for.
+    @Test(arguments: [(Setup.start, Language.en), (.start, .vi), (.done, .en), (.done, .vi)])
+    func asksForWifiOnlyInTheSetup(_ setup: Setup, _ language: Language) async {
+        let before = UserDefaults.standard.object(forKey: "AppleLanguages"), old = Language.now
+        defer {
+            Language.choose(old)
+            UserDefaults.standard.set(before, forKey: "AppleLanguages")
+        }
+        Language.choose(language)
+        let tunnel = Tunnel()
+        (tunnel.phone, tunnel.network) = (["mobile-data"], "mobile")
+        for reconnect in [nil, Reconnect(page: URL(string: "https://example.com")!, isInCall: { false }, hasMobileData: { true })] {
+            tunnel.isOn = false
+            let model = model(tunnel) {
+                $0.reconnect = reconnect
+                $0.defaults.set(setup.rawValue, forKey: "setup")
+            }
+            _ = await watch(model, for: 3) { model.control.mark == .wait }
+            let words = [say(model.control.title), model.control.detail].compactMap(\.self).joined(separator: " ")
+            #expect(model.control.mark == .wait && model.control.symbol == "wifi" && words.contains("Wi-Fi"))
+            if setup == .start {
+                #expect(!words.contains("Airplane") && !words.contains("máy bay") && model.control.fix == nil, "\(words)")
+            } else if reconnect == nil {
+                #expect(words.contains(language == .en ? "Airplane" : "máy bay"), "\(words)")
+            } else {
+                #expect(model.control.fix == .addShortcut)
+            }
+        }
+    }
+
+    /// From mobile data to Wi-Fi in a first setup: iOS leaves the tunnel at mobile data, Apple's tools are missing, and nobody taps.
+    @Test func finishesTheSetupOnceThereIsWifi() async {
+        let tunnel = Tunnel()
+        (tunnel.phone, tunnel.network) = (["mobile-data"], "mobile")
+        var mounts = 0
+        let model = model(tunnel) {
+            $0.defaults.set("start", forKey: "setup")
+            $0.mountDeveloperImage = { _ in
+                mounts += 1
+                tunnel.phone = ["ready"]
+            }
+        }
+        Task {
+            try? await Task.sleep(for: .seconds(1.5))
+            tunnel.network = "wifi"
+            for _ in 0..<200 where tunnel.starts < 2 { try? await Task.sleep(for: .milliseconds(20)) }
+            if tunnel.starts == 2 { tunnel.phone = ["developer-image-missing"] } // the new tunnel is on Wi-Fi
+        }
+        #expect(await watch(model, for: 10) { model.control.mark == .live } == [.busy, .wait, .busy, .live])
+        #expect(mounts == 1 && tunnel.starts == 2 && model.problem == nil)
+    }
+
     /// Whoever switches control off meanwhile doesn't get the VPN back.
     @Test func staysOffWhenSwitchedOff() async {
         let tunnel = Tunnel()

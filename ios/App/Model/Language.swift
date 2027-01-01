@@ -78,9 +78,12 @@ enum Language: String, CaseIterable, Identifiable {
         return region == "VN" && ["Asia/Ho_Chi_Minh", "Asia/Saigon"].contains(zone) ? .vi : .en
     }
 
-    /// The country that the address of this phone belongs to, as Cloudflare in front of our relay sees it. Nothing about the phone goes along.
+    /// The country that the address of this phone belongs to, as Cloudflare in front of our relay sees it. By itself iOS would send along the
+    /// language, the version of the app and that of the system.
     @Sendable private static func country() async -> String? {
-        let session = URLSession(configuration: .ephemeral)
+        let plain = URLSessionConfiguration.ephemeral
+        plain.httpAdditionalHeaders = ["User-Agent": "Unhand", "Accept-Language": "en"]
+        let session = URLSession(configuration: plain)
         defer { session.invalidateAndCancel() }
         guard let url = URL(string: "https://\(Shared.relayHost)/cdn-cgi/trace"), let (data, _) = try? await session.data(from: url) else { return nil }
         return country(in: String(decoding: data, as: UTF8.self))

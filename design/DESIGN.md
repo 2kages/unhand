@@ -1193,6 +1193,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `unlock.help.wrong.body` | It tries once, then stops. | Thử một lần rồi dừng. |  |
 | `privacy.passcode` | The passcode you saved lies in the Keychain of this iPhone and goes to nobody. Turning off “Use while locked” deletes it. | Mật mã bạn lưu nằm trong Keychain của iPhone này, không gửi cho ai. Tắt “Dùng khi máy khoá” là xoá luôn. | Where your data goes. Only while a passcode is saved |
 | `privacy.history` | History stays on this iPhone. Screenshots older than {keep} are deleted while Unhand runs. | Lịch sử chỉ nằm trên iPhone này. Ảnh màn hình quá {keep} tự xoá khi Unhand đang chạy. | Where your data goes. {keep} as in pics.rule |
+| `privacy.country` | If your iPhone is in Vietnamese, Unhand asks our server once which country you are in, to choose the language. | Nếu iPhone để tiếng Việt, Unhand hỏi máy chủ của chúng tôi một lần xem bạn ở nước nào để chọn ngôn ngữ. | iPhone only. Where your data goes |
 | `look.title` | Appearance | Giao diện | iPhone. Settings, below Language. Light until the owner chooses |
 | `look.light` | Light | Sáng | iPhone |
 | `look.dark` | Dark | Tối | iPhone |

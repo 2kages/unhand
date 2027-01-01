@@ -9,6 +9,7 @@ struct PrivacyView: View {
             Card {
                 Row("bubble.left.and.text.bubble.right", .settingsPrivacyScreenIos(host: Shared.relayHost))
                 Row("iphone", .privacyHistory(keep: say(keep.name)))
+                Row("globe", .privacyCountry)
                 if hasPasscode { Row("lock.open", .privacyPasscode) }
                 Row("lock", .settingsPrivacyRelayIos)
             }

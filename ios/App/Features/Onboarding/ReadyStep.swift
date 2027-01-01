@@ -41,6 +41,8 @@ struct ReadyStep: View {
         .stepBar(flow, later: isDone ? nil : flow.later)
         // The test needs the relay, and so a network.
         .onChange(of: model.control.mark == .live && model.status?.network != "none", initial: true) { _, isReady in if isReady, round == nil { round = 0 } }
+        // Without Wi-Fi it can't go on, and starts over by itself once there is some.
+        .onChange(of: isWaitingForWifi) { if $1, !isDone { round = nil } }
         .onChange(of: test.hasPassed) { if $1 { isDone = true } }
         // Nothing to decide here, so it goes on by itself.
         .task(id: isDone) {
@@ -66,8 +68,10 @@ struct ReadyStep: View {
         return model.status == nil ? .obStartVpn : .obStartPhone
     }
 
+    private var isWaitingForWifi: Bool { model.control.symbol == "wifi" }
+
     private var fault: Condition? {
-        if round != nil { return test.fault }
+        if round != nil, !isWaitingForWifi { return test.fault }
         let control = model.control
         return control.mark == .fail || control.mark == .wait ? control : nil
     }

@@ -83,6 +83,8 @@ Each of these was found on a real iPhone.
   itself takes 0.03 % of the processor.
 - **iOS opens its control services only on Wi-Fi or in Airplane Mode.** Once open, they stay open on mobile data. iOS also ties a tunnel to
   the network of the moment, so when Wi-Fi comes back the app may start the tunnel once more (`lookNow` in `AppModel.swift`).
+  Airplane Mode can't finish a first setup: Apple's developer image has to be downloaded and signed. So the setup asks for Wi-Fi alone
+  (`onMobile` in `Condition.swift`).
 - **ChatGPT Voice is greeted by typing** (`greet` in `core/src/tools.rs`). The link that opens Voice drops any text in it, and pasting makes iOS
   ask first, which takes 5 to 8 seconds. What is typed before the keyboard shows is lost. The link ends a voice chat that is already
   on, so after 4 seconds the core taps "Switch to Voice". The core does all this because iOS stops the app as soon as the Siri command is done.
@@ -99,7 +101,8 @@ Two things that were not found that way:
   another try for 25 seconds, as the first start fails at times where the second works. Why each try failed is kept on the phone: hold the
   version in Settings to copy it.
 - **A new app begins in Vietnamese only on a phone that speaks it and is in Vietnam** (`begin` in `Language.swift`). Only such a phone asks
-  the relay's host for the country of its address, once.
+  the relay's host for the country of its address, once, and sends neither its
+  language nor a version with it.
 
 ## Limits
 
