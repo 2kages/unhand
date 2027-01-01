@@ -15,12 +15,13 @@ python3 -m http.server 8080 -d site/dist             # look at it
 | `parts/visitor.html` | the frame around them: the headline and the drawn phone, the moment, a quote, what people tried, what the app does, what to know first, questions |
 | `pages/` | the main page, *Good to know*, 404 |
 | `parts/` | what pages share. `{{ … }}` is JavaScript, see `build.mjs` |
+| `privacy.mjs` | the privacy page in English and Vietnamese, the only page in two languages. Change both, and the date |
 | `notes.json` | what a visitor has to know: benefit first, then what it takes, in plain words. All of them stand on *Good to know* |
 | `config.mjs` | the product's name, addresses, the main page's title, the films, and the switches below |
 | `site.css` | the site's own look. The styles of the drawn phone come from `design/mockups/`, only what it uses |
 | `photos/` | `<page>-before`, `-room` and `-after`, 1248 × 832, WebP. Made with AI, and the page says so under each |
 | `og/` | pictures for link previews. `site/og.sh` makes them again after a headline or a photo changed |
-| `fonts/` | Fraunces, Nunito, Geist and Geist Mono (OFL), only the characters English needs |
+| `fonts/` | Fraunces, Nunito, Geist and Geist Mono (OFL), only the characters English needs. `*-vi`: the letters that Vietnamese adds, for the privacy page |
 
 ## Say only what is true
 

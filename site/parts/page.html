@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ meta.lang ?? "en" }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -28,7 +28,7 @@
 <a class="skip" href="#main">Skip to the text</a>
 <header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="{{ site.name }}, main page">{{ wordmark }}</a>
-  <nav aria-label="Page"><a href="/#you">Who it’s for</a><a href="{{ path === "/details/" || path === "/404.html" ? "/#how" : "#how" }}">How it works</a></nav>
+  <nav aria-label="Page"><a href="/#you">Who it’s for</a><a href="{{ meta.calm || path === "/details/" || path === "/404.html" ? "/#how" : "#how" }}">How it works</a></nav>
   <a class="press small" href="{{ site.testflight }}">Get the beta</a>
 </div></header>
 <main id="main" tabindex="-1">
@@ -36,9 +36,9 @@
 </main>
 <footer class="foot-of-page"><div class="wrap">
   <a class="logo" href="/" aria-label="{{ site.name }}, main page">{{ wordmark }}</a>
-  <nav aria-label="More"><a href="/details/">Good to know</a><a href="{{ site.clients }}">Which AI works</a><a href="{{ site.repo }}/blob/main/SECURITY.md">Security</a><a href="{{ site.repo }}/blob/main/NOTICE.md">Notices</a></nav>
+  <nav aria-label="More"><a href="/details/">Good to know</a><a href="/privacy/">Privacy</a><a href="{{ site.clients }}">Which AI works</a><a href="{{ site.repo }}/blob/main/SECURITY.md">Security</a><a href="{{ site.repo }}/blob/main/NOTICE.md">Notices</a></nav>
   <p>Not affiliated with Apple, Google, OpenAI or Anthropic. iPhone, iOS, Siri, Safari and TestFlight are trademarks of Apple Inc.</p>
 </div></footer>
-{{ meta.description && path !== "/details/" ? `<div class="stick"><p><b>Free beta for iPhone</b><span>No new account</span></p><a class="press" href="${site.testflight}">Get it</a></div>` : "" }}
+{{ meta.description && !meta.calm && path !== "/details/" ? `<div class="stick"><p><b>Free beta for iPhone</b><span>No new account</span></p><a class="press" href="${site.testflight}">Get it</a></div>` : "" }}
 </body>
 </html>

@@ -1,0 +1,18 @@
+<section class="hero words"><div class="wrap narrow">
+  <p class="chip">{{ p.title }}</p>
+  <h1>{{ p.h1 }} <mark>{{ p.mark }}</mark></h1>
+  <p class="lede">{{ p.lead }}</p>
+  <p class="fine">{{ p.dated }} {{ p.date }} · <a href="{{ p.other[0] }}" lang="{{ p.other[1] }}" hreflang="{{ p.other[1] }}">{{ p.other[2] }}</a></p>
+</div></section>
+
+<section class="band"><div class="wrap narrow policy">
+  <h2>{{ p.short[0] }}</h2>
+  <ul class="checks">{{ p.short[1].map((x) => `<li>${x}</li>`).join("\n") }}</ul>
+</div></section>
+
+<section class="turn"><div class="wrap narrow policy">
+{{ p.parts.map((part) => `<h2>${part.h2}</h2>
+  <ul class="checks plain">${part.items.map((x) => `<li>${x}</li>`).join("\n")}</ul>${part.table ? `
+  <table><thead><tr>${part.table[0].map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${part.table.slice(1).map(([first, ...rest]) => `<tr><th scope="row">${first}</th>${rest.map((x) => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}${part.fine ? `
+  <p class="fine">${part.fine}</p>` : ""}`).join("\n") }}
+</div></section>

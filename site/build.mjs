@@ -6,6 +6,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import vm from "node:vm";
 import { films, pages, site } from "./config.mjs";
 import visitors, { asked } from "./visitors.mjs";
+import privacy from "./privacy.mjs";
 
 const here = (path) => new URL(path, import.meta.url);
 const read = (path) => readFileSync(here(path), "utf8");
@@ -121,6 +122,9 @@ for (const [name, p] of shown) {
 }
 page("/details/", { title: `Good to know · ${site.name}`, description: `What you get with ${site.name}, what you need, and how you stay in charge.`, headline: "Good to know", picture: "index" }, include("../pages/details"));
 page("/404.html", { title: `Not found · ${site.name}` }, include("../pages/404"));
+const shape = (p) => JSON.stringify(p.parts.map((part) => [part.items.length, part.table?.length, !!part.fine]).concat(p.short[1].length));
+if (shape(privacy.en) !== shape(privacy.vi)) throw new Error("privacy.mjs: the two languages don't have the same parts");
+for (const p of Object.values(privacy)) page(p.path, { title: `${p.title} · ${site.name}`, description: p.description, headline: p.title, picture: "index", lang: p.lang, calm: true }, include("../pages/privacy", { p }));
 const missing = Object.keys(notes).filter((key) => !told.has(key));
 if (missing.length) throw new Error(`pages/details.html leaves out: ${missing.join(", ")}`);
 
