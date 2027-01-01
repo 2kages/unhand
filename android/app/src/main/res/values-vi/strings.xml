@@ -37,9 +37,12 @@
     <string name="guide_go">Chép địa chỉ, mở %1$s</string>
     <string name="guide_computer">Làm trên máy tính</string>
     <string name="guide_at">Ở trang vừa mở ra</string>
+    <string name="guide_chatgpt_auth">ChatGPT để sẵn OAuth. Chọn No authentication (Không xác thực), rồi nhìn lại.</string>
     <string name="guide_chatgpt_install">Rồi cài plugin đó</string>
     <string name="ob_connect_added">Tôi thêm xong rồi</string>
     <string name="guide_help">Không thấy mục này?</string>
+    <string name="guide_chatgpt_failed">Hiện “This did not work”?</string>
+    <string name="guide_chatgpt_failed_body">Có lẽ ô đó vẫn để OAuth. Trong ChatGPT, vào Plugin › Quản lý › Unhand, xoá ở cuối trang. Rồi thêm lại, chọn Không xác thực (No authentication).</string>
     <string name="guide_chatgpt_note">Không có “Add custom MCP server”? Tài khoản của bạn chưa thêm được. OpenAI chỉ hứa cho gói Business, Enterprise và Edu.</string>
     <string name="guide_claude_note">Gói Free thêm được một connector. Gói Team và Enterprise phải do chủ nhóm thêm. Chúng tôi chưa tự thử với Claude.</string>
     <string name="guide_other_note">AI đó phải nhận MCP server từ xa (Streamable HTTP) không cần đăng nhập. Nhiều app chưa nhận.</string>

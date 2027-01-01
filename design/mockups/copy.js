@@ -600,6 +600,11 @@ const COPY = {
   "Ở trang vừa mở ra",
   null
  ],
+ "guide.chatgpt.auth": [
+  "ChatGPT puts OAuth there first. Choose No authentication, then check it again.",
+  "ChatGPT để sẵn OAuth. Chọn No authentication (Không xác thực), rồi nhìn lại.",
+  null
+ ],
  "guide.chatgpt.install": [
   "Then install the plugin",
   "Rồi cài plugin đó",
@@ -633,6 +638,16 @@ const COPY = {
  "guide.more": [
   "Good to know",
   "Nên biết",
+  null
+ ],
+ "guide.chatgpt.failed": [
+  "It says “This did not work”?",
+  "Hiện “This did not work”?",
+  null
+ ],
+ "guide.chatgpt.failed.body": [
+  "The box probably stayed on OAuth. In ChatGPT, open Plugins › Manage › Unhand and delete it at the bottom. Then add it again with No authentication.",
+  "Có lẽ ô đó vẫn để OAuth. Trong ChatGPT, vào Plugin › Quản lý › Unhand, xoá ở cuối trang. Rồi thêm lại, chọn Không xác thực (No authentication).",
   null
  ],
  "guide.chatgpt.note": [

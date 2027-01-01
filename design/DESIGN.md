@@ -818,6 +818,7 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `guide.other.2` | Paste the address | Dán địa chỉ |  |
 | `guide.other.3` | Choose no sign-in | Tắt đăng nhập | Its page may use other words |
 | `guide.at` | On the page that opens | Ở trang vừa mở ra | Ours, in the drawing of an AI’s page |
+| `guide.chatgpt.auth` | ChatGPT puts OAuth there first. Choose No authentication, then check it again. | ChatGPT để sẵn OAuth. Chọn No authentication (Không xác thực), rồi nhìn lại. | Ours, between the form and Create as a plugin: whoever leaves OAuth there gets the page “This did not work” |
 | `guide.chatgpt.install` | Then install the plugin | Rồi cài plugin đó | Ours, under the drawing of ChatGPT’s page: one more tap after Create as a plugin (docs/clients.md, step 4). Nobody wrote down what its button says, so no button is drawn |
 | `ob.connect.added` | I’ve added it | Tôi thêm xong rồi | Main button once the address or the command was copied or shared. It stays with a relay that says hello: a hello can be missed |
 | `guide.command.title` | Run this on your computer | Chạy lệnh này trên máy tính | Claude Code, Codex. The command has the address in it |
@@ -825,6 +826,8 @@ Strings that say "phone" may say "iPhone" in the iOS app where the present Vietn
 | `guide.command.copy` | Copy command | Sao chép lệnh |  |
 | `guide.help` | Don’t see this? | Không thấy mục này? | Disclosure: guide.<ai>.note |
 | `guide.more` | Good to know | Nên biết | The same disclosure for Claude Code and Codex |
+| `guide.chatgpt.failed` | It says “This did not work”? | Hiện “This did not work”? | Disclosure: guide.chatgpt.failed.body. The page is in English for everybody |
+| `guide.chatgpt.failed.body` | The box probably stayed on OAuth. In ChatGPT, open Plugins › Manage › Unhand and delete it at the bottom. Then add it again with No authentication. | Có lẽ ô đó vẫn để OAuth. Trong ChatGPT, vào Plugin › Quản lý › Unhand, xoá ở cuối trang. Rồi thêm lại, chọn Không xác thực (No authentication). |  |
 | `guide.chatgpt.note` | No “Add custom MCP server”? Then your account can’t add it yet. OpenAI promises it for Business, Enterprise and Edu. | Không có “Add custom MCP server”? Tài khoản của bạn chưa thêm được. OpenAI chỉ hứa cho gói Business, Enterprise và Edu. |  |
 | `guide.claude.note` | Free takes one connector. On Team and Enterprise, an owner has to add it. We haven’t tried Claude ourselves. | Gói Free thêm được một connector. Gói Team và Enterprise phải do chủ nhóm thêm. Chúng tôi chưa tự thử với Claude. |  |
 | `guide.claudecode.note` | It asks before each new tool. Your address is saved as plain text on that computer. | Claude Code hỏi trước mỗi công cụ mới. Địa chỉ được lưu dạng chữ thường trên máy tính đó. |  |

@@ -1,5 +1,6 @@
 package com.twokages.unhand.ui
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -65,7 +66,13 @@ fun Adding(ai: Ai, account: Account, bar: @Composable () -> Unit, added: (() -> 
     }
     SetupPage(
         bar, if (ai.title == null) stringResource(R.string.guide_title) else stringResource(R.string.guide_add, ai.title),
-        stringResource(R.string.guide_secret), extra = { More(stringResource(R.string.guide_help), stringResource(ai.note)) },
+        stringResource(R.string.guide_secret),
+        extra = {
+            Column {
+                More(stringResource(R.string.guide_help), stringResource(ai.note))
+                if (ai == Ai.CHATGPT) More(stringResource(R.string.guide_chatgpt_failed), stringResource(R.string.guide_chatgpt_failed_body))
+            }
+        },
         dock = {
             if (hasGone && added != null) {
                 BigButton(stringResource(R.string.ob_connect_added), Modifier.fillMaxWidth(), onClick = added)
@@ -99,6 +106,7 @@ private fun Ai.seen(): List<Drawn> {
                 Field("Server URL", host, isTapped = true)
                 Field("Authentication", "No authentication", isTapped = true)
             },
+            At(stringResource(R.string.guide_chatgpt_auth)),
             // ChatGPT then asks for one more tap. What that button says is not written down anywhere, so none is drawn.
             piece { Keys("I understand", "Create as a plugin", isChecked = true) }, At(stringResource(R.string.guide_chatgpt_install)),
         )

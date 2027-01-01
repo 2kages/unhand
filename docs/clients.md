@@ -47,6 +47,10 @@ project's settings that you share or commit.
 4. Confirm the warning and choose **Create as a plugin**.
 5. Install the plugin. The phone doesn't ask you anything.
 
+**A page says "This did not work"?** Then **Authentication** was probably left on **OAuth**, which ChatGPT chooses by itself. Delete Unhand in
+ChatGPT (**Plugins** › **Manage** › **Unhand** › **Delete app**, at the bottom), then add it again with **No authentication**. *OAuth or no
+authentication*, the third choice there, is not the same.
+
 In a chat, type `@` and pick the plugin. After that it also works in the ChatGPT app on your phone. For voice, set the plugin's permission to
 **Allow all tools**: while you talk you can't confirm each step on the screen.
 
