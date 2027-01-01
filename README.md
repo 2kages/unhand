@@ -77,7 +77,7 @@ never to enter passwords or codes. That is an instruction to the AI, not a lock:
 ## Security
 
 **The MCP address is the key to your phone.** There is no other password, and the phone doesn't ask. Whoever has it can see and operate the
-phone while both switches in the app are on.
+phone while Unhand is switched on.
 
 - Give it only to your own AI. If it got out, change it in the app: the old one stops, and every AI that had it is out until you give it the new one.
 - What the AI sees of your screen goes to the company behind that AI, and passes through the relay on the way. The relay stores and

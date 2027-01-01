@@ -57,7 +57,7 @@ An entry has no end date. `forget.mjs` shows and deletes one. It runs on your co
 1. Ask for the **first 10 characters behind `/mcp/`** of their address (20, if 52 stand there), never for more: the rest is the key. Whoever
    has sent the whole address should change it in the app first.
 2. `node forget.mjs <id>` shows the entry. Keep the hash of the key.
-3. Ask them to choose *Change address* in the app, and then to delete the app or leave it switched off. Only the app that owns the entry can
+3. Ask them to choose *Change key* in the app (*Change address* on Android and in older iPhone builds), and then to delete the app or leave it switched off. Only the app that owns the entry can
    change its key, so a new hash is the proof that it is theirs.
 4. `node forget.mjs <id> --changed <the hash from step 2>` deletes it. It refuses if the hash is still the same, or while the phone is connected.
 

@@ -10,22 +10,26 @@ Fixes go into the newest version only.
 ## What protects your phone
 
 **The address is the key.** An MCP address holds the phone's `id` and a random `key` of 16 characters (32 in older apps), far too many to
-guess. There is no sign-in, and the phone doesn't ask: whoever has the address can read the screen and operate the phone, as long as
+guess. There is no sign-in, and the phone doesn't ask each time: whoever has the address can read the screen and operate the phone, as long as
 
-- the app is running and both of its switches are on, and
+- the app is running and switched on (on Android: both of its switches), and
 - the phone is unlocked, or its owner has saved the passcode in the app (iPhone only, see below).
 
 So treat the address like a password. It stands in the settings of your AI, and that company has it too. The phone can't tell two AIs with
 the same address apart for certain: the name in the history is what the AI says of itself.
 
+In Vietnam the iPhone app asks its owner once for each company before an AI may see the screen. Until the first yes, an AI with the address only
+hears that the owner has to answer. That is a question to the owner, not a lock: after it, the address lets in everybody who has it.
+
 iPhone builds up to 261231.1532 can also let an AI in by signing in. Newer ones can't, so please update.
 
-**Make a new address** when the old one may be known to others. On the iPhone: **AI** › **Your address** › **Change address**; on Android: **Settings** ›
+**Make a new address** when the old one may be known to others. On the iPhone: **AI** › **Your key** › **Change key** (in older builds *Your address* › *Change address*); on Android: **Settings** ›
 **Change address**. The old one stops working as soon as the phone has told the relay, which takes a moment while it is connected. **It shuts out every
 AI that had it.** One AI can't be shut out alone, so give the new address to each one that you want to keep.
 
 **Deleting the iPhone app doesn't change the address:** it stays in the Keychain. If you install Unhand again and set it up, every AI that had the
-address gets in again. If you don't want that, change it, before you delete the app or after you set it up again.
+address gets in again. If you don't want that, change it, before you delete the app or after you set it up again. In Vietnam the
+new installation first asks whether what you agreed to still holds. If you never agreed to anything, it begins with a new key.
 
 **Stop everything** at once: switch it off in the app, or close the app. Commands that are waiting fail, and a finger that is still
 down is lifted.
