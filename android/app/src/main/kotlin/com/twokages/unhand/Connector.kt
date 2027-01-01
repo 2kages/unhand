@@ -7,7 +7,6 @@ import android.content.Intent
 import android.content.BroadcastReceiver
 import android.net.ConnectivityManager
 import android.net.Network
-import android.widget.Toast
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit
@@ -140,26 +139,6 @@ class Connector(private val context: Context) {
             // The phone is full. That is no reason to stop.
         }
         _calls.update { it + 1 }
-        if (command.tool == TALK) say(if (reply.error) R.string.talk_failed else R.string.talk_listening)
-    }
-
-    /** The owner wants to talk with an AI: switches everything on, and has ChatGPT listen in the background. */
-    fun talk() {
-        when {
-            service.value == null -> say(R.string.talk_needAccess)
-            context.packageManager.getLaunchIntentForPackage(CHATGPT) == null -> say(R.string.talk_missing)
-            else -> {
-                allow(true)
-                open(true)
-                line.letIn(true)
-                val from = Caller(context.getString(R.string.common_app), TALK, lasting = false)
-                line.add(Command("", TALK, JSONObject(), from, System.currentTimeMillis() + 60_000))
-            }
-        }
-    }
-
-    private fun say(text: Int) {
-        scope.launch(Dispatchers.Main) { Toast.makeText(context, text, Toast.LENGTH_LONG).show() }
     }
 
     /** Has the button called [name] pressed as an AI would do it, by the address. The answer: why it failed. */
@@ -202,4 +181,3 @@ class Connector(private val context: Context) {
         set(ai) = settings.edit().putString("ai", ai.name).apply()
 }
 
-const val CHATGPT = "com.openai.chatgpt"

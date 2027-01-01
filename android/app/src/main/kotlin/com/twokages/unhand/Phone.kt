@@ -42,10 +42,4 @@ interface Phone {
     /** The text that was copied last. */
     suspend fun copied(): String?
     fun copy(text: String)
-
-    /** Opens ChatGPT in its voice mode. */
-    fun openVoice()
-
-    /** Whether some app has a voice call or a voice chat open. */
-    fun isInCall(): Boolean
 }

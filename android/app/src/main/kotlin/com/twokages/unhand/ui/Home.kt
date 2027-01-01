@@ -140,9 +140,6 @@ fun Home(connector: Connector, isUnlimited: Boolean, go: (Route) -> Unit) {
             }
         }
         item {
-            Card { Entry(stringResource(R.string.home_talk), R.drawable.ic_graphic_eq, stringResource(R.string.home_talk_body), isFirst = true, isStrong = true, end = R.drawable.ic_arrow_outward) { connector.talk() } }
-        }
-        item {
             Card {
                 Entry(stringResource(R.string.home_guide), R.drawable.ic_add_circle, isFirst = true) { go(Route.Guide) }
                 Entry(stringResource(R.string.home_test), R.drawable.ic_touch_app, isEnabled = isReady && isOpen) { go(Route.Test) }

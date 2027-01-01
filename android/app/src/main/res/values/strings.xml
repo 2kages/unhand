@@ -79,11 +79,6 @@
     <string name="ob_try_done">It works</string>
     <string name="ob_done_keep_android">The switch on the next page stops your AI.</string>
     <string name="ob_done_home">Done</string>
-    <string name="voice_title">Start it with your voice</string>
-    <string name="voice_needs">For voice you need</string>
-    <string name="voice_needs_1">ChatGPT, with Unhand added</string>
-    <string name="voice_needs_2">Its Permission set to Allow all tools</string>
-    <string name="voice_needs_3">An unlocked phone</string>
     <string name="a_access_title">Turn on accessibility</string>
     <string name="a_access_body">It lets your AI see the screen and tap. You can turn it off any time.</string>
     <string name="a_access_go">Open Accessibility</string>
@@ -116,8 +111,6 @@
     <string name="home_address_warn">Anyone with this address can use your phone.</string>
     <string name="home_guide">Add to your AI</string>
     <string name="home_test">Check the connection</string>
-    <string name="home_talk">Talk to AI</string>
-    <string name="home_talk_body">Opens ChatGPT Voice</string>
     <string name="home_finish">Finish setting up</string>
     <string name="home_finish_body">Next: %1$s</string>
     <string name="home_finish_test">check this phone</string>
@@ -199,7 +192,6 @@
     <string name="settings_changeAddress_body">The old address stops working at once. You’ll need to add the new one to each AI you use.</string>
     <string name="settings_setup">Setup guide</string>
     <string name="settings_general">General</string>
-    <string name="settings_voice">Voice</string>
     <string name="settings_language">Language</string>
     <string name="settings_language_value">English</string>
     <string name="settings_access">Accessibility</string>
@@ -216,13 +208,6 @@
     <string name="settings_privacy_history">History and screenshots stay on this phone.</string>
     <string name="settings_privacy_relay">The relay keeps hashed keys, to check that an address is yours, and whether the phone is switched off.</string>
     <string name="settings_version">Version</string>
-    <string name="talk_title">Talk to AI</string>
-    <string name="talk_listening">ChatGPT is listening. You can speak now.</string>
-    <string name="talk_failed">ChatGPT Voice didn’t start. Have a look at ChatGPT’s screen.</string>
-    <string name="talk_missing">ChatGPT isn’t installed on this phone.</string>
-    <string name="talk_needAccess">Turn on accessibility first.</string>
-    <string name="talk_assistant">Make it your phone’s assistant</string>
-    <string name="talk_assistant_body">Then the assistant gesture (hold the power button, or swipe from a corner) starts Talk to AI.</string>
     <string name="talk_stopBar">%1$s is using this phone</string>
     <string name="talk_stop">Stop</string>
 </resources>

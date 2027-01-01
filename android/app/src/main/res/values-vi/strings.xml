@@ -79,11 +79,6 @@
     <string name="ob_try_done">Chạy được rồi</string>
     <string name="ob_done_keep_android">Muốn AI dừng, gạt công tắc ở trang sau.</string>
     <string name="ob_done_home">Xong</string>
-    <string name="voice_title">Gọi AI bằng giọng nói</string>
-    <string name="voice_needs">Muốn dùng giọng nói thì cần</string>
-    <string name="voice_needs_1">ChatGPT đã thêm Unhand</string>
-    <string name="voice_needs_2">Permission đặt là Allow all tools</string>
-    <string name="voice_needs_3">Điện thoại đang mở khoá</string>
     <string name="a_access_title">Bật trợ năng</string>
     <string name="a_access_body">Để AI thấy màn hình và bấm được. Muốn tắt lúc nào cũng được.</string>
     <string name="a_access_go">Mở Trợ năng</string>
@@ -116,8 +111,6 @@
     <string name="home_address_warn">Ai có địa chỉ này cũng dùng được máy của bạn.</string>
     <string name="home_guide">Thêm vào AI của bạn</string>
     <string name="home_test">Kiểm tra kết nối</string>
-    <string name="home_talk">Nói chuyện với AI</string>
-    <string name="home_talk_body">Mở ChatGPT Voice</string>
     <string name="home_finish">Làm nốt phần cài đặt</string>
     <string name="home_finish_body">Tiếp theo: %1$s</string>
     <string name="home_finish_test">kiểm tra máy</string>
@@ -197,7 +190,6 @@
     <string name="settings_changeAddress_body">Địa chỉ cũ ngừng dùng được ngay. Bạn cần thêm địa chỉ mới vào từng AI đang dùng.</string>
     <string name="settings_setup">Xem lại hướng dẫn cài đặt</string>
     <string name="settings_general">Chung</string>
-    <string name="settings_voice">Giọng nói</string>
     <string name="settings_language">Ngôn ngữ</string>
     <string name="settings_language_value">Tiếng Việt</string>
     <string name="settings_access">Trợ năng</string>
@@ -214,13 +206,6 @@
     <string name="settings_privacy_history">Lịch sử và ảnh màn hình chỉ nằm trên máy này.</string>
     <string name="settings_privacy_relay">Máy chủ chỉ giữ khoá đã băm, để biết địa chỉ có đúng là của bạn, và máy đang bật hay tắt.</string>
     <string name="settings_version">Phiên bản</string>
-    <string name="talk_title">Nói chuyện với AI</string>
-    <string name="talk_listening">ChatGPT đang nghe. Bạn nói được rồi.</string>
-    <string name="talk_failed">ChatGPT chưa bật được Voice. Xem màn hình ChatGPT.</string>
-    <string name="talk_missing">Chưa cài ChatGPT trên máy này.</string>
-    <string name="talk_needAccess">Bật trợ năng trước đã.</string>
-    <string name="talk_assistant">Dùng làm trợ lý của máy</string>
-    <string name="talk_assistant_body">Khi đó giữ nút nguồn hoặc vuốt từ góc màn hình là gọi AI.</string>
     <string name="talk_stopBar">%1$s đang dùng máy này</string>
     <string name="talk_stop">Dừng</string>
 </resources>

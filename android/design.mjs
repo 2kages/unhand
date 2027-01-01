@@ -10,7 +10,7 @@ const xml = (path, body) => write(`${RES}/${path}`, `<?xml version="1.0" encodin
 // Strings: only those the app uses. "home.node.ai" is R.string.home_node_ai, and {braces} are filled in in the order of the English text.
 const sources = ["app/src/main/kotlin/com/twokages/unhand/", "app/src/main/kotlin/com/twokages/unhand/ui/"]
   .flatMap((folder) => readdirSync(here(folder)).filter((f) => f.endsWith(".kt")).map((f) => read(folder + f)));
-sources.push(read("app/src/main/AndroidManifest.xml"), read(`${RES}/xml/accessibility.xml`), read(`${RES}/xml/shortcuts.xml`));
+sources.push(read("app/src/main/AndroidManifest.xml"), read(`${RES}/xml/accessibility.xml`));
 const used = new Set(sources.flatMap((text) => [...text.matchAll(/(?:R\.|@)(?:string|plurals)[./](\w+)/g)].map((m) => m[1])));
 const rows = JSON.parse(read("../design/copy.json")).flatMap((group) => group.rows ?? []);
 const name = (key) => key.replaceAll(".", "_");

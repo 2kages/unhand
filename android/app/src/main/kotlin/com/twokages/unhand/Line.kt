@@ -102,11 +102,6 @@ class Line(
         kick.trySend(Unit)
     }
 
-    /** A command of the owner's own, without an id. It waits for its turn and stands in the history like the others. */
-    fun add(command: Command) {
-        todo.trySend(command)
-    }
-
     /** One command after the other: the phone has one screen. */
     private suspend fun work() {
         for (command in todo) {
@@ -117,7 +112,7 @@ class Line(
             val answer = JSONObject()
                 .put("id", command.id).put("text", reply.text).put("error", reply.error)
                 .put("image", reply.image?.let(Base64.getEncoder()::encodeToString) ?: JSONObject.NULL)
-            if (command.id.isNotEmpty()) done.trySend(command.id to answer.toString())
+            done.trySend(command.id to answer.toString())
             record(command, reply, at, took)
             _work.value = Work(command.from.client, System.currentTimeMillis())
         }

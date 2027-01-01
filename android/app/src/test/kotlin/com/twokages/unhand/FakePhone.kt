@@ -38,8 +38,6 @@ class FakePhone(var windows: List<Window> = emptyList()) : Phone {
     override fun enter(field: Item) { enteredIn = field.ref }
     override suspend fun copied() = clipboard
     override fun copy(text: String) { clipboard = text }
-    override fun openVoice() = Unit
-    override fun isInCall() = false
 }
 
 val FULL = Box(0, 0, 1080, 2400)

@@ -43,8 +43,6 @@ Closing the app stops nothing: the service goes on without it.
   there by coordinates.
 - **Closing an app** means swiping its card out of the recent apps, as you would do it. Android lets no app end another one.
 - **Pictures and games without text** can only be seen in screenshots.
-- **Talk to AI** opens the voice mode of the ChatGPT app, waits until it listens, and goes Home. You can start it with the assistant
-  gesture: choose Unhand under Settings › Apps › Default apps › Digital assistant app.
 
 ## Build it
 

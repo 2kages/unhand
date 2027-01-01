@@ -32,7 +32,6 @@ sealed interface Route : Serializable {
 
     /** The setup once more, from its beginning. */
     data object Guided : Route { private fun readResolve(): Any = Guided }
-    data object Voice : Route { private fun readResolve(): Any = Voice }
     data object Privacy : Route { private fun readResolve(): Any = Privacy }
     data object Licences : Route { private fun readResolve(): Any = Licences }
     data object Guide : Route { private fun readResolve(): Any = Guide }
@@ -63,7 +62,6 @@ fun App(connector: Connector, isUnlimited: Boolean) {
                         Route.Guided -> Setup(connector, isUnlimited, isGuide = true, go, back)
                         Route.Home -> Home(connector, isUnlimited, go)
                         Route.Settings -> SettingsPage(connector, isUnlimited, go, back)
-                        Route.Voice -> VoicePage(back)
                         Route.Privacy -> PrivacyPage(back)
                         Route.Licences -> LicencesPage(back)
                         Route.Guide -> GuidePage(connector, go, back)

@@ -5,7 +5,6 @@ import android.net.Uri
 import androidx.annotation.DrawableRes
 import com.twokages.unhand.Call
 import com.twokages.unhand.R
-import com.twokages.unhand.TALK
 
 /** What a call did, in words for the owner. */
 fun Call.describe(res: Resources): String {
@@ -24,7 +23,7 @@ fun Call.describe(res: Resources): String {
         "phone_close" -> res.getString(R.string.did_close, arg("app"))
         "phone_type" -> res.getString(R.string.did_type, arg("text"))
         "phone_clipboard" -> if (arg("text").isEmpty()) res.getString(R.string.did_clipRead) else res.getString(R.string.did_clipCopy, arg("text"))
-        TALK -> res.getString(R.string.did_talk_android)
+        "phone_talk" -> res.getString(R.string.did_talk_android)
         "phone_touch" -> when (arg("action")) {
             "tap" -> on?.let { return res.getString(R.string.did_tapOn, it) } ?: res.getString(R.string.did_tap)
             "double_tap" -> res.getString(R.string.did_doubleTap)

@@ -41,13 +41,14 @@ fun SettingsPage(connector: Connector, isUnlimited: Boolean, go: (Route) -> Unit
                 Entry(stringResource(R.string.settings_setup), R.drawable.ic_checklist) { go(Route.Guided) }
             }
         }
-        item { Section(stringResource(R.string.settings_general)) }
-        item {
-            Card {
-                Entry(stringResource(R.string.settings_voice), R.drawable.ic_graphic_eq, isFirst = true) { go(Route.Voice) }
-                if (Build.VERSION.SDK_INT >= 33) Entry(
-                    stringResource(R.string.settings_language), R.drawable.ic_language, value = stringResource(R.string.settings_language_value), end = R.drawable.ic_arrow_outward,
-                ) { context.openPage(Settings.ACTION_APP_LOCALE_SETTINGS, ofApp = true) }
+        if (Build.VERSION.SDK_INT >= 33) {
+            item { Section(stringResource(R.string.settings_general)) }
+            item {
+                Card {
+                    Entry(
+                        stringResource(R.string.settings_language), R.drawable.ic_language, value = stringResource(R.string.settings_language_value), isFirst = true, end = R.drawable.ic_arrow_outward,
+                    ) { context.openPage(Settings.ACTION_APP_LOCALE_SETTINGS, ofApp = true) }
+                }
             }
         }
         item { Section(stringResource(R.string.settings_about)) }
@@ -63,29 +64,6 @@ fun SettingsPage(connector: Connector, isUnlimited: Boolean, go: (Route) -> Unit
     if (isAsking) Ask(stringResource(R.string.settings_changeAddress_ask), stringResource(R.string.settings_changeAddress_body), stringResource(R.string.settings_changeAddress), { isAsking = false }) {
         isAsking = false
         connector.changeAddress()
-    }
-}
-
-/** How "Talk to AI" can be started without opening the app. */
-@Composable
-fun VoicePage(back: () -> Unit) {
-    val context = LocalContext.current
-    Page(bar = { Bar(stringResource(R.string.settings_voice), back = back) }) {
-        item { Title(stringResource(R.string.voice_title)) }
-        item { Text(stringResource(R.string.home_talk_body), style = Type.body, color = colors.ink2) }
-        item {
-            Card {
-                Entry(stringResource(R.string.talk_assistant), R.drawable.ic_record_voice_over, stringResource(R.string.talk_assistant_body), isFirst = true, isStrong = true) { context.openPage(Settings.ACTION_VOICE_INPUT_SETTINGS) }
-            }
-        }
-        item { Section(stringResource(R.string.voice_needs)) }
-        item {
-            Card {
-                Entry(stringResource(R.string.voice_needs_1), R.drawable.ic_smartphone, isFirst = true)
-                Entry(stringResource(R.string.voice_needs_2), R.drawable.ic_touch_app)
-                Entry(stringResource(R.string.voice_needs_3), R.drawable.ic_lock)
-            }
-        }
     }
 }
 

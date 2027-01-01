@@ -14,7 +14,6 @@ import android.graphics.Bitmap
 import android.graphics.Path
 import android.graphics.Rect
 import android.media.AudioManager
-import android.media.MediaRecorder
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -37,8 +36,6 @@ import kotlinx.coroutines.withTimeoutOrNull
 /** More than this on one screen is a mistake of the app, or of ours. */
 private const val MOST_NODES = 3000
 private const val DEEPEST = 100
-
-private const val VOICE = "https://chatgpt.com/voice"
 
 /** The phone through its accessibility service. */
 class AndroidPhone(private val service: ControlService) : Phone {
@@ -222,16 +219,6 @@ class AndroidPhone(private val service: ControlService) : Phone {
     }
 
     override fun copy(text: String) = clipboard.setPrimaryClip(ClipData.newPlainText("", text))
-
-    // Voice
-
-    override fun openVoice() {
-        needUnlocked()
-        start(Intent(Intent.ACTION_VIEW, Uri.parse(VOICE)).setPackage(CHATGPT), "ChatGPT is not installed on this phone.")
-    }
-
-    /** Android hides which app listens, but not that a call uses the microphone. */
-    override fun isInCall() = audio.activeRecordingConfigurations.any { it.clientAudioSource == MediaRecorder.AudioSource.VOICE_COMMUNICATION }
 }
 
 private fun Rect.box() = Box(left, top, right, bottom)
