@@ -172,7 +172,7 @@ export default {
     pic: ["The man types on his laptop. Next to it his phone shows a bowl of noodles; a button below it is tapped, and no finger is near.", "“Something quick, free delivery.”", "The phone finds the button by itself.", "It is told to ask you before it orders."] },
   steps: [["You say what you want.", "“Something quick, with free delivery.”"], ["It reads and taps.", "It knows which button that is. You don’t have to."], ["You decide.", "It is told to read out the order and the price, and to wait for your yes."]],
   know: ["Your AI brings the languages.", "How well it reads yours is up to the AI you choose. Start with something small, like lunch."],
-  faq: [["And my bank’s app?", "Keep that one for yourself. Unhand doesn’t type passwords, your AI would see the screen, and a banking app can say no to helpers."], ["I use a VPN. Does that work?", "One at a time: an iPhone runs one VPN, and Unhand needs that spot. You switch between the two. If your phone needs its VPN all day, as it may in China, Unhand isn’t the right fit yet."]],
+  faq: [["And my bank’s app?", `Keep that one for yourself. Unhand doesn’t type passwords, and it blocks no app, so your AI can see whatever is on the screen. ${site.bank}`], ["I use a VPN. Does that work?", "One at a time: an iPhone runs one VPN, and Unhand needs that spot. You switch between the two. If your phone needs its VPN all day, as it may in China, Unhand isn’t the right fit yet."]],
   close: ["Live there. Ask in your own words.", "Start with lunch."] },
 
 "real-iphone": { dev: 1, voice: 1, who: "Write code with an AI agent", h1: "Your agent can’t reach your iPhone?", mark: "Now it can.",
