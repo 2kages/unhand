@@ -57,14 +57,21 @@ en: {
       "<b>The history.</b> Every step your AI did, with screenshots. The screenshots are deleted after 24 hours, or after the time you choose, from 1 hour to 90 days. If Unhand isn’t running then, they go the next time it is. The steps stay until you delete them. <b>To delete it:</b> History › … › Delete all. Or swipe one conversation to the left.",
       "<b>Your passcode,</b> only if you save it. It is in the iPhone’s Keychain, and neither our server nor your AI gets it. <b>To delete it:</b> Settings › AI while locked › Delete passcode.",
       "<b>Your key, and a second one that proves this is your iPhone.</b> They are in the Keychain, too, and so is what you agreed to, and when. For Claude, a link carries the key to its form. Safari may keep that link in its history. <b>To make the old ones useless:</b> Settings › Change key.",
-      "<b>Which AIs have connected.</b> The name of each, and when it first did. This is in the Keychain, too. Deleting the history doesn’t remove it; changing the key does.",
-      "<b>Notifications,</b> only if you allow them. Your iPhone makes them itself, without a server of ours. They tell you when it is your turn, when an AI is connected, and after its first task. They name the AI. When Unhand AI is done, the notification shows the beginning of its answer.",
+      "<b>Which AIs have connected.</b> The name of each, when it first did, and the number in Unhand’s name there, such as “Unhand 2”. This is in the Keychain, too. Deleting the history doesn’t remove it; changing the key does.",
+      "<b>Notifications,</b> only if you allow them. Your iPhone makes them itself, without a server of ours. They tell you when it is your turn, when you have to sign in, when Unhand has stopped, when an AI is connected, and after its first task. They name the AI. When Unhand AI is done, the notification shows the beginning of its answer.",
       "<b>Whether ChatGPT or Claude is on your iPhone.</b> The app looks when you choose your AI. It doesn’t store the answer, and sends it to nobody."],
       fine: "None of this goes into a backup. Only your settings in the app can: how far you got with the setup, for example, and which AI you chose. If you delete the app, the history is gone, but iOS keeps what is in the Keychain. So delete the passcode and change the key first. If you use Unhand AI, sign out there, too." },
     { h2: "When you set it up", items: [
       `<b>One question for the country.</b> The app asks once which country your iPhone’s internet address is in: to start in Vietnamese or English, and to know whether to ask for your yes before an AI sees your screen. It does that in Vietnam. Cloudflare answers, and our own code never sees the question. It carries your internet address, as every web request does, but no name, no key and no language.`,
       "<b>Apple’s tools.</b> The app downloads a file from GitHub, or from jsDelivr if that fails. They see your internet address. Then it asks Apple to sign the file for your iPhone. For that, Apple gets the number of your iPhone’s chip.",
       `<b>TestFlight.</b> You get the beta through Apple’s TestFlight. Apple collects crash reports and how the beta is used, and passes them on to us, with any feedback you send. <a href="${policies.apple}">Apple’s rules</a>`] },
+    { h2: "When Unhand connects your AI for you", items: [
+      "<b>Only after you say yes, each time.</b> Unhand taps through a few set steps. No AI does this.",
+      "<b>It looks whether you are signed in.</b> It opens the ChatGPT or Claude app, if you have one, and that AI’s page in Safari. The app may open on your last chat. Unhand only looks for the sign-in page there. While you sign in, it only watches whether you are through.",
+      "<b>It looks whether Unhand is there already.</b> It reads the list of plugins at ChatGPT or Claude and compares the key. If Unhand isn’t there, it fills in the form.",
+      "<b>ChatGPT or Claude gets the name Unhand and your key.</b> What Unhand reads on these pages isn’t sent to us and isn’t kept. Your history only says how it ended.",
+      "<b>It uses your clipboard for a moment</b> to fill in the form. Then it puts back the text you had copied.",
+      "<b>While Unhand is connecting, no AI can see these pages.</b> To stop it, open Unhand. If it stops halfway, or if your part takes longer than 10 minutes, the form with your key may stay open. An AI that is connected to your iPhone could then see it. Closing that page is enough."] },
     { h2: "This website", items: [
       "<b>No cookies, no trackers, no forms.</b> Cloudflare delivers the pages and sees your internet address for that."] },
     { h2: "Your rights", items: [
@@ -132,14 +139,21 @@ vi: {
       "<b>Lịch sử.</b> Mọi bước AI đã làm, kèm ảnh màn hình. Ảnh bị xoá sau 24 giờ, hoặc sau thời gian bạn chọn, từ 1 giờ tới 90 ngày. Nếu lúc đó Unhand không chạy thì ảnh bị xoá ở lần chạy sau. Các bước thì còn tới khi bạn xoá. <b>Cách xoá:</b> Lịch sử › … › Xoá hết. Hoặc vuốt một cuộc trò chuyện sang trái.",
       "<b>Mật mã của bạn,</b> chỉ khi bạn lưu. Nó nằm trong Keychain của iPhone; máy chủ và AI không nhận được. <b>Cách xoá:</b> Cài đặt › AI dùng khi máy khoá › Xoá mật mã.",
       "<b>Chìa khoá của bạn, và một khoá thứ hai để chứng minh đây là iPhone của bạn.</b> Cũng nằm trong Keychain, cùng với những gì bạn đã đồng ý và ngày đồng ý. Với Claude, chìa khoá nằm trong link mở mẫu. Safari có thể giữ link đó trong lịch sử duyệt web. <b>Cách làm cho chìa khoá cũ hết dùng được:</b> Cài đặt › Đổi chìa khoá.",
-      "<b>Những AI đã kết nối.</b> Tên từng AI và lần đầu nó kết nối. Phần này cũng nằm trong Keychain. Xoá lịch sử thì nó vẫn còn; đổi chìa khoá thì mất.",
-      "<b>Thông báo,</b> chỉ khi bạn cho phép. iPhone tự tạo ra chúng, không qua máy chủ nào của chúng tôi. Chúng báo khi tới lượt bạn, khi đã nối xong một AI, và sau việc đầu tiên của AI đó. Trong đó có tên AI. Khi Unhand AI làm xong, thông báo hiện phần đầu câu trả lời.",
+      "<b>Những AI đã kết nối.</b> Tên từng AI, lần đầu nó kết nối, và số trong tên của Unhand ở đó, chẳng hạn “Unhand 2”. Phần này cũng nằm trong Keychain. Xoá lịch sử thì nó vẫn còn; đổi chìa khoá thì mất.",
+      "<b>Thông báo,</b> chỉ khi bạn cho phép. iPhone tự tạo ra chúng, không qua máy chủ nào của chúng tôi. Chúng báo khi tới lượt bạn, khi bạn cần đăng nhập, khi Unhand đã dừng, khi đã nối xong một AI, và sau việc đầu tiên của AI đó. Trong đó có tên AI. Khi Unhand AI làm xong, thông báo hiện phần đầu câu trả lời.",
       "<b>Máy có ChatGPT hay Claude không.</b> Ứng dụng xem điều đó khi bạn chọn AI. Nó không lưu câu trả lời và không gửi cho ai."],
       fine: "Không thứ nào trong số này vào bản sao lưu. Chỉ các cài đặt của bạn trong ứng dụng thì có thể, chẳng hạn bạn đã cài tới bước nào và đã chọn AI nào. Nếu bạn xoá ứng dụng thì lịch sử mất, nhưng iOS vẫn giữ những gì trong Keychain. Vì vậy hãy xoá mật mã và đổi chìa khoá trước. Nếu bạn dùng Unhand AI thì hãy đăng xuất nữa." },
     { h2: "Khi bạn cài đặt", items: [
       `<b>Một câu hỏi về quốc gia.</b> Ứng dụng hỏi một lần xem iPhone đang ở nước nào, dựa vào địa chỉ mạng. Nhờ vậy nó biết nên bắt đầu bằng tiếng Việt hay tiếng Anh, và có cần hỏi bạn trước khi cho AI thấy màn hình không. Ở Việt Nam, ứng dụng có hỏi. Cloudflare trả lời, mã của chúng tôi không thấy câu hỏi đó. Câu hỏi mang theo địa chỉ mạng của bạn, như mọi lượt truy cập web, nhưng không có tên, không có khoá và không có ngôn ngữ.`,
       "<b>Công cụ của Apple.</b> Ứng dụng tải một tệp từ GitHub, hoặc từ jsDelivr nếu không được. Họ thấy địa chỉ mạng của bạn. Sau đó ứng dụng nhờ Apple ký tệp đó cho iPhone của bạn. Để làm việc này, Apple nhận số của con chip trong iPhone.",
       `<b>TestFlight.</b> Bạn nhận bản thử qua TestFlight của Apple. Apple thu thập báo cáo lỗi và cách bản thử được dùng, rồi chuyển cho chúng tôi, cùng với góp ý bạn gửi. <a href="${policies.apple}">Quy định của Apple</a>`] },
+    { h2: "Khi Unhand nối AI giúp bạn", items: [
+      "<b>Chỉ sau khi bạn đồng ý, mỗi lần một lượt.</b> Unhand tự bấm theo các bước có sẵn. Không AI nào làm việc này.",
+      "<b>Nó xem bạn đã đăng nhập chưa.</b> Nó mở ứng dụng ChatGPT hoặc Claude nếu máy có, và trang của AI đó trong Safari. Ứng dụng có thể mở ra đoạn chat gần nhất. Ở đó Unhand chỉ tìm trang đăng nhập. Khi bạn đăng nhập, nó chỉ xem bạn đã xong chưa.",
+      "<b>Nó xem đã có Unhand ở đó chưa.</b> Nó đọc danh sách plugin ở ChatGPT hoặc Claude và so chìa khoá. Nếu chưa có Unhand, nó điền mẫu giúp bạn.",
+      "<b>ChatGPT hoặc Claude nhận tên Unhand và chìa khoá của bạn.</b> Những gì Unhand đọc trên các trang này không gửi cho chúng tôi và không được giữ lại. Lịch sử chỉ ghi kết quả.",
+      "<b>Nó dùng bộ nhớ tạm của bạn trong chốc lát</b> để điền mẫu. Sau đó nó trả lại đoạn chữ bạn đã sao chép.",
+      "<b>Trong lúc Unhand đang nối, không AI nào xem được các trang này.</b> Muốn dừng, mở Unhand. Nếu việc nối dừng giữa chừng, hoặc phần của bạn lâu hơn 10 phút, mẫu có chìa khoá của bạn có thể vẫn mở. Khi đó, AI đã nối với iPhone có thể thấy nó. Bạn chỉ cần đóng trang đó lại."] },
     { h2: "Trang web này", items: [
       "<b>Không cookie, không theo dõi, không biểu mẫu.</b> Cloudflare đưa các trang tới bạn và vì thế thấy địa chỉ mạng của bạn."] },
     { h2: "Quyền của bạn", items: [
