@@ -76,9 +76,12 @@ repository.
 - **Signing in** is with Apple. The server makes a number from the account with a secret key and keeps that, not a name. It also keeps
   fingerprints of the last five sign-ins.
 - **The e-mail address.** If Apple sends it along, confirmed, the server keeps a fingerprint of it, made with a secret key, and whether it is one of
-  Apple's "Hide My Email" addresses. That tells whether you are invited. The address itself is not kept. Only the addresses that people gave us for an
-  invitation stand on a list, as an encrypted secret at Cloudflare.
-- ***Delete account*** in the app removes all of this, except an address on that list: ask us to take it off.
+  Apple's "Hide My Email" addresses. That tells whether you are invited. Unless you ask to join, the address itself is not kept. The addresses that people
+  gave us for an invitation stand on a list, as an encrypted secret at Cloudflare and on a computer of the maintainers.
+- **Who asks to join** stands on a waiting list at Cloudflare: the number of the account, and the e-mail address if Apple sends it along, encrypted with a
+  key of the server. The address goes when they are let in, with the account, or after 180 days. Once they are in, a mark at the number stays, until the
+  account is deleted.
+- ***Delete account*** in the app removes all of this, except an address that you gave us for an invitation: ask us to take it off.
 - **While it is closed,** it runs no task, so it gets nothing of the screen and not the address of the phone.
 - **Once it is open,** it uses the phone over the relay, by its address, as any AI does. Before the first task the app names each company that gets the
   text of the screen, or a picture of it, and asks. What was said and seen is kept for an hour at most, encrypted with a key from the phone that the
