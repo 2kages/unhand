@@ -23,7 +23,7 @@ hears that the owner has to answer. That is a question to the owner, not a lock:
 
 iPhone builds up to 261231.1532 can also let an AI in by signing in. Newer ones can't, so please update.
 
-**Make a new address** when the old one may be known to others. On the iPhone: **AI** › tap one of your AIs › **Change key** (in older builds **AI** › *Your address* › *Change address*); on Android: **Settings** ›
+**Make a new address** when the old one may be known to others. On the iPhone: **Settings** › **Change key** (in older builds in the tab **AI**); on Android: **Settings** ›
 **Change address**. The old one stops working as soon as the phone has told the relay, which takes a moment while it is connected. **It shuts out every
 AI that had it.** One AI can't be shut out alone, so give the new address to each one that you want to keep.
 
@@ -61,7 +61,7 @@ pretend to be the phone.
 | **Your AI's company** | everything the AI reads from your screen, and every command. Its own privacy rules apply. |
 | **The relay** | the same, on its way through: it is encrypted to the relay and from the relay, not end to end. The relay stores only the SHA-256 of `secret` and `key`, the platform, and whether you switched it off. It writes no logs. Whoever runs a relay could change its code to look, and Cloudflare, where it runs, could too. |
 | **Other apps on the phone** | not the address: it lies where only Unhand can read it. |
-| **Us** | no analytics, and no account for using ChatGPT, Claude or another AI of yours. Only Unhand's own AI has a sign-in, see below. The relay that the published app uses is run by the maintainers, with the code in `relay/`. |
+| **Us** | no analytics, and no account for using ChatGPT, Claude or another AI of yours. Only Unhand AI has a sign-in, see below. The relay that the published app uses is run by the maintainers, with the code in `relay/`. |
 
 **One question at the first start (iPhone).** On a new install, an iPhone set to Vietnamese asks the relay's host once which country its
 internet address is in, to begin in Vietnamese or in English. Cloudflare answers that by itself: the question never reaches the relay's
@@ -69,7 +69,7 @@ code, which stores nothing of it. It carries no MCP address, no key, no name, an
 address goes along, as with every web request. What Cloudflare keeps about its traffic stands in
 [its privacy policy](https://www.cloudflare.com/privacypolicy/).
 
-**Unhand's own AI (iPhone, builds after 270101.1349).** The app shows it, but it is closed for everybody except those we invited. ChatGPT, Claude and the
+**Unhand AI (iPhone, builds after 270101.1349).** Older builds call it Unhand's own AI. The app shows it, but it is closed for everybody except those we invited. ChatGPT, Claude and the
 others don't need it, and if you don't sign in, this part doesn't concern you. It has a server of its own, also at Cloudflare, whose code is not in this
 repository.
 
